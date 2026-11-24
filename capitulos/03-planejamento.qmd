@@ -1,0 +1,61 @@
+# Planejando sua primeira pesquisa
+
+Antes de instalar um programa ou baixar variáveis ambientais, precisamos decidir o que queremos investigar. Uma pergunta clara ajuda a escolher os dados, a escala espacial e o tipo de avaliação [@sillero2021; @zurell2020].
+
+## Da curiosidade à hipótese
+
+Pergunta ilustrativa: como a adequabilidade climática potencial do tucano-de-papo-branco (*Ramphastos tucanus*) difere entre o Último Máximo Glacial e o período climático contemporâneo de referência?
+
+Uma hipótese possível seria que a extensão de áreas climaticamente adequadas diferiu entre os períodos. Não assumiremos uma direção de mudança sem justificativa ecológica. Se desejarmos testar uma hipótese direcional, deveremos fundamentá-la previamente em literatura sobre clima, vegetação e história biogeográfica.
+
+## Defina o desenho da análise
+
+| Decisão | Exemplo de encaminhamento |
+|---|---|
+| Unidade de análise | Espécie, após verificar taxonomia e possíveis subespécies |
+| Ocorrências | Registros contemporâneos com coordenadas e datas verificáveis |
+| Região | Área acessível justificada; área de projeção explicitada separadamente |
+| Preditores | Variáveis climáticas comparáveis entre períodos, escolhidas por relevância ecológica |
+| Algoritmo | MaxEnt com avaliação de configurações de complexidade |
+| Avaliação | Partições espaciais quando viáveis; métricas e diagnóstico de omissão |
+| Projeção | Climatologias compatíveis e mais de uma simulação paleoclimática quando disponível |
+| Produtos | Mapas contínuos, comparação de áreas e representação de incertezas |
+
+Esta tabela descreve uma proposta, não uma receita universal. A calibração da complexidade, a avaliação espacial e a transferência temporal exigem decisões específicas para cada estudo [@elith2011; @roberts2017; @nogues2009]. Ainda não definimos as bases climáticas, a resolução nem o número de registros para o exemplo real.
+
+## Organize seus arquivos desde o início
+
+Crie uma pasta para o projeto e mantenha os dados originais separados dos arquivos tratados. Nunca sobrescreva o arquivo bruto. Registre fonte, data de acesso, licença, filtros e versões de software. Essa documentação facilita a transparência e segue a lógica do protocolo ODMAP, que organiza o relato de objetivos, dados, modelos, avaliação e previsão [@zurell2020]. Um projeto simples pode seguir esta estrutura:
+
+```text
+projeto-ave/
+  dados-brutos/
+  dados-tratados/
+  scripts/
+  modelos/
+  mapas/
+  README.md
+```
+
+## Como saber se os dados são suficientes?
+
+Não há um número mágico de registros adequado a todas as espécies. Devemos considerar a distribuição espacial, a independência das observações, a diversidade ambiental amostrada e a complexidade do modelo [@wisz2008; @sillero2021]. Muitos registros concentrados numa única cidade podem informar menos sobre a distribuição continental que uma amostra menor e bem distribuída.
+
+## Ficha de planejamento
+
+Preencha antes de iniciar a análise:
+
+- Espécie e autoridade taxonômica consultada:
+- Pergunta e hipótese:
+- Período dos registros e da climatologia:
+- Região de calibração e justificativa:
+- Região e períodos de projeção:
+- Preditores candidatos e justificativa:
+- Estratégia de avaliação e critérios de escolha do modelo:
+- Limitações previstas:
+- Produtos e estratégia de disponibilização:
+
+::: {.callout-note}
+## Seu primeiro produto
+Uma ficha preenchida, acompanhada de referências e um esboço da área de estudo, já constitui um resultado importante. O próximo passo será uma atividade exploratória no Wallace, com dados previamente preparados e verificados.
+:::

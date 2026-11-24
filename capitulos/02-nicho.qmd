@@ -1,0 +1,42 @@
+# Nicho ecológico, distribuição e área acessível
+
+Imagine uma ave florestal que depende de locais específicos para nidificar, como hipótese didática inspirada no galo-da-serra (*Rupicola rupicola*). Mesmo que duas regiões possuam temperatura e precipitação semelhantes, elas podem diferir na disponibilidade de locais de nidificação, na vegetação e na possibilidade de acesso pela espécie. A adequabilidade climática, portanto, não conta toda a história.
+
+## Nicho e habitat
+
+Habitat é o ambiente em que um organismo vive. Nicho ecológico é um conceito mais amplo: envolve condições, recursos e relações relevantes à persistência da espécie. @hutchinson1957 descreveu o nicho como um hipervolume multidimensional. Embora o termo pareça complexo, a ideia é representar condições e recursos em um espaço com várias dimensões. Uma dimensão poderia ser temperatura, outra umidade, e outras corresponderiam a fatores relevantes para o organismo.
+
+O nicho fundamental descreve condições e recursos sob os quais a espécie poderia persistir, sem determinadas restrições impostas por interações bióticas. O nicho realizado corresponde às condições efetivamente utilizadas sob restrições ecológicas; essa distinção é uma simplificação didática de uma teoria mais ampla. Os registros disponíveis representam apenas uma amostra dessas condições [@hutchinson1957; @soberon2007].
+
+## Espaço ambiental e espaço geográfico
+
+Um mapa de pontos usa longitude e latitude: representa espaço geográfico. Um gráfico com temperatura em um eixo e precipitação no outro representa espaço ambiental. Dois locais distantes podem ter condições ambientais semelhantes; locais vizinhos podem diferir intensamente, por exemplo, em um gradiente de altitude.
+
+A modelagem relaciona esses espaços: aprende relações com os preditores ambientais e as representa sobre células de um mapa. As dimensões não medidas não passam a fazer parte do modelo automaticamente [@soberon2007; @elith2009].
+
+## O modelo BAM
+
+O modelo conceitual BAM ajuda a organizar três conjuntos geográficos de fatores relevantes à distribuição [@soberon2005; @barve2011]:
+
+- **A — fatores abióticos:** condições físicas e químicas favoráveis, como clima.
+- **B — fatores bióticos:** recursos e interações, como alimento, competidores ou hospedeiros.
+- **M — área acessível:** regiões que a espécie pôde alcançar no intervalo temporal relevante.
+
+Em uma representação simplificada, a ocupação potencialmente observável resulta da interseção desses conjuntos. Não se trata de uma regra capaz de prever cada presença individual: história demográfica, detectabilidade e processos em outras escalas também importam.
+
+## Por que definir M?
+
+Ao ajustar um modelo de presença-background, comparamos condições associadas aos registros com uma amostra de condições disponíveis. Se incluirmos ambientes que nunca estiveram acessíveis à espécie, a comparação pode mudar e o desempenho aparente pode ser enganoso [@barve2011; @elith2011].
+
+Não existe um tamanho universal de buffer nem uma fronteira administrativa automaticamente adequada. A delimitação deve considerar a história natural, capacidade de dispersão, barreiras, escala e objetivo do estudo. Ecorregiões, bacias, biomas e buffers podem servir como hipóteses operacionais, desde que sejam justificados [@barve2011; @sillero2021].
+
+::: {.callout-tip}
+## Aplicação em ornitologia
+Para uma ave migratória, como a tesourinha (*Tyrannus savana*), considere se a pergunta se refere à estação reprodutiva, à não reprodutiva ou ao ciclo anual. Combinar registros de fases distintas pode misturar relações ambientais diferentes. Dados de observação também podem variar em esforço e detectabilidade entre períodos [@johnston2021].
+:::
+
+## Atividade: duas hipóteses de área acessível
+
+Imagine uma ave florestal amazônica. Compare uma delimitação baseada em ecorregiões com outra baseada em um buffer ao redor dos registros. Escreva quais processos ecológicos cada alternativa representa, quais ambientes poderia excluir e como compararia a sensibilidade dos resultados às duas escolhas.
+
+Não existe uma resposta geométrica única. O produto esperado é uma justificativa testável e transparente, não apenas um polígono.

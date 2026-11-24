@@ -1,0 +1,29 @@
+# Apresentação {.unnumbered}
+
+**LAMEN — Universidade Federal do Amapá**  
+Versão 0.3 · Texto em desenvolvimento para revisão editorial
+
+Por que algumas aves ocorrem em praticamente toda a Amazônia, enquanto outras estão restritas a determinadas regiões? Como podemos investigar se mudanças climáticas do passado alteraram a distribuição potencial dessas espécies? E como transformar registros de observação e informações ambientais em hipóteses que possam ser examinadas cientificamente?
+
+Este livro foi elaborado para ajudar você a investigar perguntas como essas. Seu objetivo é apresentar os fundamentos da modelagem de nicho ecológico e da distribuição de espécies, acompanhados de atividades práticas em Wallace, MaxEnt, R e QGIS.
+
+Embora os conceitos sejam aplicáveis a diferentes organismos, todos os exemplos e exercícios serão voltados às aves, com destaque para a região Neotropical. A primeira edição abordará o clima contemporâneo e reconstruções paleoclimáticas. Não é necessário ter experiência prévia em programação; os conhecimentos necessários serão introduzidos ao longo do percurso.
+
+## Como estudar com este livro
+
+Leia as explicações, execute os procedimentos e compare seus resultados com os produtos esperados. Sempre que encontrar uma decisão metodológica, procure entender por que ela foi tomada e em que circunstâncias precisaria ser modificada. Os aprofundamentos podem ser retomados em uma segunda leitura.
+
+::: {.callout-note}
+## Uma distinção importante
+Um mapa produzido por um modelo não é uma observação direta da distribuição de uma espécie. Ao longo do livro, aprenderemos a distinguir evidência, previsão e interpretação.
+:::
+
+## O que você deverá ser capaz de fazer
+
+- Formular perguntas ecológicas que possam ser investigadas por modelagem.
+- Obter, verificar e organizar registros de ocorrência e variáveis ambientais.
+- Calibrar e avaliar modelos, justificando as decisões metodológicas.
+- Transferir modelos para condições paleoclimáticas e reconhecer as incertezas envolvidas.
+- Comunicar resultados com mapas, textos e códigos reproduzíveis.
+
+Os capítulos serão incorporados progressivamente. Nesta versão, estão disponíveis a introdução, os fundamentos do nicho e o planejamento da pesquisa. O primeiro tutorial computacional apresenta uma modelagem exploratória no Wallace.

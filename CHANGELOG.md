@@ -1,0 +1,22 @@
+# Histórico
+
+## 0.2
+- Reforço de citações nos capítulos 1–3; 11 novas referências.
+- Política editorial de citações e esclarecimentos conceituais.
+- Prévia HTML independente; compilação Quarto ainda não testada.
+
+## 0.3
+- Capítulo 4: roteiro exploratório no Wallace 2.x, fundamentado na documentação oficial.
+- Tema claro explícito; atividade sem resultados inventados. Execução do Wallace ainda pendente.
+
+## Em desenvolvimento — 24/11/2026
+- Criados `AGENTS.md`, `STATUS.md`, `CONTRIBUTING.md`, `CITATION.cff` provisório e a estrutura solicitada de scripts, dados, figuras, capturas, exercícios, testes, resultados e anexos, preservando os capítulos existentes.
+- Inicializado repositório Git local; configurados `renv.lock` e ativação do `renv`. Registrados Playwright e seu lockfile npm.
+- Compilado o HTML com Quarto 1.11.9; Wallace 2.2.1 executado localmente com R 4.5.3 e JDK 17. Interface verificada em Chrome/Playwright, com capturas originais.
+- Consulta GBIF real no Wallace: 1.000 registros recebidos, 411 duplicatas removidas, 589 restantes em 24/11/2026. Auditoria exploratória separada de 300 registros da API GBIF documentada em `dados/metadados/`.
+- Capítulo 4 atualizado com controles da interface e capturas reais. Documentados os filtros e a proveniência da amostra de trabalho usada no Wallace.
+- Executados quatro modelos maxnet, avaliação em quatro blocos e previsão contínua para `fc.L_rm.1`. Exportados dados locais, tabelas, GeoTIFF, curvas, sessões RDS, metadados e código. Verificada a repetição com Playwright e com R.
+- Documentadas as limitações de CRS na exportação vetorial, da reabertura do RDS para recalcular o mapa e do clamping no módulo de previsão.
+- HTML recompilado após as alterações; verificação automatizada de páginas, links, referências e contraste passou. Auditoria bibliográfica preliminar documentada em `dados/metadados/`.
+- HTML final com 16 referências e 10 capturas, EPUB com as mesmas 10 imagens e prévia PDF de 29 páginas via Typst com metadado temporário de autoria. O PDF editorial final depende da definição de autoria.
+- Preparados o fluxo privado de colaboração, o modelo de pull request e a validação do HTML em GitHub Actions. O deploy por Pages passou a exigir acionamento manual e autorização de publicação.

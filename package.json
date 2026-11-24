@@ -1,0 +1,12 @@
+{
+  "name": "livro-modelagem-nicho-ecologico",
+  "private": true,
+  "scripts": {
+    "verificar:wallace": "node scripts/automacao/verificar_wallace.js",
+    "verificar:livro": "node tests/verificar_html.js",
+    "executar:cap04": "node scripts/automacao/executar_cap04.js"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

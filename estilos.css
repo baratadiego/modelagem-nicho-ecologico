@@ -1,0 +1,7 @@
+:root { --bs-body-color: #28332e; --bs-link-color: #28634f; }
+h1,h2,h3 { color: #153d32; font-family: Georgia, serif; }
+body { line-height: 1.7; }
+.sidebar-title { color: #153d32; }
+.callout { border-radius: 3px; }
+html { color-scheme: light; background: #fff; }
+body { background: #fff; color: #252b29; }

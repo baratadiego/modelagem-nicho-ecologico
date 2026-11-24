@@ -1,0 +1,47 @@
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL, fileURLToPath } = require('node:url');
+
+const pages = ['index.html', 'capitulos/01-introducao.html', 'capitulos/02-nicho.html', 'capitulos/03-planejamento.html', 'capitulos/04-primeiro-modelo.html', 'referencias.html'];
+function rgb(s) { return (s.match(/[\d.]+/g) || []).slice(0,3).map(Number); }
+function luminance(color) {
+  const [r,g,b] = rgb(color).map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126*r + 0.7152*g + 0.0722*b;
+}
+function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); }
+
+(async () => {
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHROMIUM ? undefined : 'chrome', headless: true });
+  const errors = [];
+  try {
+    const page = await browser.newPage({viewport:{width:1440,height:900}});
+    for (const relative of pages) {
+      const file = path.join(process.cwd(), '_book', relative);
+      if (!fs.existsSync(file)) { errors.push(`Página ausente: ${relative}`); continue; }
+      await page.goto(pathToFileURL(file).href);
+      const info = await page.evaluate(() => {
+        const s = selector => { const el=document.querySelector(selector); return el ? getComputedStyle(el).color : null; };
+        return {title:document.title, body:getComputedStyle(document.body).color, background:getComputedStyle(document.body).backgroundColor, heading:s('h1'), link:s('main a[href]') || s('a[href]'), refs:document.querySelectorAll('.csl-entry').length,
+          images:[...document.querySelectorAll('main img')].map(img=>({src:img.src, loaded:img.complete && img.naturalWidth>0, alt:img.alt.trim()})),
+          badCrossrefs:[...document.querySelectorAll('a.quarto-xref[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1)))).map(a=>a.hash),
+          links:[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>h.startsWith('file:'))};
+      });
+      for (const [name, color] of [['texto',info.body],['título',info.heading],['link',info.link]]) {
+        if (color && contrast(color,info.background) < 4.5) errors.push(`${relative}: contraste de ${name} ${contrast(color,info.background).toFixed(2)}:1`);
+      }
+      for (const href of info.links) {
+        const u = new URL(href);
+        const target = fileURLToPath(u);
+        if (!fs.existsSync(target)) errors.push(`${relative}: link interno ausente: ${href}`);
+      }
+      for (const {src, loaded, alt} of info.images) {
+        if (!loaded || !alt) errors.push(`${relative}: imagem sem carregamento ou descrição: ${src}`);
+      }
+      for (const hash of info.badCrossrefs) errors.push(`${relative}: figura ou tabela ausente: ${hash}`);
+      console.log(`${relative}: ${info.title}; links internos ${info.links.length}; contraste texto ${contrast(info.body,info.background).toFixed(2)}:1`);
+      if (relative === 'referencias.html' && info.refs < 15) errors.push(`Referências renderizadas: ${info.refs}, esperado pelo menos 15`);
+    }
+  } finally { await browser.close(); }
+  if (errors.length) { console.error(errors.join('\n')); process.exitCode=1; }
+})().catch(e => { console.error(e); process.exitCode=1; });

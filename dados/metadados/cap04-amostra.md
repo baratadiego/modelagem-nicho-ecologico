@@ -1,0 +1,11 @@
+# Amostra de trabalho do Capítulo 4
+
+Em 24/11/2026, a [API taxonômica do GBIF](https://api.gbif.org/v1/species/match?name=Ramphastos%20tucanus) associou *Ramphastos tucanus* Linnaeus, 1758 à chave de espécie aceita 2478774. A busca inicial no intervalo de 1970 a 2000, com coordenadas, incerteza de 1 a 5.000 m e sem a sinalização geoespacial geral, retornou 22 registros antes de qualquer inspeção local. Esse número caracteriza os filtros da consulta, não a disponibilidade histórica total.
+
+Para o exercício, `scripts/R/preparar_cap04.R` selecionou cinco anos espaçados de 2001 a 2025, com teto de 300 registros por ano. Da busca vieram 472 registros. Os filtros locais retiveram 427 e a remoção de coordenadas idênticas deixou 348. Os anos e contagens constam de `cap04-amostra.csv`. A maior parte das coordenadas retidas veio de 2019 e 2025. O Suriname respondeu por 111 coordenadas. Os filtros privilegiam localidades com incerteza informada e dependem da composição dos conjuntos publicados. Uma verificação manual independente da identificação e das localidades permanece pendente.
+
+A seleção local exigiu chave de táxon igual à chave da espécie, descartando identificações codificadas como táxons descendentes. Essa regra padroniza o exercício e pode excluir registros legítimos de subespécies. As coordenadas devem estar nos limites e países listados no script. Registros de observação humana e espécimes foram elegíveis. Entre observações com coordenadas idênticas, prevaleceu a menor incerteza informada, com desempate pela chave do registro.
+
+As respostas originais e o CSV de entrada permanecem locais. Cada linha do CSV retém chave, licença e conjunto de origem. A consulta da API é mutável e não recebeu DOI de download. Preserve os arquivos originais para repetir a análise na mesma amostra. Para disponibilização de dados, verifique as condições dos conjuntos de origem e obtenha um download do GBIF com DOI.
+
+Os preditores são BIO1, BIO4, BIO12 e BIO15 do [WorldClim 2.1](https://worldclim.org/data/worldclim21.html), a 10 minutos de arco. A climatologia cobre 1970–2000. Relacioná-la a observações posteriores permite demonstrar o procedimento, mas introduz uma diferença de períodos que limita a interpretação. O exercício não testa mudança temporal.

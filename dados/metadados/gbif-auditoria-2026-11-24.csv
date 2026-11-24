@@ -1,0 +1,11 @@
+"indicador","valor"
+"total_informado_pela_api",92161
+"registros_na_resposta",300
+"com_coordenadas",300
+"pares_de_coordenadas_repetidos",102
+"com_incerteza_informada",256
+"incerteza_maior_que_1000_m",115
+"incerteza_maior_que_10000_m",11
+"com_nome_infraespecifico",4
+"com_ano_informado",300
+"com_issues",250

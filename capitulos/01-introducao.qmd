@@ -1,0 +1,66 @@
+# O que podemos aprender com a modelagem ecológica?
+
+Imagine que você recebeu uma tabela com centenas de registros do tucano-de-papo-branco (*Ramphastos tucanus*). Cada linha informa onde uma ave foi registrada. Ao colocar esses pontos em um mapa, você percebe regiões com muitos registros e outras com poucos ou nenhum.
+
+O que essa diferença significa? Talvez algumas regiões sejam pouco favoráveis à espécie. Talvez sejam pouco visitadas por observadores. Talvez existam barreiras à dispersão. A simples distribuição dos pontos não permite distinguir essas explicações [@phillips2009; @johnston2021].
+
+É nesse contexto que a modelagem pode ajudar: ela permite formular uma representação explícita das relações entre os registros e as condições ambientais, examinando onde essas relações sugerem maior ou menor adequabilidade [@elith2009].
+
+## O que vamos aprender?
+
+- Distinguir registros de ocorrência e previsões de modelos.
+- Reconhecer as principais etapas de uma modelagem correlativa.
+- Interpretar adequabilidade sem confundi-la com presença confirmada.
+
+## De registros a previsões
+
+Um registro de ocorrência indica que um organismo foi observado ou coletado em determinado local e momento, sujeito à qualidade daquela informação. Uma variável ambiental descreve uma característica do ambiente, como temperatura média ou precipitação anual. Um modelo correlativo utiliza esses dados para estimar relações entre ocorrência e ambiente [@sillero2021].
+
+Considere esta tabela inteiramente fictícia, criada apenas para explicar o raciocínio:
+
+| Local | Registro da ave | Temperatura média (°C) | Precipitação anual (mm) |
+|---|---|---:|---:|
+| A | Sim | 26 | 2400 |
+| B | Sim | 25 | 2100 |
+| C | Sem informação | 26 | 2300 |
+| D | Sem informação | 18 | 900 |
+
+O local C apresenta condições parecidas com as de A e B. Isso permite levantar uma hipótese de adequabilidade, mas não afirmar que a ave ocorre ali. Tampouco podemos concluir, com apenas dois registros, quais são os limites climáticos da espécie. Um modelo real exige amostragem representativa, outras decisões e avaliação.
+
+## Nicho ou distribuição?
+
+A modelagem de nicho ecológico (MNE; ENM, em inglês) procura caracterizar dimensões ambientais associadas à espécie. A modelagem de distribuição de espécies (MDE; SDM) enfatiza a estimativa espacial de sua distribuição ou de aspectos dela. Os termos se sobrepõem na literatura; neste livro, explicitaremos o objetivo e a natureza de cada resultado em vez de tratar os nomes como categorias rígidas [@soberon2005; @elith2009].
+
+Quando utilizarmos somente variáveis climáticas, interpretaremos o resultado como adequabilidade climática relativa às relações estimadas. Não estaremos medindo diretamente o nicho fundamental completo, a abundância ou a probabilidade de presença [@elith2011].
+
+## Um caminho de trabalho
+
+| Etapa | Pergunta que precisamos responder |
+|---|---|
+| Planejamento | Qual hipótese queremos investigar? |
+| Ocorrências | Os registros são confiáveis e representativos? |
+| Área de calibração | Quais ambientes estavam disponíveis à espécie? |
+| Preditores | Quais variáveis fazem sentido ecologicamente? |
+| Calibração | Como ajustar a complexidade do modelo? |
+| Avaliação | O modelo generaliza para dados não utilizados no ajuste? |
+| Projeção | Em quais condições o modelo pode ser transferido? |
+| Interpretação | O que os resultados permitem concluir? |
+
+Wallace fornece uma interface para várias dessas etapas; R permite controlar e automatizar procedimentos; MaxEnt é um algoritmo disponível em diferentes implementações [@kass2023; @elith2011]. Usar interfaces distintas não torna automaticamente os modelos independentes.
+
+## Investigando o passado
+
+Podemos calibrar um modelo com ocorrências contemporâneas e projetá-lo sobre variáveis de períodos anteriores, como o Último Máximo Glacial, representado frequentemente por uma fatia temporal de aproximadamente 21 mil anos atrás [@clark2009]. Essa transferência pressupõe que as relações ambientais relevantes sejam suficientemente conservadas e comparáveis. Mudanças na vegetação, dispersão e condições sem análogos atuais podem limitar a interpretação [@nogues2009].
+
+::: {.callout-warning}
+## Adequabilidade não é ocupação
+Uma área prevista como adequada no passado não comprova que a espécie viveu ali. A hipótese pode ser confrontada, quando possível, com evidências independentes, como registros fósseis ou dados filogeográficos [@nogues2009].
+:::
+
+## Atividade de interpretação
+
+1. Uma região amazônica não possui registros da espécie, mas apresenta elevada adequabilidade prevista. Proponha três explicações e indique como investigaria cada uma.
+2. Explique por que uma concentração de registros junto a estradas não comprova preferência por estradas.
+3. Escreva uma pergunta científica que compare a adequabilidade contemporânea e glacial de uma ave.
+
+**Para conferir seu raciocínio:** diferencie ausência de registros de ausência confirmada; considere esforço de observação, dispersão e habitat; formule uma pergunta que possa ser respondida com os dados disponíveis.

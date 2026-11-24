@@ -1,0 +1,36 @@
+name: Validar livro
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validar-html:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.11.9'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Compilar e conferir avisos de citações e figuras
+        shell: bash
+        run: |
+          quarto render --to html 2>&1 | tee quarto.log
+          if grep -Ei 'citation.*not found|could not fetch resource|unresolved crossref|citeproc.*warning|citation.*undefined' quarto.log; then
+            exit 1
+          fi
+      - run: npm run verificar:livro
+        env:
+          PLAYWRIGHT_CHROMIUM: '1'
