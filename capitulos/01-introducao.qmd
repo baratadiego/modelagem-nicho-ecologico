@@ -14,6 +14,20 @@ O que essa diferença significa? Talvez algumas regiões sejam pouco favoráveis
 
 ## De registros a previsões
 
+Em 1917, Joseph Grinnell descreveu como as condições e os hábitos do tordo-da-califórnia (*Toxostoma redivivum*) ajudavam a explicar onde a ave era encontrada [@grinnell1917]. Mais tarde, a ideia do nicho como um conjunto de condições mensuráveis forneceu uma base para investigar distribuições com várias variáveis ao mesmo tempo [@hutchinson1957]. A digitalização de coleções, o sensoriamento remoto e a computação espacial permitiram relacionar registros de muitos lugares a superfícies ambientais e projetar o resultado em um mapa [@elith2009].
+
+### Duas maneiras de construir um modelo
+
+Um **modelo correlativo** aprende uma associação nos dados. Com registros de um tucano e camadas climáticas, podemos perguntar quais combinações de temperatura e chuva aparecem mais associadas aos registros do que ao ambiente disponível. Se observadores visitam mais as estradas, a associação pode refletir tanto a ave quanto o acesso humano.
+
+Um **modelo mecanicista** formaliza processos. Para investigar se o calor limita a permanência de uma ave em certa região, por exemplo, podemos estimar quanto calor ela ganha ou perde por hora, quando precisa buscar sombra e quanto tempo ainda resta para forragear. Esse modelo exige medidas ou estimativas fisiológicas e comportamentais. A qualidade da previsão depende dessas medidas e dos processos representados [@kearney2009].
+
+::: {.callout-note}
+## Aplicação em ornitologia
+
+Um estudo de aves com populações separadas entre Amazônia e Mata Atlântica usou modelagem de nicho para investigar como a diferenciação climática se relaciona à história dessas populações [@avesamazon2020]. Na Caatinga, outro estudo comparou projeções climáticas para aves endêmicas ou ameaçadas para investigar onde áreas adequadas poderiam persistir [@avescaatinga2023]. Em ambos os casos, é preciso interpretar as previsões à luz da pergunta, do recorte e das hipóteses do estudo.
+:::
+
 Um registro de ocorrência indica que um organismo foi observado ou coletado em determinado local e momento, sujeito à qualidade daquela informação. Uma variável ambiental descreve uma característica do ambiente, como temperatura média ou precipitação anual. Um modelo correlativo utiliza esses dados para estimar relações entre ocorrência e ambiente [@sillero2021].
 
 Considere esta tabela inteiramente fictícia, criada apenas para explicar o raciocínio:
@@ -34,6 +48,8 @@ A modelagem de nicho ecológico (MNE; ENM, em inglês) procura caracterizar dime
 Quando utilizarmos somente variáveis climáticas, interpretaremos o resultado como adequabilidade climática relativa às relações estimadas. Não estaremos medindo diretamente o nicho fundamental completo, a abundância ou a probabilidade de presença [@elith2011].
 
 ## Um caminho de trabalho
+
+![Do problema à interpretação. Uma avaliação fraca pode levar de volta à seleção dos dados, do recorte ou da pergunta, com as mudanças documentadas.](../figuras/diagramas/cap01-fluxo.svg){#fig-cap01-fluxo fig-alt="Fluxograma com quatro etapas: formular a pergunta, preparar registros e ambiente, ajustar e avaliar, interpretar e documentar."}
 
 | Etapa | Pergunta que precisamos responder |
 |---|---|
@@ -58,6 +74,8 @@ Uma área prevista como adequada no passado não comprova que a espécie viveu a
 :::
 
 ## Atividade de interpretação
+
+Compare os estudos de aves citados neste capítulo. Escolha um deles e escreva uma conclusão sustentada pelo mapa e outra que exigiria evidência adicional. Em seguida, proponha os dados necessários para distinguir uma limitação climática de uma limitação de acesso ou detecção.
 
 1. Uma região amazônica não possui registros da espécie, mas apresenta elevada adequabilidade prevista. Proponha três explicações e indique como investigaria cada uma.
 2. Explique por que uma concentração de registros junto a estradas não comprova preferência por estradas.

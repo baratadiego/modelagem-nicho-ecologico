@@ -4,6 +4,20 @@ Antes de instalar um programa ou baixar variáveis ambientais, precisamos decidi
 
 ## Da curiosidade à hipótese
 
+Considere um cenário hipotético com registros de *Ramphastos tucanus*. Um mapa preliminar ajuda a organizar o raciocínio antes de escolher um algoritmo.
+
+| Elemento | Exemplo de formulação |
+|:--|:--|
+| Observação | Os registros compilados se concentram perto de localidades de fácil acesso. |
+| Problema | A concentração pode refletir a distribuição da ave, o esforço de observação ou ambos. |
+| Pergunta | Quanto muda o mapa ao representar o esforço de amostragem no background? |
+| Hipótese | O esforço de amostragem influencia a associação estimada entre presença e clima. |
+| Predição | Se o esforço influencia a associação, a adequabilidade estimada em células pouco visitadas pode mudar entre os dois desenhos. |
+| Objetivo | Quantificar e mapear as diferenças entre um background uniforme e outro representativo do esforço. |
+| Desenho | Fixar a janela temporal, o recorte e os preditores, variar o background, manter os mesmos blocos de teste e comparar omissão e mapas. |
+
+O desenho acima isola uma decisão de modelagem. O estudo precisaria de uma medida adequada do esforço ou de registros comparáveis de um grupo amostrado com protocolo semelhante. Uma diferença entre mapas sustenta uma análise de sensibilidade ao desenho. Explicá-la como efeito do esforço exige evidência sobre o modo de observação [@phillips2009; @zurell2020].
+
 Pergunta ilustrativa: como a adequabilidade climática potencial do tucano-de-papo-branco (*Ramphastos tucanus*) difere entre o Último Máximo Glacial e o período climático contemporâneo de referência?
 
 Uma hipótese possível seria que a extensão de áreas climaticamente adequadas diferiu entre os períodos. Não assumiremos uma direção de mudança sem justificativa ecológica. Se desejarmos testar uma hipótese direcional, deveremos fundamentá-la previamente em literatura sobre clima, vegetação e história biogeográfica.
@@ -43,6 +57,8 @@ Não há um número mágico de registros adequado a todas as espécies. Devemos 
 
 ## Ficha de planejamento
 
+Use a [ficha reutilizável de planejamento](../exercicios/ficha-planejamento-odmap.md). Ela organiza as decisões nos cinco grupos ODMAP e inclui campos para hipóteses alternativas, controle de versões e critérios de revisão.
+
 Preencha antes de iniciar a análise:
 
 - Espécie e autoridade taxonômica consultada:
@@ -57,5 +73,7 @@ Preencha antes de iniciar a análise:
 
 ::: {.callout-note}
 ## Seu primeiro produto
+
+Em duplas, preencham a ficha para uma ave de sua região. Troquem as fichas e confiram se a predição poderá ser examinada com os dados previstos. Na devolutiva, apontem uma fonte de viés e uma decisão que deveria ser registrada antes de olhar os resultados.
 Uma ficha preenchida, acompanhada de referências e um esboço da área de estudo, já constitui um resultado importante. O próximo passo será uma atividade exploratória no Wallace, com dados previamente preparados e verificados.
 :::
