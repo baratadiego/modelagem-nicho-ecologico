@@ -1,7 +1,17 @@
-:root { --bs-body-color: #28332e; --bs-link-color: #28634f; }
-h1,h2,h3 { color: #153d32; font-family: Georgia, serif; }
-body { line-height: 1.7; }
+:root {
+  --bs-body-color: #252B29;
+  --bs-link-color: #235842;
+  --bs-link-hover-color: #153D32;
+  --bs-body-bg: #F5F4EF;
+  --bs-body-font-family: "Source Sans 3", system-ui, sans-serif;
+  --bs-font-monospace: "JetBrains Mono", ui-monospace, monospace;
+}
+h1,h2,h3 { color: #153D32; font-family: "Source Serif 4", Georgia, serif; }
+body { line-height: 1.65; }
 .sidebar-title { color: #153d32; }
-.callout { border-radius: 3px; }
-html { color-scheme: light; background: #fff; }
-body { background: #fff; color: #252b29; }
+.callout { border-radius: 3px; background: #FFFFFF; }
+.callout .callout-header { background: #F1EBDF; color: #252B29; }
+html { color-scheme: light; background: #F5F4EF; }
+body { background: #F5F4EF; color: #252B29; }
+main a:not(.anchorjs-link) { text-underline-offset: .16em; }
+figcaption { color: #34463E; }
