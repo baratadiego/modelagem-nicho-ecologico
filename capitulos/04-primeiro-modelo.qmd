@@ -13,7 +13,7 @@ Este exercício documenta uma sessão exploratória executada com dados reais. O
 
 Ao final, você deverá conseguir obter registros de presença, selecionar dados climáticos, definir uma região de calibração, ajustar modelos MaxEnt, comparar indicadores de desempenho e exportar uma previsão contínua de adequabilidade.
 
-## 1. Preparando o ambiente
+## Preparando o ambiente
 
 Instale o [R](https://cran.r-project.org/) e, opcionalmente, o [RStudio Desktop](https://posit.co/download/rstudio-desktop/). Abra o R ou o RStudio e digite no console:
 
@@ -33,7 +33,7 @@ O navegador deverá abrir a interface local. Anote a versão exibida: a interfac
 
 Se a instalação falhar, copie a mensagem do console. A implementação `maxnet` dispensa a execução do MaxEnt em Java, mas algumas versões do pacote Wallace ainda incluem `rJava` entre suas dependências; portanto, pode ser necessário configurar o Java mesmo que não se utilize `maxent.jar`. Consulte as instruções do [projeto Wallace](https://wallaceecomod.github.io/).
 
-## 2. Conhecendo a interface
+## Conhecendo a interface
 
 | Componente | O que faremos |
 |---|---|
@@ -50,51 +50,80 @@ Se a instalação falhar, copie a mensagem do console. A implementação `maxnet
 
 Em cada módulo, leia o texto de orientação, observe a **Log window** e examine as abas **Map**, **Occurrences** e **Results** antes de avançar. A aba **Save** fica junto dessas abas, dentro do componente; nela é possível salvar a sessão e exportar os dados disponíveis.
 
-## 3. Obtendo os registros de ocorrência
+## Obtendo os registros de ocorrência
 
 No componente **Occ Data**, selecione **Query Database (Present)**. Escolha **GBIF**, informe `Ramphastos tucanus` e digite `1000` em **Set maximum number of occurrences**; na versão 2.2.1 o campo começa em `0`. Esse valor é um teto operacional para o exercício, não uma meta científica nem garantia de amostragem representativa. Deixe **Include Data Source Citations** desmarcado se não tiver o pacote `occCite` e credenciais GBIF configurados: ao ativar essa opção no ambiente de teste, o Wallace pediu esses recursos e não concluiu a consulta.
 
-![Consulta real ao GBIF no Wallace 2.2.1, em 24/11/2026. A janela de mensagens informa 1.000 registros recebidos de 92.157 disponíveis naquele momento, 411 duplicatas removidas e 589 registros restantes. Essa contagem ainda não atesta qualidade ou representatividade.](../screenshots/originais/wallace-consulta-resultado.png){#fig-wallace-consulta fig-alt="Mapa do norte da América do Sul com pontos vermelhos agrupados em várias localidades. À esquerda estão o nome Ramphastos tucanus e o limite de 1.000 registros."}
+![Consulta real ao GBIF no Wallace 2.2.1, em 24/11/2026. A janela de mensagens informa 1.000 registros recebidos de 92.157 disponíveis naquele momento, 411 duplicatas removidas e 589 registros restantes. Essa contagem ainda não atesta qualidade ou representatividade.](../screenshots/anotadas/wallace-01.png){#fig-wallace-consulta fig-alt="Mapa do norte da América do Sul com pontos vermelhos agrupados em várias localidades. À esquerda estão o nome Ramphastos tucanus e o limite de 1.000 registros."}
 
 Na sessão documentada na @fig-wallace-consulta, o Wallace eliminou automaticamente duplicatas entre os 1.000 registros recebidos. A contagem total do GBIF pode mudar com novas submissões e revisões. O mapa revela concentrações espaciais; ele não comprova que os pontos remanescentes são independentes ou taxonomicamente homogêneos.
 
 Examine o mapa e a tabela. Confira a identificação taxonômica, a localização, as datas, a origem e a incerteza das coordenadas, quando disponíveis. A @fig-wallace-tabela mostra que a própria consulta inclui um registro identificado como *R. tucanus cuvieri* entre registros identificados no nível da espécie. Registros em centros de municípios, instituições, oceanos ou fora da distribuição plausível merecem investigação. A ausência de informação não equivale a um registro incorreto, mas deve ser documentada. Dados de ciência cidadã podem refletir o esforço de observação, além da distribuição das aves [@johnston2021; @phillips2009].
 
-![Aba Occurrences da mesma consulta real. A sexta linha visível está identificada como *Ramphastos tucanus cuvieri*; é necessário decidir e registrar o tratamento taxonômico antes da modelagem.](../screenshots/originais/wallace-ocorrencias-tabela.png){#fig-wallace-tabela fig-alt="Tabela de ocorrências com colunas de nome científico, longitude, latitude, país, ano e tipo de registro. A linha 6 traz o nome infraespecífico cuvieri."}
+![Aba Occurrences da mesma consulta real. A sexta linha visível está identificada como *Ramphastos tucanus cuvieri*; é necessário decidir e registrar o tratamento taxonômico antes da modelagem.](../screenshots/anotadas/wallace-02.png){#fig-wallace-tabela fig-alt="Tabela de ocorrências com colunas de nome científico, longitude, latitude, país, ano e tipo de registro. A linha 6 traz o nome infraespecífico cuvieri."}
 
 ::: {.callout-warning}
 ## Escolha dos registros para a prática
 
 Uma consulta independente à API do GBIF devolveu 300 registros. Na amostra havia 102 repetições de pares de coordenadas, 44 registros sem informação de incerteza e 11 com incerteza superior a 10 km. Os filtros da prática foram aplicados em uma nova consulta, com chave taxonômica e anos definidos. O script `scripts/R/preparar_cap04.R` reteve 348 coordenadas distintas. Consulte os critérios e a contagem por ano em `dados/metadados/cap04-amostra.md`. O conjunto serve para testar o procedimento e ainda requer revisão independente de identificações e localidades.
+
+### De quais registros o modelo depende?
+
+As contagens de 589 e de 300 referem-se a consultas demonstrativas separadas. A amostra usada no ajuste veio de cinco respostas arquivadas da API de ocorrências do GBIF em **24/11/2026**. A busca usou `taxonKey=2478774` no Backbone do GBIF, presença, coordenadas informadas, ausência de alerta geoespacial geral, incerteza declarada entre 1 e 5.000 m e até 300 registros por ano em 2001, 2007, 2013, 2019 e 2025. Os 472 registros retornados vieram de 12 conjuntos, com licenças informadas de CC BY-NC (405), CC BY (62) e CC0 (5). Os arquivos brutos permanecem locais. Os identificadores, as licenças por conjunto, as contagens e os hashes permitem conferir a origem dos dados. A consulta de busca não emitiu DOI de download. Consulte as [orientações de citação do GBIF](https://www.gbif.org/citation-guidelines).
+
+Todos os 472 registros traziam `speciesKey=2478774`. A chave da identificação, `taxonKey`, discriminou 432 registros identificados como *R. tucanus*, 11 como *R. t. tucanus*, 13 como *R. t. cuvieri* e 16 como *R. cuvieri*, este último tratado como sinônimo de *R. t. cuvieri* no retorno congelado. A execução reteve apenas os 432 com a chave da identificação igual à da espécie. Esse critério de nomenclatura facilita a demonstração e exclui registros potencialmente legítimos. Uma correspondência no GBIF registra uma interpretação taxonômica. A identificação biológica exige consultar o registro de origem, a evidência disponível e a lista adotada.
+
+| Etapa acumulada | Antes | Depois | Removidos |
+|:--|--:|--:|--:|
+| Chave da identificação igual a 2478774 | 472 | 432 | 40 |
+| Anos selecionados | 432 | 432 | 0 |
+| Incerteza de 1 a 5.000 m | 432 | 432 | 0 |
+| Observação humana ou espécime preservado | 432 | 432 | 0 |
+| Exclusão de alertas geográficos selecionados | 432 | 427 | 5 |
+| Países e territórios do recorte | 427 | 427 | 0 |
+| Coordenadas na janela definida | 427 | 427 | 0 |
+| Coordenadas idênticas | 427 | 348 | 79 |
+| Cobertura das quatro camadas climáticas | 348 | 348 | 0 |
+| Uma localidade por célula | 348 | 152 | 196 |
+| Filtragem de 20 km | 152 | 119 | 33 |
+: Contagens verificadas por `scripts/R/revisar_cap04.R`. As exclusões dependem da ordem das regras. {#tbl-cap04-filtros}
+
+![Fluxo dos registros da consulta ao conjunto de ajuste.](../figuras/diagramas/cap04-filtros.svg){#fig-cap04-filtros fig-alt="Cinco etapas: 472 registros recebidos, 427 após filtros, 348 coordenadas distintas, 152 células e 119 localidades após filtragem espacial."}
+
+O limite de incerteza de 5 km é menor que a dimensão da célula perto do equador, mas um ponto próximo da borda ainda pode representar uma célula vizinha. A janela e os países são regras operacionais. Os alertas selecionados sinalizam, por exemplo, país incompatível ou inversão de coordenadas. A classe de registro ajuda a documentar o tipo de evidência, sem confirmar que ocorreu em ambiente natural. Entre coordenadas idênticas, prevaleceu a menor incerteza, com desempate pela chave do GBIF. Os identificadores locais do Wallace ligam os 119 pontos ao CSV de entrada, mesmo após o arredondamento dos valores exportados.
 :::
 
 Para seguir a prática, gere o CSV com o script e escolha **Occ Data → User-specified**. Em **Upload Occurrence CSV**, selecione `cap04-ocorrencias-wallace.csv` e clique em **Load Occurrences**. As três primeiras colunas são `scientific_name`, `longitude` e `latitude`, com coordenadas em graus decimais (WGS84). Guarde a resposta original e a tabela revisada. Registre a data da consulta e, em pesquisas formais, arquive o DOI do download GBIF quando disponível.
 
-![Importação dos 348 pontos da amostra filtrada no Wallace.](../screenshots/originais/cap04-01-ocorrencias.png){#fig-cap04-importacao fig-alt="Módulo de importação de CSV com mapa de ocorrências e registro de 348 pontos restantes após a importação."}
+![Importação dos 348 pontos da amostra filtrada no Wallace.](../screenshots/anotadas/wallace-03.png){#fig-cap04-importacao fig-alt="Módulo de importação de CSV com mapa de ocorrências e registro de 348 pontos restantes após a importação."}
 
-## 4. Carregando as variáveis climáticas
+## Carregando as variáveis climáticas
 
 Em **Env Data → User-specified**, marque **Save to memory for faster processing and save/load option**, selecione os quatro GeoTIFFs do WorldClim 2.1 preparados pelo script e clique em **Load Env Data** [@fick2017]. A resolução de 10 minutos de arco equivale a cerca de 18,5 km no sentido norte–sul. A largura da célula diminui com a latitude.
 
 As camadas são BIO1 (temperatura média anual), BIO4 (sazonalidade da temperatura), BIO12 (precipitação anual) e BIO15 (sazonalidade da precipitação). Avalie a relevância biológica e a redundância entre elas antes de uma pesquisa formal [@sillero2021]. O clima de referência cobre 1970–2000 e antecede as ocorrências usadas. Na execução, o Wallace removeu 196 localidades que compartilhavam uma célula do raster. Confira a mensagem na **Log window** e confirme o aviso para prosseguir.
 
-![Aviso do Wallace após o carregamento das quatro camadas do WorldClim 2.1. Consulte a janela de mensagens para ver a remoção de localidades que caíram na mesma célula.](../screenshots/originais/cap04-02-clima.png){#fig-cap04-clima fig-alt="Alerta pedindo para conferir as mensagens. A janela de mensagens confirma que as quatro variáveis estão disponíveis."}
+Das 119 localidades finais, 113 correspondem a 2019 ou 2025. Atribuir a elas a média de 1970–2000 descreve o ambiente climático de referência do local. Temperatura e chuva do dia de observação, mudanças recentes no clima e perda de floresta ficam fora do ajuste. A busca complementar de 1970–2000 devolveu 22 registros antes dos filtros locais. Isso descreve a consulta aplicada. Para inferência temporal, compare climatologias e janelas de ocorrências compatíveis, documente a cobertura resultante e teste a sensibilidade.
 
-## 5. Revisando e filtrando as ocorrências
+![Resultado do carregamento das quatro camadas do WorldClim 2.1, após confirmar o aviso de localidades que caíram na mesma célula.](../screenshots/anotadas/wallace-04.png){#fig-cap04-clima fig-alt="Painel de resultados do Wallace, com resolução, extensão e nomes das quatro variáveis."}
+
+## Revisando e filtrando as ocorrências
 
 Em **Process Occs → Spatial Thin**, informe 20 km e clique em **Thin Occurrences**. O Wallace passou de 152 a 119 localidades depois da filtragem espacial. Compare os mapas antes e depois. A filtragem reduz concentrações espaciais e pode descartar informação útil. Sua capacidade de reduzir viés depende da estratégia de amostragem [@phillips2009].
 
-![Filtragem espacial de 20 km aplicada pelo módulo Spatial Thin.](../screenshots/originais/cap04-03-filtragem.png){#fig-cap04-filtragem fig-alt="Mapa após a filtragem com distância de 20 km e log com 119 localidades retidas."}
+Uma presença por célula evita repetir exatamente a mesma combinação de preditores por ocupação da mesma célula. A separação adicional de 20 km reduz concentrações entre células vizinhas. Foi escolhida pela ordem de grandeza da resolução, de cerca de 18,5 km na direção norte–sul. Outras distâncias podem alterar a cobertura ambiental e os resultados. Compare as localidades removidas e retidas antes de adotar o valor em pesquisa [@aiello2015].
 
-## 6. Delimitando a região de calibração e o background
+![Filtragem espacial de 20 km aplicada pelo módulo Spatial Thin.](../screenshots/anotadas/wallace-05.png){#fig-cap04-filtragem fig-alt="Mapa após a filtragem com distância de 20 km e log com 119 localidades retidas."}
+
+## Delimitando a região de calibração e o background
 
 Em **Process Envs → Select Study Region**, escolha **minimum convex polygon**, informe 1 grau no campo de buffer e clique em **Select**. O polígono convexo envolve as localidades retidas, e o buffer amplia a região para incluir as células próximas às bordas. Essa regra geométrica serve para demonstrar a calibração. Uma hipótese biogeográfica de M exige considerar barreiras, áreas sem registros e a história da espécie [@barve2011].
 
 Informe 10.000 em **No. of background points** e clique em **Sample**. O Wallace informou 21.875 células disponíveis e amostrou os 10.000 pontos solicitados. Esses pontos representam o ambiente disponível para comparação com as presenças. Compare o mapa com os registros e salve o polígono e as camadas recortadas na aba **Save**.
 
-![Região de calibração traçada a partir das localidades e ampliada por 1 grau.](../screenshots/originais/cap04-04-background.png){#fig-cap04-background fig-alt="Controles para selecionar o polígono convexo e amostrar o background, acompanhados do registro de 10.000 pontos."}
+![Região de calibração traçada a partir das localidades e ampliada por 1 grau.](../screenshots/anotadas/wallace-06.png){#fig-cap04-background fig-alt="Controles para selecionar o polígono convexo e amostrar o background, acompanhados do registro de 10.000 pontos."}
 
-## 7. Separando os dados para avaliação
+## Separando os dados para avaliação
 
 Em **Partition Occs**, selecione Spatial Partition e a opção Block (k = 4), quando disponível. Examine a quantidade de ocorrências em cada grupo. Se houver grupos vazios ou muito pequenos, não prossiga automaticamente: revise a resolução, a amostragem ou a estratégia de particionamento. A validação espacial busca reduzir a dependência entre dados de ajuste e avaliação [@roberts2017].
 
@@ -102,11 +131,11 @@ Em cada rodada, parte dos registros é reservada para avaliação, enquanto os d
 
 Nos blocos 1 a 4, a execução teve 30, 30, 30 e 29 presenças. O background ficou menos equilibrado, com 1.724, 5.000, 685 e 2.591 pontos. Examine os resultados por bloco para entender como a região e a amostragem podem afetar a comparação.
 
-![Partição espacial das 119 presenças em quatro blocos no Wallace.](../screenshots/originais/cap04/cap04-05-particoes.png){#fig-cap04-particoes fig-alt="Mapa das presenças coloridas pelos quatro grupos de validação espacial."}
+![Partição espacial das 119 presenças em quatro blocos no Wallace.](../screenshots/anotadas/wallace-07.png){#fig-cap04-particoes fig-alt="Mapa das presenças coloridas pelos quatro grupos de validação espacial."}
 
 Salve a sessão em `.rds` pela aba **Save** antes de iniciar o ajuste. A opção **Intro → Load Prior Session** reabriu os grupos espaciais na versão testada, mas o recálculo do mapa após a recarga falhou. Guarde também o CSV das partições e os rasters recortados para poder repetir o ajuste.
 
-## 8. Ajustando os primeiros modelos
+## Ajustando os primeiros modelos
 
 No componente **Model**, escolha Maxent e a implementação `maxnet`. MaxEnt contrasta as condições associadas às presenças com as condições disponíveis no background [@elith2011]. O *clamping* limita valores de preditores à faixa aprendida no ajuste durante a predição. Use estas configurações na avaliação:
 
@@ -120,9 +149,9 @@ No componente **Model**, escolha Maxent e a implementação `maxnet`. MaxEnt con
 
 L permite relações lineares e LQ inclui também termos quadráticos. A regularização ajuda a controlar a complexidade. Clique em **Run** e abra **Results → Evaluation**. A sessão ajustou as quatro combinações. Verifique as mensagens e confirme a presença de uma linha por combinação.
 
-![Tabela de avaliação dos modelos MaxEnt no Wallace, com o resumo das quatro combinações e as métricas por bloco.](../screenshots/originais/cap04-06-modelos.png){#fig-cap04-modelos fig-alt="Resultados de quatro modelos maxnet com classes L e LQ, multiplicadores 1 e 2 e AUC média de validação entre 0,694 e 0,705."}
+![Tabela de avaliação dos modelos MaxEnt no Wallace, com o resumo das quatro combinações e as métricas por bloco.](../screenshots/anotadas/wallace-08.png){#fig-cap04-modelos fig-alt="Resultados de quatro modelos maxnet com classes L e LQ, multiplicadores 1 e 2 e AUC média de validação entre 0,694 e 0,705."}
 
-## 9. Avaliando os resultados
+## Avaliando os resultados
 
 | Indicador | Como interpretar inicialmente |
 |---|---|
@@ -142,23 +171,31 @@ Compare as configurações, dando atenção à omissão, à capacidade de discri
 
 LQ com regularização 1 teve o menor AICc. L com regularização 2 teve a menor omissão média no limiar P10. Para demonstrar a leitura do mapa, usamos **L com regularização 1** como referência linear simples. Nesse modelo, a AUC variou de 0,500 a 0,859 entre blocos. Explore o que se ganha e o que se perde ao comparar apenas as médias.
 
-## 10. Visualizando a adequabilidade
+![Comparação das quatro combinações de classe e regularização. Os pontos nos três primeiros painéis usam os resumos exportados pelo Wallace. O quarto mostra a AUC de cada bloco.](../figuras/graficos/cap04-modelos.png){#fig-cap04-modelos-comp fig-alt="Quatro painéis mostram AUC média, omissão média, diferença para o menor AICc e variação da AUC por bloco."}
+
+**Reprodutibilidade computacional** pergunta se as mesmas entradas, versões e parâmetros repetem o resultado. **Desempenho estatístico** descreve o que as métricas mediram para os blocos e o background escolhidos. **Validade ecológica** exige evidência de que o modelo responde à pergunta biológica. É preciso examinar a identificação das aves, a área acessível, o viés e a pertinência das variáveis. Um resultado repetível com AUC maior ainda pode depender de uma amostra concentrada ou de uma região de calibração inadequada.
+
+## Visualizando a adequabilidade
 
 Em **Visualize → Map Prediction**, selecione `fc.L_rm.1`, marque **cloglog**, mantenha **No threshold** e clique em **Plot**. Depois, em **Response Curves**, examine como o valor previsto varia com os preditores. A escala vai de zero a um e expressa adequabilidade no contexto do ajuste. Interpretá-la como probabilidade de ocorrência exige pressupostos adicionais [@elith2011].
 
 Na versão testada, o Wallace aplicou clamping na avaliação. Seu módulo **Map Prediction** recalculou a saída `maxnet` com `clamp = FALSE`. O script de verificação acompanha as duas configurações para reproduzir o mapa exportado e distinguir os valores da avaliação.
 
-![Adequabilidade climática contínua do modelo de referência L com regularização 1. O contorno azul delimita a região de calibração. Os pontos vermelhos são as ocorrências usadas.](../screenshots/originais/cap04/cap04-07-mapa.png){#fig-cap04-mapa fig-alt="Mapa da área de calibração, com gradação de azul para vermelho indicando valores crescentes de adequabilidade climática."}
+Imagine que, em um ajuste hipotético, BIO1 varia de 18 a 28 °C e uma nova célula tem 31 °C. Com clamping, a previsão usa o limite de 28 °C para essa variável. Sem clamping, a relação ajustada continua até 31 °C. Truncar extremos individuais ainda permite combinações inéditas de valores dentro de seus limites. Na sessão real, o GeoTIFF exportado diferiu da previsão de avaliação com clamping em até 0,01650 na escala cloglog. A repetição em R sem clamping reproduziu o mapa da interface com diferença máxima de cerca de 3 × 10⁻⁸.
 
-![Curva de resposta do modelo de referência para BIO1, a temperatura média anual.](../screenshots/originais/cap04-08-curvas.png){#fig-cap04-curvas fig-alt="A resposta cloglog prevista diminui ao longo de boa parte do intervalo de temperatura média anual."}
+![Mapa científico gerado diretamente do GeoTIFF de referência, em longitude e latitude WGS 84. A legenda usa a escala cloglog contínua.](../figuras/mapas/cap04-adequabilidade.png){#fig-cap04-geotiff fig-alt="Mapa da adequabilidade climática na região de calibração, em escala de zero a um, com exterior sem previsão."}
+
+![Adequabilidade climática contínua do modelo de referência L com regularização 1. O contorno azul delimita a região de calibração. Os pontos vermelhos são as ocorrências usadas.](../screenshots/anotadas/wallace-09.png){#fig-cap04-mapa fig-alt="Mapa da área de calibração, com gradação de azul para vermelho indicando valores crescentes de adequabilidade climática."}
+
+![Curva de resposta do modelo de referência para BIO1, a temperatura média anual.](../screenshots/anotadas/wallace-10.png){#fig-cap04-curvas fig-alt="A resposta cloglog prevista diminui ao longo de boa parte do intervalo de temperatura média anual."}
 
 Pergunte-se: o modelo aponta regiões sem registros? Essas regiões poderiam ser acessíveis? A cobertura florestal ou as barreiras fluviais poderiam explicar diferenças entre o mapa e a distribuição conhecida? Uma curva de resposta não demonstra causalidade nem, isoladamente, uma tolerância fisiológica.
 
-## 11. Salvando o trabalho
+## Salvando o trabalho
 
 Na aba **Save**, exporte a tabela de avaliação, as partições, a previsão em **GeoTIFF**, as curvas de resposta e a sessão RDS. Em **Reproduce**, exporte o código e os metadados. A execução e seus parâmetros estão documentados em `resultados/README.md`. O script `scripts/R/verificar_cap04.R` refaz a avaliação com as partições e os rasters exportados.
 
-## 12. Atividade de aprendizagem
+## Atividade de aprendizagem
 
 Entregue um mapa de ocorrências, um mapa contínuo de adequabilidade, uma tabela de avaliação dos modelos e um breve relatório com as decisões metodológicas. Responda:
 
