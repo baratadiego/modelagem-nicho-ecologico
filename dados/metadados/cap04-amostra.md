@@ -9,3 +9,7 @@ A seleção local exigiu chave de táxon igual à chave da espécie, descartando
 As respostas originais e o CSV de entrada permanecem locais. Cada linha do CSV retém chave, licença e conjunto de origem. A consulta da API é mutável e não recebeu DOI de download. Preserve os arquivos originais para repetir a análise na mesma amostra. Para disponibilização de dados, verifique as condições dos conjuntos de origem e obtenha um download do GBIF com DOI.
 
 Os preditores são BIO1, BIO4, BIO12 e BIO15 do [WorldClim 2.1](https://worldclim.org/data/worldclim21.html), a 10 minutos de arco. A climatologia cobre 1970–2000. Relacioná-la a observações posteriores permite demonstrar o procedimento, mas introduz uma diferença de períodos que limita a interpretação. O exercício não testa mudança temporal.
+
+## Auditoria complementar da v0.3.1
+
+`scripts/R/revisar_cap04.R` reconta as etapas na ordem documentada e coteja o CSV de entrada, os identificadores da mensagem de remoção por célula e os 119 pontos exportados. A correspondência por identificador preserva a rastreabilidade diante do arredondamento dos CSVs do Wallace. Os arquivos `cap04-revisao-contagens.csv`, `cap04-revisao-taxonomia.csv` e `cap04-revisao-fontes.csv` registram a sequência dos filtros, as quatro combinações de identificação e aceitação taxonômica e a distribuição por conjunto e licença. A auditoria usa os JSON preservados, com integridade conferida pelo manifesto SHA-256. Ela verifica a interpretação taxonômica arquivada, sem substituir a revisão das identificações na fonte.

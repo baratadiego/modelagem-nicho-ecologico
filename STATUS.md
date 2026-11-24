@@ -4,7 +4,7 @@ Atualizado em 24 de novembro de 2026. Este arquivo distingue trabalho executado 
 
 ## Versão atual
 
-0.3, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
+0.3.1, em revisão na branch `revisao/v0.3.1`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
 
 ## Capítulos concluídos
 
@@ -16,20 +16,20 @@ Nenhuma aprovação individual foi documentada. Preservar os textos existentes a
 
 ## Capítulos em desenvolvimento
 
-- Capítulos 1 a 3: rascunhos conceituais com referências, aguardando revisão científica e editorial formal.
+- Capítulos 1 a 3: revisão conceitual e pedagógica com estudos de aves, diagramas e ficha ODMAP, aguardando avaliação independente.
 - Capítulo 4: consulta, preparação dos dados, quatro modelos e previsão contínua executados no Wallace 2.2.1. Capturas originais e parâmetros documentados para revisão do autor.
 
 ## Pendências científicas
 
-- Revisar independentemente identificações, localidades e a abrangência taxonômica de *Ramphastos tucanus*. O exercício usa a chave da espécie no GBIF e exclui táxons descendentes.
+- Revisar independentemente identificações, localidades e a abrangência taxonômica de *Ramphastos tucanus*. A amostra exige correspondência exata da chave interpretada; a auditoria documenta os registros infraespecíficos e sinônimos excluídos.
 - Avaliar sensibilidade à janela temporal, à delimitação de M, às variáveis climáticas e ao esforço de observação. A climatologia 1970–2000 antecede as ocorrências amostradas. Usar validação externa antes de extrair conclusões ecológicas.
-- Completar autores, volumes e páginas de entradas bibliográficas abreviadas. Título e DOI das 15 referências iniciais e do artigo WorldClim foram verificados.
+- Conferir a interpretação das fontes e a política institucional de citação na avaliação independente. Os metadados das 22 referências foram revistos na v0.3.1.
 
 ## Pendências computacionais
 
 - Wallace 2.2.1 restaurou os grupos no RDS e falhou ao recalcular o mapa a partir do RDS reaberto. A repetição via CSV, rasters e scripts passou. A exportação vetorial do polígono exige conferência do CRS.
-- Definir autoria e testar PDF final; uma prévia foi gerada por Typst com metadado temporário. Verificar QGIS e a implementação Java de MaxEnt quando usados.
-- Enviar a base v0.3 ao repositório privado após autorização de criação e acesso de escrita. A validação HTML está preparada em `.github/workflows/validar.yml` e será conferida após o primeiro envio. GitHub Pages tem acionamento manual e exige configuração separada.
+- Definir autoria e conferir a diagramação de publicação; o PDF de revisão foi gerado por Typst com metadado provisório. Verificar QGIS e a implementação Java de MaxEnt quando usados.
+- A base v0.3 está no repositório privado. A validação HTML é executada para Pull Requests em `.github/workflows/validar.yml`. GitHub Pages tem acionamento manual e exige configuração separada.
 - Completar `CITATION.cff` quando autoria for aprovada; o arquivo atual é provisório e não contém autor.
 
 ## Modelagens executadas
@@ -37,6 +37,10 @@ Nenhuma aprovação individual foi documentada. Preservar os textos existentes a
 Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidades, 10.000 pontos de background e quatro blocos espaciais. O mapa de demonstração usa classe L, regularização 1 e saída cloglog. Detalhes, métricas e limites em `resultados/README.md`.
 
 ## Testes realizados
+
+- v0.3.1: scripts de auditoria e figuras executados com os insumos locais preservados. Quarto 1.11.9 gerou HTML, PDF A4 via Typst e EPUB. Playwright verificou as seis páginas do HTML, com contraste de texto de 13,09:1. As 22 referências usam APA 7. O Capítulo 3 inclui a ficha ODMAP nas três exportações.
+
+Resultados históricos da v0.3:
 
 - Quarto nativo 1.11.9: HTML dos seis arquivos recompilou após a atualização do capítulo 4, usando `--no-clean` porque a remoção de `_book/` falhou no Windows com acesso negado.
 - R 4.5.3, Wallace 2.2.1, maxnet 0.1.4 e rJava 1.0.18 carregaram com JDK 17 local; Wallace iniciou em `127.0.0.1:3838`. Interface e fluxo ainda em validação.
@@ -58,6 +62,6 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 ## Próximas tarefas
 
-1. Disponibilizar a v0.3 no GitHub privado para avaliação independente.
-2. Criar `revisao/v0.3.1` a partir da base enviada e registrar em issue o roteiro de revisão dos capítulos 1 a 4. A revisão editorial aguarda a disponibilização da base.
-3. Definir autoria, licença e os termos de disponibilização dos dados e do livro.
+1. Avaliar cientificamente e editorialmente o Pull Request da v0.3.1, vinculado à issue principal #1 e às issues #2–11.
+2. Revisar decisões sobre o conceito taxonômico, a compatibilidade temporal, a área de calibração e a apresentação dos resultados em consulta com o autor.
+3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
