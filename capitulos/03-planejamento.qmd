@@ -57,7 +57,7 @@ Não há um número mágico de registros adequado a todas as espécies. Devemos 
 
 ## Ficha de planejamento
 
-Use a [ficha reutilizável de planejamento](../exercicios/ficha-planejamento-odmap.md). Ela organiza as decisões nos cinco grupos ODMAP e inclui campos para hipóteses alternativas, controle de versões e critérios de revisão.
+Use a ficha ao final do capítulo. Ela organiza as decisões nos cinco grupos ODMAP e inclui campos para hipóteses alternativas, controle de versões e critérios de revisão.
 
 Preencha antes de iniciar a análise:
 
@@ -76,4 +76,10 @@ Preencha antes de iniciar a análise:
 
 Em duplas, preencham a ficha para uma ave de sua região. Troquem as fichas e confiram se a predição poderá ser examinada com os dados previstos. Na devolutiva, apontem uma fonte de viés e uma decisão que deveria ser registrada antes de olhar os resultados.
 Uma ficha preenchida, acompanhada de referências e um esboço da área de estudo, já constitui um resultado importante. O próximo passo será uma atividade exploratória no Wallace, com dados previamente preparados e verificados.
+
+::: {.content-visible when-format="html"}
+[Baixe a ficha reutilizável de planejamento em Markdown](../exercicios/ficha-planejamento-odmap.md).
+:::
+
+{{< include ../exercicios/ficha-planejamento-odmap.md >}}
 :::

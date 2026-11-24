@@ -67,6 +67,8 @@ Examine o mapa e a tabela. Confira a identificação taxonômica, a localizaçã
 
 Uma consulta independente à API do GBIF devolveu 300 registros. Na amostra havia 102 repetições de pares de coordenadas, 44 registros sem informação de incerteza e 11 com incerteza superior a 10 km. Os filtros da prática foram aplicados em uma nova consulta, com chave taxonômica e anos definidos. O script `scripts/R/preparar_cap04.R` reteve 348 coordenadas distintas. Consulte os critérios e a contagem por ano em `dados/metadados/cap04-amostra.md`. O conjunto serve para testar o procedimento e ainda requer revisão independente de identificações e localidades.
 
+:::
+
 ### De quais registros o modelo depende?
 
 As contagens de 589 e de 300 referem-se a consultas demonstrativas separadas. A amostra usada no ajuste veio de cinco respostas arquivadas da API de ocorrências do GBIF em **24/11/2026**. A busca usou `taxonKey=2478774` no Backbone do GBIF, presença, coordenadas informadas, ausência de alerta geoespacial geral, incerteza declarada entre 1 e 5.000 m e até 300 registros por ano em 2001, 2007, 2013, 2019 e 2025. Os 472 registros retornados vieram de 12 conjuntos, com licenças informadas de CC BY-NC (405), CC BY (62) e CC0 (5). Os arquivos brutos permanecem locais. Os identificadores, as licenças por conjunto, as contagens e os hashes permitem conferir a origem dos dados. A consulta de busca não emitiu DOI de download. Consulte as [orientações de citação do GBIF](https://www.gbif.org/citation-guidelines).
@@ -91,8 +93,6 @@ Todos os 472 registros traziam `speciesKey=2478774`. A chave da identificação,
 ![Fluxo dos registros da consulta ao conjunto de ajuste.](../figuras/diagramas/cap04-filtros.svg){#fig-cap04-filtros fig-alt="Cinco etapas: 472 registros recebidos, 427 após filtros, 348 coordenadas distintas, 152 células e 119 localidades após filtragem espacial."}
 
 O limite de incerteza de 5 km é menor que a dimensão da célula perto do equador, mas um ponto próximo da borda ainda pode representar uma célula vizinha. A janela e os países são regras operacionais. Os alertas selecionados sinalizam, por exemplo, país incompatível ou inversão de coordenadas. A classe de registro ajuda a documentar o tipo de evidência, sem confirmar que ocorreu em ambiente natural. Entre coordenadas idênticas, prevaleceu a menor incerteza, com desempate pela chave do GBIF. Os identificadores locais do Wallace ligam os 119 pontos ao CSV de entrada, mesmo após o arredondamento dos valores exportados.
-:::
-
 Para seguir a prática, gere o CSV com o script e escolha **Occ Data → User-specified**. Em **Upload Occurrence CSV**, selecione `cap04-ocorrencias-wallace.csv` e clique em **Load Occurrences**. As três primeiras colunas são `scientific_name`, `longitude` e `latitude`, com coordenadas em graus decimais (WGS84). Guarde a resposta original e a tabela revisada. Registre a data da consulta e, em pesquisas formais, arquive o DOI do download GBIF quando disponível.
 
 ![Importação dos 348 pontos da amostra filtrada no Wallace.](../screenshots/anotadas/wallace-03.png){#fig-cap04-importacao fig-alt="Módulo de importação de CSV com mapa de ocorrências e registro de 348 pontos restantes após a importação."}

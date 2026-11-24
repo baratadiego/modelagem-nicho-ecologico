@@ -1,4 +1,4 @@
-# Ficha reutilizável de planejamento
+## Ficha reutilizável de planejamento
 
 Preencha antes do ajuste. Registre alterações posteriores com data e justificativa.
 
