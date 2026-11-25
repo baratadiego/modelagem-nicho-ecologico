@@ -1,0 +1,70 @@
+# MaxEnt Java em lote e roteiro da interface
+
+O MaxEnt Java é um aplicativo independente. O [American Museum of Natural History](https://biodiversityinformatics.amnh.org/open_source/maxent/) distribui a versão 3.4.4 sob licença MIT e indica o repositório oficial do código. Obtenha a versão indicada, extraia o ZIP e confira o Java com `java -version`. Se o ZIP do AMNH retornar HTTP 403, use o [JAR arquivado pelos mantenedores na tag v3.4.4](https://github.com/mrmaxent/Maxent/tree/v3.4.4/ArchivedReleases/3.4.4). O JDK Temurin 17.0.21.1 executou a sessão documentada. Para abrir a interface, use `java -jar maxent.jar` na pasta do aplicativo. Guarde o programa fora do repositório do livro [@phillips2017].
+
+## Preparar a entrada sem baixar rasters
+
+Execute os blocos dos capítulos 9 a 14 para criar uma pasta fictícia local, ou use seus produtos CC0 já preparados. No primeiro caso, nenhuma coordenada ou superfície representa uma espécie real. Configure `V06_INSUMOS` com o caminho dessa pasta antes de executar. O exemplo padrão espera `dados/processados/cap-v05-v06-ficticio`. Para produzi-la em uma cópia nova, defina `V05_SAIDA` com esse caminho e execute `Rscript tests/verificar_v05.R` sem as opções de entrada real.
+
+```r
+source("scripts/R/modelagem_v06.R")
+pasta_v06 <- Sys.getenv("V06_INSUMOS", "dados/processados/cap-v05-v06-ficticio")
+entrada_v06 <- insumos_v06(pasta_v06, desenho = "Uniforme", semente = 531)
+saida_v06 <- Sys.getenv("V06_SAIDA", "dados/processados/cap-v06-minha-pratica")
+if (file.exists(saida_v06)) stop("Defina V06_SAIDA com outra pasta nova.")
+stopifnot(dir.create(saida_v06, recursive = TRUE))
+
+# A seleção de duas bandas preserva a elegibilidade das quatro bandas originais.
+dominio_v06 <- mascara_v06(entrada_v06$grade, entrada_v06$bandas)
+grade_v06 <- dominio_v06$grade
+print(dominio_v06$excluidas_pelas_demais)
+pasta_java <- file.path(saida_v06, "java")
+dir.create(file.path(pasta_java, "grades"), recursive = TRUE)
+# A interface usa espécie, longitude e latitude nessa ordem nas amostras.
+rotulo <- if (startsWith(entrada_v06$manifesto$caso, "Fictício")) "ave_ficticia" else "Ramphastos_tucanus"
+ocorrencias_java <- data.frame(species = rotulo, longitude = entrada_v06$p$lon,
+                                latitude = entrada_v06$p$lat)
+write.csv(ocorrencias_java, file.path(pasta_java, "amostras.csv"), row.names = FALSE)
+for (banda in names(grade_v06)) {
+  arquivo <- file.path(pasta_java, "grades", paste0(banda, ".asc"))
+  x <- grade_v06[[banda]]
+  terra::writeRaster(x, arquivo, NAflag = -9999, gdal = "DECIMAL_PRECISION=10")
+  volta <- terra::rast(arquivo)
+  # O .prj associado documenta WGS 84; a malha em ASC usa graus.
+  stopifnot(terra::compareGeom(x, volta, crs = FALSE),
+            terra::same.crs(x, volta), identical(is.na(terra::values(x)), is.na(terra::values(volta))),
+            isTRUE(all.equal(terra::values(x), terra::values(volta), tolerance = 1e-6,
+                             check.attributes = FALSE)))
+}
+```
+
+## Configurar a interface
+
+O ajuste validado foi executado em lote. Na revisão, abrimos a janela gráfica com os insumos fictícios já exportados e conferimos o carregamento da amostra, das duas bandas contínuas e das opções visíveis. O botão **Run** ficou reservado para sua prática, preservando a execução em lote já validada.
+
+![Janela real do MaxEnt Java 3.4.4 com os insumos fictícios carregados, antes do ajuste.](../screenshots/anotadas/cap17/03-interface.png){#fig-cap17-interface fig-alt="Janela do MaxEnt 3.4.4 mostra a ave fictícia, BIO1 e BIO15 contínuos, somente Linear marcada e o formato Cloglog."}
+
+Em **Samples**, escolha `amostras.csv`. Em **Environmental layers**, selecione a pasta `grades`, que contém BIO1 e BIO15 em ASCII Grid. Escolha uma pasta nova em **Output directory**. Use somente **Linear**, desligue **Auto features**, mantenha o multiplicador de regularização em 1 e escolha **cloglog**. Para a demonstração, use um ajuste, limite o background a 150 pontos, deixe a porcentagem de teste em zero e desligue a adição automática de presenças ao background. Com entrada por rasters, o Java escolhe o background dentro das células disponíveis. O exemplo em R do Capítulo 18 usa um sorteio congelado, por isso as saídas não constituem uma comparação pareada.
+
+## Sessão executada
+
+Na raiz do projeto, com Java no PATH e os arquivos fictícios já preparados, rode no PowerShell. Ajuste o caminho do JAR se necessário e escolha uma pasta de saída nova:
+
+```powershell
+$entrada = "dados/processados/cap-v06-minha-pratica/java"
+$saida = "$entrada/novo-lote"
+New-Item -ItemType Directory $saida -ErrorAction Stop
+java -jar .tools/maxent-amnh-3.4.4/maxent.jar autorun=true visible=false "samplesfile=$entrada/amostras.csv" "environmentallayers=$entrada/grades" "outputdirectory=$saida" linear=true quadratic=false product=false hinge=false threshold=false autofeature=false betamultiplier=1 outputformat=cloglog outputfiletype=asc randomtestpoints=0 replicates=1 maximumbackground=150 addsamplestobackground=false randomseed=false responsecurves=false
+```
+
+O valor impresso no preparo informa quantas células seriam aceitas se olhássemos apenas BIO1 e BIO15, mas foram excluídas por falta de BIO4 ou BIO12. Nos insumos arquivados, ambas as regras coincidiram. A máscara comum protege o exercício quando outra grade tiver lacunas em uma banda descartada.
+
+A sessão registrada foi executada em lote, com o mesmo motor Java da interface. As duas capturas a seguir são do relatório HTML gerado pelo programa. Com oito ocorrências fictícias e 150 células de background, o ajuste linear convergiu em 20 iterações, com ganho 0 e AUC de treino 0,5. A superfície constante indica falta de contraste aprendido nessa configuração. O log registra as opções e os avisos sobre limiares não inicializados para o ajuste constante. Para interpretar uma curva não constante, veja a simulação separada com LQ do Capítulo 19.
+
+![Relatório autêntico da sessão MaxEnt Java, capturado no navegador.](../screenshots/anotadas/cap17/01-relatorio.png){#fig-cap17-relatorio fig-alt="O relatório gerado pelo MaxEnt 3.4.4 identifica a ave fictícia e mostra a seção de omissão de treino."}
+
+![Parâmetros e saídas da mesma sessão.](../screenshots/anotadas/cap17/02-parametros.png){#fig-cap17-parametros fig-alt="O relatório mostra oito presenças fictícias, 150 pontos de background, termos lineares e AUC de treino de 0,5."}
+
+Ao executar, confira o relatório HTML, a tabela `maxentResults.csv`, os parâmetros no log e o raster ou grade da previsão. Registre os avisos. Se uma ocorrência for descartada, confira se a coordenada pertence à máscara, se a ordem é longitude–latitude e se os nomes dos preditores coincidem. Use a saída apenas como demonstração do contraste treinado. AUC de treino compara presenças e background usados no ajuste e não mede desempenho independente.
+
+**Exercício.** Localize no log o limite de pontos de background e compare com o número de células disponíveis. Explique como uma diferença nessa seleção pode afetar as previsões mesmo usando as mesmas duas bandas.

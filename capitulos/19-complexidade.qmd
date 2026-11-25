@@ -1,0 +1,74 @@
+# Complexidade, classes de funções e regularização
+
+Imagine que duas aves fictícias respondam à temperatura: uma ocupa principalmente o extremo quente do ambiente disponível e outra se concentra em temperaturas intermediárias. Um termo linear oferece uma tendência simples. Combinar termos permite curvas mais flexíveis, mas pode ajustar peculiaridades de poucos registros e gerar previsões instáveis [@phillips2006; @merow2013].
+
+| Classe | Exemplo de função | O que muda no preditor linear |
+|:--|:--|:--|
+| L | $x$ | Tendência com inclinação constante em relação a $x$. |
+| Q | $x^2$ | Curvatura, inclusive máximos ou mínimos em combinação com L. |
+| H | $\max(0,x-c)$ | Mudança de inclinação ao cruzar um nó $c$. |
+| P | $x_1x_2$ | A relação com uma banda depende da outra. |
+| T | Indicador de $x>c$ | Salto ao cruzar um limiar. Verifique se a implementação oferece a classe; a interface Java deixa T desligada por padrão. |
+
+Essas formas entram na função ajustada. Aplicar cloglog à soma pode mudar a aparência da curva, mesmo com L. O multiplicador de regularização altera a penalização dos termos. A quantidade de coeficientes ativos é um indício de flexibilidade, mas também importam seus valores, os nós e as interações.
+
+## Inspecionar formas e comparar configurações fictícias
+
+```r
+# Visualização esquemática, sem ajuste e sem representar qualquer espécie real.
+x <- seq(-1, 1, length.out = 100)
+png(file.path(saida_v06, "cap19-formas.png"), width = 1100, height = 700, res = 135)
+matplot(x, cbind(x, x^2, pmax(0, x), as.integer(x > 0)), type = "l", lwd = 2,
+        xlab = "Preditor padronizado", ylab = "Transformação",
+        col = c("#284d42", "#be7047", "#3d65a1", "#752957"))
+legend("topleft", c("L", "Q", "H (nó zero)", "T (limiar zero)"), lty = 1:4,
+       col = c("#284d42", "#be7047", "#3d65a1", "#752957"), bty = "n")
+invisible(dev.off())
+
+if (startsWith(entrada_v06$manifesto$caso, "Fictício")) {
+  # Simule uma ave fictícia de temperaturas intermediárias na grade do Capítulo 14.
+  # Mantenha as mesmas vinte presenças simuladas e o mesmo background nos três ajustes.
+  dominio <- as.data.frame(terra::values(grade_v06))
+  dominio <- dominio[complete.cases(dominio), ]
+  centro <- median(dominio$BIO1)
+  candidatos <- which(abs(dominio$BIO1 - centro) <= .15)
+  set.seed(670)
+  sim <- dominio[candidatos[sample.int(length(candidatos), 20)], ]
+  dados_sim <- rbind(sim, entrada_v06$b[entrada_v06$bandas])
+  y_sim <- c(rep(1, nrow(sim)), rep(0, nrow(entrada_v06$b)))
+  ajustar <- function(classe, reg) {
+    f <- maxnet::maxnet.formula(y_sim, dados_sim, classe)
+    maxnet::maxnet(y_sim, dados_sim, f = f, regmult = reg, addsamplestobackground = FALSE)
+  }
+  lx <- seq(min(dados_sim$BIO1), max(dados_sim$BIO1), length.out = 100)
+  controle <- data.frame(BIO1 = lx, BIO15 = median(entrada_v06$b$BIO15))
+  candidatos <- list(L_1 = ajustar("l", 1), LQ_1 = ajustar("lq", 1),
+                     LQ_2 = ajustar("lq", 2))
+  curvas <- vapply(candidatos, function(m) {
+    as.numeric(predict(m, controle, type = "cloglog", clamp = TRUE))
+  }, numeric(nrow(controle)))
+  # Compare também em células comuns, sem usar métricas de treino para seleção.
+  superf <- lapply(candidatos, predict, newdata = dominio, type = "cloglog", clamp = TRUE)
+  resumo_complexidade <- data.frame(configuracao = names(candidatos),
+    termos = lengths(lapply(candidatos, function(m) m$betas)),
+    diferenca_media_para_L = vapply(superf, function(y) mean(abs(y - superf[[1]])), numeric(1)))
+  print(resumo_complexidade)
+  write.csv(resumo_complexidade, file.path(saida_v06, "cap19-complexidade.csv"), row.names = FALSE)
+  png(file.path(saida_v06, "cap19-comparacao.png"), width = 1050, height = 650, res = 130)
+  matplot(lx, curvas, type = "l", ylim = c(0, 1), lwd = 2,
+          col = c("#284d42", "#be7047", "#3d65a1"), xlab = "BIO1 (°C)", ylab = "Cloglog")
+  legend("topleft", names(candidatos), col = c("#284d42", "#be7047", "#3d65a1"),
+         lty = 1:3, bty = "n")
+  invisible(dev.off())
+}
+```
+
+![Funções esquemáticas para um preditor fictício.](../figuras/graficos/cap19-formas.png){#fig-cap19-formas fig-alt="Quatro curvas mostram um termo linear, um quadrático, uma dobradiça e um degrau."}
+
+![Comparação das curvas condicionais no cenário fictício, com BIO15 fixada.](../figuras/graficos/cap19-comparacao.png){#fig-cap19-comparacao fig-alt="Três curvas comparam o efeito de BIO1 nos ajustes L e LQ e sob duas regularizações."}
+
+Na figura, as duas configurações constantes se sobrepõem. A curva não constante, LQ com multiplicador 1, desce à medida que BIO1 aumenta, com BIO15 fixada na mediana. Embora as presenças tenham sido simuladas perto de um centro térmico, esse corte da superfície não recuperou um máximo intermediário visível. BIO15 covaria com BIO1 no cenário e a curva fixa um valor de BIO15. A simulação ensina a ler o comportamento do ajuste, sem garantir que a curva reconstruirá a regra de geração dos dados. Compare com as curvas coincidentes do CC0 no Capítulo 20.
+
+A simulação usa a grade e o background do Capítulo 14, mas seleciona vinte presenças fictícias próximas da temperatura mediana, com semente 670. L com multiplicador 1 e LQ com multiplicador 2 ficaram constantes. LQ com multiplicador 1 reteve dois termos e teve diferença absoluta média de 0,016 em relação a L na grade. O resultado ilustra como classes permitidas e regularização atuam juntas. No percurso original de oito presenças fictícias, o ajuste linear também ficou constante. Na amostra real, mantivemos somente o ajuste linear. A comparação sistemática e a avaliação espacial ficam para outra etapa.
+
+**Exercício.** Identifique a configuração com menos termos ativos. Proponha um desenho de avaliação que permita saber se a redução de complexidade ajuda em localidades novas. Por que olhar somente para as presenças usadas no treino é insuficiente?

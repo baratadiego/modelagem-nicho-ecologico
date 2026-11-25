@@ -1,0 +1,35 @@
+# Entendendo o MaxEnt
+
+Imagine uma área acessível com muitas células frias e poucas quentes. Se as observações de uma ave se concentram em células quentes, é preciso comparar o padrão das ocorrências com a disponibilidade de calor. Em MaxEnt, o *background* aproxima a distribuição de referência $q(x)$ dos ambientes. Alterar seus limites ou sua amostragem altera a referência [@phillips2006; @elith2011].
+
+A máxima entropia procura uma distribuição tão próxima da referência quanto possível, sob restrições que refletem características observadas nas presenças. Se $f_j(x)$ é uma função do preditor, como temperatura ou seu quadrado, suas médias na distribuição ajustada são informadas pelas médias nas presenças. A regularização relaxa a exigência de coincidência e penaliza coeficientes grandes ou complexidade excessiva [@phillips2006; @phillips2017].
+
+Nesse problema, proximidade significa minimizar a divergência de Kullback–Leibler, $D_{KL}(p\|q)=\sum_x p(x)\log[p(x)/q(x)]$, no suporte da referência. Quanto mais a distribuição ajustada se afasta da referência, maior a divergência. Com referência uniforme, minimizá-la sob as mesmas restrições equivale a maximizar a entropia usual.
+
+Uma forma de escrever o contraste é $p(x) \propto q(x) \exp(\sum_j \beta_j f_j(x))$. A constante de normalização faz as massas somarem um no universo considerado. Os coeficientes modificam a referência na direção das condições em que as presenças foram registradas.
+
+## Um contraste numérico fictício
+
+```r
+# 20% das células disponíveis são quentes; 60% das presenças são quentes.
+referencia <- c(fria = .8, quente = .2)
+alvo <- c(fria = .4, quente = .6)
+beta_calor <- log((alvo["quente"] / alvo["fria"]) /
+                  (referencia["quente"] / referencia["fria"]))
+pesos <- referencia * exp(as.numeric(beta_calor) * c(0, 1))
+massa <- pesos / sum(pesos)
+print(rbind(referencia, massa))
+stopifnot(isTRUE(all.equal(massa, alvo)))
+```
+
+Aqui há uma única restrição, sem penalização. A classe quente recebe 60% da massa ajustada, sem que isso indique chance de presença em cada célula quente. No caso contínuo, o contraste depende da cobertura do ambiente, da representatividade das presenças e do processo de coleta.
+
+| Saída | Como ler |
+|:--|:--|
+| Raw / exponencial | A razão $p(x)/q(x)$ mede o contraste com a referência. A saída *raw* do Java é normalizada sobre a referência de calibração. No maxnet, `type = "exponential"` calcula `exp(link)`, incluindo a constante do ajuste. Para referência uniforme em $N$ células, uma massa normalizada $p(x)$ corresponde a uma razão $N p(x)$. Em outra grade, os valores previstos continuam na escala de treino e não precisam somar um. |
+| Logistic | Transformação limitada a 0–1, com interpretação probabilística dependente de hipóteses adicionais, incluindo a escala de prevalência. |
+| Cloglog | Transformação relacionada à chance de pelo menos um evento em uma célula sob hipóteses de processo pontual e escala. Se esforço, detecção e intensidade absoluta não foram identificados, interprete como adequabilidade relativa [@phillips2017]. |
+
+MaxEnt Java e maxnet compartilham ideias e classes de funções. Implementações, penalização, seleção de background e opções padrão podem divergir. Mesmo com as entradas aparentando ser iguais, verifique escalas e escolhas antes de confrontar saídas.
+
+**Exercício.** Mantenha 60% de presenças quentes e altere a referência para 60% de células quentes. O que acontece com o coeficiente? Associe o resultado à escolha da região de calibração.

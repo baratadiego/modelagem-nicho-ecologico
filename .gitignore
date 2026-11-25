@@ -7,6 +7,7 @@ _book-pdf/
 dados/brutos/*
 !dados/brutos/.gitkeep
 /dados/processados/cap-v05-*/
+/dados/processados/cap-v06-*/
 .tools/
 quarto-*-win.zip
 renv/library/

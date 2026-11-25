@@ -1,5 +1,14 @@
 # Histórico
 
+## 0.6 em revisão — 25/11/2026
+
+- Revisão do PR #35: comando de lote no livro, conferência e captura da janela gráfica antes do ajuste, máscara de quatro bandas compartilhada entre ASC e predição e interpretação visual do exemplo LQ.
+- Acrescentados o diagnóstico espacial de clamping, a localização das maiores diferenças, a explicação de KL e a descrição das escalas das saídas.
+
+- Capítulos 15 a 20: fundamentos de algoritmos e máxima entropia, MaxEnt Java, maxnet em R, classes de funções, regularização, mapas e curvas de resposta.
+- Execução real em lote do MaxEnt Java 3.4.4 com insumos fictícios e capturas de seu relatório, além de ajustes maxnet separados nos cenários fictício e CC0.
+- Reutilizados os produtos do Capítulo 14, com verificação de células e preditores, testes dos blocos publicados e validação exclusivamente HTML.
+
 ## 0.5 em revisão — 25/11/2026
 
 - Revisão do PR #27: máscara visual com quatro bandas válidas, área geodésica das células, auditoria por ocorrência, presenças e background em arquivos separados, diagnóstico espacial agregado e manifesto da execução.
