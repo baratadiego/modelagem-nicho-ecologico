@@ -2,6 +2,9 @@
 
 ## 0.7 em revisão — 25/11/2026
 
+- Revisão do PR #43: seleção condicionada a quatro blocos válidos, tabelas e mapas com domínio total, área interna e setor reservado, e diagnóstico de novidade ambiental.
+- Formalizados os três níveis de conteúdo e o roadmap v0.7.1–v1.0. A implementação da v0.7.1 permanece pendente.
+
 - Capítulos 21 a 26 com avaliação, métricas, partições espaciais, seleção com ENMeval 2.0.6, limiares e sensibilidade.
 - Simulação offline com 80 presenças internas e 20 reservadas; comparação L/LQ e regularização 1/2, sem ajustar a amostra CC0 ou reexecutar o Wallace.
 - Blocos R testados, mapas e produtos locais documentados. Compilação e testes de publicação exclusivamente em HTML.

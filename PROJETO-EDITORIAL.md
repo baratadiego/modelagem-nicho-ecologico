@@ -1,6 +1,30 @@
 # Projeto editorial
 
-Escopo: fundamentos multitaxonômicos, exemplos exclusivamente de aves; passado e presente na primeira edição; sem Moodle. Público: graduação e pós-graduação. Linguagem acessível, com rigor científico; explicar conceitos antes de jargões, parâmetros antes de decisões, resultados antes de interpretações. Usar português brasileiro e nomes científicos em itálico. Não inventar dados, referências, saídas computacionais ou screenshots. Marcar exemplos fictícios. Registrar versões e licenças. Não publicar dados sensíveis de espécies ameaçadas sem avaliação.
+Escopo: fundamentos multitaxonômicos, exemplos exclusivamente de aves; passado e presente na primeira edição; sem Moodle. A obra deverá ter rigor científico e qualidade visual de uma referência acadêmica para graduação, pós-graduação e pesquisadores. Usar português brasileiro e nomes científicos em itálico. Explicar conceitos, parâmetros, resultados e interpretações de forma progressiva. Identificar exemplos fictícios, registrar versões e licenças e proteger coordenadas sensíveis.
+
+## Níveis de conteúdo
+
+1. **Fundamentação conceitual.** Definições, pressupostos, diagramas autorais, exemplos matemáticos e simulações controladas com finalidade didática explícita. A simulação da v0.7 permanece como laboratório para demonstrar seleção, transferência e comportamento de métricas.
+2. **Aplicações práticas.** Procedimentos reprodutíveis com dados reais de aves sempre que adequados. Oferecer código modificável, entradas rastreáveis, verificação das saídas e exercícios de interpretação. Identificar exemplos fictícios quando necessários para isolar um mecanismo ou permitir execução offline.
+3. **Aplicações científicas.** Perguntas ecológicas relevantes, dados reais auditados, justificativas de escala e desenho, distinção entre seleção interna e avaliação independente, limitações verificáveis e figuras com qualidade de publicação. Manter exemplos históricos identificados e respeitar os termos de acesso e redistribuição.
+
+## Comunicação visual
+
+O primer *Ecological niche modelling*, de Wilfried Thuiller (2024), é uma referência de comunicação científica para a relação entre pressupostos ecológicos, etapas analíticas e interpretação. As figuras do livro serão autorais, com dados, conteúdo e composição próprios. [Thuiller, Current Biology](https://doi.org/10.1016/j.cub.2024.02.018)
+
+O guia a consolidar na v0.7.1 deverá especificar painéis identificados por A/B/C, tipografia consistente, paletas acessíveis e escalas comparáveis, com explicação para diferenças necessárias. Mapas devem trazer CRS, unidades, escala quando pertinente, área de referência e contexto ecológico. Cada figura deve informar a pergunta, a origem dos dados, unidades, o que a cor representa e como ler incerteza, máscara e ausência de previsão. Incluir legendas e texto alternativo. Usar vetores para diagramas e gráficos quando apropriado e raster de alta resolução para superfícies ou outras imagens que o exijam. Gerar figuras de resultados por scripts versionados. Capturas autênticas orientam o uso de software. Figuras científicas apresentam a evidência e sua interpretação.
+
+## Roadmap aprovado
+
+| Versão | Entrega |
+|:--|:--|
+| v0.7.1 | Consolidar e auditar bases reais e um caso integrado pelos capítulos 5 a 26 antes da paleomodelagem. Priorizar *Ramphastos tucanus* se a taxonomia, a cobertura e o desenho o permitirem. Avaliar alternativas, esforço, incerteza, licenças e rastreabilidade. Considerar GBIF com DOI e eBird conforme seus termos. Documentar M, climatologia, variáveis, partições, seleção, limiares e sensibilidade. Formalizar o guia e prototipar figuras de ocorrências/partições, adequabilidade/curvas e sensibilidade. Issues #44–46. |
+| v0.8 | Modelagem paleoclimática, após o caso real auditado, com compatibilidade de preditores, novidade ambiental e incerteza de transferência. |
+| v0.9 | Estudos de caso completos com perguntas, desenho e resultados rastreáveis. |
+| v0.9.1 | Revisão científica e gráfica integral com o guia v0.7.1. Conferir referências, limitações, licenças, autoria, acessibilidade e HTML, PDF e EPUB na revisão final autorizada. Preparar a lista de publicação. Issue #47. |
+| v1.0 | Publicação após aprovação científica, gráfica e editorial do autor. |
+
+As 16 presenças CC0 permanecem um exemplo exploratório. A base principal deverá ser adequada à pergunta e à cobertura necessária, sem meta arbitrária de tamanho ou ampliação artificial dessa amostra. Receitas de obtenção devem registrar versões, hashes e limites de consultas dinâmicas. A formalização do roadmap encerra a revisão da v0.7. A implementação dos marcos seguintes aguarda aprovação.
 
 ## Roteiro proposto (em revisão)
 

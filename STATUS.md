@@ -18,6 +18,18 @@ O autor aprovou a v0.6, com os capítulos 1 a 20, integrada à main. Esses capí
 
 - Capítulos 21 a 26: avaliação, métricas, partições, ENMeval, limiares e sensibilidade. Em revisão independente.
 
+## Orientação editorial e próximos marcos
+
+O autor aprovou três níveis para uma referência acadêmica voltada à graduação, à pós-graduação e a pesquisadores: fundamentação conceitual com diagramas, exemplos matemáticos e simulações controladas; aplicações práticas com preferência por dados reais de aves; aplicações científicas com perguntas ecológicas relevantes, dados reais auditados, metodologia fundamentada e figuras com qualidade de publicação. A simulação da v0.7 permanece como atividade controlada. As 16 presenças CC0 permanecem exploratórias.
+
+- **v0.7.1.** Bases reais auditadas, aplicação científica integrada antes da v0.8, padrão gráfico e protótipos autorais. Issues #44–46. Implementação pendente.
+- **v0.8.** Modelagem paleoclimática.
+- **v0.9.** Estudos de caso completos.
+- **v0.9.1.** Revisão científica e gráfica integral. Issue #47.
+- **v1.0.** Publicação após aprovação.
+
+O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) orienta a comunicação visual das figuras autorais.
+
 ## Pendências científicas
 
 - Revisar independentemente identificações, localidades e a abrangência taxonômica de *Ramphastos tucanus*. A amostra exige correspondência exata da chave interpretada; a auditoria documenta os registros infraespecíficos e sinônimos excluídos.
@@ -42,6 +54,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 - v0.7: quatro configurações maxnet no cenário fictício, com ENMeval 2.0.6 e setor leste reservado. Escolha exploratória L com regularização 1. As amostras CC0 e histórica ficaram fora do ajuste.
 
 ## Testes realizados
+
+- Revisão do PR #43: conferência das métricas e grupos por configuração, casos de bloco ausente, inválido e duplicado, checagem da aditividade das áreas projetadas e preservação da AUC e da omissão arquivadas, com o modelo e a grade de sensibilidade já salvos. Compilação somente em HTML.
 
 - v0.7: execução dos blocos publicados sem rede, com casos-limite de métricas, integridade de grupos, ausência de sobreposição de células, exclusão do setor reservado da calibração, reprodução da semente, cortes só de treino, máscara, área e produtos locais. Renderização somente HTML.
 
