@@ -1,0 +1,35 @@
+# Fundamentos dos algoritmos de modelagem
+
+Imagine que a equipe de campo tenha procurado uma ave amazônica sob protocolos comparáveis em locais com diferentes coberturas florestais. A **resposta** pode ser uma detecção por visita. A cobertura é um **preditor**. O **ajuste** estima parâmetros que fazem a resposta prevista concordar com os dados segundo uma função objetivo, como a log-verossimilhança binomial. Uma previsão aplica os parâmetros ajustados a novos valores de cobertura. A **generalização** depende de como o modelo se comporta fora das observações que orientaram o ajuste [@elith2009; @roberts2017].
+
+Em modelos correlativos, a relação é estimada a partir de dados observados. Em modelos mecanicistas, equações representam processos como balanço térmico e restrições fisiológicas [@kearney2009]. Ambos exigem hipóteses sobre escala e condições de aplicação. Uma relação positiva com cobertura pode refletir alimento, microclima ou esforço desigual.
+
+![Sequência entre dados, ajuste, avaliação e projeção.](../figuras/diagramas/cap15-fluxo.svg){#fig-cap15-fluxo fig-alt="Preditores e respostas de treino alimentam o ajuste. O modelo é confrontado com dados de avaliação e aplicado a um raster de preditores compatíveis."}
+
+| Família | Como representa a relação | Exemplo de interpretação |
+|:--|:--|:--|
+| GLM | Uma função de ligação relaciona a média a uma combinação de termos especificados. | Com logit binomial, um coeficiente altera o logaritmo da razão de chances. |
+| GAM | Soma funções suaves, com controle de flexibilidade [@hastie1986]. | Uma resposta pode subir e estabilizar com cobertura. |
+| MaxEnt | Contrasta ambientes das presenças com ambientes disponíveis, com regularização [@phillips2006; @elith2011]. | O resultado mede adequabilidade relativa ao desenho. |
+| Árvore | Divide os dados por regras sobre preditores e estima respostas por região de regras. | Um corte pode separar locais com cobertura baixa e alta. |
+| Random Forest | Combina muitas árvores com aleatoriedade no ajuste [@breiman2001]. | A resposta depende dos rótulos, da amostragem e da calibração. |
+
+Em presença-ausência, a resposta vem do desenho de levantamento. Em presença-background, o grupo de referência representa o ambiente disponível. O mesmo número entre zero e um pode ter significados diferentes nesses dois desenhos. A escolha depende da pergunta e dos dados.
+
+## Ajustar uma relação em dados fictícios
+
+```r
+# Cinco classes de cobertura, com dez visitas fictícias por classe.
+visitas <- data.frame(cobertura = seq(.1, .9, by = .2),
+                      deteccoes = c(1, 2, 5, 6, 8), total = 10)
+glm_ave <- glm(cbind(deteccoes, total - deteccoes) ~ cobertura,
+               family = binomial(), data = visitas)
+# A previsão exige a mesma unidade: fração, entre zero e um.
+novos <- data.frame(cobertura = c(.25, .75))
+novos$detecao_prevista <- predict(glm_ave, novos, type = "response")
+print(novos)
+```
+
+Uma curva crescente resume o padrão dessas visitas inventadas. Em um estudo, a probabilidade estimada se refere à detecção no protocolo, sem equivaler automaticamente à ocupação. O ajuste usa a amostra de treino. A avaliação deve confrontá-lo com observações adequadas e separadas. A projeção espacial aplica o modelo a uma grade comparável. Um raster com cobertura de 0 a 100 exigiria conversão para fração antes do uso.
+
+**Exercício.** Inclua uma classe com cobertura de 50% e poucas detecções. Compare o ajuste e discuta o que precisaria medir para distinguir efeito da cobertura de efeito do observador.
