@@ -1,0 +1,34 @@
+# Obtendo registros de ocorrência
+
+Vamos montar uma busca de *Ramphastos tucanus* no Brasil. O objetivo é obter uma amostra rastreável para praticar. A consulta restringe anos e licença, o que altera quais coleções e protocolos podem aparecer. Uma busca para pesquisa precisa justificar essas restrições em função da pergunta.
+
+## Pela interface web
+
+Abra a [busca de ocorrências do GBIF](https://www.gbif.org/occurrence/search). Selecione a espécie pelo nome científico e confira a ficha do táxon interpretado. Acrescente Brasil, anos de 2001 a 2025, presença, coordenadas informadas e CC0. Abra alguns registros na tabela e confira o nome fornecido, o nome interpretado, o país, o provedor e a licença. Os pontos no mapa ajudam a encontrar casos para inspeção. Eles ainda podem conter coordenadas imprecisas, duplicatas e registros sem evidência adequada para a pergunta.
+
+Para arquivar uma consulta de pesquisa, use a opção **Download** após autenticação. Guarde o arquivo, o DOI e a citação fornecida na página do download, junto dos critérios efetivamente selecionados. Um CSV simples facilita a inspeção. O Darwin Core Archive pode preservar mais campos e dados da fonte. Confira separadamente as condições de quaisquer mídias. [Documentação de citação do GBIF](https://www.gbif.org/citation-guidelines)
+
+## Pelo R
+
+Na pasta com `renv.lock`, restaure o ambiente e execute:
+
+```bash
+Rscript -e "renv::restore(prompt = FALSE)"
+Rscript scripts/R/consultar_cap06.R minha-consulta
+```
+
+O script confirma o nome com `rgbif::name_backbone()` e usa `rgbif::occ_search()` com a chave 2478774 do Backbone legado e até duas páginas de 30 linhas. A resolução do nome pode retornar um identificador alfanumérico da lista atual. Ao filtrar registros, compare identificadores da mesma lista taxonômica. A primeira página começa no deslocamento zero. Se o servidor informar mais resultados, o script busca a segunda a partir de 30. Compare o total informado, o número coletado e as chaves distintas. A posição de um registro pode mudar entre chamadas a uma API dinâmica. Uma lista parcial serve ao exercício e pode deixar de representar parte da distribuição.
+
+O diretório `dados/brutos/cap06-minha-consulta/` contém as respostas em RDS, filtros, identificação taxonômica e um resumo com horário UTC e versões. Cada identificador novo preserva as respostas anteriores. A busca não requer credenciais e não emite DOI. Para conjuntos maiores ou citáveis, use o download autenticado do portal ou `rgbif::occ_download()`, com usuário, e-mail e senha em variáveis de ambiente locais, fora do Git. A solicitação é assíncrona: guarde a chave, aguarde a conclusão e recupere a citação do download. [Documentação de busca e download em rgbif](https://docs.ropensci.org/rgbif/articles/getting_occurrence_data.html)
+
+A busca executada em 24/11/2026 às 21h20 (Brasília) retornou 57 registros distintos em duas páginas. Ao reproduzir a consulta, compare com esse resultado considerando a data e a versão do catálogo.
+
+Uma nova consulta pode mudar de tamanho ou composição. Para repetir exatamente uma análise, preserve as respostas congeladas, seus metadados e a autorização de acesso. O Capítulo 7 usa a amostra histórica do Capítulo 4 como referência de resultados e aceita diretamente o RDS da busca pública CC0. As duas entradas podem produzir contagens diferentes.
+
+## Onde entram auk e rebird?
+
+`auk` filtra arquivos locais do eBird Basic Dataset. Pode selecionar listas completas, protocolos, regiões e períodos, e relacionar observações ao esforço quando os insumos correspondentes estão disponíveis. `rebird` consulta a API do eBird, com chave para os serviços que a exigem, para objetivos como examinar observações recentes. Uma consulta recente não recupera por si só o histórico completo de visitas nem substitui os arquivos de amostragem. [Documentação de auk](https://cornelllabofornithology.github.io/auk/) · [Documentação de rebird](https://docs.ropensci.org/rebird/)
+
+## Atividade
+
+Repita a busca para o tucano em outro intervalo. Compare o número de linhas recuperadas, as chaves distintas e os tipos de registro. Escolha uma razão pela qual os números poderiam mudar mesmo com o mesmo intervalo. Indique que arquivo e identificador permitirão a outra pessoa auditar sua consulta.

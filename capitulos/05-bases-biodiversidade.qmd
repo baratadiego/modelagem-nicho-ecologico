@@ -1,0 +1,26 @@
+# Conhecendo as bases de dados de biodiversidade
+
+Imagine que você queira saber se o tucano-de-papo-branco (*Ramphastos tucanus*) foi registrado em uma área da Amazônia antes de 1980. Uma pele de museu com data e localidade pode ser a melhor pista. Para estimar a frequência de detecção em visitas atuais, você precisaria de outro tipo de dado: listas com informação sobre como e quando as pessoas procuraram aves.
+
+Um **registro de ocorrência** documenta uma observação ou evidência de um organismo em determinado lugar e momento. A qualidade depende da pergunta. Uma identificação com espécime testemunho pode ser verificável mesmo que a localidade histórica tenha vários quilômetros de incerteza. Uma foto nítida confirma características da ave, mas a página da foto pode indicar apenas um município. Já uma lista completa registra todas as espécies que a pessoa conseguiu identificar naquela visita. A falta do tucano na lista fornece uma **não detecção**, condicionada ao protocolo, à duração, ao observador e à detectabilidade da ave [@johnston2021].
+
+## Escolher pela evidência
+
+| Fonte | O que pode oferecer | Acesso, licença e citação | Limite ao usar |
+|:--|:--|:--|:--|
+| GBIF | Agrega registros de coleções, inventários e ciência cidadã; mostra tipo de registro, conjunto de origem e campos interpretados. | [Busca e download](https://www.gbif.org/occurrence/search), além da API. Verifique CC0, CC BY ou CC BY-NC por registro e condições separadas de mídia. Cite o DOI do download conforme as [orientações do GBIF](https://www.gbif.org/citation-guidelines). | A agregação reúne protocolos diferentes. Uma observação pode estar na fonte original e no agregador. |
+| eBird | Listas de observação com dados de esforço, quando informados. O arquivo de eventos amostrais ajuda a identificar visitas em que a espécie não foi relatada. | Solicite o [eBird Basic Dataset](https://ebird.org/data/download) e siga os termos da distribuição. Cite produto, versão e a referência indicada pela plataforma. | Aves diferem em detectabilidade. Protocolos, distribuição dos observadores e cobertura temporal também variam [@johnston2021]. |
+| speciesLink | Registros de coleções, com identificadores do acervo e possíveis indicações sobre a origem das coordenadas. | [Busca e exportação](https://specieslink.net/search), além de [API com chave](https://specieslink.net/ws/1.0/). Consulte a [política de compartilhamento](https://specieslink.net/data_sharing_policy), credite cada coleção e guarde identificadores e data. Confira mídias separadamente. | A coordenada de uma localidade histórica pode ser uma estimativa posterior. |
+| VertNet | Dados publicados por instituições detentoras de coleções de vertebrados. Um número de catálogo ajuda a localizar o voucher. | Consulte o [portal VertNet](https://vertnet.org/), guarde a instituição, o identificador e a licença informada pelo provedor e cite a coleção ou a publicação indicada. | Parte dos registros também pode estar no GBIF. Confira acesso e formato disponíveis para a coleção de interesse. |
+| WikiAves | Evidência fotográfica ou sonora de aves do Brasil, útil para conferir identificação e contexto de uma observação. | Consulte a página da mídia, anote autor, identificador e data e siga os [termos do portal](https://www.wikiaves.com.br/wiki/wikiaves%3Atermo_de_uso). Solicite autorização do titular antes de reproduzir mídias. | A disponibilidade de mídia depende de quem fotografou ou gravou. Ausência de imagem em um município não indica ausência da ave. |
+| Macaulay Library | Acervo audiovisual científico útil para comparar vocalizações e plumagens de aves neotropicais. | Use a [busca de mídias](https://www.macaulaylibrary.org/) e consulte as condições de uso e crédito de cada item. | Um mesmo evento pode estar associado a uma lista do eBird. Uma mídia adicional não equivale a uma visita independente. |
+
+## Da plataforma à unidade de análise
+
+Se uma lista do eBird, sua ocorrência agregada no GBIF e uma gravação associada descrevem a mesma visita, a análise de visitas deve reconhecer um único evento. Compare identificadores persistentes, coleção e número de catálogo, data, observador ou coletor e localidade. Coordenadas iguais podem representar visitas distintas à mesma trilha. A unidade de análise precisa ser definida antes de decidir o que constitui duplicata.
+
+A licença informa em que condições o material pode ser usado ou compartilhado. A citação permite localizar a fonte. Guarde ambas com o arquivo, mesmo quando não houver DOI. Registre consulta, data, versão taxonômica e escopo. Ao combinar fontes, preserve o identificador original e a atribuição de cada linha, com controle de acesso para localidades sensíveis.
+
+## Atividade
+
+Escolha fontes para investigar dois problemas. Há evidência verificável de uma ave florestal no Amapá em 1975? Em quais visitas recentes ela deixou de ser detectada? Para cada problema, justifique a unidade de análise, identifique o que você precisaria conferir nas coordenadas e proponha como confrontaria registros publicados em mais de um portal.
