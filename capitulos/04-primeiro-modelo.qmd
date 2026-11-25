@@ -93,7 +93,27 @@ Todos os 472 registros traziam `speciesKey=2478774`. A chave da identificação,
 ![Fluxo dos registros da consulta ao conjunto de ajuste.](../figuras/diagramas/cap04-filtros.svg){#fig-cap04-filtros fig-alt="Cinco etapas: 472 registros recebidos, 427 após filtros, 348 coordenadas distintas, 152 células e 119 localidades após filtragem espacial."}
 
 O limite de incerteza de 5 km é menor que a dimensão da célula perto do equador, mas um ponto próximo da borda ainda pode representar uma célula vizinha. A janela e os países são regras operacionais. Os alertas selecionados sinalizam, por exemplo, país incompatível ou inversão de coordenadas. A classe de registro ajuda a documentar o tipo de evidência, sem confirmar que ocorreu em ambiente natural. Entre coordenadas idênticas, prevaleceu a menor incerteza, com desempate pela chave do GBIF. Os identificadores locais do Wallace ligam os 119 pontos ao CSV de entrada, mesmo após o arredondamento dos valores exportados.
-Para seguir a prática, gere o CSV com o script e escolha **Occ Data → User-specified**. Em **Upload Occurrence CSV**, selecione `cap04-ocorrencias-wallace.csv` e clique em **Load Occurrences**. As três primeiras colunas são `scientific_name`, `longitude` e `latitude`, com coordenadas em graus decimais (WGS84). Guarde a resposta original e a tabela revisada. Registre a data da consulta e, em pesquisas formais, arquive o DOI do download GBIF quando disponível.
+### Preparação dos arquivos em uma instalação nova
+
+Obtenha uma cópia do projeto com acesso autorizado ao repositório. Abra o terminal na raiz, a pasta que contém `renv.lock` e `_quarto.yml`. Com R instalado e disponível no terminal, execute:
+
+```bash
+Rscript -e "renv::restore(prompt = FALSE)"
+Rscript scripts/R/preparar_cap04.R --baixar
+```
+
+Se usar apenas a interface do RStudio, abra a raiz do projeto e execute no console R:
+
+```r
+renv::restore(prompt = FALSE)
+status <- system2(file.path(R.home("bin"), "Rscript"),
+                  c("scripts/R/preparar_cap04.R", "--baixar"))
+stopifnot(status == 0L)
+```
+
+O script obtém as respostas do GBIF e o ZIP do WorldClim, reutilizando arquivos que já existam. Para uma consulta nova, use uma cópia de trabalho limpa e preserve a data e as respostas baixadas. O script grava o CSV `dados/brutos/cap04-ocorrencias-wallace.csv` e extrai `wc2.1_10m_bio_1.tif`, `wc2.1_10m_bio_4.tif`, `wc2.1_10m_bio_12.tif` e `wc2.1_10m_bio_15.tif` na mesma pasta. A API do GBIF é dinâmica. As contagens e resultados da nova execução podem diferir dos apresentados. Em pesquisas formais, arquive o DOI do download GBIF quando disponível.
+
+A reprodução exata por leitores permanece pendente de autorização e disponibilização dos arquivos congelados. Os identificadores e hashes permitem conferir arquivos obtidos por acesso autorizado. Para seguir a prática com a nova amostra, escolha **Occ Data → User-specified**. Em **Upload Occurrence CSV**, selecione o CSV gerado e clique em **Load Occurrences**. As três primeiras colunas são `scientific_name`, `longitude` e `latitude`, com coordenadas em graus decimais (WGS84).
 
 ![Importação dos 348 pontos da amostra filtrada no Wallace.](../screenshots/anotadas/wallace-03.png){#fig-cap04-importacao fig-alt="Módulo de importação de CSV com mapa de ocorrências e registro de 348 pontos restantes após a importação."}
 
@@ -104,6 +124,8 @@ Em **Env Data → User-specified**, marque **Save to memory for faster processin
 As camadas são BIO1 (temperatura média anual), BIO4 (sazonalidade da temperatura), BIO12 (precipitação anual) e BIO15 (sazonalidade da precipitação). Avalie a relevância biológica e a redundância entre elas antes de uma pesquisa formal [@sillero2021]. O clima de referência cobre 1970–2000 e antecede as ocorrências usadas. Na execução, o Wallace removeu 196 localidades que compartilhavam uma célula do raster. Confira a mensagem na **Log window** e confirme o aviso para prosseguir.
 
 Das 119 localidades finais, 113 correspondem a 2019 ou 2025. Atribuir a elas a média de 1970–2000 descreve o ambiente climático de referência do local. Temperatura e chuva do dia de observação, mudanças recentes no clima e perda de floresta ficam fora do ajuste. A busca complementar de 1970–2000 devolveu 22 registros antes dos filtros locais. Isso descreve a consulta aplicada. Para inferência temporal, compare climatologias e janelas de ocorrências compatíveis, documente a cobertura resultante e teste a sensibilidade.
+
+Os cinco anos selecionados deixam lacunas temporais. Se localidades ou regiões foram visitadas principalmente nos anos omitidos, seus climas podem ficar sub-representados. O filtro taxonômico também pode reduzir a cobertura de regiões onde os provedores preferem registrar subespécies ou usar nomes tratados como sinônimos. Esses efeitos são hipóteses a avaliar em um estudo de sensibilidade.
 
 ![Resultado do carregamento das quatro camadas do WorldClim 2.1, após confirmar o aviso de localidades que caíram na mesma célula.](../screenshots/anotadas/wallace-04.png){#fig-cap04-clima fig-alt="Painel de resultados do Wallace, com resolução, extensão e nomes das quatro variáveis."}
 
@@ -147,7 +169,7 @@ No componente **Model**, escolha Maxent e a implementação `maxnet`. MaxEnt con
 | Clamping | Ativado, se disponível |
 | Processamento paralelo | Desativado |
 
-L permite relações lineares e LQ inclui também termos quadráticos. A regularização ajuda a controlar a complexidade. Clique em **Run** e abra **Results → Evaluation**. A sessão ajustou as quatro combinações. Verifique as mensagens e confirme a presença de uma linha por combinação.
+L usa termos lineares na função ajustada e LQ inclui também termos quadráticos. A transformação cloglog pode produzir uma curva mesmo para L. A regularização ajuda a controlar a complexidade. Clique em **Run** e abra **Results → Evaluation**. A sessão ajustou as quatro combinações. Verifique as mensagens e confirme a presença de uma linha por combinação.
 
 ![Tabela de avaliação dos modelos MaxEnt no Wallace, com o resumo das quatro combinações e as métricas por bloco.](../screenshots/anotadas/wallace-08.png){#fig-cap04-modelos fig-alt="Resultados de quatro modelos maxnet com classes L e LQ, multiplicadores 1 e 2 e AUC média de validação entre 0,694 e 0,705."}
 
@@ -183,7 +205,7 @@ Na versão testada, o Wallace aplicou clamping na avaliação. Seu módulo **Map
 
 Imagine que, em um ajuste hipotético, BIO1 varia de 18 a 28 °C e uma nova célula tem 31 °C. Com clamping, a previsão usa o limite de 28 °C para essa variável. Sem clamping, a relação ajustada continua até 31 °C. Truncar extremos individuais ainda permite combinações inéditas de valores dentro de seus limites. Na sessão real, o GeoTIFF exportado diferiu da previsão de avaliação com clamping em até 0,01650 na escala cloglog. A repetição em R sem clamping reproduziu o mapa da interface com diferença máxima de cerca de 3 × 10⁻⁸.
 
-![Mapa científico gerado diretamente do GeoTIFF de referência, em longitude e latitude WGS 84. A legenda usa a escala cloglog contínua.](../figuras/mapas/cap04-adequabilidade.png){#fig-cap04-geotiff fig-alt="Mapa da adequabilidade climática na região de calibração, em escala de zero a um, com exterior sem previsão."}
+![Adequabilidade climática exploratória de *Ramphastos tucanus* na sessão Wallace 2.2.1 (maxnet, L, regularização 1). Preditores WorldClim 2.1 de 1970–2000, em grade de 10 minutos de arco (WGS 84). Cinza indica células sem previsão, incluindo o exterior da máscara. A barra graduada vale na latitude em que foi traçada.](../figuras/mapas/cap04-adequabilidade.png){#fig-cap04-geotiff fig-alt="Mapa da adequabilidade climática na região de calibração, em escala cloglog de zero a um, com exterior cinza sem previsão e barra de escala em quilômetros."}
 
 ![Adequabilidade climática contínua do modelo de referência L com regularização 1. O contorno azul delimita a região de calibração. Os pontos vermelhos são as ocorrências usadas.](../screenshots/anotadas/wallace-09.png){#fig-cap04-mapa fig-alt="Mapa da área de calibração, com gradação de azul para vermelho indicando valores crescentes de adequabilidade climática."}
 

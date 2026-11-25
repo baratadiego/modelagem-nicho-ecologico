@@ -12,11 +12,11 @@ Considere um cenário hipotético com registros de *Ramphastos tucanus*. Um mapa
 | Problema | A concentração pode refletir a distribuição da ave, o esforço de observação ou ambos. |
 | Pergunta | Quanto muda o mapa ao representar o esforço de amostragem no background? |
 | Hipótese | O esforço de amostragem influencia a associação estimada entre presença e clima. |
-| Predição | Se o esforço influencia a associação, a adequabilidade estimada em células pouco visitadas pode mudar entre os dois desenhos. |
+| Predição | A diferença absoluta média de adequabilidade será maior nas células com menor esforço estimado que nas demais. Defina previamente essas células com uma medida independente, como o quartil inferior do número de listas completas. |
 | Objetivo | Quantificar e mapear as diferenças entre um background uniforme e outro representativo do esforço. |
 | Desenho | Fixar a janela temporal, o recorte e os preditores, variar o background, manter os mesmos blocos de teste e comparar omissão e mapas. |
 
-O desenho acima isola uma decisão de modelagem. O estudo precisaria de uma medida adequada do esforço ou de registros comparáveis de um grupo amostrado com protocolo semelhante. Uma diferença entre mapas sustenta uma análise de sensibilidade ao desenho. Explicá-la como efeito do esforço exige evidência sobre o modo de observação [@phillips2009; @zurell2020].
+Compare previsões na mesma grade, máscara e escala de saída. Em cada célula válida nos dois mapas, subtraia a adequabilidade do modelo com background uniforme da adequabilidade do modelo com background ponderado. Mapeie a diferença com sinal e calcule a média dos valores absolutos em cada grupo de células. Mantenha espécie, presenças, configuração de ajuste e tamanho do background fixos. Repita a comparação com diferentes sementes para examinar a variação devida ao sorteio do background. O estudo precisaria de uma medida adequada do esforço ou de registros comparáveis de um grupo amostrado com protocolo semelhante. Uma diferença entre mapas sustenta uma análise de sensibilidade ao desenho. Explicá-la como efeito do esforço exige evidência sobre o modo de observação [@phillips2009; @zurell2020].
 
 Pergunta ilustrativa: como a adequabilidade climática potencial do tucano-de-papo-branco (*Ramphastos tucanus*) difere entre o Último Máximo Glacial e o período climático contemporâneo de referência?
 
@@ -35,7 +35,7 @@ Uma hipótese possível seria que a extensão de áreas climaticamente adequadas
 | Projeção | Climatologias compatíveis e mais de uma simulação paleoclimática quando disponível |
 | Produtos | Mapas contínuos, comparação de áreas e representação de incertezas |
 
-Esta tabela descreve uma proposta, não uma receita universal. A calibração da complexidade, a avaliação espacial e a transferência temporal exigem decisões específicas para cada estudo [@elith2011; @roberts2017; @nogues2009]. Ainda não definimos as bases climáticas, a resolução nem o número de registros para o exemplo real.
+Esta tabela descreve uma proposta, não uma receita universal. A calibração da complexidade, a avaliação espacial e a transferência temporal exigem decisões específicas para cada estudo [@elith2011; @roberts2017; @nogues2009]. No Capítulo 4, a demonstração usa quatro variáveis WorldClim 2.1 a 10 minutos de arco e 119 localidades após filtragem espacial. O contraste entre desenhos de background proposto aqui é um exercício de planejamento.
 
 ## Organize seus arquivos desde o início
 

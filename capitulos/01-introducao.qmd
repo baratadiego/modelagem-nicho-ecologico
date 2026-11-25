@@ -25,7 +25,9 @@ Um **modelo mecanicista** formaliza processos. Para investigar se o calor limita
 ::: {.callout-note}
 ## Aplicação em ornitologia
 
-Um estudo de aves com populações separadas entre Amazônia e Mata Atlântica usou modelagem de nicho para investigar como a diferenciação climática se relaciona à história dessas populações [@avesamazon2020]. Na Caatinga, outro estudo comparou projeções climáticas para aves endêmicas ou ameaçadas para investigar onde áreas adequadas poderiam persistir [@avescaatinga2023]. Em ambos os casos, é preciso interpretar as previsões à luz da pergunta, do recorte e das hipóteses do estudo.
+@avesamazon2020 perguntaram se populações de 37 espécies de aves separadas entre a Amazônia e a Mata Atlântica ainda ocupam condições climáticas semelhantes. Os autores ajustaram modelos em cada bioma e os avaliaram com registros do outro. Também compararam a sobreposição dos nichos climáticos por meio de testes de similaridade. Em geral, a sobreposição foi baixa. Para 20 das 37 espécies, porém, ela foi maior que a esperada sob o modelo nulo do teste. Os resultados mostram que pouca sobreposição absoluta pode coexistir com similaridade acima da esperada.
+
+Na Caatinga, @avescaatinga2023 modelaram a adequabilidade climática de 19 táxons de aves endêmicos ou ameaçados e cruzaram as projeções com áreas protegidas. Os autores estimaram perdas elevadas de área adequada para 84% e 87% dos táxons nos cenários futuros RCP4.5 e RCP8.5, respectivamente. Essas são projeções condicionadas aos cenários e modelos. O estudo ilustra uma aplicação de conservação. Nesta edição praticaremos transferência entre climas do presente e do passado.
 :::
 
 Um registro de ocorrência indica que um organismo foi observado ou coletado em determinado local e momento, sujeito à qualidade daquela informação. Uma variável ambiental descreve uma característica do ambiente, como temperatura média ou precipitação anual. Um modelo correlativo utiliza esses dados para estimar relações entre ocorrência e ambiente [@sillero2021].

@@ -6,15 +6,17 @@ Imagine uma ave florestal que depende de locais específicos para nidificar, com
 
 Grinnell investigou condições associadas ao lugar em que uma ave vive, incluindo ambiente físico e hábitos [@grinnell1917]. Elton destacou a função da espécie na comunidade, especialmente as relações alimentares [@elton1927]. Para um sabiá frugívoro, a primeira perspectiva ajuda a perguntar quais condições ambientais permitem a sobrevivência. A segunda ajuda a perguntar como a ave depende de frutos e participa da dispersão de sementes. Soberón distingue essas tradições e discute como sua importância depende da escala geográfica da pergunta [@soberon2007].
 
-Hutchinson representou o nicho como um espaço de muitas dimensões [@hutchinson1957]. Imagine dois eixos, temperatura e umidade. Cada ponto nesse plano corresponde a uma combinação de condições, que pode ocorrer em vários lugares. O **nicho fundamental**, na formulação didática adotada aqui, reúne combinações nas quais uma população poderia persistir sob as condições biológicas de referência. Interações podem limitar ou ampliar a persistência. A parte efetivamente ocupada está sujeita também à história de acesso. Soberón e Peterson separam esses fatores para interpretar mapas de distribuição [@soberon2005].
+Habitat é o ambiente em que um organismo vive. O nicho inclui as condições e os recursos relevantes para a persistência da espécie. @hutchinson1957 representou o nicho como um espaço de muitas dimensões, um **hipervolume**. Cada eixo descreve um fator, como temperatura ou disponibilidade de alimento. No **nicho fundamental**, as combinações permitem persistência sob condições biológicas de referência. O **nicho realizado** incorpora as interações efetivas no ambiente. A figura mostra um caso em que essas interações restringem a persistência. Facilitação pode alterar essa relação. A ocupação geográfica ainda depende de quais regiões a ave consegue alcançar, e os registros amostram apenas parte dessa ocupação [@soberon2005; @soberon2007].
 
-Habitat é o ambiente em que um organismo vive. Nicho ecológico é um conceito mais amplo: envolve condições, recursos e relações relevantes à persistência da espécie. @hutchinson1957 descreveu o nicho como um hipervolume multidimensional. Embora o termo pareça complexo, a ideia é representar condições e recursos em um espaço com várias dimensões. Uma dimensão poderia ser temperatura, outra umidade, e outras corresponderiam a fatores relevantes para o organismo.
-
-O nicho fundamental descreve condições e recursos sob os quais a espécie poderia persistir, sem determinadas restrições impostas por interações bióticas. O nicho realizado corresponde às condições efetivamente utilizadas sob restrições ecológicas; essa distinção é uma simplificação didática de uma teoria mais ampla. Os registros disponíveis representam apenas uma amostra dessas condições [@hutchinson1957; @soberon2007].
+![Nicho fundamental e realizado em um cenário hipotético de interações limitantes. A área acessível atua na distribuição geográfica e não é representada pela área da elipse.](../figuras/diagramas/cap02-nichos.svg){#fig-cap02-nichos fig-alt="Uma elipse interna representa as condições de persistência após interações limitantes, dentro de outra elipse que representa o nicho fundamental."}
 
 ## Espaço ambiental e espaço geográfico
 
 Um mapa de pontos usa longitude e latitude: representa espaço geográfico. Um gráfico com temperatura em um eixo e precipitação no outro representa espaço ambiental. Dois locais distantes podem ter condições ambientais semelhantes; locais vizinhos podem diferir intensamente, por exemplo, em um gradiente de altitude.
+
+Na @fig-cap02-espacos, A e B estão longe no mapa esquemático, mas têm climas próximos no gráfico. B e C estão perto no mapa e distantes no gráfico.
+
+![As mesmas três localidades fictícias em coordenadas geográficas e em dois eixos climáticos.](../figuras/diagramas/cap02-espacos.svg){#fig-cap02-espacos fig-alt="No mapa, A está separada de B e C. No gráfico climático, A e B têm temperatura e precipitação semelhantes e C é mais quente e seca."}
 
 A modelagem relaciona esses espaços: aprende relações com os preditores ambientais e as representa sobre células de um mapa. As dimensões não medidas não passam a fazer parte do modelo automaticamente [@soberon2007; @elith2009].
 

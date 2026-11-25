@@ -2,6 +2,9 @@
 
 ## 0.3.1 em revisão — 24/11/2026
 
+- Resposta à revisão do PR #12: instruções de preparação em R e RStudio, distinção entre nova consulta e reprodução exata, estudos de aves detalhados, diagramas de nicho e espaços, protocolo de sensibilidade ao background e escala geodésica no mapa existente.
+- Verificação das exportações e disponibilização de PDF e EPUB nos artefatos privados do GitHub Actions.
+
 - Capítulos 1–3 ampliados com exemplos ornitológicos, exercícios de interpretação, diagramas e ficha reutilizável ODMAP.
 - Capítulo 4 revisado com rastreabilidade da amostra do GBIF, contagens por filtro, diagnóstico taxonômico e temporal e explicações sobre clamping, reprodutibilidade, desempenho e validade ecológica.
 - Dez capturas reais anotadas em arquivos separados; gráfico de avaliação e mapa gerados dos resultados preservados da sessão Wallace.

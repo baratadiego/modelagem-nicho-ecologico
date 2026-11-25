@@ -38,6 +38,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 ## Testes realizados
 
+- Na resposta à revisão do PR #12, o mapa foi redesenhado a partir das 21.875 células do GeoTIFF original. O workflow gera PDF e EPUB para revisão privada e verifica a estrutura das exportações. A reprodução exata por leitores depende de autorização e acesso aos insumos congelados.
+
 - v0.3.1: scripts de auditoria e figuras executados com os insumos locais preservados. Quarto 1.11.9 gerou HTML, PDF A4 via Typst e EPUB. Playwright verificou as seis páginas do HTML, com contraste de texto de 13,09:1. As 22 referências usam APA 7. O Capítulo 3 inclui a ficha ODMAP nas três exportações.
 
 Resultados históricos da v0.3:

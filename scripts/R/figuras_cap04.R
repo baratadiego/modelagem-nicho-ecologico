@@ -34,11 +34,31 @@ stopifnot(terra::same.crs(mapa, "EPSG:4326"), terra::is.lonlat(mapa),
           sum(is.finite(valores)) == 21875L,
           all(valores[is.finite(valores)] >= 0 & valores[is.finite(valores)] <= 1))
 png("figuras/mapas/cap04-adequabilidade.png", width = 1510, height = 1120, res = 155)
-par(mar = c(4.5, 4.9, 2.8, 5.4), las = 1)
+par(mar = c(6.4, 4.9, 3.6, 5.4), las = 1)
+plot.new()
+plot.window(xlim = c(terra::xmin(mapa), terra::xmax(mapa)),
+            ylim = c(terra::ymin(mapa), terra::ymax(mapa)), asp = 1)
+area <- par("usr")
+rect(area[1], area[3], area[2], area[4], col = "#e4e4e4", border = NA)
 terra::plot(mapa, col = hcl.colors(100, "Viridis"), range = c(0, 1),
-            xlab = "Longitude (graus)", ylab = "Latitude (graus)",
-            main = "Adequabilidade climática exploratória")
+            add = TRUE)
 maps::map("world", add = TRUE, col = "#574E42", lwd = .75)
+axis(1)
+axis(2)
 box()
+title(main = expression(paste("Adequabilidade climática de ", italic("Ramphastos tucanus"))),
+      xlab = "Longitude (graus, WGS 84)", ylab = "Latitude (graus, WGS 84)")
+x0 <- terra::xmin(mapa) + 1
+y0 <- terra::ymin(mapa) + 1
+distancia <- function(x) terra::distance(matrix(c(x0, y0), ncol = 2),
+                                         matrix(c(x, y0), ncol = 2), lonlat = TRUE)
+x1 <- uniroot(function(x) distancia(x) - 500000, c(x0, x0 + 10))$root
+segments(x0, y0, x1, y0, lwd = 3)
+segments(c(x0, x1), y0 - .2, c(x0, x1), y0 + .2, lwd = 2)
+text(mean(c(x0, x1)), y0 + .45, "500 km", cex = .85)
+mtext("Cloglog (0–1) · Cinza: sem previsão · Escala geodésica na latitude da barra",
+      side = 1, line = 4.1, cex = .77)
+mtext("Fonte: Wallace 2.2.1 / maxnet · WorldClim 2.1 (1970–2000), 10 minutos de arco",
+      side = 1, line = 5.25, cex = .77)
 invisible(dev.off())
 cat("Mapa em WGS 84, células válidas:", sum(is.finite(valores)), "\n")
