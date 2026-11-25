@@ -5,7 +5,9 @@ const { pathToFileURL, fileURLToPath } = require('node:url');
 
 const chapters = [
   '01-introducao', '02-nicho', '03-planejamento', '04-primeiro-modelo',
-  '05-bases-biodiversidade', '06-obtencao-registros', '07-limpeza-registros', '08-vies-amostral'
+  '05-bases-biodiversidade', '06-obtencao-registros', '07-limpeza-registros', '08-vies-amostral',
+  '09-bases-ambientais', '10-variaveis-bioclimaticas', '11-processamento-rasters',
+  '12-area-acessivel', '13-selecao-variaveis', '14-background-pseudoausencias'
 ];
 const pages = ['index.html', ...chapters.map(name => `capitulos/${name}.html`), 'referencias.html'];
 function rgb(s) { return (s.match(/[\d.]+/g) || []).slice(0,3).map(Number); }
@@ -44,7 +46,7 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
       }
       for (const hash of info.badCrossrefs) errors.push(`${relative}: figura ou tabela ausente: ${hash}`);
       console.log(`${relative}: ${info.title}; links internos ${info.links.length}; contraste texto ${contrast(info.body,info.background).toFixed(2)}:1`);
-      if (relative === 'referencias.html' && info.refs < 24) errors.push(`Referências renderizadas: ${info.refs}, esperado pelo menos 24`);
+      if (relative === 'referencias.html' && info.refs < 27) errors.push(`Referências renderizadas: ${info.refs}, esperado pelo menos 27`);
     }
   } finally { await browser.close(); }
   if (errors.length) { console.error(errors.join('\n')); process.exitCode=1; }

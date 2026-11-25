@@ -1,0 +1,74 @@
+# Seleção de variáveis ambientais e multicolinearidade
+
+Para formular uma hipótese sobre clima e um tucano frugívoro, comece pelo processo ecológico. BIO1 resume temperatura média, e BIO15 resume concentração sazonal da chuva. BIO12 pode fazer mais sentido se a pergunta for sobre volume total de chuva. Escolher uma camada só porque o modelo se ajusta bem pode confundir o atributo que se quer estudar com outros que variam junto com ele.
+
+**Correlação** expressa associação entre duas variáveis. Pearson mede associação linear e é sensível a valores extremos. Spearman aplica a análise aos postos e é útil para associações monotônicas. **Redundância** é sobreposição de informação para a pergunta estudada. **Multicolinearidade** ocorre quando um preditor pode ser aproximado pela combinação de outros. Ela pode dificultar a interpretação de coeficientes mesmo que nenhuma correlação entre pares pareça extrema. Em regiões ou períodos novos, essas relações podem mudar e afetar a transferência [@dormann2013].
+
+## Amostrar o ambiente, calcular correlações e VIF
+
+Use as células válidas de cada recorte do Capítulo 12. A semente permite repetir o sorteio, e o teto mantém o exercício leve. A unidade é uma célula climática. Células vizinhas podem compartilhar valores semelhantes, por isso usamos as matrizes como diagnóstico descritivo.
+
+```r
+amostrar_ambiente <- function(m, n = 500, semente = 731) {
+  universo <- validas_v05(m)
+  if (length(universo) < 5L) stop("A máscara tem poucas células válidas para comparar quatro variáveis.")
+  set.seed(semente)
+  celulas <- universo[sample.int(length(universo), min(n, length(universo)))]
+  as.data.frame(terra::values(m)[celulas, , drop = FALSE])
+}
+n_correlacao <- 500
+semente_correlacao <- 731
+ambientes <- lapply(mascaras, amostrar_ambiente, n = n_correlacao, semente = semente_correlacao)
+if (any(vapply(ambientes, function(x) any(vapply(x, sd, numeric(1)) == 0), logical(1)))) {
+  stop("Há uma banda constante. Examine o recorte ou remova a banda do diagnóstico.")
+}
+pearson <- lapply(ambientes, cor, method = "pearson")
+spearman <- lapply(ambientes, cor, method = "spearman")
+print(round(pearson[[1]], 2))
+print(round(spearman[[1]], 2))
+print(round(pearson[[2]] - pearson[[1]], 2))
+delta <- pearson[[2]] - pearson[[1]]
+pares <- which(upper.tri(delta), arr.ind = TRUE)
+maior <- pares[which.max(abs(delta[pares])), , drop = FALSE]
+print(data.frame(banda_1 = rownames(delta)[maior[, 1]],
+                 banda_2 = colnames(delta)[maior[, 2]], mudanca = delta[maior]))
+
+# Regrida cada banda sobre as demais para diagnosticar dependência linear.
+vif <- sapply(names(ambientes[[1]]), function(resposta) {
+  ajuste <- lm(reformulate(setdiff(names(ambientes[[1]]), resposta), resposta), data = ambientes[[1]])
+  r2 <- summary(ajuste)$r.squared
+  if (1 - r2 <= sqrt(.Machine$double.eps)) Inf else 1 / (1 - r2)
+})
+print(round(vif, 2))
+write.csv(pearson[[1]], file.path(saida, "cap13-pearson-25km.csv"))
+write.csv(spearman[[1]], file.path(saida, "cap13-spearman-25km.csv"))
+write.csv(pearson[[2]], file.path(saida, "cap13-pearson-100km.csv"))
+write.csv(data.frame(banda = names(vif), VIF = unname(vif)),
+          file.path(saida, "cap13-vif.csv"), row.names = FALSE)
+
+png(file.path(saida, "cap13-correlacao.png"), width = 1190, height = 650, res = 135)
+par(mfrow = c(1, 2), mar = c(5, 5, 3, 1))
+for (i in seq_along(pearson)) {
+  matriz <- pearson[[i]]
+  image(seq_len(nrow(matriz)), seq_len(ncol(matriz)), matriz,
+        zlim = c(-1, 1), col = hcl.colors(41, "Blue-Red 3"), axes = FALSE,
+        xlab = "", ylab = "", main = paste("Pearson —", distancias_km[i], "km"))
+  axis(1, at = seq_len(nrow(matriz)), labels = rownames(matriz))
+  axis(2, at = seq_len(ncol(matriz)), labels = colnames(matriz), las = 1)
+  for (j in seq_len(nrow(matriz))) {
+    text(j, seq_len(ncol(matriz)), sprintf("%.2f", matriz[j, ]), cex = .9,
+         col = ifelse(abs(matriz[j, ]) > .75, "white", "black"))
+  }
+}
+invisible(dev.off())
+```
+
+![Correlação linear entre quatro bandas em amostras dos dois recortes de calibração. A diagonal é 1 e a paleta cobre o intervalo de −1 a 1.](../figuras/graficos/cap13-correlacao.png){#fig-cap13-cor fig-alt="Duas matrizes de Pearson mostram a correlação entre BIO1, BIO4, BIO12 e BIO15 nos recortes de 25 e 100 quilômetros."}
+
+O VIF é $1/(1-R^2)$, em que $R^2$ vem da regressão de uma banda sobre as demais. Vale 1 quando essa regressão não explica variação e cresce com a dependência linear. Um valor infinito sinaliza dependência linear exata, dentro da tolerância numérica. Um limite como |r| ≥ 0,7 serve para sinalizar pares. Aplicá-lo automaticamente pode descartar a variável ligada à hipótese ecológica. Use primeiro o mecanismo, a escala e o objetivo da projeção para decidir quais variáveis comparar. O código encontra o maior deslocamento absoluto entre recortes no triângulo superior, sem diagonal ou pares duplicados. Mesmo com recortes aninhados, diferenças refletem tanto o domínio quanto as células sorteadas.
+
+Registre uma hipótese antes de ajustar modelos. Por exemplo, para temperatura média e sazonalidade de chuva, documente BIO1 e BIO15 como conjunto inicial e BIO12 como alternativa se o interesse mudar para volume de precipitação. Compare esse conjunto com os diagnósticos e justifique a manutenção de cada banda. Defina essas alternativas usando o domínio de calibração e reserve os dados de avaliação final para avaliar o procedimento concluído. Em uma transferência temporal, confira o significado e a unidade das bandas e examine se suas relações mudaram entre períodos.
+
+No recorte de 25 km, BIO12 e BIO15 tiveram associação negativa de cerca de −0,70 por Pearson e −0,73 por Spearman. Nesta amostra, células com maior total de chuva tenderam a apresentar menor variação relativa entre meses. Essa tendência não implica um efeito causal nem vale necessariamente em outra região. BIO12 teve o maior VIF nesse diagnóstico, 2,82. Para estudar sazonalidade, BIO15 pode permanecer como hipótese inicial, com BIO12 avaliada em um conjunto alternativo.
+
+**Exercício.** Identifique o par que mais mudou entre recortes na sua execução. Rode outra semente e veja se o padrão se mantém. Explique por que uma correlação entre chuva e temperatura não demonstra efeito de uma sobre a outra nem sobre a ave.

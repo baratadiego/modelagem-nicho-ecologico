@@ -1,0 +1,74 @@
+# Delimitação da área acessível (M)
+
+No modelo BAM, **M** representa a região que a espécie poderia ter alcançado durante o período relevante [@soberon2005; @barve2011]. É uma hipótese biogeográfica. Uma ave que atravessa rios estreitos pode ter dificuldade em cruzar canais largos ou trechos de matriz aberta. Barreiras dependem da população, da capacidade de dispersão, da continuidade de habitat e do horizonte temporal. Um mapa climático pode ser projetado além da região de calibração, com cuidado especial para climas inéditos e descontinuidades. Essa região de projeção pode ter limites diferentes dos de M.
+
+A **região de calibração** é o domínio operacional em que amostramos condições disponíveis e ajustamos o modelo. Idealmente ela se apoia em M, mas sua geometria também depende dos insumos e da pergunta. No exercício, usamos dois recortes exploratórios para a amostra CC0 de tucano no Brasil. O buffer de 25 km representa uma extensão cautelosa em torno da envoltória dos pontos. O de 100 km testa o que acontece ao admitir maior alcance. Essas distâncias são cenários de sensibilidade. Uma envoltória convexa pode atravessar rios, áreas abertas e vazios amostrais. Nenhuma dessas geometrias confirma que a ave teve acesso a toda sua superfície.
+
+## Comparar dois recortes sem ajustar um modelo
+
+Com pelo menos três localidades não colineares, crie uma envoltória em projeção equivalente e volte a WGS 84. O buffer usa distâncias em metros com a geometria esférica do S2. Medimos a área em projeção equivalente e avaliamos as células terrestres com valores nas quatro bandas, considerando o centro da célula para pertencer à máscara.
+
+```r
+registros_sf <- sf::st_as_sf(pontos, coords = c("lon", "lat"), crs = 4326)
+projecao_area <- 6933 # projeção equivalente global, adequada ao domínio tropical
+envoltoria <- sf::st_convex_hull(sf::st_union(sf::st_transform(registros_sf, projecao_area)))
+if (as.character(sf::st_geometry_type(envoltoria)) != "POLYGON") {
+  stop("A envoltória exige pelo menos três posições não colineares.")
+}
+envoltoria <- sf::st_transform(envoltoria, 4326)
+invisible(sf::sf_use_s2(TRUE))
+distancias_km <- c(25, 100) # cenários exploratórios, não distâncias de dispersão
+areas_m <- lapply(distancias_km, function(km) {
+  sf::st_buffer(envoltoria, dist = km * 1000, max_cells = 2000)
+})
+stopifnot(all(vapply(areas_m, function(a) all(sf::st_is_valid(a)), logical(1))))
+mascaras <- lapply(areas_m, function(a) {
+  area <- terra::vect(a)
+  stopifnot(terra::same.crs(clima, area))
+  terra::crop(clima, area, mask = TRUE, touches = FALSE)
+})
+km2 <- vapply(areas_m, function(a) {
+  as.numeric(sf::st_area(sf::st_transform(a, projecao_area))) / 1e6
+}, numeric(1))
+cobertura <- do.call(rbind, lapply(seq_along(mascaras), function(i) {
+  m <- mascaras[[i]]
+  celulas <- validas_v05(m)
+  if (!length(celulas)) stop("Sem células válidas em M: confira projeção, extensão e máscara.")
+  v <- terra::values(m)[celulas, , drop = FALSE]
+  area_celulas <- terra::values(terra::cellSize(m[[1]], unit = "km"))
+  data.frame(buffer_km = distancias_km[i], area_geometrica_km2 = km2[i],
+             area_valida_km2 = sum(area_celulas[celulas]), celulas = length(celulas),
+             BIO1_min = min(v[, "BIO1"]), BIO1_max = max(v[, "BIO1"]),
+             BIO12_min = min(v[, "BIO12"]), BIO12_max = max(v[, "BIO12"]))
+}))
+print(cobertura, row.names = FALSE)
+utils::write.csv(cobertura, file.path(saida, "cap12-cobertura.csv"), row.names = FALSE)
+
+# Marque somente células com quatro preditores finitos.
+marcar <- function(m) {
+  v <- rep(NA_real_, terra::ncell(m))
+  v[validas_v05(m)] <- 1
+  terra::setValues(m[[1]], v)
+}
+externo <- marcar(mascaras[[2]])
+interno <- terra::extend(marcar(mascaras[[1]]), externo)
+stopifnot(terra::compareGeom(interno, externo))
+stopifnot(sum(!is.na(terra::values(interno))) == cobertura$celulas[1],
+          all(is.na(terra::values(interno)) | !is.na(terra::values(externo))))
+faixas <- terra::ifel(is.na(externo), NA, terra::ifel(is.na(interno), 2, 1))
+png(file.path(saida, "cap12-m.png"), width = 1120, height = 760, res = 135)
+terra::plot(faixas, col = c("#a2c1a4", "#e7c19b"), breaks = c(0.5, 1.5, 2.5),
+            legend = FALSE, main = "Recortes de calibração exploratórios")
+maps::map("world", add = TRUE, col = "#697268")
+legend("bottomleft", legend = c("Células no recorte de 25 km", "Adicionais até 100 km"),
+       fill = c("#a2c1a4", "#e7c19b"), bty = "n")
+invisible(dev.off())
+```
+
+![Células com valores nas quatro bandas nos recortes exploratórios da amostra CC0. As células alaranjadas representam a expansão de 25 para 100 km.](../figuras/mapas/cap12-m.png){#fig-cap12-m fig-alt="Células verdes mostram o recorte de 25 km, e uma faixa de células alaranjadas mostra o acréscimo do buffer maior."}
+
+As áreas geométricas podem incluir água e áreas sem dados. A área válida soma áreas geodésicas de células completas cujo centro está no recorte e tem quatro valores finitos. Assim, não equivale a uma medição parcelar de terra, especialmente nas bordas. A figura, as contagens e as amplitudes usam a mesma elegibilidade. Sem sobreposição, revise limites e CRS. O S2 aproxima buffers esféricos com células.
+
+Na amostra arquivada, o cenário de 25 km abrangeu cerca de 1,31 milhão de km² e 3.871 células válidas. O de 100 km abrangeu cerca de 1,68 milhão de km² e 4.941 células. A faixa de BIO12 passou de 1.638–3.402 para 1.619–3.788 mm. O recorte maior, portanto, muda também o contraste ambiental disponível para ajuste.
+
+**Exercício.** Compare áreas, número de células e amplitudes. Que novos climas entram no recorte maior? Formule uma alternativa usando uma barreira geográfica plausível e explique quais evidências de movimentos ou de estrutura populacional seriam necessárias para defendê-la.

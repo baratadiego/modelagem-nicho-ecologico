@@ -1,0 +1,101 @@
+# Background e pseudoausências
+
+Um mapa de registros de tucanos não informa em quais lugares a espécie estava ausente. Em **presença-background**, as presenças são contrastadas com uma amostra dos ambientes disponíveis em uma região de calibração. Esse background pode incluir células com a ave. Em **presença-ausência**, as duas classes vêm de evidências de levantamento, e o processo de detecção precisa ser considerado. Uma lista completa sem a ave fornece uma não detecção naquela visita. Converter isso em ausência exige um desenho e uma interpretação que levem em conta observações repetidas e detectabilidade.
+
+**Pseudoausências** são locais selecionados por regra para representar a classe negativa em algoritmos que exigem essa entrada, quando faltam ausências observadas. Podem ser sorteadas de células elegíveis, com exclusões justificadas por objetivos e desenho. MaxEnt usa background. Um GLM binomial com pseudoausências compara presenças e a classe criada pela regra de seleção. Valores ajustados e limiares dependem do desenho, dos pesos relativos e da proporção de amostras [@elith2011; @barbet2012]. Mantenha o rótulo do produto fiel ao procedimento.
+
+## Sortear dois backgrounds no mesmo recorte
+
+Usamos o recorte de 25 km e somente as células com valores nas quatro bandas. Amostragem uniforme significa probabilidade igual **por célula**, cuja área física varia com a latitude. Para igualar probabilidade por unidade de área, use a área geodésica das células como peso. O segundo desenho dá peso maior às células a oeste da mediana das longitudes. Essa ponderação é **fictícia** e serve para demonstrar o efeito da regra. Ela não representa esforço medido.
+
+```r
+m <- mascaras[[1]]
+universo <- validas_v05(m)
+# Classifique cada ocorrência na mesma grade usada pelo background.
+auditoria_m <- presencas_v05(m, extracao, areas_m[[1]])
+presencas <- subset(auditoria_m, decisao == "elegivel")
+print(table(auditoria_m$decisao))
+write.csv(auditoria_m, file.path(saida, "cap14-auditoria-presencas.csv"), row.names = FALSE)
+write.csv(presencas, file.path(saida, "cap14-presencas.csv"), row.names = FALSE)
+
+# Background pode incluir presenças. Altere para TRUE se a regra do seu exercício exigir.
+excluir_presencas <- FALSE
+if (excluir_presencas) universo <- setdiff(universo, presencas$celula)
+n <- 150 # tamanho didático; teste a estabilidade ao alterar n
+if (length(universo) < n) stop("Reduza n ou confira o universo de células válidas.")
+centros <- terra::xyFromCell(m, universo)
+oeste <- centros[, 1] < median(centros[, 1])
+peso_oeste <- 4
+pesos_ficticios <- ifelse(oeste, peso_oeste, 1)
+sementes <- c(531, 832)
+preditores <- terra::values(m)[universo, , drop = FALSE]
+
+sortear <- function(desenho, semente, pesos = NULL) {
+  set.seed(semente)
+  i <- sample.int(length(universo), n, replace = FALSE, prob = pesos)
+  stopifnot(length(unique(universo[i])) == n, all(is.finite(preditores[i, ])))
+  data.frame(desenho = desenho, semente = semente, celula = universo[i],
+             lon = centros[i, 1], lat = centros[i, 2], oeste = oeste[i],
+             preditores[i, , drop = FALSE])
+}
+background <- do.call(rbind, lapply(sementes, function(s) {
+  rbind(sortear("Uniforme", s), sortear("Ponderado fictício", s, pesos_ficticios))
+}))
+diagnostico <- aggregate(cbind(oeste, BIO1, BIO12) ~ desenho + semente, background, mean)
+print(diagnostico)
+write.csv(background, file.path(saida, "cap14-background.csv"), row.names = FALSE)
+write.csv(diagnostico, file.path(saida, "cap14-diagnostico.csv"), row.names = FALSE)
+# A chave de célula só é interpretável junto desta grade e máscara.
+terra::writeRaster(m, file.path(saida, "cap14-grade-calibracao.tif"))
+
+# Compare a distribuição de BIO1 na primeira repetição, com o mesmo eixo.
+amostra <- subset(background, semente == sementes[1])
+png(file.path(saida, "cap14-background.png"), width = 990, height = 600, res = 130)
+boxplot(BIO1 ~ desenho, amostra, col = c("#c88f61", "#648d78"),
+        ylab = "BIO1 (°C)", xlab = "Desenho de amostragem", main = "Temperatura disponível na amostra")
+invisible(dev.off())
+
+# Compare contagens em uma grade espacial comum de dois graus.
+grade <- terra::rast(xmin = -180, xmax = 180, ymin = -90, ymax = 90,
+                     resolution = 2, crs = "EPSG:4326")
+grade <- terra::crop(grade, m, snap = "out")
+contar <- function(dados) {
+  celulas <- terra::cellFromXY(grade, as.matrix(dados[c("lon", "lat")]))
+  terra::setValues(grade, tabulate(celulas, nbins = terra::ncell(grade)))
+}
+contagens <- lapply(split(amostra, amostra$desenho), contar)
+teto <- max(vapply(contagens, function(g) max(terra::values(g)), numeric(1)))
+png(file.path(saida, "cap14-distribuicao.png"), width = 1250, height = 670, res = 130)
+par(mfrow = c(1, 2))
+for (desenho in names(contagens)) {
+  terra::plot(contagens[[desenho]], range = c(0, teto), type = "continuous",
+              col = hcl.colors(30, "Viridis"), main = desenho)
+  maps::map("world", add = TRUE, col = "gray50")
+}
+invisible(dev.off())
+
+# Registre a origem, as opções e os produtos desta execução.
+parametros <- list(caso = entrada$caso, insumos = entrada$insumos,
+                   pasta = saida, bandas = names(m), crs = terra::crs(m),
+                   extensao = as.vector(terra::ext(m)), resolucao = terra::res(m),
+                   buffer_km = distancias_km, margem_graus = margem, fator_grade = fator,
+                   n_correlacao = n_correlacao, semente_correlacao = semente_correlacao,
+                   n_background = n, excluir_presencas = excluir_presencas,
+                   pesos_oeste_leste = c(peso_oeste, 1), sementes = sementes,
+                   versoes = c(R = R.version.string, terra = as.character(packageVersion("terra")),
+                               sf = as.character(packageVersion("sf"))),
+                   produtos = c(list.files(saida), "execucao.rds"))
+saveRDS(parametros, file.path(saida, "execucao.rds"))
+```
+
+![Distribuição de BIO1 na primeira repetição dos dois desenhos sobre o mesmo recorte. A ponderação é fictícia.](../figuras/graficos/cap14-background.png){#fig-cap14-background fig-alt="Dois boxplots comparam a distribuição de temperatura da amostra uniforme e da amostra com peso fictício a oeste."}
+
+![Contagens de pontos de background por célula de dois graus, com escala comum.](../figuras/mapas/cap14-distribuicao.png){#fig-cap14-espaco fig-alt="Dois mapas agregados comparam a distribuição espacial dos sorteios uniforme e ponderado, sem mostrar as ocorrências da ave."}
+
+O arquivo `cap14-presencas.csv` contém uma presença elegível por célula. Entre repetições, a primeira linha na ordem do Capítulo 7 é retida, priorizando menor incerteza informada. A auditoria registra as duplicatas, os pontos fora da máscara pelo critério do centro da célula e os preditores ausentes dentro dela. Essas decisões determinam a disponibilidade para ajuste e não são registros de ausência da ave. Presenças, background e GeoTIFF ficam separados na mesma pasta local. `execucao.rds` registra cenário, insumos, parâmetros, sementes, versões e nomes dos produtos. Mantenha os arquivos individuais fora do Git.
+
+Verifique a fração a oeste e as médias de BIO1 e BIO12 em cada repetição. Ponderar a localização pode alterar também os climas representados, mesmo com o mesmo número de células. Guarde o CSV com o GeoTIFF local para manter a relação entre a chave de célula, a extensão, a resolução, o CRS e a máscara. Registre parâmetros, sementes e termos dos dados antes de compartilhar produtos. Um conjunto real de esforço pode orientar ponderação ou background de grupo-alvo se corresponder ao protocolo e à época das presenças [@phillips2009]. Sem isso, não use a ponderação fictícia como correção de viés.
+
+Com as sementes 531 e 832, a fração a oeste foi aproximadamente 59% e 47% nos dois sorteios uniformes e 87% e 79% nos ponderados. Com a primeira semente, BIO1 teve média de 26,05 °C no sorteio uniforme e 25,98 °C no ponderado. Neste caso, uma mudança espacial clara coexistiu com pequena diferença nessa média. Examine também a dispersão e outros preditores.
+
+**Exercício.** Troque os pesos 4:1 por 2:1 e repita com duas sementes, em uma pasta nova. Que mudança persiste nas duas repetições? Como justificaria uma regra de exclusão e um tamanho amostral para um desenho de pseudoausência voltado à sua pergunta?

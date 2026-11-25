@@ -1,0 +1,79 @@
+# Variáveis bioclimáticas e interpretação ecológica
+
+Imagine duas localidades com a mesma chuva anual. Uma recebe chuva ao longo do ano, e a outra passa por uma estação seca pronunciada. Para uma ave frugívora, a sazonalidade pode estar associada à época de frutificação e à disponibilidade de alimento. A chuva de cada célula resume exposição regional e precisa ser confrontada com dados locais para testar esse mecanismo.
+
+As variáveis abaixo derivam de séries mensais. Um **trimestre climático** corresponde a três meses consecutivos, escolhidos para cada célula por extremos de temperatura ou chuva, incluindo janelas que cruzam a virada do ano. Os meses do trimestre mais seco podem mudar entre localidades. Extremos mensais resumem condições de meses climatológicos. Um pico observado em um dia pode ser bem diferente. [Definições oficiais do WorldClim](https://www.worldclim.org/data/bioclim.html)
+
+| Código | Resumo térmico | Unidade |
+|:--|:--|:--|
+| BIO1 | Temperatura média anual | °C |
+| BIO2 | Média mensal da amplitude diária (máxima menos mínima médias) | °C |
+| BIO3 | Isotermalidade (BIO2/BIO7 × 100) | % |
+| BIO4 | Sazonalidade térmica (desvio-padrão das médias mensais × 100) | índice |
+| BIO5 | Máxima média do mês mais quente | °C |
+| BIO6 | Mínima média do mês mais frio | °C |
+| BIO7 | Amplitude térmica anual (BIO5 − BIO6) | °C |
+| BIO8 | Temperatura média do trimestre mais úmido | °C |
+| BIO9 | Temperatura média do trimestre mais seco | °C |
+| BIO10 | Temperatura média do trimestre mais quente | °C |
+| BIO11 | Temperatura média do trimestre mais frio | °C |
+
+| Código | Resumo de precipitação | Unidade |
+|:--|:--|:--|
+| BIO12 | Precipitação anual acumulada | mm |
+| BIO13 | Precipitação do mês mais úmido | mm |
+| BIO14 | Precipitação do mês mais seco | mm |
+| BIO15 | Sazonalidade da precipitação (coeficiente de variação) | % |
+| BIO16 | Precipitação do trimestre mais úmido | mm |
+| BIO17 | Precipitação do trimestre mais seco | mm |
+| BIO18 | Precipitação do trimestre mais quente | mm |
+| BIO19 | Precipitação do trimestre mais frio | mm |
+
+BIO1 e BIO4 ajudam a distinguir calor médio e variação ao longo do ano. BIO12 e BIO15 ajudam a comparar volume e regularidade de chuva. BIO17 poderia aproximar a intensidade da estação seca ao formular hipóteses sobre aves florestais. Essas relações são hipóteses sobre disponibilidade de alimento ou condições fisiológicas. O raster não registra diretamente o que a ave experimentou no dossel ou no sub-bosque, nem o tempo meteorológico na data do registro.
+
+## Extrair valores em localidades
+
+O código lê a célula que contém cada par de coordenadas. Mantém as linhas mesmo quando faltam valores. O resumo exclui valores não finitos e ajuda a encontrar unidades incompatíveis, sem substituir a documentação.
+
+```r
+# Use os objetos do Capítulo 9. Mude as bandas para examinar outro subconjunto.
+bandas <- c("BIO1", "BIO4", "BIO12", "BIO15")
+por_local <- terra::extract(clima[[bandas]], xy)
+stopifnot(nrow(por_local) == nrow(pontos))
+resumo_clima <- t(vapply(por_local, function(v) {
+  v <- v[is.finite(v)]
+  if (!length(v)) return(c(minimo = NA_real_, maximo = NA_real_))
+  c(minimo = min(v), maximo = max(v))
+}, numeric(2)))
+print(round(resumo_clima, 2))
+print(colSums(is.na(por_local)))
+
+# Preserve a ordem de entrada, a linha do Capítulo 7 e a chave GBIF, se houver.
+extracao <- data.frame(linha_entrada = seq_len(nrow(pontos)),
+                       pontos[intersect(c("linha", "id", "lon", "lat"), names(pontos))],
+                       por_local)
+# Checagens amplas de plausibilidade, para os insumos tropicais deste exercício.
+limites <- rbind(BIO1 = c(-10, 45), BIO4 = c(0, 3500),
+                 BIO12 = c(0, 15000), BIO15 = c(0, 350))
+for (banda in bandas) {
+  v <- por_local[[banda]]
+  v <- v[is.finite(v)]
+  if (any(v < limites[banda, 1] | v > limites[banda, 2])) {
+    stop("Confira unidade, escala, produto e localização de ", banda)
+  }
+}
+
+# Localize todos os empates no menor valor sem usar NA na comparação.
+for (banda in c("BIO12", "BIO15")) {
+  validos <- which(is.finite(extracao[[banda]]))
+  if (!length(validos)) next
+  minimos <- validos[extracao[[banda]][validos] == min(extracao[[banda]][validos])]
+  print(extracao[minimos, c("linha_entrada", banda)])
+}
+```
+
+Se uma linha estiver vazia, confira extensão, máscara, ordem das coordenadas e CRS antes de associar um valor de célula vizinha. As faixas são checagens amplas, não limites ecológicos. Confirme versão e unidades na documentação do WorldClim 2.1 e confira os arquivos locais com os hashes dos metadados quando usar o mesmo conjunto. Temperaturas de centenas de graus podem sinalizar um fator de escala não aplicado. BIO4 é um índice multiplicado por 100. O primeiro bloco do próximo capítulo grava `cap10-extracao.csv` na pasta local da prática. Use `linha_entrada` para localizar a linha na auditoria. Datas recentes sobre as normais de 1970–2000 caracterizam o clima de referência da localidade, sem emparelhar o clima do dia da observação.
+
+Nas 31 posições da consulta CC0 arquivada, as quatro bandas tinham valor. BIO1 variou de 24,71 a 26,86 °C e BIO12 de 1.882 a 2.763 mm. BIO4 variou de 33,03 a 77,41 na escala do índice e BIO15 variou de 26,44% a 70,97%. Esses intervalos descrevem as células amostradas. Estimar tolerância climática exigiria avaliar a cobertura e o processo de amostragem.
+
+**Exercício.** Compare a ocorrência com menor BIO12 à de menor BIO15. Se forem diferentes, explique por que um local menos chuvoso não precisa ser mais sazonal.
