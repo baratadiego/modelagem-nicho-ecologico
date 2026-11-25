@@ -3,7 +3,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL, fileURLToPath } = require('node:url');
 
-const pages = ['index.html', 'capitulos/01-introducao.html', 'capitulos/02-nicho.html', 'capitulos/03-planejamento.html', 'capitulos/04-primeiro-modelo.html', 'referencias.html'];
+const chapters = [
+  '01-introducao', '02-nicho', '03-planejamento', '04-primeiro-modelo',
+  '05-bases-biodiversidade', '06-obtencao-registros', '07-limpeza-registros', '08-vies-amostral'
+];
+const pages = ['index.html', ...chapters.map(name => `capitulos/${name}.html`), 'referencias.html'];
 function rgb(s) { return (s.match(/[\d.]+/g) || []).slice(0,3).map(Number); }
 function luminance(color) {
   const [r,g,b] = rgb(color).map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
@@ -40,7 +44,7 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
       }
       for (const hash of info.badCrossrefs) errors.push(`${relative}: figura ou tabela ausente: ${hash}`);
       console.log(`${relative}: ${info.title}; links internos ${info.links.length}; contraste texto ${contrast(info.body,info.background).toFixed(2)}:1`);
-      if (relative === 'referencias.html' && info.refs < 15) errors.push(`Referências renderizadas: ${info.refs}, esperado pelo menos 15`);
+      if (relative === 'referencias.html' && info.refs < 24) errors.push(`Referências renderizadas: ${info.refs}, esperado pelo menos 24`);
     }
   } finally { await browser.close(); }
   if (errors.length) { console.error(errors.join('\n')); process.exitCode=1; }

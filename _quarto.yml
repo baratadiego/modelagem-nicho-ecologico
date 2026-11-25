@@ -2,6 +2,8 @@ project:
   type: book
   resources:
     - exercicios/ficha-planejamento-odmap.md
+    - scripts/R/consultar_cap06.R
+    - scripts/R/limpar_cap07.R
 book:
   title: 'Modelagem de Nicho Ecológico e Distribuição de Espécies'
   subtitle: 'Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace'
@@ -15,6 +17,12 @@ book:
         - capitulos/02-nicho.qmd
         - capitulos/03-planejamento.qmd
         - capitulos/04-primeiro-modelo.qmd
+    - part: 'Dados de ocorrência'
+      chapters:
+        - capitulos/05-bases-biodiversidade.qmd
+        - capitulos/06-obtencao-registros.qmd
+        - capitulos/07-limpeza-registros.qmd
+        - capitulos/08-vies-amostral.qmd
     - referencias.qmd
 lang: pt-BR
 bibliography: referencias.bib
