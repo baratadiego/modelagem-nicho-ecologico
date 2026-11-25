@@ -15,16 +15,39 @@ Uma coordenada no centro de um município pode indicar o local onde uma ave foi 
 Use o RDS arquivado no Capítulo 6 e execute na raiz do projeto:
 
 ```bash
-Rscript scripts/R/limpar_cap07.R dados/brutos/cap06-minha-consulta/respostas.rds
+Rscript scripts/R/limpar_cap07.R dados/brutos/cap06-minha-consulta/respostas.rds minha-triagem
 ```
 
-O script preserva o RDS e grava `limpeza.csv`, `limpeza.png` e, quando houver registros retidos, `alertas.csv` ao lado dele. Sem argumento, ele usa as cinco respostas congeladas do Capítulo 4, quando o acesso tiver sido autorizado. A figura e as contagens abaixo registram essa segunda execução, para comparação em sala. As regras desta atividade foram isoladas para fins didáticos. O ajuste do Capítulo 4 teve critérios adicionais.
+O segundo argumento identifica a saída. Escolha um nome novo para cada execução. Confira os produtos em `dados/brutos/cap07-minha-triagem/`:
+
+- `auditoria.csv` guarda cada linha de entrada, a chave GBIF, os nomes disponíveis, o conjunto, a licença, as coordenadas e as decisões. Nas colunas `f_*`, verdadeiro indica passagem pelo filtro, falso indica exclusão e vazio indica que o registro não alcançou aquela etapa. `motivo` indica a primeira exclusão.
+- `retidos.csv` contém as posições para o Capítulo 8. A coluna `id` mostra a chave GBIF e `linha` distingue repetições da mesma chave. `alerta_geo` e as colunas `cc_*` identificam alertas por registro. Os testes geográficos são executados sobre as posições retidas.
+- `limpeza.csv` resume as contagens, `limpeza.png` mostra as contagens agregadas e `insumos-sha256.txt` identifica os arquivos utilizados. O script preserva a entrada e avisa se não houver posições retidas ou se alguma posição estiver fora da extensão do mapa. Pontos fora da extensão continuam nas tabelas.
+
+As verificações automáticas abrangem limites numéricos, par 0,0, chave taxonômica, ano, incerteza e duplicatas de coordenadas. A conferência de país e localidade, datas completas, cativeiro e evidência de identificação é manual. Use a fonte original e os [alertas documentados pelo GBIF](https://techdocs.gbif.org/en/data-use/occurrence-issues-and-flags) quando pertinentes.
 
 `sf` representa os pontos em WGS 84 após a verificação numérica. `CoordinateCleaner` marca proximidade a capitais, centros de referência e instituições. Leia os testes separadamente quando for consultar a evidência: um alerta é uma pista, e nesta etapa não excluímos registros com base apenas nele. `terra` reúne os registros por células de dois graus, com a mesma extensão e escala de cores antes e depois. Uma célula branca no mapa significa ausência de registros representados na amostra.
 
-{{< include ../resultados/cap07-resumo.md >}}
+## Resultado da consulta CC0
 
-Na consulta CC0 do Capítulo 6, as regras retiveram 31 das 57 linhas. Dessas 31, 15 não tinham incerteza informada. O CoordinateCleaner não marcou essas posições nos três testes aplicados. Ainda é preciso conferir a origem das coordenadas e a evidência de ocorrência em vida livre.
+| Etapa | Antes | Depois |
+|:--|--:|--:|
+| Resposta arquivada | 57 | 57 |
+| Coordenadas numéricas e par diferente de 0,0 | 57 | 57 |
+| Chave interpretada no nível da espécie | 57 | 42 |
+| Anos da consulta | 42 | 42 |
+| Incerteza ausente ou entre 1 e 5.000 m | 42 | 33 |
+| Coordenadas repetidas | 33 | 31 |
+
+Das 31 posições retidas, 15 não tinham incerteza informada. O CoordinateCleaner emitiu zero alertas nos três testes aplicados. Isso informa o alcance da triagem. A origem e a qualidade das coordenadas ainda exigem inspeção. Para recriar a figura com outra amostra, abra o arquivo `limpeza.png` da sua execução e compare a intensidade das mesmas células entre os painéis. A consulta dinâmica continua sendo a entrada para os estudantes.
+
+![Tucano-de-papo-branco. Contagens por célula de dois graus na consulta CC0 ao GBIF, antes da revisão taxonômica e após os filtros.](../figuras/mapas/cap07-limpeza-cc0.png){#fig-cap07-limpeza-cc0 fig-alt="Dois mapas usam a mesma escala para mostrar as contagens agregadas antes e depois da triagem da consulta CC0."}
+
+## Comparação com o caso histórico
+
+Com acesso autorizado às cinco respostas arquivadas do Capítulo 4, execute `Rscript scripts/R/limpar_cap07.R HISTORICO minha-triagem-historica`. O exemplo histórico usa regras didáticas de triagem. O ajuste do Capítulo 4 teve critérios adicionais.
+
+{{< include ../resultados/cap07-resumo.md >}}
 
 ![Contagem de registros do tucano-de-papo-branco por células de dois graus, a partir da amostra arquivada do GBIF antes da revisão taxonômica e após os filtros didáticos.](../figuras/mapas/cap07-limpeza.png){#fig-cap07-limpeza fig-alt="Dois mapas na mesma grade de dois graus mostram a concentração de registros e como a limpeza altera as contagens por célula."}
 

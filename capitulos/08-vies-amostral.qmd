@@ -18,6 +18,32 @@ Para medir autocorrelação, defina a variável examinada e uma regra de vizinha
 
 **Usar esforço no desenho.** Com listas completas e metadados, você pode restringir protocolos, duração e período, ou empregar modelos que estimem detecção. Documente quais visitas foram descartadas e onde faltam dados. Nenhuma estratégia cria informação sobre condições nunca amostradas. Compare alternativas mantendo presenças, recorte ou parâmetros fixos conforme a hipótese do teste. A seção de planejamento do Capítulo 3 propõe uma comparação de mapas que pode orientar essa análise [@johnston2021].
 
-## Atividade
+## Prática em R
+
+Comece pelo `retidos.csv` da sua triagem do Capítulo 7. Na raiz do projeto, rode um dos comandos:
+
+```bash
+Rscript scripts/R/praticar_cap08.R dados/brutos/cap07-minha-triagem/retidos.csv
+```
+
+Se já tiver a camada BIO1 do WorldClim 2.1 obtida no Capítulo 4, você pode acrescentá-la como segundo argumento:
+
+```bash
+Rscript scripts/R/praticar_cap08.R dados/brutos/cap07-minha-triagem/retidos.csv dados/brutos/wc2.1_10m_bio_1.tif
+```
+
+O script conta as posições de entrada e retém a primeira posição de cada célula em duas grades alinhadas, de 1° e 2°. A ordem do arquivo do Capítulo 7 prioriza a menor incerteza informada. As células são angulares. Sua área varia com a latitude. Para comparar cobertura, conte em todos os casos as células ocupadas na mesma grade de referência de 1°. O CSV e o gráfico ficam em `cap08/` ao lado do arquivo de entrada. Para executar ambas as variantes, use uma cópia da triagem em outra pasta.
+
+Na consulta CC0 arquivada, as 31 posições ocuparam 11 células de referência. A regra de 1° reteve 11 posições sem perder células da grade de referência. A regra de 2° reteve oito posições em oito células. Com BIO1, todas as posições retidas tinham valor climático. A amplitude da temperatura média anual foi de aproximadamente 2,16 °C na entrada e na regra de 1°, e de 2,14 °C na regra de 2°. Uma amplitude parecida ainda permite diferenças na distribuição dos valores e na cobertura de outros preditores.
+
+![Retenção de posições e cobertura em células de referência na consulta CC0.](../figuras/graficos/cap08-grades-cc0.png){#fig-cap08-grades fig-alt="A entrada tem 31 posições em 11 células de referência. A grade de 1 grau retém 11 posições em 11 células e a de 2 graus retém oito posições em oito células."}
+
+### Ler o I de Moran
+
+O script também calcula o I de Moran para um **índice ambiental fictício** de uma ave florestal. A grade contém nove células, distribuídas em três colunas com valores 1, 2 e 3, repetidos da primeira à última linha. Duas células são vizinhas quando compartilham um lado. Cada par vizinho recebe peso 1, os demais recebem 0. A estatística pondera o produto dos desvios de cada par em relação à média.
+
+O resultado de 0,5 indica associação positiva nessa configuração. Vizinhos na mesma coluna têm valores iguais, e a vizinhança escolhida capta parte do gradiente. Experimente repetir o cálculo usando distância diagonal também como vizinhança. Compare os valores. O exemplo não realiza teste de significância. Seu número descreve o índice fictício sob uma regra de pesos, sem informar autocorrelação dos registros, do esforço ou dos resíduos de um modelo real.
+
+## Atividade de interpretação
 
 Use o mapa agregado do Capítulo 7 para escolher duas regiões com contagens diferentes. Proponha um dado independente de esforço que permita comparar as regiões. Depois descreva como testaria duas distâncias de filtragem e um background ponderado. Registre número de localidades retidas, cobertura climática e diferenças dos mapas. Explique duas razões pelas quais um mapa menos concentrado ainda poderia ser enviesado.

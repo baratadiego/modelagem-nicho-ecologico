@@ -17,6 +17,18 @@ Um **registro de ocorrência** documenta uma observação ou evidência de um or
 
 ## Da plataforma à unidade de análise
 
+Considere uma **lista fictícia** do Amapá com identificador L01: visita de 35 minutos, percurso de 700 m, duas pessoas e protocolo de deslocamento. O observador declarou a lista completa e registrou dois tucanos-de-papo-branco. No arquivo de eventos amostrais, procure L01 para recuperar o esforço. No arquivo de observações, a linha do tucano informa a espécie e a contagem. Se outra ave não consta de L01, anote uma não detecção naquela visita, cuja interpretação depende do protocolo. Um exemplar de museu, por sua vez, tem identificador de catálogo e evidência material, mas pode não informar quanto tempo a equipe procurou aves.
+
+| Campo | Para que serve na prática |
+|:--|:--|
+| `eventDate` | Data ou intervalo do evento. Compare com o ano filtrado e com o período climático. |
+| `basisOfRecord` | Tipo de evidência, como `HUMAN_OBSERVATION` ou `PRESERVED_SPECIMEN`. |
+| `occurrenceID` | Identificador da ocorrência fornecido pela fonte. Use com o conjunto de origem ao comparar registros entre portais. |
+| `coordinateUncertaintyInMeters` | Raio de incerteza em metros ao redor da posição fornecida. O script do Capítulo 7 o registra em `erro_m`. |
+| `datasetKey` | Chave do conjunto no GBIF. É um campo do agregador, distinto dos termos Darwin Core acima e da chave GBIF de cada ocorrência. |
+
+O script do Capítulo 6 arquiva os campos retornados pelo GBIF. O do Capítulo 7 leva os campos acima à tabela de auditoria, quando informados. [Guia de referência Darwin Core](https://dwc.tdwg.org/terms/)
+
 Se uma lista do eBird, sua ocorrência agregada no GBIF e uma gravação associada descrevem a mesma visita, a análise de visitas deve reconhecer um único evento. Compare identificadores persistentes, coleção e número de catálogo, data, observador ou coletor e localidade. Coordenadas iguais podem representar visitas distintas à mesma trilha. A unidade de análise precisa ser definida antes de decidir o que constitui duplicata.
 
 A licença informa em que condições o material pode ser usado ou compartilhado. A citação permite localizar a fonte. Guarde ambas com o arquivo, mesmo quando não houver DOI. Registre consulta, data, versão taxonômica e escopo. Ao combinar fontes, preserve o identificador original e a atribuição de cada linha, com controle de acesso para localidades sensíveis.

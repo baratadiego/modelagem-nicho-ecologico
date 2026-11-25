@@ -11,3 +11,5 @@ Executada em 24/11/2026 às 21h20 de Brasília (25/11/2026 às 00:20:43 UTC), em
 | [8e86cea4-2c9c-47b2-953c-ce8394cbba13](https://www.gbif.org/dataset/8e86cea4-2c9c-47b2-953c-ce8394cbba13) | 2 |
 
 A busca dinâmica não gerou DOI. O RDS local `dados/brutos/cap06-v040-validada/respostas.rds` guarda as páginas, o resultado da resolução do nome e o filtro aplicado. SHA-256: `7b5795176e3035c31f23a4d17f28568f31dd06c8e575a90e2e159070a8e1a4c4`. O exercício pode ser repetido por busca pública. O registro de uma nova consulta deve ter data, filtros e identificador próprios.
+
+A revisão do PR #19 considerou uma amostra congelada mínima. CC0 permite reaproveitar os dados licenciados. A resposta integral também pode trazer nomes de pessoas, identificadores e localidades precisas, e a redistribuição de uma seleção de coordenadas exigiria triagem específica de sensibilidade. Como o roteiro aceita a consulta pública e os produtos didáticos podem ser agregados, a revisão mantém os dados por ocorrência em arquivos locais e publica contagens, figuras agregadas e atribuição aos cinco conjuntos acima.

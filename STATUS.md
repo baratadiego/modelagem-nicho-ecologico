@@ -39,6 +39,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 ## Testes realizados
 
+- Revisão do PR #19: paginação, truncamento e validação de anos testados com respostas fictícias; auditoria testada com duplicatas, incerteza ausente, rejeições, alerta ligado à chave, posição fora do mapa e saída vazia. As consultas arquivadas renderam as mesmas contagens anteriores (31 posições CC0; 353 históricas). A prática do Capítulo 8 foi executada com e sem BIO1. Apenas o HTML foi recompilado.
+
 - v0.4: consulta rgbif (57 chaves em duas páginas) e limpeza com CoordinateCleaner, sf e terra executadas sobre a consulta CC0 e a amostra histórica. O renv confirmou sincronização. Quarto e Playwright validaram o HTML da versão. As exportações finais estão reservadas ao workflow manual.
 
 - Na resposta à revisão do PR #12, o mapa foi redesenhado a partir das 21.875 células do GeoTIFF original. O workflow da v0.3.1 gerava PDF e EPUB para revisão privada. A reprodução exata por leitores depende de autorização e acesso aos insumos congelados.
