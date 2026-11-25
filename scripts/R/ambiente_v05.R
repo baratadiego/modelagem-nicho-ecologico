@@ -16,7 +16,8 @@ entrada_v05 <- function(retidos = Sys.getenv("V05_RETIDOS"), pasta = Sys.getenv(
     clima <- terra::setValues(rep(base, 4), valores)
     pontos <- data.frame(lon = c(-69, -65, -61, -57, -54, -65, -60, -56),
                          lat = c(-4, -8, -2, -7, -3, 0, -10, -1))
-    caso <- "Fictício"
+    caso <- "Fictício, sem espécie real"
+    insumos <- data.frame(arquivo = "Gerado por scripts/R/ambiente_v05.R", sha256 = NA_character_)
   } else {
     if (!nzchar(retidos) || !nzchar(pasta)) stop("Informe V05_RETIDOS e V05_CLIMA em conjunto.")
     arquivos <- file.path(pasta, paste0("wc2.1_10m_bio_", c(1, 4, 12, 15), ".tif"))
@@ -24,6 +25,8 @@ entrada_v05 <- function(retidos = Sys.getenv("V05_RETIDOS"), pasta = Sys.getenv(
     clima <- terra::rast(arquivos)
     pontos <- read.csv(retidos)
     caso <- "WorldClim 2.1 e GBIF"
+    caminhos <- c(retidos, arquivos)
+    insumos <- data.frame(arquivo = caminhos, sha256 = unname(tools::sha256sum(caminhos)))
   }
   names(clima) <- nomes
   stopifnot(nrow(pontos) >= 3L, all(c("lon", "lat") %in% names(pontos)),
@@ -31,10 +34,26 @@ entrada_v05 <- function(retidos = Sys.getenv("V05_RETIDOS"), pasta = Sys.getenv(
             all(abs(pontos$lon) <= 180), all(abs(pontos$lat) <= 90),
             terra::same.crs(clima, "EPSG:4326"),
             isTRUE(all.equal(terra::res(clima), rep(1 / 6, 2))))
-  list(clima = clima, pontos = pontos, caso = caso)
+  list(clima = clima, pontos = pontos, caso = caso, insumos = insumos)
 }
 
 validas_v05 <- function(raster) {
   tabela <- terra::values(raster)
   which(rowSums(is.finite(tabela)) == ncol(tabela))
+}
+
+presencas_v05 <- function(m, auditoria, area) {
+  xy <- as.matrix(auditoria[c("lon", "lat")])
+  auditoria$celula <- terra::cellFromXY(m, xy)
+  dominio <- terra::rasterize(terra::vect(area), m[[1]], field = 1, touches = FALSE)
+  dentro <- !is.na(terra::values(dominio)[auditoria$celula])
+  valida <- auditoria$celula %in% validas_v05(m)
+  auditoria[names(m)] <- terra::extract(m, xy)
+  auditoria$decisao <- ifelse(!dentro, "fora_da_mascara",
+                             ifelse(valida, "elegivel", "preditor_ausente"))
+  elegiveis <- which(auditoria$decisao == "elegivel")
+  # A entrada do Capítulo 7 já prioriza menor incerteza informada.
+  duplicadas <- elegiveis[duplicated(auditoria$celula[elegiveis])]
+  auditoria$decisao[duplicadas] <- "duplicata_na_celula"
+  auditoria
 }

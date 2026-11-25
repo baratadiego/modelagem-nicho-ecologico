@@ -20,6 +20,8 @@ Abra a raiz do livro, restaure o ambiente com `renv::restore()` se for a primeir
 ```r
 # Para usar dados reais, edite caminhos e descomente a próxima linha.
 # Sys.setenv(V05_RETIDOS = "dados/brutos/cap07-minha-triagem/retidos.csv", V05_CLIMA = "dados/brutos")
+# Para repetir um exercício, escolha outra pasta antes de reexecutar.
+# Sys.setenv(V05_SAIDA = "dados/processados/cap-v05-fator3")
 source("scripts/R/ambiente_v05.R")
 entrada <- entrada_v05()
 clima <- entrada$clima
@@ -31,6 +33,8 @@ print(data.frame(camada = names(clima),
                  unidade = c("°C", "desvio-padrão de °C × 100", "mm", "%"),
                  resolucao_graus = terra::res(clima)[1]))
 ```
+
+Para repetir um exercício, reinicie R, ative a linha `Sys.setenv(V05_SAIDA = "dados/processados/cap-v05-fator3")` e execute novamente o bloco inicial e os blocos que antecedem a alteração. Para voltar ao modo fictício na mesma sessão, execute `Sys.unsetenv(c("V05_RETIDOS", "V05_CLIMA", "V05_SAIDA"))`, escolha uma pasta nova e reexecute a sequência. As localidades e o clima fictícios não representam uma espécie real.
 
 Você deve ver quatro camadas e uma resolução próxima de 0,1667°. Isso equivale a 10 minutos de arco. Se o arquivo ou a resolução não coincidir, confira a versão e os nomes dos GeoTIFFs antes de prosseguir. A tabela associa as unidades documentadas aos arquivos; o nome de uma banda sozinho não verifica a unidade de um produto diferente.
 

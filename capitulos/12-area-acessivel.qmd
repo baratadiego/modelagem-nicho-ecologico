@@ -35,16 +35,26 @@ cobertura <- do.call(rbind, lapply(seq_along(mascaras), function(i) {
   celulas <- validas_v05(m)
   if (!length(celulas)) stop("Sem células válidas em M: confira projeção, extensão e máscara.")
   v <- terra::values(m)[celulas, , drop = FALSE]
-  data.frame(buffer_km = distancias_km[i], area_km2 = km2[i], celulas = length(celulas),
+  area_celulas <- terra::values(terra::cellSize(m[[1]], unit = "km"))
+  data.frame(buffer_km = distancias_km[i], area_geometrica_km2 = km2[i],
+             area_valida_km2 = sum(area_celulas[celulas]), celulas = length(celulas),
              BIO1_min = min(v[, "BIO1"]), BIO1_max = max(v[, "BIO1"]),
              BIO12_min = min(v[, "BIO12"]), BIO12_max = max(v[, "BIO12"]))
 }))
 print(cobertura, row.names = FALSE)
 utils::write.csv(cobertura, file.path(saida, "cap12-cobertura.csv"), row.names = FALSE)
 
-# Mostre apenas as células climáticas, sem publicar os limites da envoltória.
-externo <- mascaras[[2]][["BIO1"]]
-interno <- terra::extend(mascaras[[1]][["BIO1"]], externo)
+# Marque somente células com quatro preditores finitos.
+marcar <- function(m) {
+  v <- rep(NA_real_, terra::ncell(m))
+  v[validas_v05(m)] <- 1
+  terra::setValues(m[[1]], v)
+}
+externo <- marcar(mascaras[[2]])
+interno <- terra::extend(marcar(mascaras[[1]]), externo)
+stopifnot(terra::compareGeom(interno, externo))
+stopifnot(sum(!is.na(terra::values(interno))) == cobertura$celulas[1],
+          all(is.na(terra::values(interno)) | !is.na(terra::values(externo))))
 faixas <- terra::ifel(is.na(externo), NA, terra::ifel(is.na(interno), 2, 1))
 png(file.path(saida, "cap12-m.png"), width = 1120, height = 760, res = 135)
 terra::plot(faixas, col = c("#a2c1a4", "#e7c19b"), breaks = c(0.5, 1.5, 2.5),
@@ -55,9 +65,9 @@ legend("bottomleft", legend = c("Células no recorte de 25 km", "Adicionais até
 invisible(dev.off())
 ```
 
-![Recortes exploratórios da amostra CC0 na grade BIO1. As células alaranjadas representam a expansão de 25 para 100 km.](../figuras/mapas/cap12-m.png){#fig-cap12-m fig-alt="Células verdes mostram o recorte de 25 km, e uma faixa de células alaranjadas mostra o acréscimo do buffer maior."}
+![Células com valores nas quatro bandas nos recortes exploratórios da amostra CC0. As células alaranjadas representam a expansão de 25 para 100 km.](../figuras/mapas/cap12-m.png){#fig-cap12-m fig-alt="Células verdes mostram o recorte de 25 km, e uma faixa de células alaranjadas mostra o acréscimo do buffer maior."}
 
-As áreas geométricas incluem partes sem clima válido. As contagens e amplitudes consideram somente células com quatro valores finitos. Se a extensão ultrapassar o raster, `crop()` usa a interseção. Sem sobreposição, revise limites e CRS. O S2 aproxima buffers esféricos com células; as áreas são adequadas à comparação didática, não a uma medida com precisão cadastral.
+As áreas geométricas podem incluir água e áreas sem dados. A área válida soma áreas geodésicas de células completas cujo centro está no recorte e tem quatro valores finitos. Assim, não equivale a uma medição parcelar de terra, especialmente nas bordas. A figura, as contagens e as amplitudes usam a mesma elegibilidade. Sem sobreposição, revise limites e CRS. O S2 aproxima buffers esféricos com células.
 
 Na amostra arquivada, o cenário de 25 km abrangeu cerca de 1,31 milhão de km² e 3.871 células válidas. O de 100 km abrangeu cerca de 1,68 milhão de km² e 4.941 células. A faixa de BIO12 passou de 1.638–3.402 para 1.619–3.788 mm. O recorte maior, portanto, muda também o contraste ambiental disponível para ajuste.
 

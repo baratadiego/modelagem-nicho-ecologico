@@ -16,7 +16,9 @@ amostrar_ambiente <- function(m, n = 500, semente = 731) {
   celulas <- universo[sample.int(length(universo), min(n, length(universo)))]
   as.data.frame(terra::values(m)[celulas, , drop = FALSE])
 }
-ambientes <- lapply(mascaras, amostrar_ambiente, n = 500, semente = 731)
+n_correlacao <- 500
+semente_correlacao <- 731
+ambientes <- lapply(mascaras, amostrar_ambiente, n = n_correlacao, semente = semente_correlacao)
 if (any(vapply(ambientes, function(x) any(vapply(x, sd, numeric(1)) == 0), logical(1)))) {
   stop("Há uma banda constante. Examine o recorte ou remova a banda do diagnóstico.")
 }
@@ -25,6 +27,11 @@ spearman <- lapply(ambientes, cor, method = "spearman")
 print(round(pearson[[1]], 2))
 print(round(spearman[[1]], 2))
 print(round(pearson[[2]] - pearson[[1]], 2))
+delta <- pearson[[2]] - pearson[[1]]
+pares <- which(upper.tri(delta), arr.ind = TRUE)
+maior <- pares[which.max(abs(delta[pares])), , drop = FALSE]
+print(data.frame(banda_1 = rownames(delta)[maior[, 1]],
+                 banda_2 = colnames(delta)[maior[, 2]], mudanca = delta[maior]))
 
 # Regrida cada banda sobre as demais para diagnosticar dependência linear.
 vif <- sapply(names(ambientes[[1]]), function(resposta) {
@@ -58,10 +65,10 @@ invisible(dev.off())
 
 ![Correlação linear entre quatro bandas em amostras dos dois recortes de calibração. A diagonal é 1 e a paleta cobre o intervalo de −1 a 1.](../figuras/graficos/cap13-correlacao.png){#fig-cap13-cor fig-alt="Duas matrizes de Pearson mostram a correlação entre BIO1, BIO4, BIO12 e BIO15 nos recortes de 25 e 100 quilômetros."}
 
-O VIF é 1 quando uma variável não é explicada linearmente pelas demais e cresce à medida que essa dependência aumenta. Um valor infinito sinaliza dependência linear exata, dentro da tolerância numérica. VIF pressupõe um diagnóstico linear no conjunto de preditores, depende da amostra e não detecta sozinho relações não lineares. Um limite como |r| ≥ 0,7 serve para marcar pares para revisão, sem decidir a exclusão. Compare Pearson e Spearman, confira o gráfico de dispersão e varie a semente. Diferenças entre recortes podem refletir mudança de domínio e também variação amostral.
+O VIF é $1/(1-R^2)$, em que $R^2$ vem da regressão de uma banda sobre as demais. Vale 1 quando essa regressão não explica variação e cresce com a dependência linear. Um valor infinito sinaliza dependência linear exata, dentro da tolerância numérica. Um limite como |r| ≥ 0,7 serve para sinalizar pares. Aplicá-lo automaticamente pode descartar a variável ligada à hipótese ecológica. Use primeiro o mecanismo, a escala e o objetivo da projeção para decidir quais variáveis comparar. O código encontra o maior deslocamento absoluto entre recortes no triângulo superior, sem diagonal ou pares duplicados. Mesmo com recortes aninhados, diferenças refletem tanto o domínio quanto as células sorteadas.
 
 Registre uma hipótese antes de ajustar modelos. Por exemplo, para temperatura média e sazonalidade de chuva, documente BIO1 e BIO15 como conjunto inicial e BIO12 como alternativa se o interesse mudar para volume de precipitação. Compare esse conjunto com os diagnósticos e justifique a manutenção de cada banda. Defina essas alternativas usando o domínio de calibração e reserve os dados de avaliação final para avaliar o procedimento concluído. Em uma transferência temporal, confira o significado e a unidade das bandas e examine se suas relações mudaram entre períodos.
 
-No recorte de 25 km, BIO12 e BIO15 tiveram associação negativa de cerca de −0,70 por Pearson e −0,73 por Spearman. BIO12 teve o maior VIF nesse diagnóstico, 2,82. Se o objetivo for estudar sazonalidade, BIO15 pode permanecer como hipótese inicial, com BIO12 avaliada em um conjunto alternativo. Esses números dependem do recorte, da amostra de células e das outras bandas incluídas.
+No recorte de 25 km, BIO12 e BIO15 tiveram associação negativa de cerca de −0,70 por Pearson e −0,73 por Spearman. Nesta amostra, células com maior total de chuva tenderam a apresentar menor variação relativa entre meses. Essa tendência não implica um efeito causal nem vale necessariamente em outra região. BIO12 teve o maior VIF nesse diagnóstico, 2,82. Para estudar sazonalidade, BIO15 pode permanecer como hipótese inicial, com BIO12 avaliada em um conjunto alternativo.
 
 **Exercício.** Identifique o par que mais mudou entre recortes na sua execução. Rode outra semente e veja se o padrão se mantém. Explique por que uma correlação entre chuva e temperatura não demonstra efeito de uma sobre a outra nem sobre a ave.

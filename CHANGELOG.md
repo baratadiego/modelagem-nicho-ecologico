@@ -2,6 +2,9 @@
 
 ## 0.5 em revisão — 25/11/2026
 
+- Revisão do PR #27: máscara visual com quatro bandas válidas, área geodésica das células, auditoria por ocorrência, presenças e background em arquivos separados, diagnóstico espacial agregado e manifesto da execução.
+- Acrescentadas instruções de reexecução, interpretação do VIF e testes de casos com valores ausentes, pontos fora da máscara e exclusão de células de presença.
+
 - Capítulos 9 a 14 com fontes ambientais, BIO1–BIO19, processamento de rasters, área acessível, seleção de variáveis e background/pseudoausências.
 - Prática em R sem rede com cenário fictício ou reaproveitamento de `retidos.csv` CC0 e quatro GeoTIFFs locais. Figuras, diagnósticos e checagens de geometria produzidos sem ajustar modelos.
 - Teste dos blocos publicados em R nas duas entradas e validação HTML dos 14 capítulos. PDF e EPUB continuam sob demanda.

@@ -47,9 +47,32 @@ resumo_clima <- t(vapply(por_local, function(v) {
 }, numeric(2)))
 print(round(resumo_clima, 2))
 print(colSums(is.na(por_local)))
+
+# Preserve a ordem de entrada, a linha do Capítulo 7 e a chave GBIF, se houver.
+extracao <- data.frame(linha_entrada = seq_len(nrow(pontos)),
+                       pontos[intersect(c("linha", "id", "lon", "lat"), names(pontos))],
+                       por_local)
+# Checagens amplas de plausibilidade, para os insumos tropicais deste exercício.
+limites <- rbind(BIO1 = c(-10, 45), BIO4 = c(0, 3500),
+                 BIO12 = c(0, 15000), BIO15 = c(0, 350))
+for (banda in bandas) {
+  v <- por_local[[banda]]
+  v <- v[is.finite(v)]
+  if (any(v < limites[banda, 1] | v > limites[banda, 2])) {
+    stop("Confira unidade, escala, produto e localização de ", banda)
+  }
+}
+
+# Localize todos os empates no menor valor sem usar NA na comparação.
+for (banda in c("BIO12", "BIO15")) {
+  validos <- which(is.finite(extracao[[banda]]))
+  if (!length(validos)) next
+  minimos <- validos[extracao[[banda]][validos] == min(extracao[[banda]][validos])]
+  print(extracao[minimos, c("linha_entrada", banda)])
+}
 ```
 
-Se uma linha estiver vazia, confira extensão, máscara, ordem das coordenadas e CRS antes de associar um valor de célula vizinha. Temperaturas de centenas de graus podem sinalizar um fator de escala não aplicado em outro produto. BIO4 é um índice multiplicado por 100, e seu valor bruto não descreve graus Celsius. Datas recentes sobre as normais de 1970–2000 caracterizam o clima de referência da localidade, sem emparelhar o clima do dia da observação.
+Se uma linha estiver vazia, confira extensão, máscara, ordem das coordenadas e CRS antes de associar um valor de célula vizinha. As faixas são checagens amplas, não limites ecológicos. Confirme versão e unidades na documentação do WorldClim 2.1 e confira os arquivos locais com os hashes dos metadados quando usar o mesmo conjunto. Temperaturas de centenas de graus podem sinalizar um fator de escala não aplicado. BIO4 é um índice multiplicado por 100. O primeiro bloco do próximo capítulo grava `cap10-extracao.csv` na pasta local da prática. Use `linha_entrada` para localizar a linha na auditoria. Datas recentes sobre as normais de 1970–2000 caracterizam o clima de referência da localidade, sem emparelhar o clima do dia da observação.
 
 Nas 31 posições da consulta CC0 arquivada, as quatro bandas tinham valor. BIO1 variou de 24,71 a 26,86 °C e BIO12 de 1.882 a 2.763 mm. BIO4 variou de 33,03 a 77,41 na escala do índice e BIO15 variou de 26,44% a 70,97%. Esses intervalos descrevem as células amostradas. Estimar tolerância climática exigiria avaliar a cobertura e o processo de amostragem.
 

@@ -39,6 +39,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 ## Testes realizados
 
+- Revisão do PR #27: executados em R os blocos afetados com cenário fictício e insumos CC0/WorldClim locais. Foram verificadas a elegibilidade das quatro bandas, a inclusão entre máscaras, a rastreabilidade por linha, a seleção de uma presença por célula, a ausência de um preditor, pontos fora da máscara e a exclusão opcional de células de presença do background. A validação HTML é independente dos testes locais em R.
+
 - v0.5: blocos R dos seis capítulos executados com cenário fictício e com 31 posições CC0 e quatro GeoTIFFs WorldClim locais. Checagens de projeção, máscara, cobertura, sorteio reproduzível e produtos. Quarto e Playwright validaram o HTML. As modelagens antigas foram preservadas.
 
 - Revisão do PR #19: paginação, truncamento e validação de anos testados com respostas fictícias; auditoria testada com duplicatas, incerteza ausente, rejeições, alerta ligado à chave, posição fora do mapa e saída vazia. As consultas arquivadas renderam as mesmas contagens anteriores (31 posições CC0; 353 históricas). A prática do Capítulo 8 foi executada com e sem BIO1. Apenas o HTML foi recompilado.
