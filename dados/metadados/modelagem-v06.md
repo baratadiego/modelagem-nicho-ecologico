@@ -23,7 +23,7 @@ New-Item -ItemType Directory $destino
 java -jar .tools/maxent-amnh-3.4.4/maxent.jar autorun=true visible=false "samplesfile=$entrada/amostras.csv" "environmentallayers=$entrada/grades" "outputdirectory=$destino" linear=true quadratic=false product=false hinge=false threshold=false autofeature=false betamultiplier=1 outputformat=cloglog outputfiletype=asc randomtestpoints=0 replicates=1 maximumbackground=150 addsamplestobackground=false randomseed=false responsecurves=false
 ```
 
-O log, `maxentResults.csv` e a grade ASC ficaram locais. Foram usadas oito presenças fictícias e 150 células selecionadas pelo Java. Convergência em 20 iterações, ganho regularizado 0, AUC de treino 0,5. A versão executada foi em lote. As capturas do relatório autêntico renderizado foram guardadas em `screenshots/originais/cap17/`. As versões com identificação editorial estão em `screenshots/anotadas/cap17/`. A interação com a janela gráfica ainda não foi validada.
+O log, `maxentResults.csv` e a grade ASC ficaram locais. Foram usadas oito presenças fictícias e 150 células selecionadas pelo Java. Convergência em 20 iterações, ganho regularizado 0, AUC de treino 0,5. A versão executada foi em lote. As capturas do relatório autêntico renderizado foram guardadas em `screenshots/originais/cap17/`. As versões com identificação editorial estão em `screenshots/anotadas/cap17/`. Na revisão do PR #35 foi conferido e capturado o carregamento dos insumos e das opções visíveis na janela gráfica. O botão Run não foi acionado. A captura nativa original e a versão anotada foram guardadas separadamente.
 
 ## Verificar a prática
 

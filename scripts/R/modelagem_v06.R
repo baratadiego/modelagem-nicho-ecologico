@@ -36,3 +36,11 @@ insumos_v06 <- function(pasta, desenho = "Uniforme", semente = 531,
   list(grade = grade, p = p, b = b, dados = dados, manifesto = manifesto,
        bandas = bandas, desenho = desenho, semente = semente)
 }
+mascara_v06 <- function(grade, bandas) {
+  valores <- terra::values(grade)
+  elegiveis <- rowSums(is.finite(valores)) == ncol(valores)
+  selecionadas <- rowSums(is.finite(valores[, bandas, drop = FALSE])) == length(bandas)
+  mascara <- terra::setValues(grade[[1]], ifelse(elegiveis, 1, NA_real_))
+  list(grade = terra::mask(grade[[bandas]], mascara), celulas = which(elegiveis),
+       excluidas_pelas_demais = sum(selecionadas & !elegiveis))
+}

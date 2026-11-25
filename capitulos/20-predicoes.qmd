@@ -8,11 +8,8 @@ Com **clamping**, o maxnet limita valores e funções às faixas de treino que o
 stopifnot(identical(names(grade_v06), ajuste_v06$bandas))
 # Conserve a elegibilidade original das quatro bandas, mesmo ajustando duas.
 valores_grade <- terra::values(entrada_v06$grade)
-validas <- which(rowSums(is.finite(valores_grade)) == ncol(valores_grade))
-mascara <- rep(NA_real_, terra::ncell(grade_v06))
-mascara[validas] <- 1
-mascara <- terra::setValues(grade_v06[[1]], mascara)
-grade_pred <- terra::mask(grade_v06, mascara)
+validas <- dominio_v06$celulas
+grade_pred <- grade_v06
 
 prever <- function(modelo, dados, limitar) {
   as.numeric(predict(modelo, dados, type = "cloglog", clamp = limitar))
@@ -27,15 +24,44 @@ tabula <- as.data.frame(valores_grade[validas, ajuste_v06$bandas, drop = FALSE])
 v_tab <- prever(modelo_v06, tabula, limitar = TRUE)
 stopifnot(isTRUE(all.equal(v_mapa[validas], v_tab, tolerance = 1e-8)))
 v_livre <- prever(modelo_v06, tabula, limitar = FALSE)
-print(c(minimo = min(v_tab), maximo = max(v_tab),
-        delta_clamp_max = max(abs(v_tab - v_livre))))
+delta <- abs(v_tab - v_livre)
+delta_clamp_max <- max(delta)
+tolerancia <- 1e-10
+print(c(minimo = min(v_tab), maximo = max(v_tab), delta_clamp_max = delta_clamp_max,
+        celulas_afetadas = sum(delta > tolerancia)))
+# Invalidez permanece NA; zero dentro da máscara significa previsões iguais.
+delta_grade <- rep(NA_real_, terra::ncell(mapa_v06))
+delta_grade[validas] <- delta
+mapa_delta <- terra::setValues(mapa_v06, delta_grade)
+names(mapa_delta) <- "diferenca_absoluta_cloglog"
+if (delta_clamp_max > tolerancia) {
+  i <- which(delta > tolerancia & delta_clamp_max - delta <= tolerancia)
+  maximas <- data.frame(celula = validas[i], terra::xyFromCell(mapa_v06, validas[i]),
+                        com_clamping = v_tab[i], sem_clamping = v_livre[i], diferenca = delta[i])
+  print(head(maximas))
+  write.csv(maximas, file.path(saida_v06, "cap20-clamping-celulas-maximas.csv"), row.names = FALSE)
+} else {
+  message("O clamping não alterou as previsões acima da tolerância. Não há células máximas a destacar.")
+}
+terra::writeRaster(mapa_delta, file.path(saida_v06, "cap20-clamping-diferenca.tif"), datatype = "FLT8S")
 terra::writeRaster(mapa_v06, file.path(saida_v06, "cap20-adequabilidade.tif"),
                    datatype = "FLT8S")
 
 png(file.path(saida_v06, "cap20-mapa.png"), width = 1100, height = 740, res = 140)
+real <- !startsWith(entrada_v06$manifesto$caso, "Fictício")
 terra::plot(mapa_v06, col = hcl.colors(50, "Viridis"), type = "continuous", range = c(0, 1),
-            main = "Adequabilidade relativa (cloglog)", xlab = "Longitude", ylab = "Latitude")
-if (!startsWith(entrada_v06$manifesto$caso, "Fictício")) maps::map("world", add = TRUE, col = "gray50")
+            main = if (real) expression(italic(Ramphastos~tucanus)) else "Ave fictícia",
+            xlab = "Longitude (graus, WGS 84)", ylab = "Latitude (graus, WGS 84)")
+if (real) maps::map("world", add = TRUE, col = "gray50")
+invisible(dev.off())
+
+# Use o mesmo recorte, com uma legenda própria para magnitude da diferença.
+png(file.path(saida_v06, "cap20-clamping.png"), width = 1100, height = 740, res = 140)
+terra::plot(mapa_delta, col = hcl.colors(50, "YlOrRd", rev = TRUE), type = "continuous",
+            range = c(0, if (delta_clamp_max > tolerancia) delta_clamp_max else tolerancia),
+            main = "Diferença absoluta de cloglog com e sem clamping",
+            xlab = "Longitude (graus, WGS 84)", ylab = "Latitude (graus, WGS 84)")
+if (real) maps::map("world", add = TRUE, col = "gray50")
 invisible(dev.off())
 ```
 
@@ -62,12 +88,14 @@ legend("topleft", c("Condicional (mediana de BIO15)", "Média sobre BIO15 do bac
 invisible(dev.off())
 ```
 
-![Ajuste exploratório com as presenças CC0. Áreas brancas estão fora da máscara.](../figuras/mapas/cap20-mapa.png){#fig-cap20-mapa fig-alt="Mapa contínuo de adequabilidade relativa que varia sobre a máscara de calibração, em escala de zero a um."}
+![Adequabilidade relativa exploratória para o tucano-de-papo-branco (*Ramphastos tucanus*), em cloglog com clamping. Ajuste maxnet L, regularização 1, com presenças CC0. WorldClim 2.1 (1970–2000), grade de 10 minutos de arco, WGS 84. Branco indica ausência de previsão, incluindo células sem dados dentro do recorte.](../figuras/mapas/cap20-mapa.png){#fig-cap20-mapa fig-alt="Mapa de adequabilidade relativa de Ramphastos tucanus em escala de zero a um. Células brancas não têm previsão."}
+
+![Magnitude da mudança na previsão exploratória CC0 ao desligar o clamping. Zero indica concordância. Branco indica células sem previsão.](../figuras/mapas/cap20-clamping.png){#fig-cap20-clamping fig-alt="Mapa da diferença absoluta em cloglog, com valores pequenos e localizados dentro da máscara de calibração."}
 
 ![Curvas de BIO1 do ajuste CC0, resumidas de duas formas.](../figuras/graficos/cap20-curvas.png){#fig-cap20-curvas fig-alt="Duas linhas mostram a resposta à temperatura, fixando a sazonalidade da chuva ou calculando a média sobre seus valores."}
 
 A igualdade por célula verifica a implementação e o alinhamento. Ela não avalia generalização. Com 16 presenças CC0, as curvas e o mapa descrevem um ajuste exploratório sob esse desenho. Não aplicamos limiar nem estimamos distribuição confirmada ou chance de ocorrência. Avaliação independente e transferência paleoclimática são etapas posteriores.
 
-Na execução CC0, somente BIO1 teve coeficiente ativo; por isso as curvas condicional e marginal coincidiram. A previsão com clamping variou de 0,325 a 0,815. A diferença absoluta máxima ao desativá-lo foi de cerca de 0,0063. Esses valores descrevem esta versão do ajuste, sob sua máscara e seu background.
+Na execução CC0, somente BIO1 teve coeficiente ativo. Por isso, as curvas condicional e marginal coincidiram. A previsão com clamping variou de 0,325 a 0,815. Desativá-lo alterou nove células acima da tolerância. A maior diferença foi de cerca de 0,0063, na célula 4284 desta grade. Os números descrevem esta versão do ajuste, sob sua máscara e seu background.
 
-**Exercício.** Compare os valores condicionais e marginais nos extremos de BIO1. Depois interprete `delta_clamp_max`, localizando células afetadas. Que evidência adicional seria necessária para prever a presença fora da região?
+**Exercício.** Compare as curvas nos extremos de BIO1. Abra `cap20-clamping-diferenca.tif` e use `cap20-clamping-celulas-maximas.csv`, quando produzido, para localizar as células mais afetadas. Compare os valores previstos com e sem clamping nessas células. Se o ajuste for constante, explique por que não há máximos a destacar. Uma diferença elevada indica sensibilidade à opção de previsão. Que evidência adicional seria necessária para prever a presença fora da região?

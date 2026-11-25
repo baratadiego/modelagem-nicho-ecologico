@@ -29,7 +29,7 @@ O autor aprovou a v0.5, com os capítulos 1 a 14, integrada à main. Esses capí
 - A consulta do Capítulo 6 passou pela API do GBIF. A interface web devolveu HTTP 403 na tentativa automatizada, por isso a conferência visual do roteiro web e a captura ficam para a revisão manual.
 
 - Wallace 2.2.1 restaurou os grupos no RDS e falhou ao recalcular o mapa a partir do RDS reaberto. A repetição via CSV, rasters e scripts passou. A exportação vetorial do polígono exige conferência do CRS.
-- Definir autoria e conferir a diagramação de publicação; o PDF de revisão foi gerado por Typst com metadado provisório. Verificar QGIS e a sessão interativa de MaxEnt. O ajuste Java em lote e o relatório estão validados.
+- Definir autoria e conferir a diagramação de publicação; o PDF de revisão foi gerado por Typst com metadado provisório. Verificar QGIS e a execução pelo botão Run do MaxEnt. A janela gráfica e as opções visíveis foram conferidas com os insumos fictícios. O ajuste Java em lote e o relatório estão validados.
 - A base v0.3 está no repositório privado. A validação HTML é executada para Pull Requests em `.github/workflows/validar.yml`. GitHub Pages tem acionamento manual e exige configuração separada.
 - Completar `CITATION.cff` quando autoria for aprovada; o arquivo atual é provisório e não contém autor.
 
@@ -41,7 +41,9 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 ## Testes realizados
 
-- v0.6: blocos publicados em R, verificação de faltas de insumo, um sorteio, células, saída tabular/raster, leitura do modelo e GeoTIFF. Compilação e verificação HTML; interação gráfica do MaxEnt pendente.
+- Revisão do PR #35: teste focal da máscara comum, incluindo NA em banda descartada, e diagnóstico do clamping com os RDS existentes nos cenários fictício e CC0. As duas entradas arquivadas tiveram máscaras coincidentes. Nenhum ajuste Java ou maxnet foi repetido.
+
+- v0.6: blocos publicados em R, verificação de faltas de insumo, um sorteio, células, saída tabular/raster, leitura do modelo e GeoTIFF. Compilação e verificação HTML; abertura e configuração visível do MaxEnt conferidas sem novo ajuste.
 
 - Revisão do PR #27: executados em R os blocos afetados com cenário fictício e insumos CC0/WorldClim locais. Foram verificadas a elegibilidade das quatro bandas, a inclusão entre máscaras, a rastreabilidade por linha, a seleção de uma presença por célula, a ausência de um preditor, pontos fora da máscara e a exclusão opcional de células de presença do background. A validação HTML é independente dos testes locais em R.
 

@@ -4,6 +4,8 @@ Imagine uma área acessível com muitas células frias e poucas quentes. Se as o
 
 A máxima entropia procura uma distribuição tão próxima da referência quanto possível, sob restrições que refletem características observadas nas presenças. Se $f_j(x)$ é uma função do preditor, como temperatura ou seu quadrado, suas médias na distribuição ajustada são informadas pelas médias nas presenças. A regularização relaxa a exigência de coincidência e penaliza coeficientes grandes ou complexidade excessiva [@phillips2006; @phillips2017].
 
+Nesse problema, proximidade significa minimizar a divergência de Kullback–Leibler, $D_{KL}(p\|q)=\sum_x p(x)\log[p(x)/q(x)]$, no suporte da referência. Quanto mais a distribuição ajustada se afasta da referência, maior a divergência. Com referência uniforme, minimizá-la sob as mesmas restrições equivale a maximizar a entropia usual.
+
 Uma forma de escrever o contraste é $p(x) \propto q(x) \exp(\sum_j \beta_j f_j(x))$. A constante de normalização faz as massas somarem um no universo considerado. Os coeficientes modificam a referência na direção das condições em que as presenças foram registradas.
 
 ## Um contraste numérico fictício
@@ -24,7 +26,7 @@ Aqui há uma única restrição, sem penalização. A classe quente recebe 60% d
 
 | Saída | Como ler |
 |:--|:--|
-| Raw / exponencial | Contraste exponencial. A saída raw do Java é normalizada no domínio de treino, e a predição exponencial do maxnet é definida pela escala de seu ajuste. Compare apenas com o mesmo domínio e configuração. |
+| Raw / exponencial | A razão $p(x)/q(x)$ mede o contraste com a referência. A saída *raw* do Java é normalizada sobre a referência de calibração. No maxnet, `type = "exponential"` calcula `exp(link)`, incluindo a constante do ajuste. Para referência uniforme em $N$ células, uma massa normalizada $p(x)$ corresponde a uma razão $N p(x)$. Em outra grade, os valores previstos continuam na escala de treino e não precisam somar um. |
 | Logistic | Transformação limitada a 0–1, com interpretação probabilística dependente de hipóteses adicionais, incluindo a escala de prevalência. |
 | Cloglog | Transformação relacionada à chance de pelo menos um evento em uma célula sob hipóteses de processo pontual e escala. Se esforço, detecção e intensidade absoluta não foram identificados, interprete como adequabilidade relativa [@phillips2017]. |
 
