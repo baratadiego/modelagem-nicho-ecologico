@@ -1,0 +1,23 @@
+# Viés amostral e autocorrelação espacial
+
+Imagine registros de tucanos concentrados perto de estradas na Amazônia. Isso pode refletir onde os observadores puderam caminhar, onde a ave usa bordas ou ambos. O mapa mostra a **agregação** dos pontos. Para explicar a agregação, precisamos de informação sobre o processo de observação e sobre o ambiente oferecido à ave [@phillips2009; @johnston2021].
+
+**Esforço amostral** registra quanto e como procuramos, por exemplo, o número de visitas e o tempo de observação. **Detectabilidade** é a chance de registrar a ave quando ela está presente, dadas as condições de observação. **Viés amostral** ocorre quando alguns lugares, períodos ou condições têm maior chance de entrar na amostra de maneira sistemática. **Autocorrelação espacial** descreve a associação entre valores de uma variável em função da distância. Ela pode aparecer na vegetação, nas contagens, no esforço ou nos erros de um modelo. Contagens concentradas em poucas células, por si sós, não demonstram autocorrelação dos erros [@roberts2017].
+
+## Diagnosticar antes de corrigir
+
+Faça mapas da contagem por célula, da cobertura de visitas e dos preditores. Compare distâncias entre registros e examine se os agrupamentos coincidem com rios navegáveis ou centros urbanos. Se houver listas completas, compare contagens de aves com o número de visitas em cada célula e por estação. Uma célula sem visitas fica indeterminada. A escala da grade, a região disponível e a época de coleta influenciam o diagnóstico.
+
+Para medir autocorrelação, defina a variável examinada e uma regra de vizinhança. Um correlograma ou o I de Moran pode resumir a similaridade entre valores próximos, com resultados dependentes dessa regra. Coerência espacial nos resíduos deve ser examinada em um desenho de avaliação compatível com a previsão desejada. O uso de blocos espaciais será retomado em etapa posterior [@roberts2017].
+
+## Comparar estratégias
+
+**Filtragem por célula ou distância.** Reter um registro por célula reduz a repetição de condições na escala da grade. Impor uma distância mínima reduz a densidade local de pontos. O resultado depende da regra de seleção, resolução, distância e ordem ou semente. Uma distância ampla pode apagar gradientes reais e descartar populações raras. No Capítulo 4, a amostra passou de 348 coordenadas distintas para 152 células ocupadas e depois para 119 localidades ao aplicar 20 km. Essas contagens mostram quanto material foi retido. Para avaliar mudança de viés, seria preciso examinar a cobertura de ambientes e confrontá-la com dados de esforço [@boria2014].
+
+**Background comparável ao processo de observação.** Em modelos de presença e background, os pontos de comparação representam condições disponíveis na região de calibração. Um background ponderado por visitas, ou obtido de um grupo de aves detectadas com protocolos e observadores comparáveis, pode aproximar o processo de observação das presenças. Delimite primeiro uma região acessível plausível. Mapear intensidade de registros da própria espécie como se fosse esforço pode incorporar o sinal biológico que se procura medir. Um grupo com detectabilidade, estação ou cobertura distintas pode introduzir nova distorção [@phillips2009; @barve2011].
+
+**Usar esforço no desenho.** Com listas completas e metadados, você pode restringir protocolos, duração e período, ou empregar modelos que estimem detecção. Documente quais visitas foram descartadas e onde faltam dados. Nenhuma estratégia cria informação sobre condições nunca amostradas. Compare alternativas mantendo presenças, recorte ou parâmetros fixos conforme a hipótese do teste. A seção de planejamento do Capítulo 3 propõe uma comparação de mapas que pode orientar essa análise [@johnston2021].
+
+## Atividade
+
+Use o mapa agregado do Capítulo 7 para escolher duas regiões com contagens diferentes. Proponha um dado independente de esforço que permita comparar as regiões. Depois descreva como testaria duas distâncias de filtragem e um background ponderado. Registre número de localidades retidas, cobertura climática e diferenças dos mapas. Explique duas razões pelas quais um mapa menos concentrado ainda poderia ser enviesado.
