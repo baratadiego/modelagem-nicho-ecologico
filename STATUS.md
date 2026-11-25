@@ -67,3 +67,7 @@ Resultados históricos da v0.3:
 1. Avaliar cientificamente e editorialmente o Pull Request da v0.3.1, vinculado à issue principal #1 e às issues #2–11.
 2. Revisar decisões sobre o conceito taxonômico, a compatibilidade temporal, a área de calibração e a apresentação dos resultados em consulta com o autor.
 3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
+
+## Política de compilação vigente
+
+O PR de desenvolvimento compila apenas HTML. PDF e EPUB e seus testes permanecem disponíveis via workflow manual para revisão final, publicação 1.0 ou solicitação do autor.
