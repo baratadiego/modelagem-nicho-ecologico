@@ -6,6 +6,7 @@ project:
     - scripts/R/limpar_cap07.R
     - scripts/R/praticar_cap08.R
     - scripts/R/ambiente_v05.R
+    - scripts/R/modelagem_v06.R
 book:
   title: 'Modelagem de Nicho Ecológico e Distribuição de Espécies'
   subtitle: 'Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace'
@@ -33,6 +34,14 @@ book:
         - capitulos/12-area-acessivel.qmd
         - capitulos/13-selecao-variaveis.qmd
         - capitulos/14-background-pseudoausencias.qmd
+    - part: 'Modelagem com MaxEnt'
+      chapters:
+        - capitulos/15-algoritmos.qmd
+        - capitulos/16-entendendo-maxent.qmd
+        - capitulos/17-maxent-java.qmd
+        - capitulos/18-maxnet-r.qmd
+        - capitulos/19-complexidade.qmd
+        - capitulos/20-predicoes.qmd
     - referencias.qmd
 lang: pt-BR
 bibliography: referencias.bib

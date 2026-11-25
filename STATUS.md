@@ -4,19 +4,19 @@ Atualizado em 25 de novembro de 2026. Este arquivo distingue trabalho executado 
 
 ## Versão atual
 
-0.5, em revisão na branch `desenvolvimento/v0.5`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
+0.6, em revisão na branch `desenvolvimento/v0.6`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
 
 ## Capítulos concluídos
 
-A versão 0.4 consolidou os capítulos 1 a 8. O fluxo didático do Capítulo 4 foi executado e seu ajuste foi reproduzido com os arquivos exportados.
+A versão 0.5 consolidou os capítulos 1 a 14. O fluxo didático do Capítulo 4 foi executado e seu ajuste foi reproduzido com os arquivos exportados.
 
 ## Capítulos aprovados pelo autor
 
-O autor aprovou a v0.4, com os capítulos 1 a 8, integrada à main. Esses capítulos foram preservados na v0.5.
+O autor aprovou a v0.5, com os capítulos 1 a 14, integrada à main. Esses capítulos foram preservados na v0.6.
 
 ## Capítulos em desenvolvimento
 
-- Capítulos 9 a 14: dados ambientais, bioclimáticas, rasters, área de calibração, seleção e background. Em revisão independente.
+- Capítulos 15 a 20: fundamentos, MaxEnt Java, maxnet, complexidade, predições e interpretação. Em revisão independente.
 
 ## Pendências científicas
 
@@ -29,7 +29,7 @@ O autor aprovou a v0.4, com os capítulos 1 a 8, integrada à main. Esses capít
 - A consulta do Capítulo 6 passou pela API do GBIF. A interface web devolveu HTTP 403 na tentativa automatizada, por isso a conferência visual do roteiro web e a captura ficam para a revisão manual.
 
 - Wallace 2.2.1 restaurou os grupos no RDS e falhou ao recalcular o mapa a partir do RDS reaberto. A repetição via CSV, rasters e scripts passou. A exportação vetorial do polígono exige conferência do CRS.
-- Definir autoria e conferir a diagramação de publicação; o PDF de revisão foi gerado por Typst com metadado provisório. Verificar QGIS e a implementação Java de MaxEnt quando usados.
+- Definir autoria e conferir a diagramação de publicação; o PDF de revisão foi gerado por Typst com metadado provisório. Verificar QGIS e a sessão interativa de MaxEnt. O ajuste Java em lote e o relatório estão validados.
 - A base v0.3 está no repositório privado. A validação HTML é executada para Pull Requests em `.github/workflows/validar.yml`. GitHub Pages tem acionamento manual e exige configuração separada.
 - Completar `CITATION.cff` quando autoria for aprovada; o arquivo atual é provisório e não contém autor.
 
@@ -37,7 +37,11 @@ O autor aprovou a v0.4, com os capítulos 1 a 8, integrada à main. Esses capít
 
 Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidades, 10.000 pontos de background e quatro blocos espaciais. O mapa de demonstração usa classe L, regularização 1 e saída cloglog. Detalhes, métricas e limites em `resultados/README.md`.
 
+- v0.6: ajuste linear simples com oito presenças fictícias e, separadamente, com 16 células de presença CC0. Três configurações de complexidade testadas em simulação. MaxEnt Java 3.4.4 executado em lote no cenário fictício. Nenhuma reexecução das 119 localidades históricas.
+
 ## Testes realizados
+
+- v0.6: blocos publicados em R, verificação de faltas de insumo, um sorteio, células, saída tabular/raster, leitura do modelo e GeoTIFF. Compilação e verificação HTML; interação gráfica do MaxEnt pendente.
 
 - Revisão do PR #27: executados em R os blocos afetados com cenário fictício e insumos CC0/WorldClim locais. Foram verificadas a elegibilidade das quatro bandas, a inclusão entre máscaras, a rastreabilidade por linha, a seleção de uma presença por célula, a ausência de um preditor, pontos fora da máscara e a exclusão opcional de células de presença do background. A validação HTML é independente dos testes locais em R.
 
@@ -73,7 +77,7 @@ Resultados históricos da v0.3:
 
 ## Próximas tarefas
 
-1. Avaliar o Pull Request da versão 0.5 e as decisões das issues #20–26. A prática em QGIS e as exportações finais permanecem para validação posterior.
+1. Avaliar o Pull Request da versão 0.6 e as decisões das issues #28–34. QGIS, sessão interativa MaxEnt e exportações finais seguem pendentes.
 2. Revisar decisões sobre o conceito taxonômico, a compatibilidade temporal, a área de calibração e a apresentação dos resultados em consulta com o autor.
 3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
 
