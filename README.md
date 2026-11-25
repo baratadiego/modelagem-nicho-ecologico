@@ -1,6 +1,6 @@
 # Modelagem de Nicho Ecológico e Distribuição de Espécies
 
-Livro científico-didático de acesso aberto vinculado ao LAMEN/UNIFAP. Subtítulo: *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*. O texto está na versão 0.3 e em desenvolvimento. O Capítulo 4 documenta uma execução exploratória no Wallace.
+Livro científico-didático de acesso aberto vinculado ao LAMEN/UNIFAP. Subtítulo: *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*. A revisão 0.3.1 reúne os capítulos 1 a 4. O Capítulo 4 documenta uma execução exploratória no Wallace.
 
 ## Comece aqui
 
@@ -20,7 +20,7 @@ O resultado fica em `_book/`. HTML e EPUB foram compilados localmente com Quarto
 
 ```sh
 quarto render --to epub --output-dir _book-epub --no-clean
-quarto render --to typst --output-dir _book-pdf --no-clean -M 'author:Autoria em definição'
+quarto render --to typst --output-dir _book-pdf --no-clean
 ```
 
 ## Ambiente R

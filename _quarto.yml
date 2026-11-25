@@ -1,8 +1,12 @@
 project:
   type: book
+  resources:
+    - exercicios/ficha-planejamento-odmap.md
 book:
   title: 'Modelagem de Nicho Ecológico e Distribuição de Espécies'
   subtitle: 'Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace'
+  cover-image: figuras/capa-v031.svg
+  cover-image-alt: 'Capa verde-floresta com título, subtítulo e linhas de contorno.'
   chapters:
     - index.qmd
     - part: 'Primeiros passos'
@@ -14,12 +18,20 @@ book:
     - referencias.qmd
 lang: pt-BR
 bibliography: referencias.bib
+csl: apa.csl
 format:
   html:
     theme: cosmo
     css: estilos.css
     toc: true
     code-copy: true
+    number-sections: true
+  typst:
+    author: 'Autoria em definição'
+    citeproc: true
+    number-sections: true
+    toc: true
+  epub:
     number-sections: true
 execute:
   freeze: auto

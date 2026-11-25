@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 315" width="750" height="315">
+  <rect width="750" height="315" fill="#f5f4ef"/>
+  <g font-family="sans-serif" font-size="22" fill="#153d32">
+    <path d="M73 31v229h610" fill="none" stroke="#153d32" stroke-width="2"/>
+    <ellipse cx="376" cy="143" rx="264" ry="101" fill="#dce9df" stroke="#216651" stroke-width="3"/>
+    <ellipse cx="447" cy="167" rx="148" ry="56" fill="#216651"/>
+    <text x="363" y="94" text-anchor="middle">Nicho fundamental</text>
+    <text x="447" y="174" text-anchor="middle" fill="white">Nicho realizado</text>
+    <text x="373" y="292" text-anchor="middle">Temperatura</text>
+    <text transform="translate(37 152) rotate(-90)" text-anchor="middle">Precipitação</text>
+  </g>
+</svg>
