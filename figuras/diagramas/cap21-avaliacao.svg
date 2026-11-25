@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="205" viewBox="0 0 980 205">
+  <rect width="980" height="205" fill="#f5f4ef"/>
+  <g fill="#dcebe0" stroke="#315c48" stroke-width="2">
+    <rect x="26" y="27" width="246" height="60" rx="7"/>
+    <rect x="359" y="27" width="244" height="60" rx="7"/>
+    <rect x="698" y="27" width="253" height="60" rx="7"/>
+    <rect x="359" y="120" width="244" height="55" rx="7" fill="#f6e8cf"/>
+    <path d="M272 57h80m-10-7 10 7-10 7M603 57h88m-10-7 10 7-10 7M603 147h221v-52m-7 10 7-10 7 10" fill="none"/>
+  </g>
+  <g font-family="sans-serif" font-size="21" fill="#153d32" text-anchor="middle">
+    <text x="149" y="64">Partições internas</text><text x="481" y="64">Escolha fixada</text>
+    <text x="824" y="64">Avaliação reservada</text><text x="481" y="154">Setor externo simulado</text>
+  </g>
+</svg>
