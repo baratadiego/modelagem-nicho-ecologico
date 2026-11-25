@@ -1,0 +1,37 @@
+# Bases de dados ambientais
+
+Uma ocorrência de tucano-de-papo-branco (*Ramphastos tucanus*) pode cair em uma célula com alta precipitação anual e, ao mesmo tempo, em uma paisagem local de pastagens. Clima, relevo e cobertura respondem a perguntas diferentes. Antes de juntar camadas, decida o que cada variável pode representar na escala de movimento, alimentação ou persistência da ave.
+
+| Produto e versão | O que mede e como é construído | Resolução, tempo, unidades e uso |
+|:--|:--|:--|
+| WorldClim 2.1 | Superfícies terrestres interpoladas a partir de séries de estações e covariáveis. | Referência 1970–2000. Há grades de 30 segundos a 10 minutos de arco. Temperatura em °C, precipitação em mm e índices com unidades próprias. Uso acadêmico e outros usos não comerciais conforme os termos. Redistribuição dos dados exige autorização. Cite @fick2017 e a versão. |
+| CHELSA 2.1 | Climatologias derivadas do refinamento espacial de produtos atmosféricos, com representação de efeitos topográficos. | Climatologia padrão 1981–2010 em cerca de 30 segundos de arco. Verifique a unidade e o fator de escala da variável no catálogo, inclusive conversões de temperatura e precipitação. O catálogo CHELSA-bioclim indica CC0 1.0. Cite a versão, o produto e @brun2022. |
+| NASA SRTMGL1 v003 | Elevação derivada de radar com preenchimento de lacunas no produto final; o radar pode captar parte da estrutura acima do terreno. | Aquisição principal em fevereiro de 2000, 1 segundo de arco, elevação em metros. Produto público da NASA. Registre versão, datum vertical e cite NASA JPL, DOI 10.5067/MEaSUREs/SRTM/SRTMGL1.003. |
+| MapBiomas Brasil, coleção 10, cobertura de 30 m | Classificação anual, baseada em Landsat, de cobertura e uso da terra. Pode servir como aproximação do habitat. | Série 1985–2024 na coleção 10, classes codificadas por inteiros e legenda da coleção. Dados CC BY, com atribuição na forma indicada pelo projeto. Cite coleção, ano e data de acesso. |
+
+Consulte [WorldClim 2.1](https://worldclim.org/data/worldclim21.html), [termos do WorldClim](https://worldclim.org/about.html), [CHELSA-bioclim](https://www.chelsa-climate.org/datasets/chelsa_bioclim), [SRTMGL1 v003](https://doi.org/10.5067/MEaSUREs/SRTM/SRTMGL1.003) e [MapBiomas Brasil](https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/).
+
+WorldClim e CHELSA podem divergir onde estações são escassas ou onde chuva e temperatura variam rapidamente com o relevo. Para compará-los, documente períodos, unidades, resolução e algoritmo, harmonize a grade quando necessário e examine diferenças espaciais. Um mapa de classes do MapBiomas distingue usos da terra, mas não mede diretamente altura do dossel, frutos ou microclima. A data de uma camada de habitat deve fazer sentido para as ocorrências e para o período que você pretende prever.
+
+## Iniciar o percurso em R
+
+Abra a raiz do livro, restaure o ambiente com `renv::restore()` se for a primeira vez e execute os blocos dos capítulos 9 a 14 na mesma sessão R, em ordem. O primeiro bloco usa um **cenário fictício** offline por padrão, com oito localidades e quatro superfícies geradas em memória. Serve para aprender e alterar cada parâmetro. Para dados reais, descomente a linha de configuração e aponte para o `retidos.csv` do Capítulo 7 e para a pasta com os quatro GeoTIFFs WorldClim **já obtidos** no Capítulo 4. Se faltar um deles, use o percurso fictício antes de decidir se precisa baixar o produto. O livro apresenta resultados reais de uma consulta CC0 arquivada, cuja contagem pode diferir da sua.
+
+```r
+# Para usar dados reais, edite caminhos e descomente a próxima linha.
+# Sys.setenv(V05_RETIDOS = "dados/brutos/cap07-minha-triagem/retidos.csv", V05_CLIMA = "dados/brutos")
+source("scripts/R/ambiente_v05.R")
+entrada <- entrada_v05()
+clima <- entrada$clima
+pontos <- entrada$pontos
+xy <- as.matrix(pontos[c("lon", "lat")]) # longitude antes da latitude, WGS 84
+
+print(entrada$caso)
+print(data.frame(camada = names(clima),
+                 unidade = c("°C", "desvio-padrão de °C × 100", "mm", "%"),
+                 resolucao_graus = terra::res(clima)[1]))
+```
+
+Você deve ver quatro camadas e uma resolução próxima de 0,1667°. Isso equivale a 10 minutos de arco. Se o arquivo ou a resolução não coincidir, confira a versão e os nomes dos GeoTIFFs antes de prosseguir. A tabela associa as unidades documentadas aos arquivos; o nome de uma banda sozinho não verifica a unidade de um produto diferente.
+
+**Exercício.** Para estudar associações de uma ave de floresta com cobertura, qual camada você escolheria no presente? O que precisaria mudar para a pergunta ser sobre clima no passado? Registre produto, versão, período, unidade, resolução, licença e citação.

@@ -1,0 +1,67 @@
+# Resolução espacial, escala e processamento de rasters
+
+Quando uma ave é registrada perto da borda entre floresta e pasto, uma camada de 10 minutos de arco descreve a região da ocorrência. Uma camada de 30 m descreve uma vizinhança muito menor. Use a resolução que faz sentido para o processo ecológico e para a precisão do registro. Uma coordenada com 5 km de incerteza não permite atribuir com segurança uma classe de 30 m ao local visitado.
+
+Um raster tem **extensão** (limites), **resolução** (passos da grade), **CRS** (sistema de referência) e **origem** (posição da grade). Dois arquivos com mesma resolução e CRS podem ter centros deslocados. `NA` pode indicar água, dados ausentes ou um recorte deliberado. Registre o motivo. Em WGS 84, a dimensão norte–sul de uma célula de 10 minutos é aproximadamente 18,5 km no equador. A largura leste–oeste varia com a latitude. Para medir áreas, use um método geodésico ou uma projeção equivalente apropriada.
+
+## Recortar, alinhar e mascarar
+
+Vamos usar BIO1 e uma janela determinada pelos extremos das localidades, ampliada em um grau para visualização. Essa margem define a figura. O Capítulo 12 delimita as hipóteses de calibração.
+
+```r
+# Ajuste a margem de visualização e o fator de agregação.
+margem <- 1
+fator <- 2
+janela <- terra::ext(min(xy[, 1]) - margem, max(xy[, 1]) + margem,
+                     min(xy[, 2]) - margem, max(xy[, 2]) + margem)
+original <- terra::crop(clima[["BIO1"]], janela, snap = "out")
+agregado <- terra::aggregate(original, fact = fator, fun = mean, na.rm = TRUE)
+
+# Interpole a superfície contínua para a grade original e restaure a máscara.
+alinhado <- terra::resample(agregado, original, method = "bilinear")
+alinhado <- terra::mask(alinhado, original)
+stopifnot(terra::compareGeom(original, alinhado))
+stopifnot(all(is.na(terra::values(alinhado)[is.na(terra::values(original))])))
+print(rbind(original = terra::res(original), agregado = terra::res(agregado)))
+print(terra::global(abs(original - alinhado), "mean", na.rm = TRUE))
+
+# Use uma pasta nova para guardar os produtos, sem sobrescrever outra prática.
+saida <- Sys.getenv("V05_SAIDA", file.path("dados/processados", "cap-v05-minha-pratica"))
+if (file.exists(saida)) stop("Escolha uma pasta de saída nova em V05_SAIDA.")
+stopifnot(dir.create(saida, recursive = TRUE))
+png(file.path(saida, "cap11-grade.png"), width = 1400, height = 700, res = 140)
+par(mfrow = c(1, 2))
+escala <- range(terra::values(original), finite = TRUE)
+cores <- hcl.colors(35, "Viridis")
+terra::plot(original, col = cores, range = escala, type = "continuous", main = "BIO1 original (°C)")
+terra::plot(alinhado, col = cores, range = escala, type = "continuous", main = "Agregado e realinhado (°C)")
+invisible(dev.off())
+```
+
+![BIO1 em uma janela em torno dos registros CC0, antes e depois de agregar de 10 para 20 minutos de arco e interpolar de volta. Painéis com escala comum.](../figuras/mapas/cap11-grade.png){#fig-cap11-grade fig-alt="Dois mapas de temperatura mostram a mesma região e a suavização depois da agregação e do realinhamento."}
+
+O resultado volta à mesma malha, mas não recupera o detalhe original. A diferença média usa somente células com valor nos dois mapas. Inspecione as bordas e a máscara antes de interpretar o resumo. Em pesquisa, mantenha a grade original sempre que a operação final permitir.
+
+Na janela da amostra CC0, a diferença absoluta média foi de cerca de 0,047 °C. Um valor pequeno para toda a janela pode ocultar diferenças maiores em células isoladas. Esse diagnóstico mede o efeito da operação de grade no exemplo.
+
+**Contínuo, categórico e mudança de CRS.** Bilinear combina vizinhos e é útil para superfícies contínuas como temperatura. Para uma classe de cobertura, use vizinho mais próximo ao alinhar ou projetar. Para agregar classes, use moda se a pergunta admitir classe dominante, ou frações de cobertura se a mistura importar. Reprojetar é transformar coordenadas. Atribuir um rótulo de CRS não faz essa transformação. A troca de CRS e a reamostragem podem mudar os valores e a máscara. O segundo exemplo projeta as camadas em uma grade equivalente de 20 km, apenas para ensinar a operação. As próximas práticas usam a grade original.
+
+```r
+# Classes fictícias para praticar: 1 abaixo de 25 °C, 2 a partir de 25 °C.
+classe <- terra::ifel(agregado < 25, 1, 2)
+classe_alinhada <- terra::resample(classe, original, method = "near")
+classe_alinhada <- terra::mask(classe_alinhada, original)
+val <- terra::values(classe_alinhada)
+stopifnot(all(val[is.finite(val)] %in% 1:2))
+
+# A primeira projeção define o raster-modelo; a segunda herda sua grade.
+temperatura_m <- terra::project(original, "EPSG:6933", res = 20000, method = "bilinear")
+classe_m <- terra::project(classe_alinhada, temperatura_m, method = "near")
+stopifnot(terra::compareGeom(temperatura_m, classe_m), !terra::is.lonlat(classe_m))
+codigos <- terra::values(classe_m)
+stopifnot(any(is.finite(codigos)), all(codigos[is.finite(codigos)] %in% 1:2))
+```
+
+**Exercício.** Refaça a comparação em uma pasta nova com `fator <- 3`. O que se perde perto de gradientes abruptos? Por que calcular a média de códigos de floresta e pasto não gera uma nova categoria de habitat?
+
+A reprodução da operação em QGIS fica para validação específica. Esta prática foi executada em R.
