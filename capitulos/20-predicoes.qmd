@@ -1,0 +1,73 @@
+# Predições, curvas de resposta e interpretação
+
+O mapa aplica o modelo a cada célula. Use a resolução, a origem, o CRS, a máscara e os nomes, a ordem e as unidades dos preditores validados. Aqui prevemos na própria região de calibração. Em outra região ou época, a combinação de variáveis pode ser inédita, mesmo que cada valor isolado caiba na faixa de treino [@elith2011; @merow2013].
+
+Com **clamping**, o maxnet limita valores e funções às faixas de treino que o modelo armazenou antes da transformação. Isso pode reduzir extrapolação univariada, mas não resolve combinações novas nem substitui avaliação. A comparação com e sem clamping é um diagnóstico, não uma seleção de cenários.
+
+```r
+stopifnot(identical(names(grade_v06), ajuste_v06$bandas))
+# Conserve a elegibilidade original das quatro bandas, mesmo ajustando duas.
+valores_grade <- terra::values(entrada_v06$grade)
+validas <- which(rowSums(is.finite(valores_grade)) == ncol(valores_grade))
+mascara <- rep(NA_real_, terra::ncell(grade_v06))
+mascara[validas] <- 1
+mascara <- terra::setValues(grade_v06[[1]], mascara)
+grade_pred <- terra::mask(grade_v06, mascara)
+
+prever <- function(modelo, dados, limitar) {
+  as.numeric(predict(modelo, dados, type = "cloglog", clamp = limitar))
+}
+mapa_v06 <- terra::predict(grade_pred, modelo_v06, fun = prever,
+                           limitar = TRUE, na.rm = TRUE)
+names(mapa_v06) <- "adequabilidade_cloglog"
+stopifnot(terra::compareGeom(grade_v06, mapa_v06))
+v_mapa <- as.numeric(terra::values(mapa_v06))
+stopifnot(identical(which(is.finite(v_mapa)), validas))
+tabula <- as.data.frame(valores_grade[validas, ajuste_v06$bandas, drop = FALSE])
+v_tab <- prever(modelo_v06, tabula, limitar = TRUE)
+stopifnot(isTRUE(all.equal(v_mapa[validas], v_tab, tolerance = 1e-8)))
+v_livre <- prever(modelo_v06, tabula, limitar = FALSE)
+print(c(minimo = min(v_tab), maximo = max(v_tab),
+        delta_clamp_max = max(abs(v_tab - v_livre))))
+terra::writeRaster(mapa_v06, file.path(saida_v06, "cap20-adequabilidade.tif"),
+                   datatype = "FLT8S")
+
+png(file.path(saida_v06, "cap20-mapa.png"), width = 1100, height = 740, res = 140)
+terra::plot(mapa_v06, col = hcl.colors(50, "Viridis"), type = "continuous", range = c(0, 1),
+            main = "Adequabilidade relativa (cloglog)", xlab = "Longitude", ylab = "Latitude")
+if (!startsWith(entrada_v06$manifesto$caso, "Fictício")) maps::map("world", add = TRUE, col = "gray50")
+invisible(dev.off())
+```
+
+## Curvas condicionais e marginalização
+
+Uma curva **condicional** varia BIO1 enquanto fixa BIO15 na mediana do background. Outra forma de resumir a resposta é variar BIO1 e **marginalizar** as previsões sobre os valores de BIO15 no background. Essa média depende da distribuição usada. Ambas podem combinar valores raros em campo; nenhuma identifica um efeito causal.
+
+```r
+eixo <- seq(min(preditores_v06$BIO1), max(preditores_v06$BIO1), length.out = 80)
+condicional <- prever(modelo_v06,
+  data.frame(BIO1 = eixo, BIO15 = median(entrada_v06$b$BIO15)), TRUE)
+marginal <- vapply(eixo, function(temp) {
+  novos_dados <- data.frame(BIO1 = temp, BIO15 = entrada_v06$b$BIO15)
+  mean(prever(modelo_v06, novos_dados, TRUE))
+}, numeric(1))
+write.csv(data.frame(BIO1 = eixo, condicional, marginal),
+          file.path(saida_v06, "cap20-curvas.csv"), row.names = FALSE)
+png(file.path(saida_v06, "cap20-curvas.png"), width = 1050, height = 650, res = 130)
+plot(eixo, condicional, type = "l", ylim = c(0, 1), lwd = 2, col = "#284d42",
+     xlab = "BIO1 (°C)", ylab = "Adequabilidade relativa (cloglog)")
+lines(eixo, marginal, lty = 2, lwd = 2, col = "#9e4f2f")
+legend("topleft", c("Condicional (mediana de BIO15)", "Média sobre BIO15 do background"),
+       lty = 1:2, lwd = 2, col = c("#284d42", "#9e4f2f"), bty = "n")
+invisible(dev.off())
+```
+
+![Ajuste exploratório com as presenças CC0. Áreas brancas estão fora da máscara.](../figuras/mapas/cap20-mapa.png){#fig-cap20-mapa fig-alt="Mapa contínuo de adequabilidade relativa que varia sobre a máscara de calibração, em escala de zero a um."}
+
+![Curvas de BIO1 do ajuste CC0, resumidas de duas formas.](../figuras/graficos/cap20-curvas.png){#fig-cap20-curvas fig-alt="Duas linhas mostram a resposta à temperatura, fixando a sazonalidade da chuva ou calculando a média sobre seus valores."}
+
+A igualdade por célula verifica a implementação e o alinhamento. Ela não avalia generalização. Com 16 presenças CC0, as curvas e o mapa descrevem um ajuste exploratório sob esse desenho. Não aplicamos limiar nem estimamos distribuição confirmada ou chance de ocorrência. Avaliação independente e transferência paleoclimática são etapas posteriores.
+
+Na execução CC0, somente BIO1 teve coeficiente ativo; por isso as curvas condicional e marginal coincidiram. A previsão com clamping variou de 0,325 a 0,815. A diferença absoluta máxima ao desativá-lo foi de cerca de 0,0063. Esses valores descrevem esta versão do ajuste, sob sua máscara e seu background.
+
+**Exercício.** Compare os valores condicionais e marginais nos extremos de BIO1. Depois interprete `delta_clamp_max`, localizando células afetadas. Que evidência adicional seria necessária para prever a presença fora da região?
