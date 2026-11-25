@@ -17,13 +17,19 @@ v <- rep(NA_real_, nrow(valores))
 v[validas] <- prever_v07(escolhido, valores[validas, , drop = FALSE])
 previsao <- terra::setValues(sim$grade[[1]], v)
 terra::writeRaster(previsao, file.path(saida, "cap25-previsao.tif"))
-area <- terra::values(terra::cellSize(previsao, unit = "km"))
+area <- as.numeric(terra::values(terra::cellSize(previsao, unit = "km")))
+regioes <- regioes_v07(previsao, validas)
 binarios <- lapply(limiares, function(corte) terra::ifel(previsao >= corte, 1, 0))
-resultado <- data.frame(limiar = names(limiares), valor = unname(limiares),
-                        omissao = vapply(limiares, function(c) mean(p_reservado < c), numeric(1)),
-                        area_km2 = vapply(binarios, function(x) {
-                          sum(area[which(terra::values(x) == 1L)])
-                        }, numeric(1)))
+resultado <- do.call(rbind, lapply(names(regioes), function(nome) {
+  cels <- regioes[[nome]]
+  data.frame(regiao = nome, limiar = names(limiares), valor = unname(limiares),
+             omissao = if (nome == "Reservado") vapply(limiares, function(c) mean(p_reservado < c),
+                                                       numeric(1)) else NA_real_,
+             area_projetada_km2 = sum(area[cels]),
+             area_km2 = vapply(binarios, function(x) {
+               sum(area[cels][terra::values(x)[cels] == 1L])
+             }, numeric(1)))
+}))
 print(resultado)
 write.csv(resultado, file.path(saida, "cap25-limiares.csv"), row.names = FALSE)
 terra::writeRaster(terra::rast(binarios), file.path(saida, "cap25-binarios.tif"))
@@ -32,16 +38,15 @@ png(file.path(saida, "cap25-limiares.png"), width = 1340, height = 650, res = 14
 par(mfrow = c(1, 2))
 for (i in seq_along(binarios)) {
   terra::plot(binarios[[i]], breaks = c(-.5, .5, 1.5), col = c("#c4b498", "#3e775d"),
-              legend = FALSE, main = names(limiares)[i])
-  legend("bottomleft", c("Abaixo", "No limiar ou acima"), fill = c("#c4b498", "#3e775d"), bty = "n")
+              legend = FALSE, main = paste(names(limiares)[i], "· interno | reservado"))
 }
 invisible(dev.off())
 ```
 
-![Mapas binários na grade fictícia. Verde indica escore no limiar ou acima. Bege indica escore abaixo. Branco indica ausência de previsão (NA).](../figuras/mapas/cap25-limiares.png){#fig-cap25-limiares fig-alt="Dois mapas com a mesma extensão mostram áreas que atendem ao mínimo ou ao percentil 10."}
+![Domínio projetado total nos dois limiares, com clamping ligado. À esquerda da faixa branca fica a área interna (até 54° O), e à direita, o setor reservado (a partir de 53° O rumo a leste). Verde indica escore no limiar ou acima, bege indica escore abaixo e branco indica ausência de previsão.](../figuras/mapas/cap25-limiares.png){#fig-cap25-limiares fig-alt="Dois mapas binários na mesma extensão, com uma faixa branca vertical separando o domínio interno e o setor leste reservado."}
 
-A área soma a área geodésica de cada célula marcada 1 no domínio de previsão. Zero indica escore abaixo do corte; NA fica fora da conta. A faixa em branco separa os setores. Omissão e AUC são relativas ao setor reservado desta simulação. A comparação ilustra consequências dos cortes que já estavam fixos. Escolher um deles depois de ver o teste invalidaria sua função de teste final.
+A tabela separa a área projetada com dados válidos da parcela classificada no limiar ou acima. Ambas são somas geodésicas por célula. O domínio total é a soma das áreas interna e reservada. Zero identifica uma célula abaixo do corte. NA fica fora do cálculo. A omissão está preenchida somente para o setor reservado. As previsões limitaram valores e funções às faixas de treino (*clamping*); a comparação mantém essa opção fixa. Escolher um corte depois de ver o teste invalidaria sua função de teste final.
 
-No setor reservado, nenhum dos dois cortes omitiu as 20 presenças, mas a AUC foi de 0,374. As células de background do setor frequentemente tiveram escores tão altos quanto, ou maiores que, as presenças. Cobrir todas as presenças com uma regra ampla pode coexistir com pouca discriminação local. O P10 reduziu a área classificada acima ou no corte de aproximadamente 2,53 para 1,85 milhão de km² no domínio fictício, sem mudar a omissão observada. Isso não informa quantos falsos positivos existem.
+No setor reservado, nenhum dos dois cortes omitiu as 20 presenças, mas a AUC foi de 0,374. O background frequentemente recebeu escores tão altos quanto, ou maiores que, os das presenças. A AUC baixa indica discriminação fraca nesse contraste e não implica ausência de adequabilidade. O P10 reduziu a área classificada no limiar ou acima de 2,53 para 1,85 milhão de km² no domínio total. A redução ocorreu no domínio interno, de 2,09 para 1,41 milhão de km². O setor reservado permaneceu todo classificado no limiar ou acima, cerca de 0,44 milhão de km², nos dois cortes. Isso não informa quantos falsos positivos existem.
 
 **Exercício.** Antes de calcular novos resultados, proponha outro custo de erro e descreva qual limiar de treino examinaria. Em um estudo, de onde viria a informação para quantificar comissão?

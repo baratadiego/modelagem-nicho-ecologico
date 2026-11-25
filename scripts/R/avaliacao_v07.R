@@ -47,3 +47,42 @@ limiares_v07 <- function(treino) {
 prever_v07 <- function(modelo, dados) {
   as.numeric(predict(modelo, dados, type = "cloglog", clamp = TRUE))
 }
+conferir_blocos_v07 <- function(met, por_bloco, grupos) {
+  esperados <- sort(unique(grupos$occs.grp))
+  stopifnot(identical(esperados, 1:4), setequal(esperados, grupos$bg.grp),
+            !anyNA(met$tune.args), !anyDuplicated(met$tune.args))
+  ids <- as.character(met$tune.args)
+  inesperados <- !por_bloco$tune.args %in% ids
+  if (any(inesperados)) {
+    print(por_bloco[inesperados, c("tune.args", "fold")])
+    stop("Tabela por bloco contém configuração não reconhecida.")
+  }
+  relatorio <- lapply(ids, function(id) {
+    x <- por_bloco[which(por_bloco$tune.args == id), ]
+    linhas_validas <- is.finite(x$auc.val) & x$auc.val >= 0 & x$auc.val <= 1 &
+      is.finite(x$or.10p) & x$or.10p >= 0 & x$or.10p <= 1
+    faltam <- setdiff(esperados, x$fold)
+    extras <- unique(x$fold[!x$fold %in% esperados])
+    duplicados <- unique(x$fold[duplicated(x$fold)])
+    invalidos <- unique(x$fold[!linhas_validas])
+    confere <- nrow(x) == length(esperados) && !length(faltam) && !length(extras) &&
+      !length(duplicados) && !length(invalidos)
+    i <- match(id, ids)
+    medias_ok <- confere && isTRUE(all.equal(mean(x$auc.val), met$auc.val.avg[i])) &&
+      isTRUE(all.equal(mean(x$or.10p), met$or.10p.avg[i]))
+    data.frame(tune.args = id, blocos_presentes = nrow(x),
+               faltantes = paste(faltam, collapse = ","),
+               inesperados = paste(extras, collapse = ","),
+               duplicados = paste(duplicados, collapse = ","),
+               metricas_invalidas = paste(invalidos, collapse = ","),
+               medias_conferem = medias_ok, apta = medias_ok & is.finite(met$ncoef[i]))
+  })
+  do.call(rbind, relatorio)
+}
+
+regioes_v07 <- function(grade, validas) {
+  # Os limites correspondem ao desenho pré-fixado da simulação do Capítulo 21.
+  lon <- terra::xyFromCell(grade, validas)[, 1]
+  stopifnot(all(lon <= -54 | lon >= -53))
+  list(Total = validas, Interno = validas[lon <= -54], Reservado = validas[lon >= -53])
+}

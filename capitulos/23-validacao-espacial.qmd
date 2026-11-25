@@ -49,4 +49,6 @@ O número de casos por grupo pode ser idêntico e as distâncias muito diferente
 
 Na simulação, as medianas das distâncias ao vizinho de treino variaram de 62 a 81 km nos grupos aleatórios e de 250 a 348 km nos blocos. Cada grupo teve 20 presenças e 60 células de background. Essa é uma comparação do desenho, sem calcular AUC aleatória. A avaliação do próximo capítulo usa os blocos por representar melhor a transferência espacial da pergunta.
 
+Distância geográfica não mede novidade ambiental. Consulte a @sec-novidade para interpretar projeções em combinações ambientais novas. O diagnóstico de transferência não deve reabrir a seleção com os resultados do setor reservado.
+
 **Exercício.** Troque a semente aleatória e compare as distâncias. Se o objetivo for transferir entre bacias, que separação e que comparação ambiental fariam sentido?

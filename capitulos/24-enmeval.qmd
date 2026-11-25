@@ -27,17 +27,24 @@ calibracao <- ENMeval::ENMevaluate(
 )
 met <- ENMeval::eval.results(calibracao)
 por_bloco <- ENMeval::eval.results.partitions(calibracao)
+modelos <- ENMeval::eval.models(calibracao)
 write.csv(met, file.path(saida, "cap24-configuracoes.csv"), row.names = FALSE)
 write.csv(por_bloco, file.path(saida, "cap24-blocos.csv"), row.names = FALSE)
+```
 
-aptos <- met[is.finite(met$or.10p.avg) & is.finite(met$ncoef), ]
+Antes de selecionar, compare os identificadores e grupos da tabela por partição com as configurações. Exija uma linha por bloco, AUC e omissão válidas em todos os quatro blocos e médias coerentes com essas linhas. A ausência de AICc tem tratamento separado. Guarde o diagnóstico para distinguir falha de ajuste, métrica ausente e tabela inconsistente.
+
+```r
+auditoria <- conferir_blocos_v07(met, por_bloco, grupos)
+print(auditoria, row.names = FALSE)
+write.csv(auditoria, file.path(saida, "cap24-auditoria-blocos.csv"), row.names = FALSE)
+aptos <- met[match(auditoria$tune.args[auditoria$apta], met$tune.args), ]
 if (!nrow(aptos)) stop("Nenhuma configuração pôde ser comparada. Confira partições e avisos.")
 aptos <- subset(aptos, or.10p.avg <= min(or.10p.avg) + .05)
 if (any(is.finite(aptos$AICc))) {
   aptos <- subset(aptos, is.finite(AICc) & AICc <= min(AICc[is.finite(AICc)]) + 2)
 }
 escolha <- aptos[order(aptos$ncoef, aptos$or.10p.avg, aptos$tune.args), ][1, ]
-modelos <- ENMeval::eval.models(calibracao)
 escolhido <- modelos[[as.character(escolha$tune.args)]]
 stopifnot(inherits(escolhido, "maxnet"))
 print(met[c("tune.args", "auc.val.avg", "or.10p.avg", "AICc", "ncoef")])
@@ -48,7 +55,7 @@ saveRDS(escolhido, file.path(saida, "cap24-modelo.rds"))
 
 As métricas por bloco mostram heterogeneidade que a média esconde. O AICc aqui compara ajustes completos do domínio interno, com a mesma grade e presenças. Falhas ou valores indefinidos permanecem na tabela exportada. Se uma configuração falhar sistematicamente, investigue a estrutura do treino antes de interpretar sua exclusão. O resultado escolhido foi refitado pelo ENMeval nos dados internos. O teste reservado ainda não foi usado para decidir hiperparâmetros. No Wallace histórico, os critérios do Capítulo 4 responderam a outro desenho.
 
-Na execução registrada, as quatro combinações tiveram omissão média P10 de 0,125, dois termos ativos e AICc dentro da faixa de duas unidades. O desempate documentado selecionou `fc.L_rm.1`, com AUC interna média de 0,725. A maior AUC interna foi de `fc.LQ_rm.2`, cerca de 0,726. As classes permitidas não se traduziram em mais termos ativos.
+Na execução registrada, as quatro combinações tiveram métricas válidas nos quatro blocos, omissão média P10 de 0,125, dois termos ativos e AICc dentro da faixa de duas unidades. O desempate documentado selecionou `fc.L_rm.1`, com AUC interna média de 0,725. A maior AUC interna foi de `fc.LQ_rm.2`, cerca de 0,726. As classes permitidas não se traduziram em mais termos ativos.
 
 Compare com a tabela já publicada no Capítulo 4. No caso histórico do Wallace, LQ com regularização 1 teve o menor AICc, enquanto L com regularização 2 teve a menor omissão média P10. Esses resultados, reutilizados sem novo ajuste, mostram por que convém declarar o critério e a prioridade de cada métrica. Os valores das duas experiências respondem a amostras, domínios e partições diferentes.
 
