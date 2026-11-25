@@ -1,22 +1,22 @@
 # Estado do projeto
 
-Atualizado em 24 de novembro de 2026. Este arquivo distingue trabalho executado de trabalho planejado.
+Atualizado em 25 de novembro de 2026. Este arquivo distingue trabalho executado de trabalho planejado.
 
 ## Versão atual
 
-0.4, em revisão na branch `desenvolvimento/v0.4`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
+0.5, em revisão na branch `desenvolvimento/v0.5`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
 
 ## Capítulos concluídos
 
-Os capítulos permanecem em revisão editorial. O fluxo didático do Capítulo 4 foi executado e seu ajuste foi reproduzido com os arquivos exportados.
+A versão 0.4 consolidou os capítulos 1 a 8. O fluxo didático do Capítulo 4 foi executado e seu ajuste foi reproduzido com os arquivos exportados.
 
 ## Capítulos aprovados pelo autor
 
-O autor aprovou a versão 0.3.1, com os capítulos 1 a 4, integrada à main. Esses capítulos foram preservados na v0.4.
+O autor aprovou a v0.4, com os capítulos 1 a 8, integrada à main. Esses capítulos foram preservados na v0.5.
 
 ## Capítulos em desenvolvimento
 
-- Capítulos 5 a 8: fontes, obtenção de ocorrências, limpeza e viés amostral. Em revisão independente.
+- Capítulos 9 a 14: dados ambientais, bioclimáticas, rasters, área de calibração, seleção e background. Em revisão independente.
 
 ## Pendências científicas
 
@@ -38,6 +38,8 @@ O autor aprovou a versão 0.3.1, com os capítulos 1 a 4, integrada à main. Ess
 Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidades, 10.000 pontos de background e quatro blocos espaciais. O mapa de demonstração usa classe L, regularização 1 e saída cloglog. Detalhes, métricas e limites em `resultados/README.md`.
 
 ## Testes realizados
+
+- v0.5: blocos R dos seis capítulos executados com cenário fictício e com 31 posições CC0 e quatro GeoTIFFs WorldClim locais. Checagens de projeção, máscara, cobertura, sorteio reproduzível e produtos. Quarto e Playwright validaram o HTML. As modelagens antigas foram preservadas.
 
 - Revisão do PR #19: paginação, truncamento e validação de anos testados com respostas fictícias; auditoria testada com duplicatas, incerteza ausente, rejeições, alerta ligado à chave, posição fora do mapa e saída vazia. As consultas arquivadas renderam as mesmas contagens anteriores (31 posições CC0; 353 históricas). A prática do Capítulo 8 foi executada com e sem BIO1. Apenas o HTML foi recompilado.
 
@@ -69,7 +71,7 @@ Resultados históricos da v0.3:
 
 ## Próximas tarefas
 
-1. Avaliar o Pull Request da versão 0.4, vinculado às issues #13–18.
+1. Avaliar o Pull Request da versão 0.5 e as decisões das issues #20–26. A prática em QGIS e as exportações finais permanecem para validação posterior.
 2. Revisar decisões sobre o conceito taxonômico, a compatibilidade temporal, a área de calibração e a apresentação dos resultados em consulta com o autor.
 3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
 

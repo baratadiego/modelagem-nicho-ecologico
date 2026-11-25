@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.5 em revisão — 25/11/2026
+
+- Capítulos 9 a 14 com fontes ambientais, BIO1–BIO19, processamento de rasters, área acessível, seleção de variáveis e background/pseudoausências.
+- Prática em R sem rede com cenário fictício ou reaproveitamento de `retidos.csv` CC0 e quatro GeoTIFFs locais. Figuras, diagnósticos e checagens de geometria produzidos sem ajustar modelos.
+- Teste dos blocos publicados em R nas duas entradas e validação HTML dos 14 capítulos. PDF e EPUB continuam sob demanda.
+
 ## 0.4 em revisão — 24/11/2026
 
 - Revisão do PR #19: intervalo configurável e indicação de truncamento na consulta; auditoria local por linha, alertas e CSV de posições retidas; tabela e mapa CC0 no texto.
