@@ -8,6 +8,7 @@ dados/brutos/*
 !dados/brutos/.gitkeep
 /dados/processados/cap-v05-*/
 /dados/processados/cap-v06-*/
+/dados/processados/cap-v07-*/
 .tools/
 quarto-*-win.zip
 renv/library/

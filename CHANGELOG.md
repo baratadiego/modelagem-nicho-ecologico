@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.7 em revisão — 25/11/2026
+
+- Capítulos 21 a 26 com avaliação, métricas, partições espaciais, seleção com ENMeval 2.0.6, limiares e sensibilidade.
+- Simulação offline com 80 presenças internas e 20 reservadas; comparação L/LQ e regularização 1/2, sem ajustar a amostra CC0 ou reexecutar o Wallace.
+- Blocos R testados, mapas e produtos locais documentados. Compilação e testes de publicação exclusivamente em HTML.
+
 ## 0.6 em revisão — 25/11/2026
 
 - Revisão do PR #35: comando de lote no livro, conferência e captura da janela gráfica antes do ajuste, máscara de quatro bandas compartilhada entre ASC e predição e interpretação visual do exemplo LQ.
