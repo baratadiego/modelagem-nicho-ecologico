@@ -25,3 +25,7 @@ Usar autor-data via Pandoc/Quarto e BibTeX. Citar definições, recomendações,
 A base técnica v0.3 segue para avaliação independente no GitHub privado. A etapa seguinte consolida os capítulos 1 a 4, incluindo revisão científica, recursos didáticos, metadados bibliográficos e diagramação. O desenvolvimento dos capítulos 5 a 8 fica para depois dessa consolidação. Registre as decisões em issues e pull requests vinculados.
 
 A proposta editorial 0.3.1 usa citações APA 7, tema claro, capa provisória e diagramas com texto alternativo. Os títulos das caixas indicam o objetivo didático. A composição HTML aceita Source Sans 3, Source Serif 4 e JetBrains Mono quando instaladas e declara famílias alternativas para navegação offline. As versões impressa e digital preservam título, figuras, legendas e bibliografia. A autoria e a licença serão decididas pelo autor.
+
+## Compilação econômica
+
+A prévia de desenvolvimento e a validação normal de pull requests usam HTML. PDF e EPUB ficam para revisão editorial final, publicação 1.0 ou solicitação explícita do autor, via workflow manual de exportação. Roteiros e resultados previamente validados são reaproveitados.

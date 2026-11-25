@@ -4,7 +4,7 @@ Atualizado em 24 de novembro de 2026. Este arquivo distingue trabalho executado 
 
 ## Versão atual
 
-0.3.1, em revisão na branch `revisao/v0.3.1`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
+0.4, em revisão na branch `desenvolvimento/v0.4`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
 
 ## Capítulos concluídos
 
@@ -12,12 +12,11 @@ Os capítulos permanecem em revisão editorial. O fluxo didático do Capítulo 4
 
 ## Capítulos aprovados pelo autor
 
-Nenhuma aprovação individual foi documentada. Preservar os textos existentes até orientação explícita do autor.
+O autor aprovou a versão 0.3.1, com os capítulos 1 a 4, integrada à main. Esses capítulos foram preservados na v0.4.
 
 ## Capítulos em desenvolvimento
 
-- Capítulos 1 a 3: revisão conceitual e pedagógica com estudos de aves, diagramas e ficha ODMAP, aguardando avaliação independente.
-- Capítulo 4: consulta, preparação dos dados, quatro modelos e previsão contínua executados no Wallace 2.2.1. Capturas originais e parâmetros documentados para revisão do autor.
+- Capítulos 5 a 8: fontes, obtenção de ocorrências, limpeza e viés amostral. Em revisão independente.
 
 ## Pendências científicas
 
@@ -26,6 +25,8 @@ Nenhuma aprovação individual foi documentada. Preservar os textos existentes a
 - Conferir a interpretação das fontes e a política institucional de citação na avaliação independente. Os metadados das 22 referências foram revistos na v0.3.1.
 
 ## Pendências computacionais
+
+- A consulta do Capítulo 6 passou pela API do GBIF. A interface web devolveu HTTP 403 na tentativa automatizada, por isso a conferência visual do roteiro web e a captura ficam para a revisão manual.
 
 - Wallace 2.2.1 restaurou os grupos no RDS e falhou ao recalcular o mapa a partir do RDS reaberto. A repetição via CSV, rasters e scripts passou. A exportação vetorial do polígono exige conferência do CRS.
 - Definir autoria e conferir a diagramação de publicação; o PDF de revisão foi gerado por Typst com metadado provisório. Verificar QGIS e a implementação Java de MaxEnt quando usados.
@@ -38,7 +39,11 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 ## Testes realizados
 
-- Na resposta à revisão do PR #12, o mapa foi redesenhado a partir das 21.875 células do GeoTIFF original. O workflow gera PDF e EPUB para revisão privada e verifica a estrutura das exportações. A reprodução exata por leitores depende de autorização e acesso aos insumos congelados.
+- Revisão do PR #19: paginação, truncamento e validação de anos testados com respostas fictícias; auditoria testada com duplicatas, incerteza ausente, rejeições, alerta ligado à chave, posição fora do mapa e saída vazia. As consultas arquivadas renderam as mesmas contagens anteriores (31 posições CC0; 353 históricas). A prática do Capítulo 8 foi executada com e sem BIO1. Apenas o HTML foi recompilado.
+
+- v0.4: consulta rgbif (57 chaves em duas páginas) e limpeza com CoordinateCleaner, sf e terra executadas sobre a consulta CC0 e a amostra histórica. O renv confirmou sincronização. Quarto e Playwright validaram o HTML da versão. As exportações finais estão reservadas ao workflow manual.
+
+- Na resposta à revisão do PR #12, o mapa foi redesenhado a partir das 21.875 células do GeoTIFF original. O workflow da v0.3.1 gerava PDF e EPUB para revisão privada. A reprodução exata por leitores depende de autorização e acesso aos insumos congelados.
 
 - v0.3.1: scripts de auditoria e figuras executados com os insumos locais preservados. Quarto 1.11.9 gerou HTML, PDF A4 via Typst e EPUB. Playwright verificou as seis páginas do HTML, com contraste de texto de 13,09:1. As 22 referências usam APA 7. O Capítulo 3 inclui a ficha ODMAP nas três exportações.
 
@@ -64,6 +69,10 @@ Resultados históricos da v0.3:
 
 ## Próximas tarefas
 
-1. Avaliar cientificamente e editorialmente o Pull Request da v0.3.1, vinculado à issue principal #1 e às issues #2–11.
+1. Avaliar o Pull Request da versão 0.4, vinculado às issues #13–18.
 2. Revisar decisões sobre o conceito taxonômico, a compatibilidade temporal, a área de calibração e a apresentação dos resultados em consulta com o autor.
 3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
+
+## Política de compilação vigente
+
+O PR de desenvolvimento compila apenas HTML. PDF e EPUB e seus testes permanecem disponíveis via workflow manual para revisão final, publicação 1.0 ou solicitação do autor.

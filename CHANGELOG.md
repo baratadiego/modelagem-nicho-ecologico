@@ -1,5 +1,15 @@
 # Histórico
 
+## 0.4 em revisão — 24/11/2026
+
+- Revisão do PR #19: intervalo configurável e indicação de truncamento na consulta; auditoria local por linha, alertas e CSV de posições retidas; tabela e mapa CC0 no texto.
+- Capítulo 8 ganhou prática em R com grades de 1° e 2°, gráfico agregado, extração opcional de BIO1 e diagnóstico de autocorrelação em uma variável fictícia.
+
+- Política permanente de compilação HTML no desenvolvimento e nos PRs, com exportações PDF e EPUB em workflow manual.
+- Capítulos 5 a 8 sobre fontes de biodiversidade, obtenção de ocorrências, revisão de qualidade e tratamento do viés amostral.
+- Consulta CC0 ao GBIF documentada com 57 registros, duas páginas, proveniência e versões. Limpeza em R validada com a consulta nova e com a amostra do Capítulo 4, com contagens e mapas agregados.
+- Validação HTML ampliada para os novos capítulos. Revisão independente e exportações finais pendentes.
+
 ## 0.3.1 em revisão — 24/11/2026
 
 - Resposta à revisão do PR #12: instruções de preparação em R e RStudio, distinção entre nova consulta e reprodução exata, estudos de aves detalhados, diagramas de nicho e espaços, protocolo de sensibilidade ao background e escala geodésica no mapa existente.

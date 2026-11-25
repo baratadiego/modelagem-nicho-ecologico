@@ -41,3 +41,7 @@ Capítulos em `capitulos/`; scripts em `scripts/R/`, `scripts/Wallace/`, `script
 ## Colaboração no GitHub
 
 O GitHub é a fonte central do histórico e da revisão. Trabalhe em uma branch por etapa, registre a tarefa em uma issue e vincule o pull request correspondente. Use `main` para versões consolidadas. Aguarde a aprovação do autor antes de integrar mudanças científicas ou editoriais relevantes. Registre arquivos afetados, decisões, testes e limitações no PR e mantenha atualizados os documentos de acompanhamento.
+
+## Compilação econômica
+
+Durante o desenvolvimento e nos PRs, execute apenas `quarto render --to html` e os testes pertinentes. Preserve a configuração de PDF e EPUB e seus testes. Use o workflow manual de exportação apenas na revisão editorial final, na publicação 1.0 ou a pedido explícito do autor. Reuse análises validadas e mantenha modelagens pesadas fora da rotina.

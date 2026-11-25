@@ -1,6 +1,6 @@
 # Modelagem de Nicho Ecológico e Distribuição de Espécies
 
-Livro científico-didático de acesso aberto vinculado ao LAMEN/UNIFAP. Subtítulo: *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*. A revisão 0.3.1 reúne os capítulos 1 a 4. O Capítulo 4 documenta uma execução exploratória no Wallace.
+Livro científico-didático de acesso aberto vinculado ao LAMEN/UNIFAP. Subtítulo: *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*. A versão 0.4, em revisão, acrescenta os capítulos 5 a 8 sobre fontes, obtenção, limpeza e viés em dados de ocorrência.
 
 ## Comece aqui
 
@@ -16,12 +16,7 @@ quarto render --to html
 
 Se o Windows impedir a remoção de `_book/` em uma recompilação, acrescente `--no-clean`.
 
-O resultado fica em `_book/`. HTML e EPUB foram compilados localmente com Quarto 1.11.9 em 24/11/2026. Uma prévia PDF foi gerada com Typst e metadado temporário `author:Autoria em definição`. A exportação PDF padrão por LaTeX depende de TeX. O workflow em `.github/workflows/publish.yml` prepara a publicação HTML por GitHub Pages após a criação de um repositório e a ativação do Pages pelo autor.
-
-```sh
-quarto render --to epub --output-dir _book-epub --no-clean
-quarto render --to typst --output-dir _book-pdf --no-clean
-```
+O resultado fica em `_book/`. A compilação rotineira e os PRs usam HTML. No GitHub Actions, use **Exportar PDF e EPUB** apenas na revisão editorial final, na publicação 1.0 ou a pedido explícito do autor. O workflow de publicação HTML depende da ativação do GitHub Pages pelo autor.
 
 ## Ambiente R
 

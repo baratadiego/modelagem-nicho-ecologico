@@ -1,0 +1,33 @@
+name: Exportar PDF e EPUB
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.11.9'
+      - name: Compilar PDF e EPUB
+        run: |
+          quarto render --to typst --no-clean
+          quarto render --to epub --no-clean
+      - name: Conferir figuras e navegação nas exportações
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          python3 tests/verificar_exportacoes.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: livro-revisao-pdf-epub
+          path: |
+            _book/*.pdf
+            _book/*.epub
+          if-no-files-found: error
+          retention-days: 30
