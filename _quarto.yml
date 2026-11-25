@@ -7,6 +7,7 @@ project:
     - scripts/R/praticar_cap08.R
     - scripts/R/ambiente_v05.R
     - scripts/R/modelagem_v06.R
+    - scripts/R/avaliacao_v07.R
 book:
   title: 'Modelagem de Nicho Ecológico e Distribuição de Espécies'
   subtitle: 'Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace'
@@ -42,6 +43,14 @@ book:
         - capitulos/18-maxnet-r.qmd
         - capitulos/19-complexidade.qmd
         - capitulos/20-predicoes.qmd
+    - part: 'Avaliação e interpretação'
+      chapters:
+        - capitulos/21-avaliacao.qmd
+        - capitulos/22-metricas.qmd
+        - capitulos/23-validacao-espacial.qmd
+        - capitulos/24-enmeval.qmd
+        - capitulos/25-limiares.qmd
+        - capitulos/26-incerteza.qmd
     - referencias.qmd
 lang: pt-BR
 bibliography: referencias.bib

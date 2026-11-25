@@ -1,0 +1,21 @@
+# Métricas de desempenho e suas limitações
+
+Um modelo pode separar bem as presenças de uma ave e ainda errar a escala de sua resposta. **Discriminação** é capacidade de ordenar casos. **Calibração probabilística** é concordância entre probabilidades previstas e frequências observadas sob um desenho apropriado. A adequabilidade relativa de um modelo presença-background não fornece essa calibração.
+
+**AUC ROC.** Na comparação presença-background, a AUC é a fração de pares em que a presença tem escore maior que o background, contando empates pela metade. M e a amostragem dos controles alteram o contraste. Uma AUC alta em uma extensão enorme pode esconder dificuldade na região em que a decisão importa [@lobo2008].
+
+**Omissão.** Após definir um limiar no treino, calcule a fração de presenças de teste abaixo dele. Igualdade é considerada acima ou no limiar nesta prática. A omissão não mede a frequência de falsos positivos porque o background pode conter presenças. TSS (sensibilidade + especificidade − 1) e especificidade requerem rótulos negativos interpretáveis para o sentido usual. Com probabilidades e rótulos confiáveis em um levantamento, o escore de Brier, a média do erro quadrático, e uma curva de calibração respondem a outras perguntas.
+
+**AICc.** Com a mesma amostra, domínio e verossimilhança comparável, a forma usada no exercício é $-2\ell + 2k + 2k(k+1)/(n-k-1)$, onde $n$ é o número de presenças e $k$ a contagem de termos ativos conforme a implementação. A correção é indefinida quando $n \le k+1$. Em MaxEnt, a normalização da superfície no domínio e a contagem dos termos afetam o cálculo. O AICc é um critério relativo de ajuste e parcimônia, sem substituir teste espacial [@warren2011].
+
+```r
+# Escores inventados para presenças e células de referência de uma ave.
+escores_p <- c(.3, .8)
+escores_b <- c(.2, .8)
+print(auc_v07(escores_p, escores_b)) # dois pares favoráveis e um empate: 0,625
+corte <- limiares_v07(c(.4, .7, .8, .9))["Minimo"]
+print(mean(escores_p < corte)) # 0,5: uma presença de teste abaixo do corte
+print(c(AICc = aicc_v07(-12, 10, 2), indefinido = aicc_v07(-12, 3, 2)))
+```
+
+**Exercício.** Acrescente controles de ambientes muito diferentes e recalcule a AUC. Explique por que isso pode mudar a métrica sem alterar nenhuma previsão de presença ou a omissão.

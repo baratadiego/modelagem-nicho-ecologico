@@ -4,19 +4,31 @@ Atualizado em 25 de novembro de 2026. Este arquivo distingue trabalho executado 
 
 ## Versão atual
 
-0.6, em revisão na branch `desenvolvimento/v0.6`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
+0.7, em revisão na branch `desenvolvimento/v0.7`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
 
 ## Capítulos concluídos
 
-A versão 0.5 consolidou os capítulos 1 a 14. O fluxo didático do Capítulo 4 foi executado e seu ajuste foi reproduzido com os arquivos exportados.
+A versão 0.6 consolidou os capítulos 1 a 20. O fluxo didático do Capítulo 4 foi executado e seu ajuste foi reproduzido com os arquivos exportados.
 
 ## Capítulos aprovados pelo autor
 
-O autor aprovou a v0.5, com os capítulos 1 a 14, integrada à main. Esses capítulos foram preservados na v0.6.
+O autor aprovou a v0.6, com os capítulos 1 a 20, integrada à main. Esses capítulos foram preservados na v0.7.
 
 ## Capítulos em desenvolvimento
 
-- Capítulos 15 a 20: fundamentos, MaxEnt Java, maxnet, complexidade, predições e interpretação. Em revisão independente.
+- Capítulos 21 a 26: avaliação, métricas, partições, ENMeval, limiares e sensibilidade. Em revisão independente.
+
+## Orientação editorial e próximos marcos
+
+O autor aprovou três níveis para uma referência acadêmica voltada à graduação, à pós-graduação e a pesquisadores: fundamentação conceitual com diagramas, exemplos matemáticos e simulações controladas; aplicações práticas com preferência por dados reais de aves; aplicações científicas com perguntas ecológicas relevantes, dados reais auditados, metodologia fundamentada e figuras com qualidade de publicação. A simulação da v0.7 permanece como atividade controlada. As 16 presenças CC0 permanecem exploratórias.
+
+- **v0.7.1.** Bases reais auditadas, aplicação científica integrada antes da v0.8, padrão gráfico e protótipos autorais. Issues #44–46. Implementação pendente.
+- **v0.8.** Modelagem paleoclimática.
+- **v0.9.** Estudos de caso completos.
+- **v0.9.1.** Revisão científica e gráfica integral. Issue #47.
+- **v1.0.** Publicação após aprovação.
+
+O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) orienta a comunicação visual das figuras autorais.
 
 ## Pendências científicas
 
@@ -39,7 +51,13 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 - v0.6: ajuste linear simples com oito presenças fictícias e, separadamente, com 16 células de presença CC0. Três configurações de complexidade testadas em simulação. MaxEnt Java 3.4.4 executado em lote no cenário fictício. Nenhuma reexecução das 119 localidades históricas.
 
+- v0.7: quatro configurações maxnet no cenário fictício, com ENMeval 2.0.6 e setor leste reservado. Escolha exploratória L com regularização 1. As amostras CC0 e histórica ficaram fora do ajuste.
+
 ## Testes realizados
+
+- Revisão do PR #43: conferência das métricas e grupos por configuração, casos de bloco ausente, inválido e duplicado, checagem da aditividade das áreas projetadas e preservação da AUC e da omissão arquivadas, com o modelo e a grade de sensibilidade já salvos. Compilação somente em HTML.
+
+- v0.7: execução dos blocos publicados sem rede, com casos-limite de métricas, integridade de grupos, ausência de sobreposição de células, exclusão do setor reservado da calibração, reprodução da semente, cortes só de treino, máscara, área e produtos locais. Renderização somente HTML.
 
 - Revisão do PR #35: teste focal da máscara comum, incluindo NA em banda descartada, e diagnóstico do clamping com os RDS existentes nos cenários fictício e CC0. As duas entradas arquivadas tiveram máscaras coincidentes. Nenhum ajuste Java ou maxnet foi repetido.
 
@@ -79,7 +97,7 @@ Resultados históricos da v0.3:
 
 ## Próximas tarefas
 
-1. Avaliar o Pull Request da versão 0.6 e as decisões das issues #28–34. QGIS, sessão interativa MaxEnt e exportações finais seguem pendentes.
+1. Avaliar o Pull Request da versão 0.7 e as decisões das issues #36–42. QGIS, execução interativa do MaxEnt e exportações finais seguem pendentes.
 2. Revisar decisões sobre o conceito taxonômico, a compatibilidade temporal, a área de calibração e a apresentação dos resultados em consulta com o autor.
 3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
 

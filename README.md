@@ -1,6 +1,6 @@
 # Modelagem de Nicho Ecológico e Distribuição de Espécies
 
-Livro científico-didático de acesso aberto vinculado ao LAMEN/UNIFAP. Subtítulo: *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*. A versão 0.6, em revisão, acrescenta os capítulos 15 a 20 sobre fundamentos, ajuste e interpretação de modelos MaxEnt.
+Livro científico-didático de acesso aberto vinculado ao LAMEN/UNIFAP. Subtítulo: *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*. A versão 0.7, em revisão, acrescenta os capítulos 21 a 26 sobre avaliação, seleção, limiares e incerteza.
 
 ## Comece aqui
 

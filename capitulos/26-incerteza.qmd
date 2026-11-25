@@ -1,0 +1,64 @@
+# Incerteza, sensibilidade e interpretação
+
+Quando mapas de uma ave divergem, a origem pode ser a amostra de presenças, as partições, a complexidade, os preditores, a área de calibração ou o clima de transferência. Excluir uma fonte do exercício não implica que ela seja pequena. Aqui examinamos somente a sensibilidade a quatro configurações plausíveis, com dados, partições e projeção fixos. Para investigar incerteza de amostragem ou de M, mude uma dessas escolhas sob um desenho distinto.
+
+## Comparar previsões na mesma grade
+
+O desvio padrão entre previsões mostra onde as configurações discordam. Ele não é um intervalo de confiança. Cada modelo usa um P10 próprio calculado nas presenças internas. A fração de modelos com classe 1 permite localizar discordância binária, aqui resumida por $4p(1-p)$: zero quando todos concordam e um quando metade vota em cada classe. Não use o voto como probabilidade de ocorrência.
+
+```r
+usaveis <- intersect(auditoria$tune.args[auditoria$apta], names(modelos))
+if (length(usaveis) < 2L) stop("A comparação exige pelo menos duas configurações válidas.")
+continuos <- vapply(modelos[usaveis], prever_v07, numeric(length(validas)),
+                     dados = valores[validas, , drop = FALSE])
+stopifnot(all(is.finite(continuos)))
+p10 <- vapply(modelos[usaveis], function(m) {
+  limiares_v07(prever_v07(m, treino_p[colunas]))[["P10"]]
+}, numeric(1))
+voto <- rowMeans(sweep(continuos, 2, p10, FUN = ">="))
+rastrar <- function(x) {
+  y <- rep(NA_real_, terra::ncell(previsao))
+  y[validas] <- x
+  terra::setValues(previsao, y)
+}
+resumo <- terra::rast(list(rastrar(rowMeans(continuos)),
+                           rastrar(apply(continuos, 1, sd)), rastrar(4 * voto * (1 - voto))))
+names(resumo) <- c("media", "desvio", "discordancia")
+terra::writeRaster(resumo, file.path(saida, "cap26-sensibilidade.tif"))
+saveRDS(list(semente_dados = sim$semente, semente_particao_aleatoria = 3707,
+             grupos = grupos, configuracoes = usaveis, p10 = p10, escolha = escolha,
+             ENMeval = as.character(packageVersion("ENMeval"))),
+        file.path(saida, "cap26-configuracao.rds"))
+```
+
+Compare a área analisada e a discordância por região sem usar esses resumos para escolher candidatos. O clamping fica ligado em todos os painéis.
+
+```r
+camadas <- terra::values(resumo)
+por_regiao <- do.call(rbind, lapply(names(regioes), function(nome) {
+  i <- regioes[[nome]]
+  data.frame(regiao = nome, celulas = length(i), area_projetada_km2 = sum(area[i]),
+             desvio_medio = mean(camadas[i, "desvio"]),
+             area_discordante_km2 = sum(area[i][camadas[i, "discordancia"] > 0]))
+}))
+print(por_regiao)
+write.csv(por_regiao, file.path(saida, "cap26-regioes.csv"), row.names = FALSE)
+png(file.path(saida, "cap26-incerteza.png"), width = 1440, height = 560, res = 135)
+par(mfrow = c(1, 3))
+terra::plot(resumo[["media"]], range = c(0, 1), main = "Média")
+terra::plot(resumo[["desvio"]], main = "Desvio entre ajustes")
+terra::plot(resumo[["discordancia"]], range = c(0, 1), main = "Discordância P10")
+invisible(dev.off())
+```
+
+![Sensibilidade no domínio projetado total com clamping. A faixa branca entre 54° O e 53° O separa o domínio interno, a oeste, do setor reservado, a leste. Cada painel tem sua própria escala.](../figuras/mapas/cap26-incerteza.png){#fig-cap26-incerteza fig-alt="Três mapas mostram média, desvio entre ajustes e discordância dos cortes P10. Uma faixa sem dados separa os setores."}
+
+## Novidade ambiental {#sec-novidade}
+
+Compare as variáveis do domínio de projeção com a cobertura do treino. Uma célula pode estar fora da faixa de uma variável, ou combinar valores individualmente conhecidos de modo inédito. Clamping pode mudar a resposta no primeiro caso. Ele não resolve combinações inéditas nem confirma que as relações se mantêm. Avalie a novidade em uma etapa diagnóstica, com critérios definidos a partir do treino. Use o setor reservado para avaliação depois de fixar escolhas, sem ajustar o método para melhorar sua AUC.
+
+Procure regiões em que um desvio contínuo pequeno coincide com discordância alta. As previsões podem ficar perto dos cortes, e uma diferença pequena basta para trocar a classe. Sem validar novos climas ou estudar outras fontes de incerteza, não extrapole a confiança mostrada por esta simulação. O percurso prepara as decisões para uma futura transferência no tempo.
+
+Na figura, a discordância aparece em manchas pequenas no domínio interno. No setor leste, as classificações coincidem apesar da baixa AUC local do modelo selecionado. Concordância entre configurações próximas não é evidência de acerto. Essa leitura ajuda a distinguir sensibilidade a uma escolha de avaliação de desempenho com observações reservadas.
+
+**Exercício.** Indique qual fonte de variação testaria primeiro em um estudo amazônico e como isolaria seu efeito. Justifique por que quatro versões do mesmo conjunto de dados não equivalem a quatro levantamentos independentes.

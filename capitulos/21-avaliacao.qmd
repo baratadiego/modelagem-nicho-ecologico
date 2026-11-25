@@ -1,0 +1,37 @@
+# Avaliação de modelos de nicho ecológico
+
+Imagine que você ajustou um modelo para uma ave florestal amazônica usando observações de fácil acesso. O ajuste resume relações dentro da amostra, mas a pergunta pode ser como o modelo se comporta em outra margem do rio. Medir concordância com o treino informa se o modelo representa seus dados. Medir **generalização** exige uma amostra separada e um desenho coerente com a distância, o período e o ambiente da aplicação [@roberts2017].
+
+![Fluxo de desenho, seleção interna e avaliação reservada.](../figuras/diagramas/cap21-avaliacao.svg){#fig-cap21-avaliacao fig-alt="Dados internos vão à avaliação em partições e à seleção. Dados reservados entram somente após fixar configuração e limiares."}
+
+A validação interna usa divisões da amostra para comparar decisões. A avaliação independente usa observações que não orientaram o ajuste nem a seleção. Um conjunto reservado na mesma campanha permite um teste separado, mas ainda pode compartilhar observadores, protocolos e viés. Uma campanha independente pode examinar outros aspectos. Mesmo um desempenho alto não prova validade ecológica: medidas de esforço, identificação, escala e representatividade continuam importantes.
+
+Com presença-background, os controles são condições disponíveis. O modelo pode ordenar presenças acima dessas condições sem estimar probabilidade de ocupação. Com presença-ausência observada, ou com levantamentos repetidos para estimar detecção, outras perguntas e métricas tornam-se possíveis.
+
+## Preparar uma ave fictícia
+
+Na raiz do projeto com `renv` restaurado, execute os blocos dos capítulos 21 a 26 em ordem e na mesma sessão. Esta prática usa uma grade fictícia de paisagem amazônica, dois preditores simulados e células sorteadas com uma regra de preferência térmica e de umidade. Os números não representam uma espécie real. Os resultados CC0 e os modelos históricos do Wallace permanecem em seus respectivos capítulos.
+
+```r
+source("scripts/R/avaliacao_v07.R")
+sim <- cenario_v07(semente = 3607L)
+saida <- Sys.getenv("V07_SAIDA", file.path("dados/processados", "cap-v07-pratica"))
+if (file.exists(saida)) stop("Defina V07_SAIDA como uma pasta local nova.")
+stopifnot(dir.create(saida, recursive = TRUE))
+
+# Separe o setor leste antes de escolher a configuração ou definir os limiares.
+treino_p <- subset(sim$p, bloco < 5)
+treino_b <- subset(sim$b, bloco < 5)
+teste_p <- subset(sim$p, bloco == 5)
+teste_b <- subset(sim$b, bloco == 5)
+stopifnot(!anyDuplicated(c(sim$p$celula, sim$b$celula)),
+          !any(c(treino_p$celula, treino_b$celula) %in% c(teste_p$celula, teste_b$celula)))
+print(rbind(interno = c(presencas = nrow(treino_p), background = nrow(treino_b)),
+            reservado = c(presencas = nrow(teste_p), background = nrow(teste_b))))
+```
+
+Verifique as 80 presenças e 240 células de referência internas e as 20 presenças e 60 células de referência reservadas. O sorteio balanceado por setor foi planejado para permitir exercícios. Ele não representa o esforço de observação real. Usaremos omissão interna e parcimônia para seleção, e só então consultaremos o setor externo simulado.
+
+Para repetir os blocos, defina outra pasta com `Sys.setenv(V07_SAIDA = "dados/processados/cap-v07-repeticao")` e reinicie a sequência. Esta prática gera seus insumos sem rede e sem depender dos RDS locais de Wallace ou maxnet dos capítulos anteriores.
+
+**Exercício.** Descreva um desenho diferente para avaliar uma ave na mesma margem, mas em outra estação. Quais dependências espaciais e temporais ainda poderiam permanecer?
