@@ -12,6 +12,8 @@ Escopo: fundamentos multitaxonômicos, exemplos exclusivamente de aves; passado 
 
 O primer *Ecological niche modelling*, de Wilfried Thuiller (2024), é uma referência de comunicação científica para a relação entre pressupostos ecológicos, etapas analíticas e interpretação. As figuras do livro serão autorais, com dados, conteúdo e composição próprios. [Thuiller, Current Biology](https://doi.org/10.1016/j.cub.2024.02.018)
 
+A v0.7.1 aplica os três níveis com um estudo regional de *Ramphastos tucanus*. Os capítulos 5 a 26 incluem percursos temáticos para o mesmo estudo, com interpretação e atividades. O caso adota avaliação espacial interna e distingue sensibilidade a escolhas analíticas de validação ecológica externa. A composição, a cartografia, a acessibilidade e a revisão visual seguem o [guia gráfico científico](figuras/GUIA-GRAFICO.md).
+
 O guia a consolidar na v0.7.1 deverá especificar painéis identificados por A/B/C, tipografia consistente, paletas acessíveis e escalas comparáveis, com explicação para diferenças necessárias. Mapas devem trazer CRS, unidades, escala quando pertinente, área de referência e contexto ecológico. Cada figura deve informar a pergunta, a origem dos dados, unidades, o que a cor representa e como ler incerteza, máscara e ausência de previsão. Incluir legendas e texto alternativo. Usar vetores para diagramas e gráficos quando apropriado e raster de alta resolução para superfícies ou outras imagens que o exijam. Gerar figuras de resultados por scripts versionados. Capturas autênticas orientam o uso de software. Figuras científicas apresentam a evidência e sua interpretação.
 
 ## Roadmap aprovado

@@ -1,5 +1,7 @@
 # Calibração e seleção de modelos com ENMeval
 
+**Exercício regional.** Verifique como a omissão no bloco mais difícil muda a escolha que seria feita pela maior AUC média. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
+
 Configurações do MaxEnt podem mudar bastante a superfície. Calibrar significa comparar escolhas plausíveis antes de congelar um modelo. Vamos variar somente classes L/LQ e multiplicadores 1/2. A comparação usa quatro blocos internos fixos e o mesmo background. O setor leste permanece fora da entrada [@kass2021].
 
 Defina a regra antes de olhar os resultados. Para o objetivo fictício de reduzir omissões, retenha configurações a até 0,05 da menor omissão interna P10. Entre elas, considere as que estiverem a até duas unidades do menor AICc finito. Se nenhum AICc nessa etapa for finito, use apenas omissão e parcimônia. Escolha o menor número de termos, depois menor omissão e identificador para desempate. A tolerância é didática e deverá ser justificada pelo custo dos erros em uma aplicação.

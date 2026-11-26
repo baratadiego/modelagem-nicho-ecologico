@@ -1,5 +1,7 @@
 # Modelagem em R com maxnet
 
+**Exercício regional.** Compare o ajuste final do maxnet ao Java sob o mesmo fundo, mantendo as métricas de treino separadas da avaliação. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
+
 Vamos aplicar um contraste presença-background ao mesmo tipo de insumo do Capítulo 14. No cenário CC0 há somente 16 presenças em células distintas. Usaremos duas bandas e termos lineares como demonstração. As 119 localidades históricas do Wallace pertencem a outro desenho e não entram aqui. A prática fictícia tem oito presenças e ilustra o procedimento sem inferência ecológica.
 
 No Capítulo 17, `insumos_v06()` verificou os nomes e a ordem das bandas, o CRS, a resolução e a extensão do GeoTIFF contra o manifesto. Conferiu a correspondência de cada célula, coordenada e conjunto de valores finitos entre raster e CSV. O ajuste usa somente o sorteio **Uniforme, semente 531**, de 150 células. Os quatro sorteios do Capítulo 14 são alternativas. Empilhá-los daria pesos involuntários a células repetidas. A entrada preserva os rótulos do desenho.

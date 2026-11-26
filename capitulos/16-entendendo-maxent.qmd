@@ -1,5 +1,7 @@
 # Entendendo o MaxEnt
 
+**Exercício regional.** Relacione o contraste entre ambientes às configurações de regularização no estudo do tucano. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
+
 Imagine uma área acessível com muitas células frias e poucas quentes. Se as observações de uma ave se concentram em células quentes, é preciso comparar o padrão das ocorrências com a disponibilidade de calor. Em MaxEnt, o *background* aproxima a distribuição de referência $q(x)$ dos ambientes. Alterar seus limites ou sua amostragem altera a referência [@phillips2006; @elith2011].
 
 A máxima entropia procura uma distribuição tão próxima da referência quanto possível, sob restrições que refletem características observadas nas presenças. Se $f_j(x)$ é uma função do preditor, como temperatura ou seu quadrado, suas médias na distribuição ajustada são informadas pelas médias nas presenças. A regularização relaxa a exigência de coincidência e penaliza coeficientes grandes ou complexidade excessiva [@phillips2006; @phillips2017].

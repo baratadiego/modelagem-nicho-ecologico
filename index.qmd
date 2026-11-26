@@ -1,7 +1,7 @@
 # Apresentação {.unnumbered}
 
 **LAMEN — Universidade Federal do Amapá**  
-Versão 0.7 · Texto em desenvolvimento para revisão editorial
+Versão 0.7.1 · Texto em desenvolvimento para revisão editorial
 
 Por que algumas aves ocorrem em praticamente toda a Amazônia, enquanto outras estão restritas a determinadas regiões? Como podemos investigar se mudanças climáticas do passado alteraram a distribuição potencial dessas espécies? E como transformar registros de observação e informações ambientais em hipóteses que possam ser examinadas cientificamente?
 

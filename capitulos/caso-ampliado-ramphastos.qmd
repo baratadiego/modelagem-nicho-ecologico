@@ -1,0 +1,73 @@
+# Chuva e transferência espacial no complexo *Ramphastos tucanus* {#sec-ampliado}
+
+Um modelo ajustado entre o oeste amazônico e as Guianas reconhece condições climáticas associadas ao tucano-de-papo-branco em um setor geográfico retido? Quanto mudam as previsões quando ampliamos a região de calibração ou alteramos a amostragem do ambiente disponível? A pergunta diz respeito à **adequabilidade climática relativa**. O [exercício regional com 152 células](caso-ramphastos.qmd) apresenta o primeiro desenho e preserva seus resultados.
+
+## Conceito taxonômico e amostra {#sec-ampliado-dados}
+
+Adotamos *R. tucanus* em sentido amplo, incluindo as formas nominal, *cuvieri* e *inca* da lista H&M4. A BirdLife trata *R. cuvieri* como espécie separada. O instantâneo trazia 5.094 registros com a chave de espécie exata e 150 com outras chaves. Entre estes, 27 traziam *R. cuvieri* interpretado como *R. tucanus cuvieri*, 88 traziam a subespécie *cuvieri* e 35, a forma nominal. Não houve linhas explícitas de *inca*. O nome aceito e a chave de espécie tornavam essas etiquetas compatíveis com o conceito amplo. Registros identificados no nível de espécie podem misturar conceitos dos publicadores. Uma comparação entre as duas classificações exigiria reidentificar também esses registros. [H&M4](https://www.aviansystematics.org/checklist?viewfamilies=94) · [BirdLife](https://datazone.birdlife.org/species/factsheet/red-billed-toucan-ramphastos-tucanus)
+
+Usamos o instantâneo paginado com 5.244 registros e 37 conjuntos. O download autenticado com DOI aguarda a solicitação do autor. Conferimos as 18 páginas e os SHA-256 dos insumos. Excluímos 284 registros de observação automatizada e mantivemos observações humanas e espécimes com metadados compatíveis. A busca textual por cativeiro, domesticação e introdução não sinalizou registros. A ausência de sinalização deixa o estado de cativeiro indeterminado quando faltam informações. As ocorrências tinham incerteza declarada de 1 a 5 km. Datas parciais foram elegíveis quando o ano estava entre 2001 e 2025.
+
+| Etapa | Removidos | Restantes |
+|---|---:|---:|
+| Instantâneo paginado antes da auditoria | — | 5.244 |
+| Tipo de observação | 284 | 4.960 |
+| Mesmo evento e posição no conjunto | 9 | 4.951 |
+| Posição idêntica | 3.265 | 1.686 |
+| Célula fora da região de calibração | 180 | 1.506 |
+| Repetição em célula climática | 1.117 | 389 |
+
+A comparação com a cartografia Natural Earth a 1:50 milhões sinalizou 283 linhas fora do país declarado além da incerteza informada. Oito representantes de células retidas permaneceram sinalizados. A resolução da fronteira e da costa é insuficiente para distinguir erro de coordenada de generalização cartográfica nesses casos. O cruzamento com ecorregiões reteve 37 células nos Llanos, onde matas de galeria são uma hipótese a conferir. A fila local de verificação prioriza essas ocorrências, casos fora de M, etiquetas infraespecíficas e casos de fronteira. A confirmação de identificações e localidades exige examinar listas, espécimes ou evidência primária quando disponível. [Auditoria dos casos atípicos](../resultados/caso-ampliado-v071/checagem-atipicos.csv) · [Download GBIF com DOI](../dados/metadados/gbif-v071-download.md)
+
+## Domínio e desenho de avaliação {#sec-ampliado-desenho}
+
+M é uma hipótese sobre quais ambientes estiveram disponíveis ao complexo. Reunimos ecorregiões de floresta úmida da Amazônia e das Guianas e incluímos os Llanos e a floresta montana oriental da Cordilheira Real para admitir bordas e transições. O relevo andino e grandes rios ajudam a formular hipóteses de acesso e diferenciação, com efeitos distintos entre aves amazônicas [@barve2011; @silva2019umidade; @menger2017aves]. As 180 posições fora de M permanecem no inventário. Excluí-las do ajuste delimita a pergunta. A exclusão cartográfica não torna esses registros inválidos. [RESOLVE Ecoregions 2017](https://doi.org/10.1093/biosci/bix014)
+
+O mesmo M contém 127 células da amostra regional e 389 da base ampliada, com as 127 células em comum. A coleta ampliada inclui cerca de 3,9% de células com combinações de chuva e sazonalidade fora da envoltória climática das 152 células históricas. A adição de células melhora a cobertura sem uniformizar o esforço. Mantivemos no treino 283 células, reservamos 98 a leste de 55,5° W e ao norte do equador, e excluímos 8 da faixa de guarda. O setor reservado compartilha o instantâneo, portanto constitui teste geográfico e não uma validação com coleta independente.
+
+![Cobertura das amostras no mesmo M, partições e cobertura climática conjunta. Os círculos resumem células retidas por quadrícula de 2° e omitem quadrículas com menos de três células. O fundo bege indica áreas sem previsão. Limites e rios Natural Earth, WGS 84. No painel A, são 127 células regionais e 389 ampliadas no mesmo M. No painel C, os contornos são níveis de densidade de kernel para 152 células históricas e 389 ampliadas. Eles resumem concentração amostral no espaço climático.](../figuras/graficos/caso-ampliado-v071-fig1.png){#fig-ampliada-dados fig-alt="Mapas das duas amostras, quatro blocos de treino, faixa de guarda e região reservada, junto a contornos de densidade de chuva e sazonalidade."}
+
+Usamos precipitação anual (BIO12) e sazonalidade da precipitação (BIO15), do WorldClim 2.1, a 10 minutos de arco [@fick2017]. O fundo de treino apresentou correlação de Spearman de −0,52. As presenças são posteriores à climatologia de 1970–2000, tratada como referência espacial de longo prazo. As associações podem refletir vegetação, relevo ou distribuição do esforço. Amostramos 1.000 células de fundo por bloco interno e 767 no setor reservado. Mantivemos a separação espacial durante a calibração. A alternativa que equilibra quadrículas de 2° testa sensibilidade ao desenho do fundo. Um fundo de grupo-alvo exigiria observações de aves com protocolos e cobertura comparáveis. [Plano da análise](../dados/metadados/plano-caso-ampliado-v071.md)
+
+O inventário completo já estava disponível na revisão anterior quando formulamos a hipótese de M e escolhemos o setor reservado. O desenho precedeu o novo ajuste e manteve as células reservadas fora da calibração, mas a escolha geográfica foi informada por essa cobertura conhecida. Isso impede interpretar o teste como prospectivo ou cego.
+
+## Calibração e interpretação {#sec-ampliado-ajuste}
+
+Calibramos quatro candidatos ENMeval/maxnet. O critério priorizou menor omissão P10 no pior bloco, seguido de omissão média, número de coeficientes e força de regularização. A AUC quantifica ordenação entre presenças e fundo, enquanto a omissão depende do limiar. As duas medidas podem divergir [@kass2021; @roberts2017].
+
+| Configuração | AUC interna média | Omissão P10 média | Pior omissão | ΔAICc |
+|---|---:|---:|---:|---:|
+| L, RM 1 | 0,610 | 12,6% | 27,8% | 6,35 |
+| **L, RM 2** | **0,610** | **12,6%** | **27,8%** | **4,95** |
+| LQ, RM 1 | 0,603 | 14,3% | 29,6% | 0 |
+| LQ, RM 2 | 0,605 | 14,0% | 29,2% | 4,78 |
+
+O empate entre os lineares foi resolvido em favor da maior regularização. O AICc favoreceu LQ, RM 1. O terceiro bloco teve pior omissão (27,8%). O quarto bloco teve omissão de 1,4% e AUC de 0,382: boa parte das presenças superou o P10, mas as células do fundo receberam escores ainda mais altos com frequência. O desenho latitudinal alternativo, com a configuração fixa, produziu AUC entre 0,499 e 0,807 e omissão entre 0% e 32,4%. O desempenho depende do contraste espacial avaliado.
+
+No setor reservado, maxnet e MaxEnt Java obtiveram AUC de 0,647 e omissão P10 de 0/98, com os mesmos insumos e limiares estimados em cada implementação. A diferença máxima entre seus escores foi menor que 0,00007. Nenhuma presença reservada ficou fora da envoltória climática conjunta do treino. Esse teste avalia transferência geográfica em condições climáticas conhecidas. O P10 classificou 83,9% das células de M acima do limiar. A ampla área classificada como adequada ajuda a interpretar a baixa omissão. O mínimo de treino classificou 99,3%. Ambos os percentuais são frações de células.
+
+![Adequabilidade climática cloglog, curvas condicionais e mapas binários para o ajuste linear com regularização 2. As curvas variam um preditor entre P5 e P95 e fixam o outro na mediana do fundo. Cinza indica célula abaixo do limiar e bege indica ausência de previsão. WorldClim 2.1, 1970–2000, 10 minutos, WGS 84.](../figuras/graficos/caso-ampliado-v071-fig2.png){#fig-ampliada-ajuste fig-alt="Mapa de adequabilidade climática, duas curvas crescentes condicionais e dois mapas binários com limiares diferentes."}
+
+A adequabilidade cloglog tem escala de 0 a 1 e depende do contraste entre presenças e disponibilidade. A legenda usa todo o intervalo da transformação. No setor reservado, **99,9% das células** ficaram acima do P10, contra **83,9%** em M. Essa diferença ajuda a interpretar a omissão de zero entre as 98 presenças. As 865 linhas do SWD reservado não apresentaram alteração por clamping em nenhum dos programas. [Prévia reduzida da Figura 2](../figuras/graficos/caso-ampliado-v071-fig2-previa.png) · [Conferência de clamping](../resultados/caso-ampliado-v071/checagem-clamping.csv)
+
+## Sensibilidade, incerteza e transferência futura {#sec-ampliado-avaliacao}
+
+A expansão de M em 100 km, mantendo 4.000 células de fundo, alterou a classe P10 em 5,7% das células comparadas. O fundo equilibrado por quadrículas de 2° alterou 1,3%. Nos cinco sorteios de fundo uniforme, a amplitude mediana por célula foi 0,011 cloglog, com percentil 90 de 0,018. Esses números descrevem sensibilidade a escolhas específicas de disponibilidade. A ausência de dados de esforço, a idade da climatologia e as divergências taxonômicas permanecem fontes de incerteza.
+
+![Avaliação espacial interna, amplitude entre cinco amostras de background, discordância de classe sob M ampliada e novidade conjunta em relação ao treino. Referências tracejada e pontilhada em AUC 0,50 e omissão 0,10. Em mapas binários, cinza representa ausência da condição na célula prevista e bege, região sem previsão.](../figuras/graficos/caso-ampliado-v071-fig3.png){#fig-ampliada-risco fig-alt="AUC e omissão por bloco, mapa da amplitude de previsões, mapa de discordância e mapa de novidade climática."}
+
+Na sensibilidade aos registros sinalizados, fixamos a configuração L/RM 2, o fundo e o teste reservado. As exclusões afetaram apenas o treino e cada ajuste calculou seu próprio P10. Excluir quatro células sinalizadas na fronteira mudou 0,15% das classes; excluir 53 células de transição mudou 4,40%; excluir as 69 células de treino sinalizadas pela fila completa mudou 7,33%. A sensibilidade indica dependência da composição da amostra. Uma mudança de AUC não confirma erro nas ocorrências sinalizadas. Mantivemos o modelo de 283 células como referência. O metadado de estabelecimento apareceu como `native` em um registro e o grau de estabelecimento em 43; os demais campos estavam ausentes. A ausência limita a triagem de cativeiro e não certifica identificação nem procedência. [Sensibilidade aos sinalizados](../resultados/caso-ampliado-v071/sensibilidade-atipicos.csv)
+
+A compatibilidade com projeções paleoclimáticas depende de BIO12 e BIO15 com unidades e cálculo comparáveis, climatologias e grades explicitamente harmonizadas, e diagnóstico de novidade em cada cenário incluindo combinações novas. As máscaras de terra devem acompanhar a época. Devem ser avaliadas a estabilidade da associação, a sensibilidade às reconstruções climáticas, o clamping e a dependência da hipótese de M. Desempenho em um setor recente com clima conhecido oferece evidência limitada para transferência temporal. Esta versão entrega localmente o modelo de treino, os GeoTIFFs e suas máscaras com manifesto SHA-256. A análise paleoclimática fica para a fase seguinte. [Produtos contemporâneos](../dados/metadados/caso-ampliado-v071.md)
+
+### Atividade de interpretação
+
+Compare os blocos 3 e 4 e explique por que a ordem de desempenho depende da medida. Em seguida, identifique uma área onde a classe responde à ampliação de M. Proponha dados independentes para decidir se esse padrão reflete clima, esforço de observação ou limites de dispersão.
+
+```r
+# Execute na raiz do projeto. Compare candidatos pelas duas métricas.
+x <- read.csv("resultados/caso-ampliado-v071/calibracao.csv")
+x[order(x$pior_omissao), c("tune.args", "auc.val.avg", "pior_omissao", "selecionado")]
+```
+
+[Procedimentos e versões](../dados/metadados/caso-ampliado-v071.md) · [Tabela de calibração](../resultados/caso-ampliado-v071/calibracao.csv) · [Setor reservado, comparação Java e maxnet](../resultados/caso-ampliado-v071/comparacao-reservada-java.csv)

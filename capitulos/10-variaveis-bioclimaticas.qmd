@@ -1,5 +1,7 @@
 # Variáveis bioclimáticas e interpretação ecológica
 
+**Exercício regional.** Relacione os significados de BIO12 e BIO15 com a hipótese sobre a chuva e a escala regional. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
+
 Imagine duas localidades com a mesma chuva anual. Uma recebe chuva ao longo do ano, e a outra passa por uma estação seca pronunciada. Para uma ave frugívora, a sazonalidade pode estar associada à época de frutificação e à disponibilidade de alimento. A chuva de cada célula resume exposição regional e precisa ser confrontada com dados locais para testar esse mecanismo.
 
 As variáveis abaixo derivam de séries mensais. Um **trimestre climático** corresponde a três meses consecutivos, escolhidos para cada célula por extremos de temperatura ou chuva, incluindo janelas que cruzam a virada do ano. Os meses do trimestre mais seco podem mudar entre localidades. Extremos mensais resumem condições de meses climatológicos. Um pico observado em um dia pode ser bem diferente. [Definições oficiais do WorldClim](https://www.worldclim.org/data/bioclim.html)

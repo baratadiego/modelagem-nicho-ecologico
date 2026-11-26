@@ -1,5 +1,7 @@
 # Limiares e mapas binários
 
+**Exercício regional.** Compare as frações de células acima do mínimo de treino e do P10. Relacione essa diferença ao objetivo do mapa. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
+
 Um mapa contínuo permite ordenar condições. Uma decisão de triagem para procurar uma ave pode exigir uma área prioritária, e um corte transforma escores em duas classes. O corte depende do objetivo e do custo de omitir áreas. As classes indicam posição em relação a uma regra, sem confirmar presença ou ausência. O valor 0,5 é apenas um número na escala de adequabilidade.
 
 Compare dois limiares usando **somente presenças internas** no modelo escolhido. O mínimo protege a menor previsão de treino e pode ser sensível a um único registro. O percentil 10 tolera escores baixos de parte das presenças internas. Omissão no teste pode exceder 10% porque a distribuição de escores muda entre regiões, e empates e interpolação também afetam a contagem [@liu2013].

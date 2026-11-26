@@ -1,0 +1,2 @@
+﻿"Species","#Training samples","#Background points","Training AUC","Regularized training gain","10 percentile training presence Cloglog threshold"
+"Ramphastos_tucanus","152","4000","0.7144","0.1996","0.4353"

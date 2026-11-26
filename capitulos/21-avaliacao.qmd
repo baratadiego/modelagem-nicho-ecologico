@@ -1,5 +1,7 @@
 # Avaliação de modelos de nicho ecológico
 
+**Exercício regional.** Distinga desempenho espacial interno de validação independente quando o domínio usa todas as ocorrências. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
+
 Imagine que você ajustou um modelo para uma ave florestal amazônica usando observações de fácil acesso. O ajuste resume relações dentro da amostra, mas a pergunta pode ser como o modelo se comporta em outra margem do rio. Medir concordância com o treino informa se o modelo representa seus dados. Medir **generalização** exige uma amostra separada e um desenho coerente com a distância, o período e o ambiente da aplicação [@roberts2017].
 
 ![Fluxo de desenho, seleção interna e avaliação reservada.](../figuras/diagramas/cap21-avaliacao.svg){#fig-cap21-avaliacao fig-alt="Dados internos vão à avaliação em partições e à seleção. Dados reservados entram somente após fixar configuração e limiares."}

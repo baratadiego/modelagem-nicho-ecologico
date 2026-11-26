@@ -1,5 +1,7 @@
 # Predições, curvas de resposta e interpretação
 
+**Exercício regional.** Interprete as curvas condicionais junto ao mapa e às distribuições observadas de precipitação. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
+
 O mapa aplica o modelo a cada célula. Use a resolução, a origem, o CRS, a máscara e os nomes, a ordem e as unidades dos preditores validados. Aqui prevemos na própria região de calibração. Em outra região ou época, a combinação de variáveis pode ser inédita, mesmo que cada valor isolado caiba na faixa de treino [@elith2011; @merow2013].
 
 Com **clamping**, o maxnet limita valores e funções às faixas de treino que o modelo armazenou antes da transformação. Isso pode reduzir extrapolação univariada, mas não resolve combinações novas nem substitui avaliação. A comparação com e sem clamping é um diagnóstico, não uma seleção de cenários.

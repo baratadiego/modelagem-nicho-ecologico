@@ -1,0 +1,19 @@
+"taxon","nome","aceito","motivo","n"
+"2478776","Ramphastos cuvieri Wagler, 1827","Ramphastos tucanus cuvieri Wagler, 1827","fora_de_M",2
+"6176865","Ramphastos tucanus cuvieri Wagler, 1827","Ramphastos tucanus cuvieri Wagler, 1827","fora_de_M",6
+"2478774","Ramphastos tucanus Linnaeus, 1758","Ramphastos tucanus Linnaeus, 1758","fora_de_M",166
+"7192539","Ramphastos tucanus tucanus Linnaeus, 1758","Ramphastos tucanus tucanus Linnaeus, 1758","fora_de_M",6
+"2478776","Ramphastos cuvieri Wagler, 1827","Ramphastos tucanus cuvieri Wagler, 1827","mesma_celula",9
+"6176865","Ramphastos tucanus cuvieri Wagler, 1827","Ramphastos tucanus cuvieri Wagler, 1827","mesma_celula",57
+"2478774","Ramphastos tucanus Linnaeus, 1758","Ramphastos tucanus Linnaeus, 1758","mesma_celula",1032
+"7192539","Ramphastos tucanus tucanus Linnaeus, 1758","Ramphastos tucanus tucanus Linnaeus, 1758","mesma_celula",19
+"2478774","Ramphastos tucanus Linnaeus, 1758","Ramphastos tucanus Linnaeus, 1758","mesmo_evento_posicao",9
+"2478776","Ramphastos cuvieri Wagler, 1827","Ramphastos tucanus cuvieri Wagler, 1827","posicao",15
+"6176865","Ramphastos tucanus cuvieri Wagler, 1827","Ramphastos tucanus cuvieri Wagler, 1827","posicao",3
+"2478774","Ramphastos tucanus Linnaeus, 1758","Ramphastos tucanus Linnaeus, 1758","posicao",3243
+"7192539","Ramphastos tucanus tucanus Linnaeus, 1758","Ramphastos tucanus tucanus Linnaeus, 1758","posicao",4
+"2478776","Ramphastos cuvieri Wagler, 1827","Ramphastos tucanus cuvieri Wagler, 1827","retido",1
+"6176865","Ramphastos tucanus cuvieri Wagler, 1827","Ramphastos tucanus cuvieri Wagler, 1827","retido",22
+"2478774","Ramphastos tucanus Linnaeus, 1758","Ramphastos tucanus Linnaeus, 1758","retido",360
+"7192539","Ramphastos tucanus tucanus Linnaeus, 1758","Ramphastos tucanus tucanus Linnaeus, 1758","retido",6
+"2478774","Ramphastos tucanus Linnaeus, 1758","Ramphastos tucanus Linnaeus, 1758","tipo",284

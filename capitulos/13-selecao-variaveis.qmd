@@ -1,5 +1,7 @@
 # Seleção de variáveis ambientais e multicolinearidade
 
+**Exercício regional.** Leia a correlação de Spearman à luz de uma hipótese sobre precipitação e sazonalidade. A interpretação das curvas depende da combinação entre os preditores. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).
+
 Para formular uma hipótese sobre clima e um tucano frugívoro, comece pelo processo ecológico. BIO1 resume temperatura média, e BIO15 resume concentração sazonal da chuva. BIO12 pode fazer mais sentido se a pergunta for sobre volume total de chuva. Escolher uma camada só porque o modelo se ajusta bem pode confundir o atributo que se quer estudar com outros que variam junto com ele.
 
 **Correlação** expressa associação entre duas variáveis. Pearson mede associação linear e é sensível a valores extremos. Spearman aplica a análise aos postos e é útil para associações monotônicas. **Redundância** é sobreposição de informação para a pergunta estudada. **Multicolinearidade** ocorre quando um preditor pode ser aproximado pela combinação de outros. Ela pode dificultar a interpretação de coeficientes mesmo que nenhuma correlação entre pares pareça extrema. Em regiões ou períodos novos, essas relações podem mudar e afetar a transferência [@dormann2013].
