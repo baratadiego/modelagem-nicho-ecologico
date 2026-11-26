@@ -1,0 +1,20 @@
+# Extrapolação, novidade ambiental e clamping
+
+Considere duas localidades com total anual de chuva dentro da faixa de treino. Em uma delas, a chuva concentra-se em poucos meses. A sazonalidade também pode estar dentro da faixa observada, mas a combinação dos dois valores pode ser nova. É por isso que a comparação de mínimos e máximos é útil e insuficiente.
+
+No caso do tucano, usamos presenças e background efetivamente fornecidos ao ajuste. **Novidade estrita** ocorre quando ao menos um preditor excede sua faixa de treino. Dentro dessas faixas, classificamos como **nova combinação** um par fora da envoltória convexa dos dados. A envoltória é uma fronteira geométrica. Ela pode incluir combinações pouco representadas no interior e é sensível a valores extremos. MESS e MOP são diagnósticos de similaridade ambiental com outras regras. MOP, por exemplo, compara proximidade ambiental com a região de calibração e identifica extrapolação estrita [@owens2013mop]. Os mapas deste livro implementam a envoltória e os extremos.
+
+Clamping limita o uso de valores além das faixas conhecidas pelo ajuste. Comparamos as previsões com e sem clamping sobre a mesma máscara. A maior diferença foi de cerca de 0,078 cloglog. O mapa de diferença mostra efeito no escore. Um valor zero pode ocorrer em combinações novas e quando a previsão responde pouco ao preditor. A interpretação deve confrontar os dois mapas. Preservamos as previsões em áreas novas e mostramos a novidade em painel próprio.
+
+![Novidade ambiental para quatro cenários, com novidade estrita e combinações fora da envoltória nos painéis superiores, e diferença absoluta entre clamping ligado e desligado abaixo. Células sem previsão permanecem sem cor. WorldClim harmonizado, grade de 10′, WGS 84.](../figuras/mapas/paleoclima-v08-fig3.png){#fig-v08-novidade fig-alt="Quatro mapas de novidade e quatro mapas de diferença absoluta de clamping no norte da América do Sul."}
+
+**Exercício.** Imagine três localidades fictícias para uma ave amazônica: duas amostradas em climas seco-sazonal e úmido-pouco sazonal, e uma terceira em clima úmido e muito sazonal. Desenhe o espaço de dois eixos e explique como uma combinação nova pode passar na checagem univariada.
+
+```r
+# Simulação didática. Três células de treino definem um triângulo no clima.
+source("scripts/R/paleoclima_v08.R")
+treino <- data.frame(bio12 = c(1200, 2400, 1200), bio15 = c(30, 30, 70))
+alvo <- data.frame(bio12 = c(1700, 2400, 3000), bio15 = c(40, 70, 70))
+# 0 dentro da envoltória, 1 nova combinação, 2 fora de faixa.
+novidade_v08(treino, alvo)
+```

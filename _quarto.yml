@@ -18,6 +18,15 @@ project:
     - scripts/R/conferir_ampliado_v071.R
     - scripts/R/figuras_ampliado_v071.R
     - scripts/R/encerrar_ampliado_v071.R
+    - scripts/R/paleoclima_v08.R
+    - scripts/R/figuras_paleoclima_v08.R
+    - scripts/automacao/obter_paleoclima_v08.ps1
+    - tests/verificar_paleoclima_v08.R
+    - dados/metadados/plano-paleoclima-v08.md
+    - dados/metadados/paleoclima-v08.md
+    - dados/metadados/paleoclima-v08-insumos.sha256
+    - resultados/paleoclima-v08/*
+    - figuras/mapas/paleoclima-v08-fig*-previa.png
     - figuras/graficos/caso-ampliado-v071-fig2-previa.png
     - scripts/MaxEnt/caso-ampliado-v071.ps1
     - resultados/caso-ampliado-v071/*.csv
@@ -80,9 +89,20 @@ book:
         - capitulos/24-enmeval.qmd
         - capitulos/25-limiares.qmd
         - capitulos/26-incerteza.qmd
+    - part: 'Modelagem paleoclimática'
+      chapters:
+        - capitulos/27-fundamentos-paleoclimaticos.qmd
+        - capitulos/28-bases-paleoclimaticas.qmd
+        - capitulos/29-harmonizacao-paleoclimatica.qmd
+        - capitulos/30-transferencia-temporal.qmd
+        - capitulos/31-novidade-paleoclimatica.qmd
+        - capitulos/32-adequabilidade-no-passado.qmd
+        - capitulos/33-estabilidade-e-refugios.qmd
+        - capitulos/34-incerteza-paleoclimatica.qmd
+    - referencias.qmd
+  appendices:
     - capitulos/caso-ampliado-ramphastos.qmd
     - capitulos/caso-ramphastos.qmd
-    - referencias.qmd
 lang: pt-BR
 bibliography: referencias.bib
 csl: apa.csl

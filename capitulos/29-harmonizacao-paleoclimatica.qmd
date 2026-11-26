@@ -1,0 +1,19 @@
+# Preparação e harmonização de variáveis paleoclimáticas
+
+Uma mudança de grade pode deslocar costa, vales e montanhas por uma fração de célula. Uma diferença de baseline pode deslocar o regime climático em todo o domínio. A primeira é geométrica. A segunda altera o valor ambiental recebido pelo modelo. Precisamos verificar ambas.
+
+## Precipitação mensal e reconstrução dos preditores
+
+BIO12 soma as 12 precipitações mensais em mm. Para BIO15, testamos a convenção usando o WorldClim 2.1 local. A reconstrução que reproduziu a camada fornecida usou o desvio padrão amostral dos 12 valores dividido pela média mensal acrescida de 1 mm, vezes 100. O erro mediano foi zero para BIO12 e cerca de 0,0000011 ponto percentual para BIO15 no recorte.
+
+Para cada mês, calculamos a razão entre a precipitação paleoclimática legada e a referência WorldClim 1.4. Multiplicamos essa razão pelo mês correspondente da referência 2.1 e recalculamos os dois preditores. Por exemplo, 80 mm no passado e 100 mm no presente legado produzem razão 0,8. Se o mês no WorldClim 2.1 tem 110 mm, a chuva harmonizada é 88 mm. Essa regra assume que a razão é transportável entre referências. Nas células com denominador zero ou campos ausentes, mantemos a previsão indisponível. Conservamos as coberturas por cenário para mostrar essas exclusões.
+
+```r
+# Da raiz do projeto. Cada linha testa uma convenção para BIO15.
+formulas <- read.csv("resultados/paleoclima-v08/formulas-bio15.csv")
+formulas[order(formulas$erro_mediano), ]
+```
+
+Os rasters passaram pelos testes de CRS, espaçamento, extensão e origem da grade. O fluxo recorta o domínio de projeção mantendo a grade nativa de 10′. Uma grade desalinhada exige decisão explícita. Avalie interpolação contínua para precipitação e vizinho mais próximo para classes de máscara, com teste costeiro separado. Não permita que interpolação atravesse pixels aquáticos ou crie dados em NoData. [Diagnósticos de harmonização](../resultados/paleoclima-v08/diagnosticos.csv)
+
+**Exercício.** Compare o resultado do exemplo com uma diferença aditiva de −20 mm. Em quais condições a escolha entre razão e diferença pode alterar mais a sazonalidade de um local seco?

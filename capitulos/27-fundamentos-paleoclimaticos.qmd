@@ -1,0 +1,24 @@
+# Fundamentos da modelagem paleoclimática
+
+Se encontramos hoje um tucano em florestas sazonais, o que uma reconstrução da chuva de 21 mil anos atrás nos permite inferir? Podemos estimar em que regiões a combinação de chuvas se assemelha às condições que o modelo associou aos registros atuais. Inferir onde a ave realmente viveu exige evidência adicional.
+
+## Clima, tempo e história
+
+No Quaternário, ciclos glaciais e interglaciais reorganizaram mantos de gelo, nível do mar e circulação oceânica e atmosférica. Séries de isótopos bentônicos integram sinais de volume de gelo e temperatura do oceano profundo [@lisiecki2005]. Elas ajudam a situar o Último Interglacial, o Último Máximo Glacial (LGM) e o Holoceno Médio, mas a sazonalidade de uma localidade amazônica requer evidências regionais ou uma simulação física. Aqui, **ka** indica milhares de anos antes do presente na cronologia do produto.
+
+Transferir um modelo significa aplicar a função estimada hoje a campos climáticos de outro período. **Conservadorismo de nicho** é a hipótese de que relações relevantes persistiram ao longo do tempo. A plausibilidade depende da escala, da linhagem e do eixo ambiental [@peterson2011nichos]. A hipótese de equilíbrio também pede cautela: uma ave pode faltar em clima favorável por dispersão limitada, competição ou ausência de habitat, ou ainda persistir onde o clima deixou de ser favorável. Atrasos na expansão e na extinção local mudam essa interpretação.
+
+```{mermaid}
+%%| fig-cap: "Da previsão climática à hipótese biogeográfica."
+%%| fig-alt: "Presenças e clima atual calibram uma função. O clima passado recebe a função sob hipótese de estabilidade. Barreiras e evidências independentes condicionam a interpretação histórica."
+flowchart LR
+    A["Presenças e clima atual"] --> B["Função calibrada"]
+    C["Clima passado"] --> D["Predição transferida"]
+    B --> D
+    D --> E["Hipótese biogeográfica"]
+    F["Dispersão, barreiras e evidência independente"] --> E
+```
+
+Em aves amazônicas de terra firme, @silva2019umidade combinaram evidências filogenéticas e ambientais para investigar gradientes de umidade e barreiras fluviais. Esse desenho inspira a separação entre a projeção climática e evidências sobre a história de populações. Para *Ramphastos tucanus* em sentido amplo, nosso teste mede sensibilidade climática de um modelo contemporâneo e indica hipóteses espaciais para investigação posterior.
+
+**Exercício.** Se o mapa previr adequabilidade nas duas margens do rio Negro, proponha um teste de conectividade histórica e descreva qual evidência poderia refutar a hipótese de dispersão entre margens.

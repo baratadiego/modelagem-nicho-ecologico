@@ -11,7 +11,10 @@ const chapters = [
   '15-algoritmos', '16-entendendo-maxent', '17-maxent-java',
   '18-maxnet-r', '19-complexidade', '20-predicoes',
   '21-avaliacao', '22-metricas', '23-validacao-espacial',
-  '24-enmeval', '25-limiares', '26-incerteza'
+  '24-enmeval', '25-limiares', '26-incerteza',
+  '27-fundamentos-paleoclimaticos', '28-bases-paleoclimaticas', '29-harmonizacao-paleoclimatica',
+  '30-transferencia-temporal', '31-novidade-paleoclimatica', '32-adequabilidade-no-passado',
+  '33-estabilidade-e-refugios', '34-incerteza-paleoclimatica'
 ];
 const pages = ['index.html', ...chapters.map(name => `capitulos/${name}.html`),
   'capitulos/caso-ramphastos.html', 'capitulos/caso-ampliado-ramphastos.html', 'referencias.html'];
@@ -60,6 +63,10 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
       if (relative === 'referencias.html' && info.refs < 36) errors.push(`Referências renderizadas: ${info.refs}, esperado pelo menos 36`);
       if (/caso-(?:ampliado-)?ramphastos\.html$/.test(relative) && info.images.length !== 3) {
         errors.push(`${relative} deve exibir as três figuras científicas.`);
+      }
+      if (/capitulos\/(?:31|32|33|34)-/.test(relative) &&
+          !info.images.some(img => img.src.includes('paleoclima-v08-fig'))) {
+        errors.push(`${relative} deve exibir a figura paleoclimática correspondente.`);
       }
     }
   } finally { await browser.close(); }
