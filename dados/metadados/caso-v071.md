@@ -35,6 +35,31 @@ O [eBird Basic Dataset](https://science.ebird.org/en/atlasmddc/use-ebird-data/do
 
 ## Reprodução local
 
+Na revisão do PR #48, a coleta ampliada foi auditada separadamente com
+`scripts/automacao/gbif_v071.js` e `scripts/R/auditar_ampliacao_v071.R`.
+O [protocolo com DOI](gbif-v071-download.md) descreve a coleta autenticada pendente.
+Para reproduzir a cartografia, execute `scripts/automacao/cartografia_v071.ps1` e
+compare as entradas com `caso-v071-cartografia.sha256`. A Natural Earth 1:50 milhões
+fornece países e rios em domínio público. A camada RESOLVE 2017, obtida pelo
+serviço ArcGIS, foi simplificada em 0,02° para a auditoria de ecorregiões e não é
+distribuída aqui. Áreas sobrepostas ou sem interseção são classificadas como
+ambíguas ou sem cobertura. Use a geometria original para decisões de fronteira.
+[Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) · [RESOLVE 2017](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017)
+
+Para conferir o ajuste sem sobrescrever produtos, defina `V071_RESULTADOS`
+e `V071_LOCAL` para uma pasta de trabalho separada. Se as entradas estiverem em
+outro diretório, aponte `V071_INSUMOS` para ele. O script valida SHA-256 antes do ajuste.
+A auditoria confirmou as mesmas 23.943 células completas na grade de previsão
+e na máscara do ENMeval. A equivalência máxima das previsões do refit maxnet e do
+modelo ENMeval foi zero nesse conjunto de células, na execução conferida.
+Na execução com máscara unificada, o candidato escolhido permaneceu LQ/RM 2 e a
+omissão de cada bloco foi preservada. A AUC média passou de 0,6430 a 0,6438 e a
+AUC no bloco 3, de 0,5410 a 0,5432. O AICc também sofreu pequenas alterações.
+As tabelas originais continuam no livro e as tabelas `calibracao-mascara-unificada.csv`
+e `avaliacao-mascara-unificada.csv` permitem comparar a conferência.
+O script Java é uma receita congelada para LQ/RM 2 e 152/4.000, com caminhos locais
+configuráveis por `-Local` e `-Tabela`.
+
 Com os insumos arquivados em `dados/brutos` e os pacotes definidos em `renv.lock`, execute na raiz:
 
 ```sh

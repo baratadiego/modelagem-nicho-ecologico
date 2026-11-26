@@ -16,6 +16,12 @@ Use cada figura para responder a uma pergunta explícita. A sequência do caso i
 
 ## Arquivos e controle de qualidade
 
+Nos mapas do caso integrado, a linha tracejada indica o domínio de calibração,
+os limites nacionais têm traço cinza e os rios principais foram generalizados
+pela Natural Earth. Mantenha legenda comum de contexto na sequência de figuras.
+Use um localizador continental quando o domínio regional não for imediatamente
+reconhecível. O gráfico de métricas também é fornecido em SVG.
+
 Gere as figuras com código versionado. Use ggplot2 e patchwork para layouts, terra e sf para máscaras e geometria. Os três protótipos usam PNG a 300 dpi, 3.000 × 2.100 px, com fundo branco. Para impressão, preserve fonte vetorial quando a geometria comportar e rasterize camadas densas na resolução especificada pela editora. Guarde o script e as tabelas ou objetos necessários à reconstrução.
 
 Confira visualmente os painéis no tamanho final: ordem, legibilidade, ausência de recorte, associação de legendas, eixos, contraste, unidades e correspondência com os resultados. No Quarto, acrescente texto alternativo e faça referência aos painéis na explicação científica.

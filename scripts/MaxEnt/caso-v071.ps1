@@ -1,7 +1,8 @@
-param([string]$Java = "java", [string]$Jar = ".tools/maxent-amnh-3.4.4/maxent.jar")
+# Receita congelada para a execução aprovada do caso regional (LQ, RM 2).
+param([string]$Java = "java", [string]$Jar = ".tools/maxent-amnh-3.4.4/maxent.jar",
+      [string]$Local = ".trabalho-local/caso-v071", [string]$Tabela = "resultados/caso-v071/maxent-java.csv")
 
 $ErrorActionPreference = "Stop"
-$local = ".trabalho-local/caso-v071"
 $saida = "$local/java"
 New-Item -ItemType Directory -Force $saida | Out-Null
 & $Java '-Djava.awt.headless=true' -jar $Jar autorun=true visible=false `
@@ -16,4 +17,4 @@ if (@($r).Count -ne 1 -or $r.'#Training samples' -ne 152 -or $r.'#Background poi
 }
 $r | Select-Object Species, '#Training samples', '#Background points', 'Training AUC',
     'Regularized training gain', '10 percentile training presence Cloglog threshold' |
-    Export-Csv resultados/caso-v071/maxent-java.csv -NoTypeInformation -Encoding UTF8
+    Export-Csv $Tabela -NoTypeInformation -Encoding UTF8

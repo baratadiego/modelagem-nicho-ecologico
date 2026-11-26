@@ -12,6 +12,14 @@ project:
     - scripts/R/figuras_v071.R
     - scripts/MaxEnt/caso-v071.ps1
     - dados/metadados/caso-v071.md
+    - dados/metadados/gbif-v071-download.md
+    - dados/metadados/gbif-v071-download.json
+    - dados/metadados/caso-v071-cartografia.sha256
+    - scripts/R/auditar_ampliacao_v071.R
+    - scripts/automacao/gbif_v071.js
+    - scripts/automacao/atribuir_gbif_v071.js
+    - figuras/graficos/caso-v071-metricas.svg
+    - scripts/automacao/cartografia_v071.ps1
     - dados/metadados/caso-v071-entradas.sha256
     - dados/metadados/cap04-amostra.md
     - dados/metadados/cap04-revisao-fontes.csv

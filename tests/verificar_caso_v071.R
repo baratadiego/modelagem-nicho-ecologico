@@ -27,6 +27,28 @@ if (file.exists(local)) {
 }
 print(blocos[blocos$tune.args == met$tune.args[met$selecionado],
              c("fold", "auc.val", "or.10p")])
+paginas <- ler("gbif-paginas.csv")
+comparacao <- ler("gbif-comparacao.csv")
+alternativo <- ler("dominio-alternativo.csv")
+ecorregioes <- ler("gbif-ecorregioes.csv")
+refit <- ler("auditoria-refit.csv")
+config <- ler("auditoria-configuracoes.csv")
+distancias <- ler("diagnostico-espacial.csv")
+controle <- ler("sensibilidade-fundo-controlado.csv")
+atribuicoes <- ler("gbif-atribuicoes.csv")
+fontes <- ler("gbif-fontes.csv")
+mascara_unificada <- ler("calibracao-mascara-unificada.csv")
+stopifnot(identical(paginas$offset, seq(0L, 5100L, 300L)), sum(paginas$recebidos) == 5244L,
+          setequal(atribuicoes$datasetKey, fontes$fonte), !anyDuplicated(atribuicoes$datasetKey),
+          identical(met$tune.args[met$selecionado], mascara_unificada$tune.args[mascara_unificada$selecionado]),
+          all(grepl("^[a-f0-9]{64}$", paginas$sha256)), !anyDuplicated(paginas$sha256),
+          identical(comparacao$celulas, c(152L, 446L)),
+          sum(ecorregioes$n) == sum(comparacao$celulas),
+          all(alternativo$ambos <= pmin(alternativo$floresta, alternativo$buffer)),
+          all(config$apta), refit$equiv_1e_6, refit$celulas_comuns == 23943L,
+          all(distancias$menor_km <= distancias$mediana_km),
+          all(distancias$mediana_km <= distancias$maior_km),
+          controle$fundo == 4000L, controle$discordancia > 0, controle$discordancia < 1)
 for (i in 1:3) {
   arquivo <- sprintf("figuras/graficos/caso-v071-fig%d.png", i)
   stopifnot(identical(dim(png::readPNG(arquivo))[1:2], c(2100L, 3000L)))

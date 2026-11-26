@@ -59,6 +59,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 ## Testes realizados
 
+- Revisão do PR #48: paginação completa da consulta delimitada (5.244 registros), auditoria de cobertura, conferência da máscara e equivalência do refit com ENMeval, comparação com fundo de mesmo tamanho e inspeção visual das três figuras contextualizadas.
+
 - v0.7.1: executados ENMeval/maxnet, ajuste Java por SWD e atividade de interpretação. O teste em R conferiu contagens, quatro partições por candidato, ausência de sobreposição de células, regra de seleção, concordância entre objetos e tabelas e resolução das figuras. As três figuras foram inspecionadas visualmente após ajuste do espaçamento. Quarto e Playwright validaram 29 páginas HTML, navegação, figuras e contraste.
 
 - Revisão do PR #43: conferência das métricas e grupos por configuração, casos de bloco ausente, inválido e duplicado, checagem da aditividade das áreas projetadas e preservação da AUC e da omissão arquivadas, com o modelo e a grade de sensibilidade já salvos. Compilação somente em HTML.
@@ -103,7 +105,7 @@ Resultados históricos da v0.3:
 
 ## Próximas tarefas
 
-1. Avaliar o Pull Request da versão 0.7 e as decisões das issues #36–42. QGIS, execução interativa do MaxEnt e exportações finais seguem pendentes.
+1. Revisar o PR #48. O autor pode solicitar o DWCA com DOI pelo roteiro preparado. Adotar a base ampliada depende da validação taxonômica, da revisão dos registros atípicos e da disponibilidade de dados de esforço. QGIS, execução interativa do MaxEnt e exportações finais seguem pendentes.
 2. Revisar decisões sobre o conceito taxonômico, a compatibilidade temporal, a área de calibração e a apresentação dos resultados em consulta com o autor.
 3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
 

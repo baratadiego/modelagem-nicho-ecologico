@@ -2,6 +2,9 @@
 
 ## 0.7.1 em revisão — 25/11/2026
 
+- Revisão do PR #48: busca ampliada do GBIF auditada em separado, roteiro autenticado com DOI, comparação com domínio florestal, diagnósticos de distância e novidade e teste de background com tamanho fixo.
+- As três figuras receberam contexto cartográfico da Natural Earth. O caso regional e seus resultados foram preservados.
+
 - Auditadas a disponibilidade, a precisão e a cobertura temporal de registros de *Ramphastos tucanus* no GBIF. A investigação usa a amostra arquivada, com restrições de licença documentadas.
 - Integrado aos capítulos 5 a 26 um caso regional com 152 células de presença, validação espacial, ENMeval, comparação entre maxnet e MaxEnt Java e mapas de sensibilidade.
 - Publicados para revisão o guia gráfico, três figuras científicas autorais e os resultados agregados acompanhados de scripts e protocolo ODMAP.

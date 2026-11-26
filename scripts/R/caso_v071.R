@@ -1,17 +1,20 @@
 # Caso real. Executar da raiz conforme o protocolo em dados/metadados/caso-v071.md.
 library(terra)
 library(sf)
-source("scripts/R/dados_cap04.R")
 source("scripts/R/avaliacao_v07.R")
 
-saida <- "resultados/caso-v071"
+base <- Sys.getenv("V071_INSUMOS", "dados/brutos")
+saida <- Sys.getenv("V071_RESULTADOS", "resultados/caso-v071")
 dir.create(saida, recursive = TRUE, showWarnings = FALSE)
-local <- ".trabalho-local/caso-v071"
+local <- Sys.getenv("V071_LOCAL", ".trabalho-local/caso-v071")
 dir.create(local, recursive = TRUE, showWarnings = FALSE)
 exportar <- function(x, nome) write.csv(x, file.path(saida, nome), row.names = FALSE)
 
 # A auditoria anterior explicita as exclusões e resolve duplicatas por coordenada.
-entrada <- "dados/brutos/cap04-ocorrencias-wallace.csv"
+manifesto <- read.table("dados/metadados/caso-v071-entradas.sha256", col.names = c("sha256", "nome"))
+hash <- vapply(file.path(base, manifesto$nome), digest::digest, "", algo = "sha256", file = TRUE)
+stopifnot(all(hash == manifesto$sha256))
+entrada <- file.path(base, "cap04-ocorrencias-wallace.csv")
 oc <- read.csv(entrada)
 stopifnot(nrow(oc) == 348L, all(oc$taxon_key == 2478774),
           all(oc$uncertainty_m > 0 & oc$uncertainty_m <= 5000))
@@ -19,7 +22,7 @@ oc <- oc[order(oc$uncertainty_m, oc$gbif_key), ]
 exportar(as.data.frame(table(ano = oc$year, pais = oc$country)), "cobertura.csv")
 exportar(as.data.frame(table(licenca = oc$license)), "licencas.csv")
 variaveis <- c(1, 4, 12, 15)
-clima <- rast(sprintf("dados/brutos/wc2.1_10m_bio_%d.tif", variaveis))
+clima <- rast(file.path(base, sprintf("wc2.1_10m_bio_%d.tif", variaveis)))
 names(clima) <- paste0("bio", variaveis)
 xy <- as.matrix(oc[c("longitude", "latitude")])
 cel <- cellFromXY(clima, xy)
@@ -66,7 +69,11 @@ exportar(data.frame(variavel = names(clima), cor(b[names(clima)], method = "spea
 # Hipótese climática simples. BIO12 é o total anual e BIO15 a sazonalidade da chuva.
 # O fundo mais distante integra a sensibilidade ao domínio, não é medida de esforço.
 pred <- c("bio12", "bio15")
-regiao_principal <- mask(regiao[[pred]], vect(dominio(200)), touches = FALSE)
+regiao_principal <- regiao[[pred]]
+v <- values(regiao_principal)
+v[-grade$celula[grade$principal], ] <- NA_real_
+values(regiao_principal) <- v
+stopifnot(identical(which(complete.cases(values(regiao_principal))), sort(as.integer(grade$celula[grade$principal]))))
 ajustes <- function(fundo) {
   ENMeval::ENMevaluate(
     occs = p[c("x", "y")], bg = fundo[c("x", "y")], envs = regiao_principal,
@@ -82,6 +89,7 @@ ajuste <- ajustes(b)
 met <- ENMeval::eval.results(ajuste)
 blocos <- ENMeval::eval.results.partitions(ajuste)
 auditoria <- conferir_blocos_v07(met, blocos, list(occs.grp = p$bloco, bg.grp = b$bloco))
+exportar(auditoria, "auditoria-configuracoes.csv")
 aptos <- which(auditoria$apta[match(met$tune.args, auditoria$tune.args)])
 stopifnot(length(aptos) > 0L)
 omissao_max <- tapply(blocos$or.10p, blocos$tune.args, max)
@@ -103,6 +111,11 @@ ajustar <- function(fundo) {
 }
 modelo <- ajustar(b)
 modelo_amplo <- ajustar(rbind(b, b_extra))
+modelo_enmeval <- ENMeval::eval.models(ajuste)[[as.character(param$tune.args)]]
+comuns <- grade[grade$principal, pred]
+dif <- abs(prever_v07(modelo, comuns) - prever_v07(modelo_enmeval, comuns))
+exportar(data.frame(celulas_comuns = nrow(comuns), mediana_abs = median(dif),
+                    max_abs = max(dif), equiv_1e_6 = all(dif <= 1e-6)), "auditoria-refit.csv")
 grade$adequabilidade <- prever_v07(modelo, grade[pred])
 grade$ampliado <- prever_v07(modelo_amplo, grade[pred])
 lim <- limiares_v07(prever_v07(modelo, p[pred]))
