@@ -1,0 +1,33 @@
+# Estabilidade, expansão, contração e potenciais refúgios
+
+Um limiar transforma adequabilidade contínua em classe e permite comparar duas épocas sob a mesma regra. Definimos ganho **do passado para o presente** quando a célula estava abaixo do P10 no passado e acima no presente. Perda é o inverso. Estabilidade adequada exige escores acima do P10 nas duas épocas testadas. A comparação é feita sobre células comuns com previsão. Ela não descreve o que ocorreu durante o intervalo entre cortes.
+
+![Classes do P10 contemporâneo para quatro cenários. Ganho e perda têm sentido do passado para o presente. O tracejado delimita M. O bege claro indica ausência de clima nos dois produtos; as classes de cobertura exclusiva ou ausência de baseline comum têm cores próprias. Limites e rios atuais.](../figuras/mapas/paleoclima-v08-fig2.png){#fig-v08-transicoes fig-alt="Quatro mapas categóricos distinguem estabilidade, ganho, perda, baixa adequabilidade, cobertura e limite de calibração."}
+
+Células em graus têm áreas diferentes conforme a latitude. Somamos as áreas reais calculadas em km² pela grade geográfica. Para CCSM4 no LGM, o P10 resulta em cerca de **6,52 milhões de km²** estáveis adequados, **0,99 milhão** de ganho e **0,35 milhão** de perda. Com MIROC-ESM, a perda chega a **0,75 milhão**. No mesmo CCSM4, o mínimo de treino eleva a área estável a **10,41 milhões de km²**. Os dois cortes registram consequências distintas do mesmo mapa.
+
+```r
+# Classifique células comuns e some sua área real, mantendo o P10 do treino.
+source("scripts/R/paleoclima_v08.R")
+local <- Sys.getenv("V08_LOCAL", ".trabalho-local/paleoclima-v08")
+caso <- Sys.getenv("V08_CASO", ".trabalho-local/caso-ampliado-v071")
+p <- rast(file.path(local, "presente.tif"))
+q <- rast(file.path(local, "cc-lgm-score.tif"))
+meta <- read.csv(file.path(caso, "contemporaneo/parametros-contemporaneos.csv"))
+classe <- mudanca_v08(values(p)[,1], values(q)[,1], meta$p10)
+km2 <- values(cellSize(p, unit = "km", rcx = max(nrow(p), ncol(p))))[,1]
+# 0 baixa nos dois, 1 estável, 2 ganho rumo ao presente, 3 perda.
+tapply(km2, classe, sum)
+```
+
+Dentro de M, o CCSM4 no LGM indica 4,04 milhões de km² de estabilidade adequada a P10. Quando exigimos suporte conjunto nas duas épocas, ficamos com 5,51 milhões de km² comparáveis em M, após retirar cerca de 63 mil km², e 3,98 milhões de km² estáveis. Na janela completa, retirar cerca de 298 mil km² de novidade reduz a área comparável a 10,68 milhões de km² e a área estável a 6,40 milhões. O denominador muda junto com o numerador. [Transições por domínio, suporte e limiar](../resultados/paleoclima-v08/revisao-transicoes.csv)
+
+![Cada GCM indica de zero a três cortes acima do P10. O painel C indica quantos GCMs mantêm adequabilidade nos três cortes. Bege marca células sem previsão comum. O tracejado delimita M. Linhas geográficas atuais.](../figuras/mapas/paleoclima-v08-fig6.png){#fig-v08-estabilidade fig-alt="Dois mapas do número de cortes adequados por reconstrução, seguidos de um mapa de concordância dos dois modelos nesses três cortes."}
+
+Nos três cortes simultaneamente, CCSM4 e MIROC-ESM classificam como adequados 6,35 e 5,65 milhões de km² na janela. A interseção entre ambos é **5,23 milhões de km²**, ou **3,28 milhões dentro de M**. Exigindo suporte conjunto em todos os cortes e em ambos os GCMs, as interseções caem para 5,07 milhões de km² na janela e 3,18 milhões dentro de M. São cortes discretos, sem observação da trajetória climática ou demográfica entre eles. [Estabilidade simultânea e denominadores](../resultados/paleoclima-v08/revisao-estabilidade.csv)
+
+Refúgio biogeográfico pressupõe persistência de populações, que não pode ser deduzida de dois mapas. Estabilidade climática pode orientar a busca de evidências, como filogeografia, paleovegetação e registros sedimentares. Aves de várzea e de terra firme respondem a processos diferentes. Uma faixa de clima adequado também pode ter sido fragmentada por rios ou por mudanças da vegetação [@silva2019umidade].
+
+O trabalho de @sawakuchi2022aves oferece um exemplo de integração de geocronologia e inferência demográfica em aves de ambientes sazonalmente inundados. Os autores investigaram a expansão de habitats fluviais durante o Holoceno. A dinâmica de várzea mostra por que um mapa de chuva, sozinho, descreve apenas parte do ambiente acessível.
+
+**Exercício.** Compare o P10 e o mínimo na tabela. Proponha uma hipótese de refúgio e duas observações independentes que ajudariam a testá-la. Explique como trataria as células exclusivas do clima paleo.

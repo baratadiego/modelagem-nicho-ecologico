@@ -1,0 +1,18 @@
+# Bases paleoclimáticas e modelos de circulação global
+
+Um modelo de circulação global (GCM) calcula a evolução de componentes como atmosfera e oceano sob condições de contorno especificadas. Um raster de 10 minutos de arco pode resultar da redução de escala de uma simulação muito mais grossa. A célula pequena ajuda a representar gradientes topográficos, mas não aumenta a resolução física do GCM original.
+
+| Produto | Janela e resolução | Papel no caso |
+|:--|:--|:--|
+| WorldClim 2.1 | 1970–2000, 10′ | Referência observacional interpolada utilizada na calibração [@fick2017]. |
+| WorldClim 1.4 | 1960–1990, 10′ | Baseline de precipitação para a ponte entre versões. |
+| WorldClim paleoclima 1.4 | 6 ka e LGM (~21–22 ka), 10′ | CCSM4 e MIROC-ESM, quatro combinações de época e GCM. |
+| WorldClim Último Interglacial | ~120–140 ka, 30″ | Candidato para análise própria de baseline e máscara. |
+| PaleoClim | Recortes por época, 2,5′ | A publicação original descreve HadCM3 e referência moderna CHELSA para as camadas documentadas. Verificar o produto específico antes de transferir [@brown2018paleo]. |
+| CHELSA-TraCE21k | Série a cada 100 anos desde 21 ka, 30″ | CCSM3; orografia e litoral variáveis. O produto possui janela e método próprios [@karger2023trace]. |
+
+Uma única climatologia suaviza anos chuvosos e secos. Comparar 6 ka com o LGM exige manter separadas as épocas, mesmo escolhendo os mesmos dois GCMs. Comparar GCMs dentro de uma época avalia sensibilidade a reconstruções. Dois GCMs com um pipeline comum não fornecem uma distribuição amostral de futuros ou passados possíveis.
+
+O plano limitou a aquisição a seis arquivos de precipitação. A inclusão depende de definição, unidades, grade, cobertura, licença e baseline, além do nome da variável. O WorldClim restringe redistribuição e uso comercial, e o portal indica uso não comercial para MIROC-ESM. Conservamos as camadas em cache local. O Último Interglacial e os outros produtos foram inventariados, sem transferência neste estudo. [Plano e fontes oficiais](../dados/metadados/plano-paleoclima-v08.md) · [Arquivos e SHA-256](../resultados/paleoclima-v08/fontes.csv)
+
+**Exercício.** Se dois produtos trazem BIO15 no Holoceno Médio, liste três verificações necessárias antes de comparar suas previsões. Explique por que coincidência de resolução é insuficiente.

@@ -4,7 +4,7 @@ Atualizado em 25 de novembro de 2026. Este arquivo distingue trabalho executado 
 
 ## Versão atual
 
-0.7.1, na branch `desenvolvimento/v0.7.1`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
+0.8, na branch `desenvolvimento/v0.8`, em revisão no PR #58. A v0.7.1 foi aprovada e integrada à main.
 
 ## Capítulos concluídos
 
@@ -12,13 +12,12 @@ A versão 0.6 consolidou os capítulos 1 a 20. O fluxo didático do Capítulo 4 
 
 ## Capítulos aprovados pelo autor
 
-O autor aprovou a v0.7, com os capítulos 1 a 26, integrada à main.
+O autor aprovou os capítulos 1 a 26 e os dois estudos contemporâneos da v0.7.1, integrados à main.
 
 ## Capítulos em desenvolvimento
 
-- Caso principal ampliado de `Ramphastos tucanus` sensu lato. A base auditada contém 389 células em M. O modelo foi ajustado com 283 células e avaliado também em um setor reservado de 98 células. O caso de 152 células permanece como exercício regional.
+- Capítulos 27 a 34 sobre fundamentos, dados e transferência paleoclimática, com estudo de *Ramphastos tucanus* sensu lato e quatro cenários reais.
 
-- Aplicação científica sobre o contraste climático regional em *Ramphastos tucanus*, com percursos nos capítulos 5 a 26.
 
 ## Orientação editorial e próximos marcos
 
@@ -34,9 +33,11 @@ O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) o
 
 ## Pendências científicas
 
+- Para a aplicação paleo, validar paleolitorais com reconstrução independente e avaliar a compatibilidade do Último Interglacial. A cobertura exclusiva de uma fonte climática não resolve a condição terrestre ou a ocupação histórica.
+
 - Para ampliar a inferência do caso integrado, obter instantâneo com DOI e revisão taxonômica individual, confirmar licenças e atribuições antes da publicação, definir um domínio biogeográfico independente das ocorrências de teste, incorporar esforço de amostragem e obter validação externa. A disponibilidade do EBD depende de solicitação.
 
-- Revisar independentemente identificações, localidades e a abrangência taxonômica de *Ramphastos tucanus*. A amostra exige correspondência exata da chave interpretada; a auditoria documenta os registros infraespecíficos e sinônimos excluídos.
+- Revisar independentemente identificações, localidades e a abrangência taxonômica de *Ramphastos tucanus*. O caso ampliado adota o conceito sensu lato, inclui etiquetas compatíveis no nível de espécie e subespécie e conserva a fila dos registros sinalizados.
 - Avaliar sensibilidade à janela temporal, à delimitação de M, às variáveis climáticas e ao esforço de observação. A climatologia 1970–2000 antecede as ocorrências amostradas. Usar validação externa antes de extrair conclusões ecológicas.
 - Conferir a interpretação das fontes e a política institucional de citação na avaliação independente. Os metadados das 22 referências foram revistos na v0.3.1.
 
@@ -51,7 +52,9 @@ O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) o
 
 ## Modelagens executadas
 
-- v0.7.1: 152 células de presenças do GBIF e 4.000 células de background no domínio principal. Quatro candidatos maxnet avaliados em quatro faixas com ENMeval, mais um ajuste integral MaxEnt Java. Configuração escolhida LQ com regularização 2. A análise de ampliação do domínio produziu cerca de 5,6% de discordância binária no recorte comum. As tabelas agregadas e o protocolo documentam a interpretação e a reexecução.
+- v0.8: reprodução de 16.423 previsões contemporâneas com diferença máxima zero. Transferência de BIO12/BIO15 para 6 ka e LGM com CCSM4 e MIROC-ESM, preservando RDS e limiares. A comparação usa áreas reais, analisa novidade, clamping, cobertura costeira, dois GCMs e sensibilidade à remoção de etiquetas *cuvieri*.
+
+- v0.7.1: caso ampliado com 389 células em M, das quais 283 de treino, 8 de guarda e 98 de reserva. Modelo de referência L com regularização 2, 4.000 células de fundo e comparação reservada Java/maxnet. O exercício regional anterior com 152 células e LQ/RM 2 permanece separado.
 
 Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidades, 10.000 pontos de background e quatro blocos espaciais. O mapa de demonstração usa classe L, regularização 1 e saída cloglog. Detalhes, métricas e limites em `resultados/README.md`.
 
@@ -60,6 +63,10 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 - v0.7: quatro configurações maxnet no cenário fictício, com ENMeval 2.0.6 e setor leste reservado. Escolha exploratória L com regularização 1. As amostras CC0 e histórica ficaram fora do ajuste.
 
 ## Testes realizados
+
+- Revisão do PR #58: causas de ausência da ponte mensal, chuva harmonizada, amortecimento de razões e áreas por domínio com ou sem novidade. Os hashes dos rasters e do RDS originais permaneceram idênticos.
+
+- v0.8: verificados os insumos por SHA-256, a reprodução contemporânea, a fórmula de BIO15, a grade real, as máscaras, a soma das classes em km², os limiares, a novidade e o clamping. As quatro figuras foram inspecionadas na prévia reduzida.
 
 - Terceira revisão do PR #48: sensibilidade com exclusões restritas ao treino, inspeção dos flags de estabelecimento, clamping conferido em 865 células SWD e leitura de RDS/GeoTIFF com diferença máxima zero nas 16.423 células. Produtos privados, com manifesto SHA-256 e separação entre treino, guarda e reserva.
 
@@ -111,7 +118,7 @@ Resultados históricos da v0.3:
 
 ## Próximas tarefas
 
-1. Revisar o PR #48. O autor pode solicitar o DWCA com DOI pelo roteiro preparado. Adotar a base ampliada depende da validação taxonômica, da revisão dos registros atípicos e da disponibilidade de dados de esforço. QGIS, execução interativa do MaxEnt e exportações finais seguem pendentes.
+1. Aguardar a revisão dos ajustes no PR #58. O autor pode solicitar o DWCA com DOI pelo roteiro preparado. A ampliação da inferência depende de revisão taxonômica, registros atípicos e dados de esforço.
 2. Revisar decisões sobre o conceito taxonômico, a compatibilidade temporal, a área de calibração e a apresentação dos resultados em consulta com o autor.
 3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
 

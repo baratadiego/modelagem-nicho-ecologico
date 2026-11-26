@@ -1,0 +1,25 @@
+# Reconstrução da adequabilidade climática no passado
+
+Os mapas abaixo aplicam a mesma relação contemporânea do complexo *Ramphastos tucanus* a 6 ka e ao LGM. A escala cloglog de 0 a 1 é comum. As diferenças representam o efeito combinado dos campos de precipitação e da resposta ajustada. As cores não autorizam comparação direta com probabilidade de presença histórica, abundância ou tamanho de população.
+
+![Presente, localização de M e projeções para 6 ka e LGM em CCSM4 e MIROC-ESM. Painel B mostra o contorno de M dentro da janela de projeção. Adequabilidade harmonizada WorldClim 2.1, cloglog 0–1, com clamping. Limites e rios atuais da Natural Earth, grade WGS 84 a 10′. Bege nos mapas de adequabilidade indica ausência de escore.](../figuras/mapas/paleoclima-v08-fig1.png){#fig-v08-predicoes fig-alt="Cinco mapas com escala comum e um localizador da região de calibração M na janela de projeção."}
+
+Leia primeiro o mapa contínuo e compare as duas reconstruções de cada época. Depois confira o suporte ambiental no capítulo anterior. Uma diferença concentrada em área de novidade estrita merece cautela adicional. O clamping evita respostas extremas decorrentes de valores fora da faixa, mas não informa se a floresta, as interações e as possibilidades de dispersão eram semelhantes às atuais.
+
+O mapa abrange quase 11 milhões de km² comparáveis; M responde por cerca de 5,57 milhões. A discriminação interna do modelo foi baixa em alguns blocos contemporâneos. Essa limitação importa tanto dentro como fora de M, onde a transferência também depende do ambiente disponível. [Avaliação contemporânea](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste)
+
+```r
+# Compare mapas prontos célula a célula. NA permanece onde falta qualquer época.
+local <- Sys.getenv("V08_LOCAL", ".trabalho-local/paleoclima-v08")
+hoje <- terra::rast(file.path(local, "presente.tif"))
+paleo <- terra::rast(file.path(local, "cc-lgm-score.tif"))
+stopifnot(terra::compareGeom(hoje, paleo))
+diferenca <- hoje - paleo
+terra::global(diferenca, "mean", na.rm = TRUE)
+```
+
+A média acima descreve a diferença de escores por célula, sem ponderar por área. No próximo capítulo, a pergunta muda para a extensão em km².
+
+No LGM, os rasters têm aproximadamente 664 mil km² com precipitação paleoclimática disponível e sem cobertura bioclimática atual. Essa diferença é compatível com mudanças da cobertura costeira nas fontes. A verificação usa a disponibilidade nativa de dados, sem reconstruir uma paleolinha de costa independente. Nessas células, a harmonização por razão não produz previsão. O próximo capítulo preserva essa categoria no mapa, separadamente das mudanças de classe climática nas células comparáveis.
+
+**Exercício.** Escolha uma faixa costeira sem escore e esboce como uma máscara de paleotopografia independente ajudaria a distinguir área potencialmente emergida de uma lacuna do produto.

@@ -1,0 +1,29 @@
+# Preparação e harmonização de variáveis paleoclimáticas
+
+Uma mudança de grade pode deslocar costa, vales e montanhas por uma fração de célula. Uma diferença de baseline pode deslocar o regime climático em todo o domínio. A primeira é geométrica. A segunda altera o valor ambiental recebido pelo modelo. Precisamos verificar ambas.
+
+## Precipitação mensal e reconstrução dos preditores
+
+BIO12 soma as 12 precipitações mensais em mm. Para BIO15, testamos a convenção usando o WorldClim 2.1 local. A reconstrução que reproduziu a camada fornecida usou o desvio padrão amostral dos 12 valores dividido pela média mensal acrescida de 1 mm, vezes 100. O erro mediano foi zero para BIO12 e cerca de 0,0000011 ponto percentual para BIO15 no recorte.
+
+Para cada mês, calculamos a razão entre a precipitação paleoclimática legada e a referência WorldClim 1.4. Multiplicamos essa razão pelo mês correspondente da referência 2.1 e recalculamos os dois preditores. Por exemplo, 80 mm no passado e 100 mm no presente legado produzem razão 0,8. Se o mês no WorldClim 2.1 tem 110 mm, a chuva harmonizada é 88 mm. Essa regra assume que a razão é transportável entre referências. Nas células com denominador zero ou campos ausentes, mantemos a previsão indisponível. Conservamos as coberturas por cenário para mostrar essas exclusões.
+
+O portal confirma que a precipitação paleo é mensal, em mm, com redução de escala e correção de viés sobre WorldClim 1.4. O método do provedor usa mudanças relativas para chuva. Nossa ponte preserva essa razão mensal ao passar da climatologia 1960–1990 para 1970–2000. Isso supõe que a mudança relativa possa ser transportada entre as referências, apesar das diferenças de período, estações e interpolação. O acréscimo de 1 mm no BIO15 reproduz numericamente o produto enviado ao ajuste. Um CV convencional pode usar a média diretamente. [Dados paleo WorldClim 1.4](https://worldclim.org/data/v1.4/paleo1.4.html) · [Método de redução de escala](https://worldclim.org/data/downscaling.html)
+
+```r
+# Na raiz, com os ZIP já extraídos. Trabalhe em um recorte de 2° por 2°.
+source("scripts/R/paleoclima_v08.R")
+x <- exemplo_mensal_v08("cc-lgm")
+# Cada linha é uma célula, cada coluna um mês; lacunas ficam como NA.
+mensal <- delta_v08(x$paleo, x$legado, x$moderno)
+bio <- bio_v08(mensal, divisor = 11, acrescimo = 1)
+summary(bio)
+```
+
+Na área com BIO atual e clima paleo nativo, o denominador zero explicou **447.307 km²** sem harmonização em todos os cenários. No Último Máximo Glacial, faltaram também meses no legado em **5.761 km²**. As coberturas completas mensal e bioclimática da v2.1 coincidiram no recorte. Houve chuva anual paleo zero em parte da cobertura nativa, mas nenhuma célula com média harmonizada zero no domínio comparável. Esses registros descrevem os arquivos e suas máscaras. A existência de dados mensais não valida que uma célula fosse terrestre no passado.
+
+Entre 390.732 pares célula-mês elegíveis por cenário, 9.798 tiveram referência legada positiva de até 5 mm. Razões abaixo de 0,25 ou acima de 4 chegaram a 2,19% no MIROC-ESM do LGM. A maior chuva mensal harmonizada foi 1.008 mm e o maior total anual foi 7.990 mm. São valores finitos e não negativos, sem excedência do sinalizador de 3.000 mm/mês, que serve para auditoria e não para validação independente. O contraste alternativo soma 5 mm ao numerador e denominador para atenuar razões em meses secos. Mantendo o domínio de comparação, mudou o P10 em 15 a 39 mil km² e a mediana de escore em até 0,0019. As projeções originais foram preservadas. [Causas da ausência](../resultados/paleoclima-v08/revisao-causas-harmonizacao.csv) · [Auditoria das razões](../resultados/paleoclima-v08/revisao-razoes.csv) · [Sensibilidade ao amortecimento](../resultados/paleoclima-v08/revisao-amortecimento.csv)
+
+Os rasters passaram pelos testes de CRS, espaçamento, extensão e origem da grade. O fluxo recorta o domínio de projeção mantendo a grade nativa de 10′. Uma grade desalinhada exige decisão explícita. Avalie interpolação contínua para precipitação e vizinho mais próximo para classes de máscara, com teste costeiro separado. Não permita que interpolação atravesse pixels aquáticos ou crie dados em NoData. [Diagnósticos de harmonização](../resultados/paleoclima-v08/diagnosticos.csv)
+
+**Exercício.** Compare o resultado do exemplo com uma diferença aditiva de −20 mm. Em quais condições a escolha entre razão e diferença pode alterar mais a sazonalidade de um local seco?
