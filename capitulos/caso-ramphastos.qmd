@@ -1,0 +1,56 @@
+# Um gradiente de chuva e o tucano-de-papo-branco {#sec-caso-ramphastos}
+
+Se um modelo climático distingue os registros de *Ramphastos tucanus* do ambiente disponível em uma parte da Amazônia, ele conserva essa capacidade em um setor longitudinal que o ajuste ainda não viu? E quanto do mapa depende do espaço escolhido como disponível?
+
+Estudos de aves amazônicas apontam a relevância de gradientes de umidade e de processos históricos e geográficos, incluindo barreiras fluviais [@silva2019umidade; @menger2017aves]. Esses estudos motivam a pergunta, em escalas diferentes da nossa. Aqui, a expectativa é que precipitação anual e sazonalidade forneçam algum poder discriminatório entre setores, com perda de desempenho onde as condições ambientais e o esforço de amostragem diferem. Investigamos associações espaciais com uma climatologia de referência. Os dados permitem uma comparação regional exploratória entre modelos e fundos.
+
+## Registros e domínio regional {#sec-caso-registros}
+
+A consulta pública do GBIF em 25/11/2026 encontrou 91.167 registros georreferenciados sem sinalização geoespacial geral, antes da auditoria individual. Para 1970–2000, a contagem caiu de 3.157 para 22 ao exigir incerteza informada de 1 a 5.000 m. Essa redução mostra como a qualidade dos metadados condiciona a amostra histórica disponível nesse recorte. O eBird oferece listas com informações sobre esforço via EBD, condicionado a uma solicitação. Uma nova análise com listas completas precisaria conciliar os conceitos taxonômicos e deduplicar observações compartilhadas com o GBIF.
+
+Seguimos com a amostra arquivada da API do GBIF em 24/11/2026. A auditoria histórica recontou 472 linhas, das quais 432 tinham a chave de táxon interpretada igual à chave 2478774 de *R. tucanus*. Os demais filtros deixaram 427 registros. Removidas coordenadas idênticas, restaram 348. Cada coordenada tinha incerteza declarada de até 5 km. Foi selecionado um registro por célula climática, priorizando menor incerteza e depois a chave GBIF. As 152 células resultantes permitem quatro blocos com 37–39 presenças e uma comparação modesta entre modelos de dois preditores. A concentração em 2019–2025 e em alguns países limita a inferência, mesmo depois de reduzir a agregação na resolução da grade.
+
+A região acessível, ou **M**, define o conjunto de ambientes contra o qual avaliamos as presenças [@barve2011]. Usamos uma aproximação operacional para o corredor de localidades do oeste amazônico até as Guianas: envoltória convexa das células amostradas, com margem de 200 km, restrita a células terrestres com clima completo. Testamos também uma margem de 400 km. Esses valores são cenários analíticos e a envoltória atravessa rios e outras potenciais barreiras. O domínio foi construído com todas as presenças, logo o teste por blocos avalia transferência **condicionada ao domínio conhecido**. Para testar transferência a uma região desconhecida, o domínio teria de ser definido independentemente dos registros retidos.
+
+![Registros agregados, domínio de calibração, divisão em faixas longitudinais e contagens no tratamento. Mostram-se apenas quadrículas de 2° com três ou mais presenças. As cores delimitam os quatro blocos, numerados de oeste para leste.](../figuras/graficos/caso-v071-fig1.png){#fig-caso-amostra fig-alt="Mapa das quatro faixas longitudinais com círculos de abundância agregada. As barras indicam 348 coordenadas antes e 152 células após a filtragem."}
+
+## Clima, background e ajuste {#sec-caso-ajuste}
+
+O WorldClim 2.1 fornece a climatologia de 1970–2000 a 10 minutos de arco [@fick2017]. Tratamos suas normais como referência espacial de longo prazo. Os registros são posteriores. O estudo não permite inferir mudanças populacionais, tendências temporais ou os níveis de chuva verificados na data de cada registro.
+
+BIO12 representa o total anual de precipitação em milímetros e BIO15 mede sua sazonalidade como coeficiente de variação em porcentagem. A escolha reduz a complexidade e decorre da pergunta ecológica. A correlação de Spearman no fundo foi cerca de −0,53, sinal de dependência que importa ao interpretar respostas condicionais. O modelo também deixa de fora vegetação, relevo e história biogeográfica. A Figura 2 compara marginais das presenças e do fundo. Sobreposição ou diferença em uma dimensão não estabelece representatividade conjunta.
+
+Sorteamos 1.000 células de background por bloco sem incluir células de presença. Isso garante um contraste ambiental computável em cada partição. Pesos iguais por bloco dão influência semelhante a faixas de área diferente. A estratégia não corrige o esforço de observação: acessibilidade a estradas, locais conhecidos por observadores e concentração de registros por fonte podem permanecer confundidas com a chuva. Na ausência de dados de esforço, uma comparação futura com background de grupo-alvo exigiria dados de aves obtidos sob processos comparáveis.
+
+Calibramos quatro combinações com ENMeval e maxnet [@kass2021]. Classes L permitem efeitos lineares. LQ acrescenta termos quadráticos. A regularização de 1 ou 2 controla a flexibilidade. A seleção prioriza menor omissão P10 no pior bloco, depois menor omissão média, menor número de coeficientes e maior regularização. A omissão P10 usa um limiar derivado das presenças de treino em cada divisão. A AUC usa o fundo do bloco retido e expressa a capacidade de ordenar presenças acima de células disponíveis. As quatro faixas são usadas uma vez cada como teste interno. A seleção usa as métricas dessas mesmas faixas, portanto a avaliação do vencedor não é independente.
+
+Também ajustamos MaxEnt Java 3.4.4 por SWD, fornecendo as mesmas células e os mesmos valores climáticos para o ajuste final. A comparação é entre implementações, em treino: com LQ e regularização 2, a AUC de treino Java foi 0,7144 com 152 presenças e 4.000 células de fundo. O Java pode usar detalhes diferentes para cálculo de limiares, normalização e otimização. Essa execução não substitui a avaliação espacial feita em maxnet.
+
+![Mapa de adequabilidade, respostas condicionais e frequências relativas de precipitação e sazonalidade nas presenças e no background. As curvas variam um preditor e mantêm o outro na mediana do background.](../figuras/graficos/caso-v071-fig2.png){#fig-caso-ambiente fig-alt="Mapa com escala cloglog, duas curvas condicionais e comparação das distribuições de chuva nas presenças e no fundo."}
+
+## O que muda entre regiões e cenários? {#sec-caso-avaliacao}
+
+A resposta ajustada aumenta com a chuva anual ao longo do intervalo mostrado, mantendo a sazonalidade na mediana do fundo. Mantendo a chuva anual fixa, a resposta à sazonalidade atinge valores mais altos nas condições intermediárias. A comparação das frequências confirma que as presenças amostraram com maior frequência faixas intermediárias de sazonalidade. Esse padrão poderia resultar tanto da relação da ave com a estrutura da floresta ao longo do gradiente como da distribuição das visitas e das coleções. Estudos com dados de esforço e cobertura florestal permitiriam investigar essas explicações.
+
+A configuração LQ com regularização 2 minimizou a pior omissão P10 (21,1%). A configuração LQ com regularização 1 teve AUC média maior (0,646 contra 0,643) e omitiu 35,1% das presenças em seu pior bloco. Essa diferença mostra que a escolha depende da finalidade e da medida de erro. A omissão média da configuração selecionada foi cerca de 11,9%. O contraste entre setores limita a confiança em uma superfície uniforme de desempenho.
+
+A saída **cloglog** permite comparar adequabilidade sob o desenho adotado [@merow2013]. O valor em uma célula depende do modelo e do fundo. O *clamping* limita os preditores aos intervalos usados pelo ajuste. Comparando cada bloco com seus três blocos de treino, nenhuma presença excedeu os extremos univariados do treino; aproximadamente 4% das células na faixa mais ocidental excederam pelo menos um extremo. Combinações novas podem existir mesmo quando todos os valores individuais estão dentro do intervalo observado.
+
+O P10 do ajuste final classificou cerca de 63% das células do domínio principal como adequadas. Pelo mínimo de treino, a fração foi de cerca de 99%. Após acrescentar ao background células entre 200 e 400 km da envoltória, o mapa comparado sobre o domínio principal mudou em cerca de 0,03 unidade cloglog na mediana e os dois mapas binários discordaram em cerca de 5,6% das células. Contamos células; para estimar área em km² seria necessário ponderar pela área da célula. Essas diferenças expressam sensibilidade à disponibilidade definida neste desenho. A análise não propaga incerteza das coordenadas, de identificação, de clima ou da detecção.
+
+![AUC e omissão por bloco, diferença absoluta entre as superfícies e discordância entre as classes dos dois cenários de background. A comparação é restrita às células comuns.](../figuras/graficos/caso-v071-fig3.png){#fig-caso-sensibilidade fig-alt="As métricas variam entre os quatro blocos. Dois mapas revelam onde muda a adequabilidade ou a classificação P10 ao ampliar o domínio."}
+
+## Atividade de interpretação {#sec-caso-atividade}
+
+Use as tabelas de [calibração](../resultados/caso-v071/calibracao.csv) e de [avaliação](../resultados/caso-v071/avaliacao-por-bloco.csv) para descobrir se o bloco com a menor AUC também teve a maior omissão. Explique como duas métricas calculadas sobre o mesmo conjunto podem responder de formas diferentes. Depois identifique na @fig-caso-sensibilidade uma região onde uma diferença contínua pequena cruza o limiar. Proponha uma forma de testar se o padrão reflete disponibilidade ambiental ou concentração do esforço.
+
+```r
+# Execute na raiz do repositório. As tabelas agregadas já estão disponíveis.
+blocos <- read.csv("resultados/caso-v071/avaliacao-por-bloco.csv")
+calibracao <- read.csv("resultados/caso-v071/calibracao.csv")
+id <- calibracao$tune.args[calibracao$selecionado]
+escolhido <- blocos[blocos$tune.args == id, c("fold", "auc.val", "or.10p")]
+escolhido[order(escolhido$or.10p, decreasing = TRUE), ]
+```
+
+A sequência de obtenção, os scripts, o ambiente de execução e as condições de reuso estão no [protocolo ODMAP](../dados/metadados/caso-v071.md). As três composições são autorais. O [guia gráfico](../figuras/GUIA-GRAFICO.md) documenta unidades, escalas e parâmetros de exportação.

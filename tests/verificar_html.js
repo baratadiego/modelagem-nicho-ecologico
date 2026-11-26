@@ -13,7 +13,8 @@ const chapters = [
   '21-avaliacao', '22-metricas', '23-validacao-espacial',
   '24-enmeval', '25-limiares', '26-incerteza'
 ];
-const pages = ['index.html', ...chapters.map(name => `capitulos/${name}.html`), 'referencias.html'];
+const pages = ['index.html', ...chapters.map(name => `capitulos/${name}.html`),
+  'capitulos/caso-ramphastos.html', 'referencias.html'];
 function rgb(s) { return (s.match(/[\d.]+/g) || []).slice(0,3).map(Number); }
 function luminance(color) {
   const [r,g,b] = rgb(color).map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
@@ -44,6 +45,12 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
         const u = new URL(href);
         const target = fileURLToPath(u);
         if (!fs.existsSync(target)) errors.push(`${relative}: link interno ausente: ${href}`);
+        if (u.hash && target.endsWith('caso-ramphastos.html') && fs.existsSync(target)) {
+          const id = decodeURIComponent(u.hash.slice(1));
+          if (!fs.readFileSync(target, 'utf8').includes(`id="${id}"`)) {
+            errors.push(`${relative}: seção do caso ausente: ${id}`);
+          }
+        }
       }
       for (const {src, loaded, alt} of info.images) {
         if (!loaded || !alt) errors.push(`${relative}: imagem sem carregamento ou descrição: ${src}`);
@@ -51,6 +58,9 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
       for (const hash of info.badCrossrefs) errors.push(`${relative}: figura ou tabela ausente: ${hash}`);
       console.log(`${relative}: ${info.title}; links internos ${info.links.length}; contraste texto ${contrast(info.body,info.background).toFixed(2)}:1`);
       if (relative === 'referencias.html' && info.refs < 36) errors.push(`Referências renderizadas: ${info.refs}, esperado pelo menos 36`);
+      if (relative === 'capitulos/caso-ramphastos.html' && info.images.length !== 3) {
+        errors.push('O caso integrado deve exibir as três figuras científicas.');
+      }
     }
   } finally { await browser.close(); }
   if (errors.length) { console.error(errors.join('\n')); process.exitCode=1; }

@@ -4,7 +4,7 @@ Atualizado em 25 de novembro de 2026. Este arquivo distingue trabalho executado 
 
 ## Versão atual
 
-0.7, em revisão na branch `desenvolvimento/v0.7`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
+0.7.1, na branch `desenvolvimento/v0.7.1`, conforme `index.qmd` e `CHANGELOG.md`. Livro em desenvolvimento.
 
 ## Capítulos concluídos
 
@@ -12,17 +12,17 @@ A versão 0.6 consolidou os capítulos 1 a 20. O fluxo didático do Capítulo 4 
 
 ## Capítulos aprovados pelo autor
 
-O autor aprovou a v0.6, com os capítulos 1 a 20, integrada à main. Esses capítulos foram preservados na v0.7.
+O autor aprovou a v0.7, com os capítulos 1 a 26, integrada à main.
 
 ## Capítulos em desenvolvimento
 
-- Capítulos 21 a 26: avaliação, métricas, partições, ENMeval, limiares e sensibilidade. Em revisão independente.
+- Aplicação científica sobre o contraste climático regional em *Ramphastos tucanus*, com percursos nos capítulos 5 a 26.
 
 ## Orientação editorial e próximos marcos
 
 O autor aprovou três níveis para uma referência acadêmica voltada à graduação, à pós-graduação e a pesquisadores: fundamentação conceitual com diagramas, exemplos matemáticos e simulações controladas; aplicações práticas com preferência por dados reais de aves; aplicações científicas com perguntas ecológicas relevantes, dados reais auditados, metodologia fundamentada e figuras com qualidade de publicação. A simulação da v0.7 permanece como atividade controlada. As 16 presenças CC0 permanecem exploratórias.
 
-- **v0.7.1.** Bases reais auditadas, aplicação científica integrada antes da v0.8, padrão gráfico e protótipos autorais. Issues #44–46. Implementação pendente.
+- **v0.7.1.** Consulta pública por contagens, reutilização auditada da amostra do GBIF, aplicação integrada, protocolo ODMAP e três figuras autorais. Issues #44–46.
 - **v0.8.** Modelagem paleoclimática.
 - **v0.9.** Estudos de caso completos.
 - **v0.9.1.** Revisão científica e gráfica integral. Issue #47.
@@ -31,6 +31,8 @@ O autor aprovou três níveis para uma referência acadêmica voltada à gradua�
 O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) orienta a comunicação visual das figuras autorais.
 
 ## Pendências científicas
+
+- Para ampliar a inferência do caso integrado, obter instantâneo com DOI e revisão taxonômica individual, confirmar licenças e atribuições antes da publicação, definir um domínio biogeográfico independente das ocorrências de teste, incorporar esforço de amostragem e obter validação externa. A disponibilidade do EBD depende de solicitação.
 
 - Revisar independentemente identificações, localidades e a abrangência taxonômica de *Ramphastos tucanus*. A amostra exige correspondência exata da chave interpretada; a auditoria documenta os registros infraespecíficos e sinônimos excluídos.
 - Avaliar sensibilidade à janela temporal, à delimitação de M, às variáveis climáticas e ao esforço de observação. A climatologia 1970–2000 antecede as ocorrências amostradas. Usar validação externa antes de extrair conclusões ecológicas.
@@ -47,6 +49,8 @@ O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) o
 
 ## Modelagens executadas
 
+- v0.7.1: 152 células de presenças do GBIF e 4.000 células de background no domínio principal. Quatro candidatos maxnet avaliados em quatro faixas com ENMeval, mais um ajuste integral MaxEnt Java. Configuração escolhida LQ com regularização 2. A análise de ampliação do domínio produziu cerca de 5,6% de discordância binária no recorte comum. As tabelas agregadas e o protocolo documentam a interpretação e a reexecução.
+
 Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidades, 10.000 pontos de background e quatro blocos espaciais. O mapa de demonstração usa classe L, regularização 1 e saída cloglog. Detalhes, métricas e limites em `resultados/README.md`.
 
 - v0.6: ajuste linear simples com oito presenças fictícias e, separadamente, com 16 células de presença CC0. Três configurações de complexidade testadas em simulação. MaxEnt Java 3.4.4 executado em lote no cenário fictício. Nenhuma reexecução das 119 localidades históricas.
@@ -54,6 +58,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 - v0.7: quatro configurações maxnet no cenário fictício, com ENMeval 2.0.6 e setor leste reservado. Escolha exploratória L com regularização 1. As amostras CC0 e histórica ficaram fora do ajuste.
 
 ## Testes realizados
+
+- v0.7.1: executados ENMeval/maxnet, ajuste Java por SWD e atividade de interpretação. O teste em R conferiu contagens, quatro partições por candidato, ausência de sobreposição de células, regra de seleção, concordância entre objetos e tabelas e resolução das figuras. As três figuras foram inspecionadas visualmente após ajuste do espaçamento. Quarto e Playwright validaram 29 páginas HTML, navegação, figuras e contraste.
 
 - Revisão do PR #43: conferência das métricas e grupos por configuração, casos de bloco ausente, inválido e duplicado, checagem da aditividade das áreas projetadas e preservação da AUC e da omissão arquivadas, com o modelo e a grade de sensibilidade já salvos. Compilação somente em HTML.
 

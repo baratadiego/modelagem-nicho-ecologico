@@ -1,5 +1,7 @@
 # Delimitação da área acessível (M)
 
+**Caso científico integrado.** Compare duas margens em torno da envoltória e justifique por que essa aproximação requer uma avaliação biogeográfica independente. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros).
+
 No modelo BAM, **M** representa a região que a espécie poderia ter alcançado durante o período relevante [@soberon2005; @barve2011]. É uma hipótese biogeográfica. Uma ave que atravessa rios estreitos pode ter dificuldade em cruzar canais largos ou trechos de matriz aberta. Barreiras dependem da população, da capacidade de dispersão, da continuidade de habitat e do horizonte temporal. Um mapa climático pode ser projetado além da região de calibração, com cuidado especial para climas inéditos e descontinuidades. Essa região de projeção pode ter limites diferentes dos de M.
 
 A **região de calibração** é o domínio operacional em que amostramos condições disponíveis e ajustamos o modelo. Idealmente ela se apoia em M, mas sua geometria também depende dos insumos e da pergunta. No exercício, usamos dois recortes exploratórios para a amostra CC0 de tucano no Brasil. O buffer de 25 km representa uma extensão cautelosa em torno da envoltória dos pontos. O de 100 km testa o que acontece ao admitir maior alcance. Essas distâncias são cenários de sensibilidade. Uma envoltória convexa pode atravessar rios, áreas abertas e vazios amostrais. Nenhuma dessas geometrias confirma que a ave teve acesso a toda sua superfície.

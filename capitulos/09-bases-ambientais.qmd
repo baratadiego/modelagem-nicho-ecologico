@@ -1,5 +1,7 @@
 # Bases de dados ambientais
 
+**Caso científico integrado.** Identifique a janela do WorldClim e compare com as datas de ocorrência. Discuta quais inferências ainda são defensáveis. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste).
+
 Uma ocorrência de tucano-de-papo-branco (*Ramphastos tucanus*) pode cair em uma célula com alta precipitação anual e, ao mesmo tempo, em uma paisagem local de pastagens. Clima, relevo e cobertura respondem a perguntas diferentes. Antes de juntar camadas, decida o que cada variável pode representar na escala de movimento, alimentação ou persistência da ave.
 
 | Produto e versão | O que mede e como é construído | Resolução, tempo, unidades e uso |

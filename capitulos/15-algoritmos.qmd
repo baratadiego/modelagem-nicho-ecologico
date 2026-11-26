@@ -1,5 +1,7 @@
 # Fundamentos dos algoritmos de modelagem
 
+**Caso científico integrado.** Identifique o contraste ambiental que o modelo aprende a partir de presenças e disponibilidade regional. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste).
+
 Imagine que a equipe de campo tenha procurado uma ave amazônica sob protocolos comparáveis em locais com diferentes coberturas florestais. A **resposta** pode ser uma detecção por visita. A cobertura é um **preditor**. O **ajuste** estima parâmetros que fazem a resposta prevista concordar com os dados segundo uma função objetivo, como a log-verossimilhança binomial. Uma previsão aplica os parâmetros ajustados a novos valores de cobertura. A **generalização** depende de como o modelo se comporta fora das observações que orientaram o ajuste [@elith2009; @roberts2017].
 
 Em modelos correlativos, a relação é estimada a partir de dados observados. Em modelos mecanicistas, equações representam processos como balanço térmico e restrições fisiológicas [@kearney2009]. Ambos exigem hipóteses sobre escala e condições de aplicação. Uma relação positiva com cobertura pode refletir alimento, microclima ou esforço desigual.

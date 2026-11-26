@@ -1,5 +1,7 @@
 # Obtendo registros de ocorrência
 
+**Caso científico integrado.** Reconstitua os predicados da consulta pública e identifique quais etapas requerem um instantâneo para serem repetidas. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros).
+
 Vamos montar uma busca de *Ramphastos tucanus* no Brasil. O objetivo é obter uma amostra rastreável para praticar. A consulta restringe anos e licença, o que altera quais coleções e protocolos podem aparecer. Uma busca para pesquisa precisa justificar essas restrições em função da pergunta.
 
 ## Pela interface web

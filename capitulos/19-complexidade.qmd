@@ -1,5 +1,7 @@
 # Complexidade, classes de funções e regularização
 
+**Caso científico integrado.** Acompanhe a escolha entre classes lineares e quadráticas com duas intensidades de regularização. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste).
+
 Imagine que duas aves fictícias respondam à temperatura: uma ocupa principalmente o extremo quente do ambiente disponível e outra se concentra em temperaturas intermediárias. Um termo linear oferece uma tendência simples. Combinar termos permite curvas mais flexíveis, mas pode ajustar peculiaridades de poucos registros e gerar previsões instáveis [@phillips2006; @merow2013].
 
 | Classe | Exemplo de função | O que muda no preditor linear |
