@@ -16,13 +16,15 @@ xlim <- range(g$lon) + c(-1,1)
 ylim <- range(g$lat) + c(-1,1)
 tema <- theme_minimal(base_size = 11) +
   theme(plot.title = element_text(face = "bold", size = 11),
-        legend.position = "bottom", panel.grid.minor = element_blank())
+        legend.position = "bottom", panel.grid.minor = element_blank(),
+        panel.spacing.x = grid::unit(4, "mm"))
 mapa <- function() ggplot() + geom_sf(data = paises, fill = "#efece4", color = NA)
 base_geo <- function() list(
   geom_sf(data = paises, fill = NA, colour = "#58616b", linewidth = .24),
   geom_sf(data = rios, color = "#c4eaff", linewidth = .22),
   geom_sf(data = st_as_sf(o$M), fill = NA, colour = "#333333", linewidth = .29, linetype = 2),
   coord_sf(crs = st_crs(4326), default_crs = st_crs(4326), xlim = xlim, ylim = ylim, expand = FALSE),
+  scale_x_continuous(breaks = seq(-80, -50, 10)),
   labs(x = NULL, y = NULL), tema, theme(panel.grid = element_blank()))
 guardar <- function(x, i) {
   ggsave(file.path(dest, sprintf("caso-ampliado-v071-fig%d.png", i)),
@@ -55,7 +57,10 @@ guardar(f1a / (f1b | f1c), 1)
 
 continuo <- function(var, titulo, legenda) {
   mapa() + geom_tile(data = g, aes(lon, lat, fill = .data[[var]]), width = 1/6, height = 1/6) +
-    base_geo() + scale_fill_viridis_c(legenda) + labs(title = titulo)
+    base_geo() + scale_fill_viridis_c(legenda,
+      breaks = function(lim) seq(lim[1], lim[2], length.out = 5)[2:4],
+      labels = scales::label_number(accuracy = if (var == "amplitude") .001 else .01),
+      guide = guide_colorbar(barwidth = grid::unit(28, "mm"))) + labs(title = titulo)
 }
 f2a <- continuo("cloglog", "Adequabilidade climática", "cloglog")
 curvas <- do.call(rbind, lapply(o$pred, function(v) {
