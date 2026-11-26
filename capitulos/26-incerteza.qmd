@@ -1,6 +1,6 @@
 # Incerteza, sensibilidade e interpretação
 
-**Caso científico integrado.** Localize a discordância quando M é ampliado e identifique as fontes de incerteza que ficaram fora deste teste. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao).
+**Exercício regional.** Localize a discordância quando M é ampliado e identifique as fontes de incerteza que ficaram fora deste teste. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
 
 Quando mapas de uma ave divergem, a origem pode ser a amostra de presenças, as partições, a complexidade, os preditores, a área de calibração ou o clima de transferência. Excluir uma fonte do exercício não implica que ela seja pequena. Aqui examinamos somente a sensibilidade a quatro configurações plausíveis, com dados, partições e projeção fixos. Para investigar incerteza de amostragem ou de M, mude uma dessas escolhas sob um desenho distinto.
 

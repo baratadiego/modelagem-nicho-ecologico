@@ -1,6 +1,6 @@
 # Limpeza, validação e qualidade dos registros
 
-**Caso científico integrado.** Acompanhe as perdas por chave taxonômica, coordenada e célula climática na amostra arquivada. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros).
+**Exercício regional.** Acompanhe as perdas por chave taxonômica, coordenada e célula climática na amostra arquivada. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
 
 Uma coordenada no centro de um município pode indicar o local onde uma ave foi vista ou apenas o ponto escolhido para representar uma localidade vaga. Antes de excluir o registro, confira a descrição original, a precisão declarada e a resolução da análise. **Limpeza** aplica regras explícitas. **Validação** confronta as evidências com a pergunta biológica.
 

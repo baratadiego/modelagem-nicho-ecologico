@@ -1,6 +1,6 @@
 # Modelagem em R com maxnet
 
-**Caso científico integrado.** Compare o ajuste final do maxnet ao Java sob o mesmo fundo, mantendo as métricas de treino separadas da avaliação. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste).
+**Exercício regional.** Compare o ajuste final do maxnet ao Java sob o mesmo fundo, mantendo as métricas de treino separadas da avaliação. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
 
 Vamos aplicar um contraste presença-background ao mesmo tipo de insumo do Capítulo 14. No cenário CC0 há somente 16 presenças em células distintas. Usaremos duas bandas e termos lineares como demonstração. As 119 localidades históricas do Wallace pertencem a outro desenho e não entram aqui. A prática fictícia tem oito presenças e ilustra o procedimento sem inferência ecológica.
 

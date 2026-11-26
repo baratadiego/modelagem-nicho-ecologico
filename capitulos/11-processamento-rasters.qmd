@@ -1,6 +1,6 @@
 # Resolução espacial, escala e processamento de rasters
 
-**Caso científico integrado.** Observe como a resolução da grade muda o número de unidades amostrais e como a máscara mantém apenas células de clima completo. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros).
+**Exercício regional.** Observe como a resolução da grade muda o número de unidades amostrais e como a máscara mantém apenas células de clima completo. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).
 
 Quando uma ave é registrada perto da borda entre floresta e pasto, uma camada de 10 minutos de arco descreve a região da ocorrência. Uma camada de 30 m descreve uma vizinhança muito menor. Use a resolução que faz sentido para o processo ecológico e para a precisão do registro. Uma coordenada com 5 km de incerteza não permite atribuir com segurança uma classe de 30 m ao local visitado.
 

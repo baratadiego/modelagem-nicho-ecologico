@@ -1,5 +1,7 @@
 # Um gradiente de chuva e o tucano-de-papo-branco {#sec-caso-ramphastos}
 
+Este exercício regional preserva a primeira análise com 152 células. A [aplicação científica principal](caso-ampliado-ramphastos.qmd) usa a base ampliada e um setor reservado para avaliação geográfica.
+
 Se um modelo climático distingue os registros de *Ramphastos tucanus* do ambiente disponível em uma parte da Amazônia, ele conserva essa capacidade em um setor longitudinal que o ajuste ainda não viu? E quanto do mapa depende do espaço escolhido como disponível?
 
 Estudos de aves amazônicas apontam a relevância de gradientes de umidade e de processos históricos e geográficos, incluindo barreiras fluviais [@silva2019umidade; @menger2017aves]. Esses estudos motivam a pergunta, em escalas diferentes da nossa. Aqui, a expectativa é que precipitação anual e sazonalidade forneçam algum poder discriminatório entre setores, com perda de desempenho onde as condições ambientais e o esforço de amostragem diferem. Investigamos associações espaciais com uma climatologia de referência. Os dados permitem uma comparação regional exploratória entre modelos e fundos.
@@ -18,7 +20,7 @@ A região acessível, ou **M**, define o conjunto de ambientes contra o qual ava
 
 O conceito taxonômico faz diferença para M. A BirdLife trata as populações ocidentais de *R. cuvieri* separadamente. Sob o conceito amplo, elas conectam a pergunta às florestas do oeste amazônico. Para uma hipótese alternativa independente das coordenadas usadas no ajuste, selecionamos ecorregiões de florestas úmidas de terras baixas amazônicas e guianenses da base RESOLVE, incluindo florestas inundáveis selecionadas. A Cordilheira dos Andes limita a extensão ocidental da hipótese. Grandes rios, como o Negro e o Amazonas, podem separar populações ou regimes de habitat. Sua permeabilidade para o tucano precisa de evidência própria [@silva2019umidade; @menger2017aves]. A hipótese excluiu 45 das 152 células regionais e incluiu 324 das 446 células da triagem ampliada. Esses números indicam a importância de revisar registros fora do recorte e habitats de transição. A comparação foi geométrica e o modelo regional continua usando o buffer. [Hipótese florestal e domínios comparados](../resultados/caso-v071/dominio-alternativo.csv)
 
-![Tratamento das ocorrências de *Ramphastos tucanus*, localização sul-americana e blocos de oeste a leste. Círculos indicam contagens por quadrícula de 2°. Foram suprimidas 34 quadrículas com 46 células de presença no total. A linha tracejada delimita o buffer de calibração. Limites e rios da Natural Earth, WGS 84.](../figuras/graficos/caso-v071-fig1.png){#fig-caso-amostra fig-alt="Mapa das quatro faixas longitudinais em contexto sul-americano e fluxo de 472 registros brutos a 152 células."}
+![Tratamento das ocorrências de *Ramphastos tucanus*, localização sul-americana e blocos de oeste a leste. Círculos indicam células climáticas retidas agregadas por quadrícula de 2°. Foram suprimidas 34 quadrículas com 46 células de presença no total. A linha tracejada delimita o buffer de calibração. Limites e rios da Natural Earth, WGS 84.](../figuras/graficos/caso-v071-fig1.png){#fig-caso-amostra fig-alt="Mapa das quatro faixas longitudinais em contexto sul-americano e fluxo de 472 registros brutos a 152 células."}
 
 ## Clima, background e ajuste {#sec-caso-ajuste}
 
@@ -57,7 +59,7 @@ O P10 do ajuste final classificou cerca de 63% das células do domínio principa
 
 Na comparação controlada, mantivemos 1.000 células de fundo por bloco nos dois domínios e sorteamos o fundo ampliado com semente 71126. A mediana da diferença absoluta foi 0,032 cloglog e a discordância binária chegou a 6,9%. Essa análise controla a quantidade e a alocação por bloco. A realização do sorteio também muda; repetir o sorteio sob ambos os domínios permitiria separar melhor a variabilidade amostral da mudança de extensão. [Comparação controlada](../resultados/caso-v071/sensibilidade-fundo-controlado.csv)
 
-![Avaliação espacial interna e sensibilidade para *Ramphastos tucanus*. As linhas de referência mostram AUC 0,50 e omissão 0,10. Os mapas comparam as células comuns e distinguem diferença contínua de discordância de classificação após o P10 de cada ajuste. WGS 84, limites e rios da Natural Earth.](../figuras/graficos/caso-v071-fig3.png){#fig-caso-sensibilidade fig-alt="Gráfico com quatro blocos e linhas de referência, mapa da diferença absoluta e mapa das células que mudam de classe."}
+![Avaliação espacial interna e sensibilidade para *Ramphastos tucanus*. As linhas de referência mostram AUC 0,50 e omissão 0,10. Os mapas comparam os cenários originais de margem de 200 km e 400 km no domínio comum. No mapa binário, o cinza indica concordância e o bege indica área sem previsão. WGS 84, limites e rios da Natural Earth.](../figuras/graficos/caso-v071-fig3.png){#fig-caso-sensibilidade fig-alt="Gráfico com quatro blocos e linhas de referência, mapa da diferença absoluta e mapa das células que mudam de classe."}
 
 ## Atividade de interpretação {#sec-caso-atividade}
 

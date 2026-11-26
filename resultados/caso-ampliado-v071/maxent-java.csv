@@ -1,0 +1,2 @@
+﻿"Species","#Training samples","#Background points","Training AUC","Regularized training gain","10 percentile training presence Cloglog threshold"
+"tucanus","283","4000","0.6522","0.1697","0.4118"

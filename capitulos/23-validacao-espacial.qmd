@@ -1,6 +1,6 @@
 # Estratégias de validação espacial
 
-**Caso científico integrado.** Compare as faixas longitudinais usadas no caso real com o setor reservado da simulação. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros).
+**Exercício regional.** Compare as faixas longitudinais usadas no caso real com o setor reservado da simulação. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
 
 Registros vizinhos podem compartilhar clima, acesso e observadores. Dividir registros ao acaso pode avaliar interpolação entre locais próximos. Para prever além de uma região visitada, segurar blocos contíguos pode produzir um teste mais próximo do uso pretendido. As métricas respondem a perguntas diferentes. Blocos grandes podem excluir climas do treino, enquanto blocos pequenos podem deixar vizinhos quase contíguos dos dois lados [@roberts2017].
 

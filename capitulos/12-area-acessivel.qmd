@@ -1,6 +1,6 @@
 # Delimitação da área acessível (M)
 
-**Caso científico integrado.** Compare duas margens em torno da envoltória e justifique por que essa aproximação requer uma avaliação biogeográfica independente. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros).
+**Exercício regional.** Compare duas margens em torno da envoltória e justifique por que essa aproximação requer uma avaliação biogeográfica independente. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).
 
 No modelo BAM, **M** representa a região que a espécie poderia ter alcançado durante o período relevante [@soberon2005; @barve2011]. É uma hipótese biogeográfica. Uma ave que atravessa rios estreitos pode ter dificuldade em cruzar canais largos ou trechos de matriz aberta. Barreiras dependem da população, da capacidade de dispersão, da continuidade de habitat e do horizonte temporal. Um mapa climático pode ser projetado além da região de calibração, com cuidado especial para climas inéditos e descontinuidades. Essa região de projeção pode ter limites diferentes dos de M.
 

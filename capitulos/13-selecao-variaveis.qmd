@@ -1,6 +1,6 @@
 # Seleção de variáveis ambientais e multicolinearidade
 
-**Caso científico integrado.** Leia a correlação de Spearman à luz de uma hipótese sobre precipitação e sazonalidade. A interpretação das curvas depende da combinação entre os preditores. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste).
+**Exercício regional.** Leia a correlação de Spearman à luz de uma hipótese sobre precipitação e sazonalidade. A interpretação das curvas depende da combinação entre os preditores. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).
 
 Para formular uma hipótese sobre clima e um tucano frugívoro, comece pelo processo ecológico. BIO1 resume temperatura média, e BIO15 resume concentração sazonal da chuva. BIO12 pode fazer mais sentido se a pergunta for sobre volume total de chuva. Escolher uma camada só porque o modelo se ajusta bem pode confundir o atributo que se quer estudar com outros que variam junto com ele.
 

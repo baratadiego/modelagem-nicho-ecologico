@@ -1,6 +1,6 @@
 # Métricas de desempenho e suas limitações
 
-**Caso científico integrado.** Reordene os resultados por AUC e por omissão. As métricas destacam os mesmos problemas? [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-atividade).
+**Exercício regional.** Reordene os resultados por AUC e por omissão. As métricas destacam os mesmos problemas? [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-atividade). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
 
 Um modelo pode separar bem as presenças de uma ave e ainda errar a escala de sua resposta. **Discriminação** é capacidade de ordenar casos. **Calibração probabilística** é concordância entre probabilidades previstas e frequências observadas sob um desenho apropriado. A adequabilidade relativa de um modelo presença-background não fornece essa calibração.
 

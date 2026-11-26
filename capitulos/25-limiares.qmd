@@ -1,6 +1,6 @@
 # Limiares e mapas binários
 
-**Caso científico integrado.** Compare as frações de células acima do mínimo de treino e do P10. Relacione essa diferença ao objetivo do mapa. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao).
+**Exercício regional.** Compare as frações de células acima do mínimo de treino e do P10. Relacione essa diferença ao objetivo do mapa. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
 
 Um mapa contínuo permite ordenar condições. Uma decisão de triagem para procurar uma ave pode exigir uma área prioritária, e um corte transforma escores em duas classes. O corte depende do objetivo e do custo de omitir áreas. As classes indicam posição em relação a uma regra, sem confirmar presença ou ausência. O valor 0,5 é apenas um número na escala de adequabilidade.
 

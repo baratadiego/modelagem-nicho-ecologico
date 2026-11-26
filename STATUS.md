@@ -16,6 +16,8 @@ O autor aprovou a v0.7, com os capítulos 1 a 26, integrada à main.
 
 ## Capítulos em desenvolvimento
 
+- Caso principal ampliado de `Ramphastos tucanus` sensu lato. A base auditada contém 389 células em M. O modelo foi ajustado com 283 células e avaliado também em um setor reservado de 98 células. O caso de 152 células permanece como exercício regional.
+
 - Aplicação científica sobre o contraste climático regional em *Ramphastos tucanus*, com percursos nos capítulos 5 a 26.
 
 ## Orientação editorial e próximos marcos
@@ -58,6 +60,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 - v0.7: quatro configurações maxnet no cenário fictício, com ENMeval 2.0.6 e setor leste reservado. Escolha exploratória L com regularização 1. As amostras CC0 e histórica ficaram fora do ajuste.
 
 ## Testes realizados
+
+- Segunda revisão do PR #48: conferidas 18 páginas do instantâneo e hashes, integridade dos blocos, seleção, equivalência ENMeval/refit e comparação de projeções Java/maxnet. Resultados e três figuras do caso ampliado em diretórios próprios.
 
 - Revisão do PR #48: paginação completa da consulta delimitada (5.244 registros), auditoria de cobertura, conferência da máscara e equivalência do refit com ENMeval, comparação com fundo de mesmo tamanho e inspeção visual das três figuras contextualizadas.
 

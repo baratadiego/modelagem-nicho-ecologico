@@ -1,6 +1,6 @@
 # Conhecendo as bases de dados de biodiversidade
 
-**Caso científico integrado.** Compare a contagem do índice do GBIF com a amostra compatível com a pergunta regional. Repare no efeito da incerteza declarada e na diferença entre GBIF e EBD. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros).
+**Exercício regional.** Compare a contagem do índice do GBIF com a amostra compatível com a pergunta regional. Repare no efeito da incerteza declarada e na diferença entre GBIF e EBD. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
 
 Imagine que você queira saber se o tucano-de-papo-branco (*Ramphastos tucanus*) foi registrado em uma área da Amazônia antes de 1980. Uma pele de museu com data e localidade pode ser a melhor pista. Para estimar a frequência de detecção em visitas atuais, você precisaria de outro tipo de dado: listas com informação sobre como e quando as pessoas procuraram aves.
 

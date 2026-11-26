@@ -1,6 +1,6 @@
 # Entendendo o MaxEnt
 
-**Caso científico integrado.** Relacione o contraste entre ambientes às configurações de regularização no estudo do tucano. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste).
+**Exercício regional.** Relacione o contraste entre ambientes às configurações de regularização no estudo do tucano. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
 
 Imagine uma área acessível com muitas células frias e poucas quentes. Se as observações de uma ave se concentram em células quentes, é preciso comparar o padrão das ocorrências com a disponibilidade de calor. Em MaxEnt, o *background* aproxima a distribuição de referência $q(x)$ dos ambientes. Alterar seus limites ou sua amostragem altera a referência [@phillips2006; @elith2011].
 

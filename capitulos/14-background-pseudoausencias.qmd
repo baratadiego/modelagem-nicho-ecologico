@@ -1,6 +1,6 @@
 # Background e pseudoausências
 
-**Caso científico integrado.** Compare fundo estratificado por bloco com uma alternativa baseada em esforço. Descreva qual disponibilidade cada desenho representaria. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste).
+**Exercício regional.** Compare fundo estratificado por bloco com uma alternativa baseada em esforço. Descreva qual disponibilidade cada desenho representaria. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).
 
 Um mapa de registros de tucanos não informa em quais lugares a espécie estava ausente. Em **presença-background**, as presenças são contrastadas com uma amostra dos ambientes disponíveis em uma região de calibração. Esse background pode incluir células com a ave. Em **presença-ausência**, as duas classes vêm de evidências de levantamento, e o processo de detecção precisa ser considerado. Uma lista completa sem a ave fornece uma não detecção naquela visita. Converter isso em ausência exige um desenho e uma interpretação que levem em conta observações repetidas e detectabilidade.
 

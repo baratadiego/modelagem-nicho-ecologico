@@ -1,6 +1,6 @@
 # Calibração e seleção de modelos com ENMeval
 
-**Caso científico integrado.** Verifique como a omissão no bloco mais difícil muda a escolha que seria feita pela maior AUC média. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao).
+**Exercício regional.** Verifique como a omissão no bloco mais difícil muda a escolha que seria feita pela maior AUC média. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
 
 Configurações do MaxEnt podem mudar bastante a superfície. Calibrar significa comparar escolhas plausíveis antes de congelar um modelo. Vamos variar somente classes L/LQ e multiplicadores 1/2. A comparação usa quatro blocos internos fixos e o mesmo background. O setor leste permanece fora da entrada [@kass2021].
 

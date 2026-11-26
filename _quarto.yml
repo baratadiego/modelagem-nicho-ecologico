@@ -12,6 +12,13 @@ project:
     - scripts/R/figuras_v071.R
     - scripts/MaxEnt/caso-v071.ps1
     - dados/metadados/caso-v071.md
+    - dados/metadados/caso-ampliado-v071.md
+    - dados/metadados/plano-caso-ampliado-v071.md
+    - scripts/R/caso_ampliado_v071.R
+    - scripts/R/conferir_ampliado_v071.R
+    - scripts/R/figuras_ampliado_v071.R
+    - scripts/MaxEnt/caso-ampliado-v071.ps1
+    - resultados/caso-ampliado-v071/*.csv
     - dados/metadados/gbif-v071-download.md
     - dados/metadados/gbif-v071-download.json
     - dados/metadados/caso-v071-cartografia.sha256
@@ -71,6 +78,7 @@ book:
         - capitulos/24-enmeval.qmd
         - capitulos/25-limiares.qmd
         - capitulos/26-incerteza.qmd
+    - capitulos/caso-ampliado-ramphastos.qmd
     - capitulos/caso-ramphastos.qmd
     - referencias.qmd
 lang: pt-BR
