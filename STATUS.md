@@ -61,6 +61,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 ## Testes realizados
 
+- Terceira revisão do PR #48: sensibilidade com exclusões restritas ao treino, inspeção dos flags de estabelecimento, clamping conferido em 865 células SWD e leitura de RDS/GeoTIFF com diferença máxima zero nas 16.423 células. Produtos privados, com manifesto SHA-256 e separação entre treino, guarda e reserva.
+
 - Segunda revisão do PR #48: conferidas 18 páginas do instantâneo e hashes, integridade dos blocos, seleção, equivalência ENMeval/refit e comparação de projeções Java/maxnet. Resultados e três figuras do caso ampliado em diretórios próprios.
 
 - Revisão do PR #48: paginação completa da consulta delimitada (5.244 registros), auditoria de cobertura, conferência da máscara e equivalência do refit com ENMeval, comparação com fundo de mesmo tamanho e inspeção visual das três figuras contextualizadas.

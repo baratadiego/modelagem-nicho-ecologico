@@ -34,7 +34,8 @@ agregar <- function(x, nome) {
   z <- aggregate(list(n = rep(1L, nrow(x))), list(lon = floor(x$lon/2)*2+1, lat = floor(x$lat/2)*2+1), sum)
   transform(z[z$n >= 3, ], amostra = nome)
 }
-ag <- rbind(agregar(o$antiga, "Regional"), agregar(o$p, "Ampliada"))
+ag <- rbind(agregar(o$antiga, sprintf("Regional (%d)", nrow(o$antiga))),
+            agregar(o$p, sprintf("Ampliada (%d)", nrow(o$p))))
 f1a <- mapa() + base_geo() +
   geom_point(data = ag, aes(lon, lat, size = n), color = "#005a8d", alpha = .75) +
   facet_wrap(~ amostra) + scale_size_area("Células por quadrícula de 2°", max_size = 5) +
@@ -45,22 +46,24 @@ f1b <- mapa() +
   base_geo() + scale_fill_manual(NULL, values = c("#0072B2","#E69F00","#009E73","#CC79A7","#b6b6b6","#943311"),
                                 guide = guide_legend(nrow = 2)) +
   labs(title = "M, blocos internos e setor reservado")
-clima <- rbind(transform(o$antiga_cl[o$pred], amostra = "Regional"),
-               transform(o$p[o$pred], amostra = "Ampliada"))
+clima <- rbind(transform(o$antiga_cl[o$pred], amostra = sprintf("Regional (%d)", nrow(o$antiga_cl))),
+               transform(o$p[o$pred], amostra = sprintf("Ampliada (%d)", nrow(o$p))))
 # Só desenhe densidade agregada, sem exibir assinaturas climáticas individuais.
 f1c <- ggplot(clima, aes(bio12, bio15, color = amostra, linetype = amostra)) +
   geom_density_2d(bins = 4, linewidth = .6) +
   scale_color_manual(NULL, values = c("#0072B2","#973D00")) +
   labs(x = "Chuva anual (mm)", y = "Sazonalidade (CV, %)", linetype = NULL,
-       title = "Cobertura climática conjunta") + tema
+       title = "Densidade de kernel no espaço climático") + tema
 guardar(f1a / (f1b | f1c), 1)
 
 continuo <- function(var, titulo, legenda) {
+  adequabilidade <- var == "cloglog"
   mapa() + geom_tile(data = g, aes(lon, lat, fill = .data[[var]]), width = 1/6, height = 1/6) +
     base_geo() + scale_fill_viridis_c(legenda,
-      breaks = function(lim) seq(lim[1], lim[2], length.out = 5)[2:4],
-      labels = scales::label_number(accuracy = if (var == "amplitude") .001 else .01),
-      guide = guide_colorbar(barwidth = grid::unit(28, "mm"))) + labs(title = titulo)
+      limits = if (adequabilidade) c(0, 1) else c(0, max(g[[var]])),
+      breaks = if (adequabilidade) c(0, .5, 1) else c(0, .05),
+      labels = scales::label_number(accuracy = if (adequabilidade) .1 else .01),
+      guide = guide_colorbar(barwidth = grid::unit(40, "mm"))) + labs(title = titulo)
 }
 f2a <- continuo("cloglog", "Adequabilidade climática", "cloglog")
 curvas <- do.call(rbind, lapply(o$pred, function(v) {
@@ -78,8 +81,11 @@ binario <- function(var,titulo) mapa() +
   geom_tile(data = g, aes(lon, lat, fill = .data[[var]]), width = 1/6, height = 1/6) +
   base_geo() + scale_fill_manual(NULL, values = c(`FALSE` = "#d5d9de", `TRUE` = "#784080"),
                                 labels = c("Não", "Sim")) + labs(title = titulo)
-guardar((f2a | f2b) / (binario("minimo", "Acima do mínimo de treino") |
-                       binario("p10", "Acima do P10 de treino")), 2)
+fig2 <- (f2a | f2b) / (binario("minimo", "Acima do mínimo de treino") |
+                       binario("p10", "Acima do P10 de treino"))
+guardar(fig2, 2)
+ggsave(file.path(dest, "caso-ampliado-v071-fig2-previa.png"),
+       fig2 + plot_annotation(tag_levels = "A"), width = 10, height = 7.6, dpi = 68, bg = "white")
 
 m <- o$blocos[o$blocos$tune.args == o$param$tune.args, ]
 d <- rbind(data.frame(bloco = m$fold, medida = "AUC", escore = m$auc.val),

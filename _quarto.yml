@@ -17,6 +17,8 @@ project:
     - scripts/R/caso_ampliado_v071.R
     - scripts/R/conferir_ampliado_v071.R
     - scripts/R/figuras_ampliado_v071.R
+    - scripts/R/encerrar_ampliado_v071.R
+    - figuras/graficos/caso-ampliado-v071-fig2-previa.png
     - scripts/MaxEnt/caso-ampliado-v071.ps1
     - resultados/caso-ampliado-v071/*.csv
     - dados/metadados/gbif-v071-download.md

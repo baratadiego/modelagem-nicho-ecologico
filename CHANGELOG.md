@@ -2,6 +2,8 @@
 
 ## 0.7.1 em revisão — 25/11/2026
 
+- Encerramento técnico do PR #48: sensibilidade aos registros sinalizados, conferência de clamping, produtos contemporâneos privados com manifesto SHA-256 e ajustes finais nas figuras, incluindo prévia da Figura 2.
+
 - Segunda revisão do PR #48: consolidado o caso principal com 389 células em M, reserva geográfica de 98 células, calibração ENMeval/maxnet, ajuste e avaliação comparável no MaxEnt Java e três novas figuras. A aplicação anterior permanece como exercício regional.
 
 - Revisão do PR #48: busca ampliada do GBIF auditada em separado, roteiro autenticado com DOI, comparação com domínio florestal, diagnósticos de distância e novidade e teste de background com tamanho fixo.
