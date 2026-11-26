@@ -19,6 +19,7 @@ project:
     - scripts/R/figuras_ampliado_v071.R
     - scripts/R/encerrar_ampliado_v071.R
     - scripts/R/paleoclima_v08.R
+    - scripts/R/revisar_paleoclima_v08.R
     - scripts/R/figuras_paleoclima_v08.R
     - scripts/automacao/obter_paleoclima_v08.ps1
     - tests/verificar_paleoclima_v08.R

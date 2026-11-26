@@ -2,6 +2,8 @@
 
 ## 0.8 em revisão
 
+- Revisão do PR #58: causas de ausência de harmonização e sensibilidade a razões mensais, contrastes de área dentro e fora de M, exclusão de novidade e estabilidade nos três cortes. Figura 1 reorganizada, novidade e clamping separados, nova figura de estabilidade e atividades executáveis nos capítulos 29 a 34.
+
 - Capítulos 27 a 34 integram fundamentos, fontes, harmonização, transferência temporal, extrapolação, transições e incerteza.
 - Reproduzidas as 16.423 previsões contemporâneas de referência. Transferido o ajuste de 283 presenças a quatro cenários paleoclimáticos com limiares contemporâneos, máscaras por fonte e áreas em km².
 - Adicionados protocolo ODMAP, hashes, diagnósticos, testes focais e quatro figuras comparativas com prévias reduzidas. As análises da v0.7.1 permanecem preservadas nos apêndices.

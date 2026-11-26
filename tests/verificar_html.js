@@ -64,9 +64,14 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
       if (/caso-(?:ampliado-)?ramphastos\.html$/.test(relative) && info.images.length !== 3) {
         errors.push(`${relative} deve exibir as três figuras científicas.`);
       }
-      if (/capitulos\/(?:31|32|33|34)-/.test(relative) &&
-          !info.images.some(img => img.src.includes('paleoclima-v08-fig'))) {
-        errors.push(`${relative} deve exibir a figura paleoclimática correspondente.`);
+      const paleo = relative.match(/^capitulos\/(31|32|33|34)-/);
+      if (paleo) {
+        const esperadas = {31: [3, 5], 32: [1], 33: [2, 6], 34: [4]}[paleo[1]];
+        for (const figura of esperadas) {
+          if (!info.images.some(img => img.src.endsWith(`/paleoclima-v08-fig${figura}.png`))) {
+            errors.push(`${relative}: falta a figura paleoclimática ${figura}`);
+          }
+        }
       }
     }
   } finally { await browser.close(); }

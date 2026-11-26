@@ -5,10 +5,18 @@ Transferir um modelo é manter fixa a função estimada e mudar os valores dos p
 Antes de avaliar o passado, conferimos o tamanho e o SHA-256 dos produtos contemporâneos, inclusive o RDS e as máscaras, e repetimos as 16.423 previsões de referência em M. A diferença máxima foi zero. O modelo principal usa BIO12 e BIO15 na mesma ordem e com a mesma escala cloglog. A projeção usa uma janela fixa de 82° W a 43° W e 20° S a 12° N. A região M delimita o que esteve disponível ao ajuste. A janela inclui regiões adicionais para investigar transferência e requer diagnóstico ambiental [@barve2011].
 
 ```r
-# Confira se a previsão contemporânea foi reproduzida antes de interpretar o passado.
-verificacao <- read.csv("resultados/paleoclima-v08/reproducao.csv")
-stopifnot(verificacao$celulas == 16423, verificacao$presencas == 283)
-verificacao$erro_maximo
+# Transfira o ajuste salvo para um recorte da grade do Holoceno Médio.
+source("scripts/R/paleoclima_v08.R")
+caso <- Sys.getenv("V08_CASO", ".trabalho-local/caso-ampliado-v071")
+modelo <- readRDS(file.path(caso, "contemporaneo/modelo-treino-283.rds"))
+trecho <- exemplo_mensal_v08("cc-mid")
+bio <- bio_v08(delta_v08(trecho$paleo, trecho$legado, trecho$moderno), 11, 1)
+ok <- complete.cases(bio)
+escore <- rep(NA_real_, nrow(bio))
+# O vetor segue a ordem de células do raster original, inclusive onde falta clima.
+escore[ok] <- prever_v07(modelo, bio[ok, ])
+mapa <- terra::setValues(trecho$grade, escore)
+range(terra::values(mapa), na.rm = TRUE)
 ```
 
 O P10 e o mínimo de treino são mantidos em todas as épocas. Reestimar o corte usando cada mapa faria a classificação depender do conjunto ambiental de destino. A repetição com 23 células de treino rotuladas como *cuvieri* retiradas foi um ajuste secundário de sensibilidade de **etiquetas publicadas**. A identificação inespecífica de muitas ocorrências impossibilita interpretar a remoção como comparação limpa entre espécies. O modelo principal foi preservado. [Sensibilidade de etiquetas](../resultados/paleoclima-v08/sensibilidade-rotulo.csv)

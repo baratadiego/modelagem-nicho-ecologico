@@ -21,9 +21,16 @@ Na raiz, com o cache e o caso contemporâneo já disponíveis, execute:
 ```powershell
 powershell -NoProfile -File scripts/automacao/obter_paleoclima_v08.ps1
 Rscript scripts/R/paleoclima_v08.R
+Rscript scripts/R/revisar_paleoclima_v08.R
 Rscript tests/verificar_paleoclima_v08.R
 Rscript scripts/R/figuras_paleoclima_v08.R
 quarto render --to html
 ```
 
 O script de obtenção limita seis URLs e usa cache. Para repetir o mesmo conjunto, confira os hashes arquivados antes de usar uma nova cópia. Os scripts usam `V08_CASO`, `V08_CACHE`, `V08_CLIMA`, `V08_LOCAL`, `V08_RESULTADOS` e `V08_FIGURAS` para redirecionar os caminhos. As versões executadas de R e pacotes estão em `resultados/paleoclima-v08/sessao-r.txt`. Os GeoTIFFs e o RDS de mapas ficam em `.trabalho-local/paleoclima-v08/`, com [manifesto dos produtos](../../resultados/paleoclima-v08/manifesto-produtos.csv). Só tabelas agregadas, figuras e scripts entram no Git. As figuras de página e as prévias reduzidas estão em `figuras/mapas/`.
+
+## Revisão focal
+
+Com os produtos e ZIP em cache, execute apenas `scripts/R/revisar_paleoclima_v08.R`, o teste focal e a rotina de figuras. A revisão confere os hashes dos mapas originais antes e depois. Ela diagnostica motivos de ausência na área com clima paleo nativo e BIO contemporâneos, audita razões mensais sem truncar os extremos originais e compara atenuação de razões com pseudocontagem de 5 mm. O WorldClim declara explicitamente a referência 1.4 para o produto paleo. A passagem para a referência 2.1 é uma hipótese adicional de transporte da razão mensal. [Dados WorldClim](https://worldclim.org/data/v1.4/paleo1.4.html) · [Redução de escala](https://worldclim.org/data/downscaling.html)
+
+A análise espacial separa M e a janela completa. Para transições, restringir ao suporte conjunto exige presença no interior da envoltória para ambas as épocas; para desacordo, para ambos os GCMs na mesma época. Para estabilidade em três cortes, exige-se suporte em todos os cortes do cenário e, na interseção, nos dois GCMs. Os denominadores e as áreas retiradas estão nas tabelas `revisao-transicoes.csv`, `revisao-acordo.csv` e `revisao-estabilidade.csv`. O RDS local da revisão contém a contagem de cortes acima do P10 e a concordância dos GCMs. As previsões originais permanecem arquivadas, inclusive nas áreas de novidade.

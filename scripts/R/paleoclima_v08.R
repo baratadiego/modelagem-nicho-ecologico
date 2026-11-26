@@ -35,6 +35,30 @@ delta_v08 <- function(passado, legado, moderno) {
   x
 }
 
+ler_meses_v08 <- function(nome, cache, alvo, extrair = FALSE) {
+  caixa <- file.path(cache, nome)
+  if (extrair) unzip(file.path(cache, paste0(nome, ".zip")), exdir = caixa, overwrite = TRUE)
+  arq <- list.files(caixa, "\\.(tif|bil)$", full.names = TRUE, recursive = TRUE, ignore.case = TRUE)
+  mes <- as.integer(sub(".*?([0-9]{1,2})\\.[^.]+$", "\\1", basename(arq), perl = TRUE))
+  stopifnot(length(arq) == 12, setequal(mes, 1:12))
+  r <- rast(arq[order(mes)])
+  stopifnot(same.crs(r, alvo), max(abs(res(r)-res(alvo))) < 1e-6)
+  r <- crop(r, ext(alvo), snap = "near")
+  stopifnot(compareGeom(r, alvo, stopOnError = FALSE))
+  m <- values(r)
+  stopifnot(all(is.na(m) | (is.finite(m) & m >= 0 & m < 3000)))
+  m
+}
+
+exemplo_mensal_v08 <- function(cenario = "cc-lgm", limites = ext(-62,-60,-4,-2)) {
+  local <- Sys.getenv("V08_LOCAL", ".trabalho-local/paleoclima-v08")
+  cache <- Sys.getenv("V08_CACHE", file.path(local,"insumos"))
+  grade <- crop(rast(file.path(local,"presente.tif")),limites,snap="near")
+  list(grade=grade,paleo=ler_meses_v08(cenario,cache,grade),
+       legado=ler_meses_v08("presente14",cache,grade),
+       moderno=ler_meses_v08("presente21",cache,grade))
+}
+
 executar_v08 <- function() {
   caso <- Sys.getenv("V08_CASO", ".trabalho-local/caso-ampliado-v071")
   cache <- Sys.getenv("V08_CACHE", ".trabalho-local/paleoclima-v08/insumos")
@@ -89,21 +113,7 @@ executar_v08 <- function() {
   xy <- xyFromCell(alvo, seq_len(ncell(alvo)))
   areas <- values(cellSize(alvo, unit = "km", mask = FALSE, rcx = max(nrow(alvo),ncol(alvo))))[,1]
   stopifnot(all(is.finite(areas)), all(areas > 0), all(res(alvo) > 0))
-  ler_meses <- function(nome) {
-    caixa <- file.path(cache, nome)
-    # Extraia do ZIP cuja identidade foi registrada. Os TIFFs/BIL ativos ficam locais.
-    unzip(file.path(cache, paste0(nome, ".zip")), exdir = caixa, overwrite = TRUE)
-    arq <- list.files(caixa, "\\.(tif|bil)$", full.names = TRUE, recursive = TRUE, ignore.case = TRUE)
-    mes <- as.integer(sub(".*?([0-9]{1,2})\\.[^.]+$", "\\1", basename(arq), perl = TRUE))
-    stopifnot(length(arq) == 12, setequal(mes, 1:12))
-    r <- rast(arq[order(mes)])
-    stopifnot(same.crs(r, alvo), max(abs(res(r)-res(alvo))) < 1e-6)
-    r <- crop(r, ext(alvo), snap = "near")
-    stopifnot(compareGeom(r, alvo, stopOnError = FALSE))
-    m <- values(r)
-    stopifnot(all(is.na(m) | (is.finite(m) & m >= 0 & m < 3000)))
-    m
-  }
+  ler_meses <- function(nome) ler_meses_v08(nome, cache, alvo, extrair = TRUE)
   moderno <- ler_meses("presente21")
   legado <- ler_meses("presente14")
   atual_ok <- complete.cases(x)
