@@ -1,0 +1,42 @@
+# Galo-da-serra: duas hipóteses para a área acessível
+
+## Da história natural à hipótese
+
+*Rupicola rupicola* é distinto do galo-da-serra andino *R. peruvianus*. No Suriname, @trail1985lek documentou agregações de machos em arenas de exibição. Ambientes florestais e formações rochosas do Escudo das Guianas motivam a pergunta: **o contraste macroclimático muda ao ampliar o ambiente considerado acessível?** As ocorrências ao redor de arenas conhecidas também tornam plausível a repetição de visitas. Chuva a 10′ carece de resolução para descrever micro-habitat de reprodução.
+
+## Ensaio histórico com 18 células
+
+O GBIF listou 3.496 registros georreferenciados em 2000–2025. Destes, 483 tinham incerteza declarada entre 1 e 5.000 m. Auditamos essas 483 linhas quanto à chave interpretada, tipo de registro, georreferenciamento, data e alertas textuais de cativeiro. A seleção deixou 361 posições distintas, das quais 261 em M1, concentradas em **18 células**. A chave indica identificação no índice. Revalidação individual e esforço de coleta permanecem em aberto. [Contagens da triagem](../resultados/casos-v09/rupicola-filtros.csv)
+
+M1 combina florestas guianenses de terra baixa, piedemonte, terras altas e Pantepui. M2 acrescenta florestas vizinhas ao oeste e ao sul. Essas geometrias constituem hipóteses e incluem gradientes amplos. Usamos o mesmo conjunto de 18 células de presença nos dois contrastes. Sorteamos igual número de células de fundo por faixa e reservamos um único conjunto de fundo de teste dentro de M1. Em cada ajuste linear maxnet L/RM 2, retiramos uma das quatro faixas longitudinais. Só mudamos o domínio em que o fundo de treino poderia ser sorteado. As faixas próximas podem compartilhar autocorrelação e fonte. A escala de BIO12 e BIO15 permite testar um contraste macroclimático; a adequação temporal e a falta de relevo e geologia limitam a investigação de habitat. [Protocolo e fontes](../dados/metadados/casos-v09.md)
+
+## O que muda quando a precisão está ausente?
+
+A consulta ampliada encontrou 3.496 registros. A incerteza estava ausente em 2.969, entre 1 e 5.000 m em 483 e acima de 5.000 m em 44. Após auditar fonte, taxonomia, status, data, coordenadas, alertas e duplicação, a coorte ampliada tem 84 células em M1, com 39, 17, 17 e 11 por faixa. Entre os registros sem incerteza, 1.226 eventos aprovados em M1 ocupam 81 células. Classes podem ocupar as mesmas células. A primeira faixa concentra quase metade da amostra. Aceitar a ausência de metadado como análise de sensibilidade reduz a seleção por completude, mas admite possível erro de atribuição à célula.
+
+A grade de 10′ caracteriza macroclima a cerca de 18,5 km no equador. Um modelo de superfície Copernicus GLO-30 permitiria resumir amplitude de elevação e declividade por célula. Esses resumos podem enriquecer um contraste regional. Inferir habitat de reprodução exige dados de escarpas e erro posicional compatível. [Auditoria, fontes e escalas](../dados/metadados/revisao-v09.md)
+
+![Contraste ampliado. A situa as 84 células de presença e as faixas em M1, com a expansão M2 menos M1 fora da grade. B compara a frequência acima de P10 em pontos percentuais. Bege claro indica diferença zero e cinza indica ausência de previsão dentro do domínio desenhado. C mostra AUC, omissão e tamanho da amostra retida em dez sorteios de fundo.](../figuras/graficos/revisao-v09-rupicola.png){fig-alt="Limites nacionais, células ocupadas por faixa, diferença na frequência acima de P10 e avaliação em dez sorteios."}
+
+O painel B usa para cada célula o modelo que reteve sua faixa. Em cada sorteio, aplica-se o P10 do respectivo treino. A frequência indica em quantos dos dez sorteios a célula alcançou o limiar. O mapa mostra a diferença dessas frequências, sem estimar probabilidade de ocorrência.
+
+## O que a comparação sustenta
+
+No ensaio histórico com 18 células e um sorteio, M1 obteve AUC 0,50 e omissão zero nas quatro faixas. Para M2, as duas faixas orientais tiveram AUC de 0,412 e 0,247, com omissão de 60% e 100%. Empates podem deixar todas as presenças no limiar e produzir omissão zero. Quando ajustamos com todas as 18 células, a diferença contínua mediana foi 0,018 e 25,6% das células de M1 mudaram de classe usando o P10 de cada ajuste.
+
+Na análise ampliada com 84 células, a quarta faixa reteve 11 presenças. Sua AUC média foi cerca de 0,24 nos dois domínios e a omissão, 93,6% em M1 e 100% em M2. AUC abaixo de 0,5 indica que o fundo retido em geral recebeu escores superiores aos das presenças. A omissão alta mostra que o P10 do treino também teve pouca transferência à faixa oriental. As diferenças de clima, habitat ou amostragem são hipóteses a investigar. O contraste não separa esses mecanismos. O resultado persistiu nos sorteios pareados e limita qualquer interpretação de distribuição.
+
+```r
+# Após a reprodução arquivada, use as mesmas presenças e camadas.
+source("scripts/R/revisao_v09.R")
+o <- readRDS(".trabalho-local/casos-v09-revisao/rupicola.ampliada.rds")
+vars <- list(M1 = c("bio12", "bio15"), M2 = c("bio12", "bio15"))
+# Varie somente o domínio do fundo em dois sorteios pareados.
+r <- comparar_v09(o$p, o$grade, vars, 91501:91502, "M")
+aggregate(cbind(ativos, p10, amplitude, auc, omissao) ~ ajuste,
+          r$metricas, median)
+```
+
+Na coorte declarada, M1 zerou os coeficientes em 38 de 40 ajustes. Coeficientes ativos e amplitude esclarecem quando AUC 0,5 e omissão zero decorrem de previsão constante. Na coorte ampliada, os dois domínios tiveram coeficiente ativo em todos os ajustes, com AUC média de 0,475 em M1 e 0,423 em M2. As sementes repetem sorteios no mesmo desenho espacial. A ampliação reduz o problema de escores empatados e mantém a limitação de transferência. [Resultados por ajuste, semente e faixa](../resultados/revisao-v09/rupicola-ampliada-avaliacao.csv)
+
+**Atividade.** Compare as medianas entre faixas e assinale onde a escolha de M é mais sensível ao fundo. Proponha uma camada para testar uma hipótese de relevo e explique por que precisaria validar observações de arenas.

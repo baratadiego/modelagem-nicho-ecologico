@@ -14,7 +14,9 @@ const chapters = [
   '24-enmeval', '25-limiares', '26-incerteza',
   '27-fundamentos-paleoclimaticos', '28-bases-paleoclimaticas', '29-harmonizacao-paleoclimatica',
   '30-transferencia-temporal', '31-novidade-paleoclimatica', '32-adequabilidade-no-passado',
-  '33-estabilidade-e-refugios', '34-incerteza-paleoclimatica'
+  '33-estabilidade-e-refugios', '34-incerteza-paleoclimatica',
+  '35-caso-ramphastos', '36-caso-rupicola', '37-caso-harpia',
+  '38-caso-hoazin', '39-caso-tyrannus', '40-sintese-casos'
 ];
 const pages = ['index.html', ...chapters.map(name => `capitulos/${name}.html`),
   'capitulos/caso-ramphastos.html', 'capitulos/caso-ampliado-ramphastos.html', 'referencias.html'];
@@ -48,7 +50,7 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
         const u = new URL(href);
         const target = fileURLToPath(u);
         if (!fs.existsSync(target)) errors.push(`${relative}: link interno ausente: ${href}`);
-        if (u.hash && /caso-(?:ampliado-)?ramphastos\.html$/.test(target) && fs.existsSync(target)) {
+        if (u.hash && /^caso-(?:ampliado-)?ramphastos\.html$/.test(path.basename(target)) && fs.existsSync(target)) {
           const id = decodeURIComponent(u.hash.slice(1));
           if (!fs.readFileSync(target, 'utf8').includes(`id="${id}"`)) {
             errors.push(`${relative}: seção do caso ausente: ${id}`);
@@ -61,7 +63,7 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
       for (const hash of info.badCrossrefs) errors.push(`${relative}: figura ou tabela ausente: ${hash}`);
       console.log(`${relative}: ${info.title}; links internos ${info.links.length}; contraste texto ${contrast(info.body,info.background).toFixed(2)}:1`);
       if (relative === 'referencias.html' && info.refs < 36) errors.push(`Referências renderizadas: ${info.refs}, esperado pelo menos 36`);
-      if (/caso-(?:ampliado-)?ramphastos\.html$/.test(relative) && info.images.length !== 3) {
+      if (/^capitulos\/caso-(?:ampliado-)?ramphastos\.html$/.test(relative) && info.images.length !== 3) {
         errors.push(`${relative} deve exibir as três figuras científicas.`);
       }
       const paleo = relative.match(/^capitulos\/(31|32|33|34)-/);
@@ -71,6 +73,16 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
           if (!info.images.some(img => img.src.endsWith(`/paleoclima-v08-fig${figura}.png`))) {
             errors.push(`${relative}: falta a figura paleoclimática ${figura}`);
           }
+        }
+      }
+      const caso = relative.match(/^capitulos\/(35|36|37|38|39)-/);
+      if (caso) {
+        const figuras = {
+          35: 'paleoclima-v08-fig6', 36: 'revisao-v09-rupicola',
+          37: 'revisao-v09-harpia', 38: 'revisao-v09-hoazin', 39: 'revisao-v09-tyrannus'
+        };
+        if (!info.images.some(img => img.src.endsWith(`/${figuras[caso[1]]}.png`))) {
+          errors.push(`${relative}: falta a figura do estudo de caso`);
         }
       }
     }

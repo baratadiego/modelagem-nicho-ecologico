@@ -1,6 +1,22 @@
 project:
   type: book
   resources:
+    - dados/metadados/revisao-v09.md
+    - scripts/automacao/obter_revisao_v09.ps1
+    - scripts/R/revisao_v09.R
+    - scripts/R/fechamento_v09.R
+    - scripts/R/figuras_revisao_v09.R
+    - resultados/revisao-v09/*
+    - figuras/graficos/revisao-v09-*-previa.png
+    - dados/metadados/plano-casos-v09.md
+    - dados/metadados/casos-v09.md
+    - scripts/R/casos_v09.R
+    - scripts/R/figuras_casos_v09.R
+    - scripts/automacao/viabilidade_v09.ps1
+    - scripts/automacao/obter_rupicola_v09.ps1
+    - tests/verificar_casos_v09.R
+    - resultados/casos-v09/*
+    - figuras/graficos/casos-v09-*-previa.png
     - exercicios/ficha-planejamento-odmap.md
     - scripts/R/consultar_cap06.R
     - scripts/R/limpar_cap07.R
@@ -100,6 +116,14 @@ book:
         - capitulos/32-adequabilidade-no-passado.qmd
         - capitulos/33-estabilidade-e-refugios.qmd
         - capitulos/34-incerteza-paleoclimatica.qmd
+    - part: "Estudos de caso científicos"
+      chapters:
+        - capitulos/35-caso-ramphastos.qmd
+        - capitulos/36-caso-rupicola.qmd
+        - capitulos/37-caso-harpia.qmd
+        - capitulos/38-caso-hoazin.qmd
+        - capitulos/39-caso-tyrannus.qmd
+        - capitulos/40-sintese-casos.qmd
     - referencias.qmd
   appendices:
     - capitulos/caso-ampliado-ramphastos.qmd

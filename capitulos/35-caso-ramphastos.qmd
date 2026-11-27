@@ -1,0 +1,26 @@
+# Tucano-de-papo-branco: da chuva atual aos cortes paleoclimáticos
+
+## Pergunta e escala da inferência
+
+Em que medida as associações com chuva do complexo *Ramphastos tucanus* se mantêm quando transferimos o modelo para um setor geográfico ou para outro período? A investigação conecta dois desenhos complementares. A reserva geográfica avalia transferência no presente. Os campos paleoclimáticos permitem examinar sensibilidade à disponibilidade climática sob hipóteses de estabilidade do nicho. Em aves amazônicas, clima e dinâmica fluvial podem agir conjuntamente ao longo da história, com efeitos específicos por linhagem [@silva2019umidade; @sawakuchi2022aves].
+
+## Dados, calibração e transferência
+
+Adotamos o conceito sensu lato que inclui etiquetas compatíveis com as formas *tucanus*, *cuvieri* e *inca*. A coleta paginada do GBIF retornou 5.244 registros. A triagem e M produziram 389 células climáticas, com 283 para treino, oito na faixa de guarda e 98 no setor reservado. O conceito depende de revisão individual e o instantâneo permanece sem DOI. Atributos de data, localidade e incerteza foram considerados no tratamento descrito no apêndice. A climatologia 1970–2000 antecede os registros de 2001–2025. O ajuste usa BIO12 e BIO15, com M definida por ecorregiões e 4.000 células de background.
+
+O ENMeval selecionou o maxnet linear com regularização 2 pelo critério de omissão máxima. No quarto bloco interno, AUC de 0,382 mostra baixa discriminação naquele contraste. No setor reservado, os dois programas obtiveram AUC de 0,647 e omissão zero. Quase todas as células ambientais desse setor ficaram acima do P10. A reserva pertence ao mesmo instantâneo e não equivale à validação externa. O protocolo contemporâneo detalha o desenho, a licença e a avaliação. [Caso contemporâneo e seus resultados](caso-ampliado-ramphastos.qmd)
+
+O modelo de treino reproduziu 16.423 escores contemporâneos com diferença zero. Na transferência, preservaram-se o modelo e os limiares. As razões mensais dos campos CCSM4 e MIROC-ESM foram harmonizadas com o WorldClim 2.1. A janela geográfica excede M. O suporte conjunto e o clamping tornam explícitos os riscos de extrapolação, inclusive onde mudanças de faixa podem alterar o escore [@barve2011; @owens2013mop]. [Desenho e resultados paleoclimáticos](33-estabilidade-e-refugios.qmd)
+
+![Adequabilidade nos três cortes climáticos para CCSM4 e MIROC-ESM no P10 contemporâneo. O terceiro painel resume o acordo e o traço delimita M. A figura é a mesma composição aprovada na v0.8.](../figuras/mapas/paleoclima-v08-fig6.png){fig-alt="Dois mapas com a quantidade de cortes adequados, seguidos do acordo entre GCMs no norte da América do Sul."}
+
+Na janela, ambos os GCMs concordaram em 5,23 milhões de km² acima do P10 nos três cortes; em M, 3,28 milhões. Exigir suporte conjunto em todos os cortes reduz as estimativas para 5,07 e 3,18 milhões. Esses recortes mostram estabilidade **entre cortes avaliados**. Para interpretar possível refúgio, seriam necessárias evidências de persistência de habitat e de populações, com paleolitoral independente. A modelagem também não distinguiu esforço, clima e outros componentes de habitat.
+
+```r
+# Compare os denominadores antes de interpretar o percentual estável.
+e <- read.csv("resultados/paleoclima-v08/revisao-estabilidade.csv")
+e <- subset(e, gcm == "Ambos")
+transform(e, percentual_estavel = 100 * estaveis / km2_comuns)
+```
+
+**Atividade.** Diferencie a pergunta respondida pelo setor reservado daquela respondida pela concordância entre GCMs. Formule uma hipótese biogeográfica testável a partir da figura e indique uma fonte de evidência independente.
