@@ -1,0 +1,17 @@
+# Síntese comparativa dos estudos de caso
+
+O estudo contemporâneo e paleoclimático do tucano permite interpretar a transferência de um modelo rastreável. O galo-da-serra ensina a comparar referências de disponibilidade sob o mesmo teste. Os outros casos documentam por que a investigação deve parar antes de calcular um mapa quando o dado disponível ainda não separa as explicações.
+
+| Caso | Preditores e M | Background e avaliação | Alcance |
+|:--|:--|:--|:--|
+| Tucano | Chuva e sazonalidade, M por ecorregiões e janela de transferência | Fundo regional, faixas e setor reservado; limiares fixos no contraste temporal | Adequabilidade e sensibilidade climática entre cortes. |
+| Galo-da-serra | Mesmo clima em duas hipóteses biogeográficas de M | Fundo de treino variável por M; mesma quantidade, faixa e fundo de teste | Sensibilidade metodológica e diagnóstico de fraca discriminação. |
+| Harpia | Clima e cobertura florestal alinhada ao ano do registro; M de florestas acessíveis | Coorte validada, fundo comum e setores de paisagem retidos, propostos | Triagem agregada sem ajuste e sem coordenadas. |
+| Cigano | Chuva e inundação; M hidrográfica | Agregação por sub-bacias e contraste de esforço, propostos | Diagnóstico de concentração do índice, com ajuste adiado. |
+| Tesourinha | Preditores e M específicos por fase e coorte | Fundo de esforço comparável, teste por ano e região, propostos | Sazonalidade do índice. Rotas exigem vínculo individual. |
+
+As decisões mudam com a pergunta. Se o desfecho é reprodução, uma observação oportunista precisa de contexto adicional. Se a hidrovia é simultaneamente habitat e via de acesso, uma associação com distância ao rio exige controle de esforço. Quando o fundo muda, a AUC é relativa à disponibilidade e ao teste usado. Omissão, cobertura e estabilidade dos diagnósticos também importam. A AUC de um contraste entre domínios não fundamenta um ranking de qualidade entre espécies.
+
+**Atividade integradora.** Escolha dois casos e descreva como uma única mudança de desenho, como trocar o fundo uniforme por listas com esforço, alteraria o significado da avaliação. Indique como registraria a decisão em ODMAP e qual resultado faria você desistir da interpretação inicial.
+
+[Planejamento prévio](../dados/metadados/plano-casos-v09.md) · [Protocolo e reprodução](../dados/metadados/casos-v09.md)

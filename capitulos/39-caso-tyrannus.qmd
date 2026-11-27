@@ -1,0 +1,21 @@
+# Tesourinha: calendário de registro e ciclo anual
+
+## Pergunta de partida
+
+Pode-se comparar a associação com clima entre fases anuais da tesourinha, *Tyrannus savana*, com origem populacional conhecida? @jahn2013tesourinha rastrearam indivíduos de áreas de reprodução argentinas por geolocalização. Os dados de ocorrência do GBIF não vinculam registros ao mesmo indivíduo. Também podem agregar populações residentes, migratórias e formas tratadas de maneira diferente por publicadores. Consideramos a espécie aceita em nível de índice e mantivemos a identificação populacional como requisito de modelagem sazonal.
+
+## O diagnóstico que os dados permitem
+
+Entre 247.202 ocorrências indexadas na consulta georreferenciada, 8.013 tinham incerteza declarada na faixa de 1–5 km. Brasil e Argentina foram escolhidos como contraste descritivo de calendários. A comparação por mês usa todos os registros da consulta geral nesses países, com normalização separada por país entre observações com mês. O Brasil teve 61.938 registros com mês e cinco sem mês. A Argentina teve 66.567 com mês. Outubro concentrou 26,0% no Brasil e 23,7% na Argentina. Os perfis podem refletir tanto a sazonalidade de ocorrência quanto a sazonalidade de visitas, identificação e publicação.
+
+![Proporção dos registros de tesourinha em cada mês do calendário, por país, 2000–2025. Os denominadores são os registros indexados com mês disponível em cada país.](../figuras/graficos/casos-v09-tyrannus.png){fig-alt="Curvas mensais para Brasil e Argentina, ambas com maior concentração no último trimestre e menores valores no inverno austral."}
+
+Não ajustamos modelos sazonais porque os dados consultados não separam coortes de origem nem fornecem esforço comparável. Um desenho futuro deve usar metadados associados ao indivíduo ou à população, listas completas e clima ou produtividade de janelas sazonais compatíveis com o ciclo anual. A M pode mudar entre fases. Compare fundos sob o mesmo protocolo e retenha anos e regiões do ajuste. Um mapa de ocorrências agregadas descreve cobertura observada. Rotas e conexões individuais exigem rastreamento ou informação de origem adequada.
+
+```r
+# Encontre o mês mais frequente sem misturar os denominadores nacionais.
+x <- read.csv("resultados/casos-v09/tyrannus-meses.csv")
+do.call(rbind, lapply(split(x, x$pais), function(z) z[which.max(z$fracao), ]))
+```
+
+**Atividade.** Proponha uma combinação de listas completas e informação de origem para distinguir coortes. Explique por que reter anos inteiros seria útil e que tipo de hipótese poderia ser avaliado.

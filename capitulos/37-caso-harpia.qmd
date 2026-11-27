@@ -1,0 +1,22 @@
+# Harpia: por que a floresta precisa entrar no desenho
+
+A harpia depende de recursos florestais que precipitação e temperatura não descrevem por si. Em uma paisagem amazônica modificada, @miranda2021harpia relacionaram perda de cobertura à ecologia alimentar e à viabilidade reprodutiva observada. O desenho de conservação deste caso pergunta se cobertura e continuidade florestal acrescentam discriminação espacial ao clima depois de controlar a época, o tipo de ocorrência e o esforço. A expectativa é que o ganho de informação seja maior em paisagens com climas semelhantes e configurações florestais distintas.
+
+## Diagnóstico e decisão
+
+A consulta da espécie aceita *Harpia harpyja* no GBIF, para 2000–2025, devolveu 5.707 registros georreferenciados. Apenas 81 satisfizeram a faixa de incerteza declarada de 1–5 km. Essa faixa foi usada para triagem comum e não é equivalente à precisão exigida para métricas de borda ou continuidade. Mantivemos somente contagens agregadas. Não solicitamos coordenadas de registros nem dados de ninhos.
+
+![Contagens agregadas do índice GBIF para harpia, com e sem o filtro exploratório de precisão declarada, 2000–2025.](../figuras/graficos/casos-v09-harpia.png){fig-alt="Duas barras mostram 5.707 registros e 81 com incerteza declarada na faixa consultada."}
+
+O contraste climático versus climático-florestal ficou **sem ajuste**. Uma série anual do MapBiomas é candidata para cobertura e conectividade no Brasil, com coleção, classes e condições de uso a verificar no recorte. A disponibilidade climática pode ser definida em M regional de florestas potencialmente acessíveis. A cobertura deve entrar como preditor, sob o mesmo conjunto de pontos e fundo em ambos os modelos. Uma análise de reprodução requer evidência reprodutiva e dados autorizados de precisão compatível. Mesclar uma ave em voo e um sítio de reprodução mudaria a resposta do modelo. [MapBiomas](https://mapbiomas.org/) · [Protocolo e licenças](../dados/metadados/casos-v09.md)
+
+Para um desenho futuro, alinhe cobertura ao ano do evento, utilize métricas em mais de uma escala se justificável e distribua treino e teste em setores de paisagem. Valide o tratamento das classes de floresta e a distinção entre perda e degradação. Um mapa de adequabilidade pode orientar perguntas de amostragem; ocupação, abundância, viabilidade reprodutiva e prioridade de conservação exigem desenhos próprios.
+
+```r
+# A fração mede informação de precisão entre os itens do índice, não abundância.
+inventario <- read.csv("resultados/casos-v09/viabilidade.csv")
+h <- subset(inventario, id == "harpia")
+100 * h$precisao / h$indexadas
+```
+
+**Atividade.** Proponha uma regra de divulgação espacial para um produto autorizado e explique como a escala de incerteza limita a escolha de métricas de borda.

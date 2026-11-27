@@ -1,0 +1,19 @@
+# Cigano: habitat fluvial e acesso do observador
+
+Em Llanos venezuelanos, @strahl1988hoazin descreveu territórios ao longo de cursos d’água e deslocamentos locais em resposta à disponibilidade de água. Isso sugere que precipitação regional sozinha deixa de fora parte do habitat do cigano, *Opisthocomus hoazin*. A hipótese proposta é que a extensão e persistência de habitats ribeirinhos acrescentem informação, quando o desenho controle a concentração de observações junto a rotas fluviais.
+
+## Dados e comparação defensável
+
+A consulta georreferenciada 2000–2025 encontrou 49.297 registros. Com incerteza informada de 1–5 km, restaram 2.631 no índice. Equador e Peru respondem juntos por 1.751 desses registros. Uma mudança de concentração por país após o filtro pode refletir práticas de publicação, e os números não informam como as observações se distribuem entre sub-bacias, habitat ou trajetos navegáveis.
+
+![Seis países com contribuição relevante na triagem de ocorrências de cigano. Os eixos de contagem têm escalas diferentes. As contagens mostram registros indexados, antes da deduplicação.](../figuras/graficos/casos-v09-hoazin.png){fig-alt="Duas séries de barras por país com destaque da concentração após o filtro de precisão no Equador e no Peru."}
+
+O diagnóstico só usou facetas agregadas. O ajuste hidroclimático foi **adiado** porque não havia camada de inundação auditada para o período e fundo com esforço comparável. A cartografia Natural Earth serve de orientação regional. Um produto de frequência de água superficial pode complementar redes e planícies fluviais, com verificação de resolução, lacunas e detecção de inundação sob dossel [@pekel2016agua]. O contraste futuro deve fixar a coorte, selecionar M por sub-bacias conectadas e comparar clima versus clima mais inundação ou vegetação ripária. Retenha sub-bacias no teste. Fundos com listas completas ou grupo-alvo de aves observadas nos mesmos locais e protocolos podem reduzir confusão com acesso. A disponibilidade de ambos os insumos e seus termos deve ser verificada antes de solicitar downloads para ajuste.
+
+```r
+# Compare composição geográfica entre as duas consultas com denominadores próprios.
+h <- read.csv("resultados/casos-v09/hoazin-paises.csv")
+transform(h, fracao = n / ave(n, filtro, FUN = sum))
+```
+
+**Atividade.** Esboce como distinguir efeito de inundação de efeito de navegação se os dois estiverem correlacionados. Qual dado adicional seria mais informativo e como você o usaria?

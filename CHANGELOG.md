@@ -1,6 +1,12 @@
 # Histórico
 
-## 0.8 em revisão
+## 0.9 em revisão
+
+- Incluídos os capítulos 35 a 40, com investigação integrada do tucano, contraste exploratório de área acessível do galo-da-serra e avaliação de viabilidade de harpia, cigano e tesourinha.
+- Registrados o plano anterior à consulta, a triagem do GBIF com hashes, a atribuição dos dados e o protocolo ODMAP. Quatro composições autorais e respectivas prévias foram geradas de resultados rastreáveis.
+- Preservados os capítulos 1 a 34 e as modelagens do caso ampliado e paleoclimático. Testados os novos scripts e os exemplos executáveis em R.
+
+## 0.8
 
 - Revisão do PR #58: causas de ausência de harmonização e sensibilidade a razões mensais, contrastes de área dentro e fora de M, exclusão de novidade e estabilidade nos três cortes. Figura 1 reorganizada, novidade e clamping separados, nova figura de estabilidade e atividades executáveis nos capítulos 29 a 34.
 

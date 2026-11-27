@@ -14,7 +14,9 @@ const chapters = [
   '24-enmeval', '25-limiares', '26-incerteza',
   '27-fundamentos-paleoclimaticos', '28-bases-paleoclimaticas', '29-harmonizacao-paleoclimatica',
   '30-transferencia-temporal', '31-novidade-paleoclimatica', '32-adequabilidade-no-passado',
-  '33-estabilidade-e-refugios', '34-incerteza-paleoclimatica'
+  '33-estabilidade-e-refugios', '34-incerteza-paleoclimatica',
+  '35-caso-ramphastos', '36-caso-rupicola', '37-caso-harpia',
+  '38-caso-hoazin', '39-caso-tyrannus', '40-sintese-casos'
 ];
 const pages = ['index.html', ...chapters.map(name => `capitulos/${name}.html`),
   'capitulos/caso-ramphastos.html', 'capitulos/caso-ampliado-ramphastos.html', 'referencias.html'];
@@ -71,6 +73,16 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
           if (!info.images.some(img => img.src.endsWith(`/paleoclima-v08-fig${figura}.png`))) {
             errors.push(`${relative}: falta a figura paleoclimática ${figura}`);
           }
+        }
+      }
+      const caso = relative.match(/^capitulos\/(35|36|37|38|39)-/);
+      if (caso) {
+        const figuras = {
+          35: 'paleoclima-v08-fig6', 36: 'casos-v09-rupicola',
+          37: 'casos-v09-harpia', 38: 'casos-v09-hoazin', 39: 'casos-v09-tyrannus'
+        };
+        if (!info.images.some(img => img.src.endsWith(`/${figuras[caso[1]]}.png`))) {
+          errors.push(`${relative}: falta a figura do estudo de caso`);
         }
       }
     }

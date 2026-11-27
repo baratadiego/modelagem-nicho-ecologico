@@ -22,7 +22,7 @@ O guia a consolidar na v0.7.1 deverá especificar painéis identificados por A/B
 |:--|:--|
 | v0.7.1 | Consolidar e auditar bases reais e um caso integrado pelos capítulos 5 a 26 antes da paleomodelagem. Priorizar *Ramphastos tucanus* se a taxonomia, a cobertura e o desenho o permitirem. Avaliar alternativas, esforço, incerteza, licenças e rastreabilidade. Considerar GBIF com DOI e eBird conforme seus termos. Documentar M, climatologia, variáveis, partições, seleção, limiares e sensibilidade. Formalizar o guia e prototipar figuras de ocorrências/partições, adequabilidade/curvas e sensibilidade. Issues #44–46. |
 | v0.8 | Modelagem paleoclimática, após o caso real auditado, com compatibilidade de preditores, novidade ambiental e incerteza de transferência. |
-| v0.9 | Estudos de caso completos com perguntas, desenho e resultados rastreáveis. |
+| v0.9 | Estudos de caso com perguntas, desenho e resultados rastreáveis. Cada caso ensina um problema distinto. A triagem anterior ao ajuste estabelece se a amostra, a resolução dos preditores e o esforço permitem responder à pergunta. Quando o desenho for inviável, apresentar evidência da triagem e condições para retomada, com proteção das localidades sensíveis. |
 | v0.9.1 | Revisão científica e gráfica integral com o guia v0.7.1. Conferir referências, limitações, licenças, autoria, acessibilidade e HTML, PDF e EPUB na revisão final autorizada. Preparar a lista de publicação. Issue #47. |
 | v1.0 | Publicação após aprovação científica, gráfica e editorial do autor. |
 

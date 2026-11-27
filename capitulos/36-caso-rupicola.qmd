@@ -1,0 +1,25 @@
+# Galo-da-serra: duas hipóteses para a área acessível
+
+## Da história natural à hipótese
+
+*Rupicola rupicola* é distinto do galo-da-serra andino *R. peruvianus*. No Suriname, @trail1985lek documentou agregações de machos em arenas de exibição. Ambientes florestais e formações rochosas do Escudo das Guianas motivam a pergunta: **o contraste macroclimático muda ao ampliar o ambiente considerado acessível?** As ocorrências ao redor de arenas conhecidas também tornam plausível a repetição de visitas. Chuva a 10′ carece de resolução para descrever micro-habitat de reprodução.
+
+## Dados e desenho controlado
+
+O GBIF listou 3.496 registros georreferenciados em 2000–2025 sob a consulta geral; 483 tinham incerteza declarada entre 1 e 5 km. Auditamos essas 483 linhas, com compatibilidade da chave interpretada, tipo de registro, georreferenciamento, data e alertas textuais de cativeiro. A seleção deixou 361 posições distintas, das quais 261 em M1, concentradas em **18 células**. A chave indica identificação no índice. Revalidação individual e esforço de coleta permanecem em aberto. [Contagens da triagem](../resultados/casos-v09/rupicola-filtros.csv)
+
+M1 combina florestas guianenses de terra baixa, piedemonte, terras altas e Pantepui. M2 acrescenta florestas vizinhas ao oeste e ao sul. Essas geometrias constituem hipóteses e incluem gradientes amplos. Usamos o mesmo conjunto de 18 células de presença nos dois contrastes. Sorteamos igual número de células de fundo por faixa e reservamos um único conjunto de fundo de teste dentro de M1. Em cada ajuste linear maxnet L/RM 2, retiramos uma das quatro faixas longitudinais. Só mudamos o domínio em que o fundo de treino poderia ser sorteado. As faixas próximas podem compartilhar autocorrelação e fonte. A escala de BIO12 e BIO15 permite testar um contraste macroclimático; a adequação temporal e a falta de relevo e geologia limitam a investigação de habitat. [Protocolo e fontes](../dados/metadados/casos-v09.md)
+
+![Hipóteses para M, perda de unidades ao passar de registros a células e desempenho com o mesmo teste. M2 inclui M1. As faixas têm quatro ou cinco células retidas. Países e rios atuais da Natural Earth.](../figuras/graficos/casos-v09-rupicola.png){fig-alt="Mapa de duas regiões acessíveis, contagens de filtragem e gráfico de AUC e omissão para quatro faixas."}
+
+## O que a comparação sustenta
+
+M1 obteve AUC 0,50 e omissão zero nas quatro faixas. Para M2, as duas faixas orientais tiveram AUC de 0,412 e 0,247, com omissão de 60% e 100%. Cada faixa tem poucas células. Um empate de escore pode deixar todas as presenças no limiar e produzir omissão zero, mesmo sem discriminação. Nos ajustes de todas as 18 células, a diferença contínua mediana entre M1 e M2 foi 0,018, e 25,6% das células de M1 mudaram de classe quando usamos o P10 próprio de cada ajuste. Esse contraste inclui o efeito de dois limiares estimados em treino. É evidência de sensibilidade metodológica neste recorte, insuficiente para publicar uma superfície de distribuição da espécie.
+
+```r
+# Compare os ajustes no mesmo bloco de teste; preserve o denominador.
+a <- read.csv("resultados/casos-v09/rupicola-avaliacao.csv")
+a[a$bloco %in% c(3, 4), c("M", "bloco", "n_teste", "auc", "omissao")]
+```
+
+**Atividade.** Proponha um novo desenho de M e uma camada de relevo ou afloramentos compatível com a pergunta. Explique como validaria observações de arenas separadamente de registros de trânsito e alimentação.

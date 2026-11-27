@@ -1,10 +1,10 @@
 # Estado do projeto
 
-Atualizado em 25 de novembro de 2026. Este arquivo distingue trabalho executado de trabalho planejado.
+Atualizado em 27 de novembro de 2026. Este arquivo distingue trabalho executado de trabalho planejado.
 
 ## Versão atual
 
-0.8, na branch `desenvolvimento/v0.8`, em revisão no PR #58. A v0.7.1 foi aprovada e integrada à main.
+0.9, na branch `desenvolvimento/v0.9`, para revisão independente. A v0.8 foi aprovada e integrada à main.
 
 ## Capítulos concluídos
 
@@ -12,11 +12,11 @@ A versão 0.6 consolidou os capítulos 1 a 20. O fluxo didático do Capítulo 4 
 
 ## Capítulos aprovados pelo autor
 
-O autor aprovou os capítulos 1 a 26 e os dois estudos contemporâneos da v0.7.1, integrados à main.
+O autor aprovou os capítulos 1 a 34, os estudos contemporâneos da v0.7.1 e a aplicação paleoclimática da v0.8, integrados à main.
 
 ## Capítulos em desenvolvimento
 
-- Capítulos 27 a 34 sobre fundamentos, dados e transferência paleoclimática, com estudo de *Ramphastos tucanus* sensu lato e quatro cenários reais.
+- Capítulos 35 a 40, com síntese do tucano, diagnóstico de M para o galo-da-serra, triagens para harpia, cigano e tesourinha e síntese comparativa das decisões.
 
 
 ## Orientação editorial e próximos marcos
@@ -52,6 +52,8 @@ O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) o
 
 ## Modelagens executadas
 
+- v0.9. Contraste exploratório de dois fundos para *Rupicola rupicola* com 18 células idênticas de presença e teste espacial compartilhado. Os casos de harpia, cigano e tesourinha ficaram na avaliação de viabilidade. O caso de tucano integra as saídas aprovadas.
+
 - v0.8: reprodução de 16.423 previsões contemporâneas com diferença máxima zero. Transferência de BIO12/BIO15 para 6 ka e LGM com CCSM4 e MIROC-ESM, preservando RDS e limiares. A comparação usa áreas reais, analisa novidade, clamping, cobertura costeira, dois GCMs e sensibilidade à remoção de etiquetas *cuvieri*.
 
 - v0.7.1: caso ampliado com 389 células em M, das quais 283 de treino, 8 de guarda e 98 de reserva. Modelo de referência L com regularização 2, 4.000 células de fundo e comparação reservada Java/maxnet. O exercício regional anterior com 152 células e LQ/RM 2 permanece separado.
@@ -63,6 +65,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 - v0.7: quatro configurações maxnet no cenário fictício, com ENMeval 2.0.6 e setor leste reservado. Escolha exploratória L com regularização 1. As amostras CC0 e histórica ficaram fora do ajuste.
 
 ## Testes realizados
+
+- v0.9. Testes R focais executados sobre a sequência de filtros, a separação do fundo, os denominadores, os hashes locais e os blocos dos cinco capítulos práticos. Quatro prévias reduzidas inspecionadas.
 
 - Revisão do PR #58: causas de ausência da ponte mensal, chuva harmonizada, amortecimento de razões e áreas por domínio com ou sem novidade. Os hashes dos rasters e do RDS originais permaneceram idênticos.
 
@@ -118,8 +122,8 @@ Resultados históricos da v0.3:
 
 ## Próximas tarefas
 
-1. Aguardar a revisão dos ajustes no PR #58. O autor pode solicitar o DWCA com DOI pelo roteiro preparado. A ampliação da inferência depende de revisão taxonômica, registros atípicos e dados de esforço.
-2. Revisar decisões sobre o conceito taxonômico, a compatibilidade temporal, a área de calibração e a apresentação dos resultados em consulta com o autor.
+1. Aguardar a revisão independente da v0.9. Revisar com o autor a suficiência didática do contraste de M e a apresentação dos casos que ficaram na triagem.
+2. Antes de ampliar os casos, auditar esforço e habitat, acordar condições de uso dos dados de reprodução de harpia e estabelecer critérios para coortes da tesourinha. O autor pode solicitar o DWCA com DOI pelo roteiro preparado para o tucano.
 3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
 
 ## Política de compilação vigente
