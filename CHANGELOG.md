@@ -4,7 +4,7 @@
 
 - Incluídos os capítulos 35 a 40, com investigação integrada do tucano, contraste exploratório de área acessível do galo-da-serra e avaliação de viabilidade de harpia, cigano e tesourinha.
 - Registrados o plano anterior à consulta, a triagem do GBIF com hashes, a atribuição dos dados e o protocolo ODMAP. Quatro composições autorais e respectivas prévias foram geradas de resultados rastreáveis.
-- Preservados os capítulos 1 a 34 e as modelagens do caso ampliado e paleoclimático. Testados os novos scripts e os exemplos executáveis em R.
+- Preservados os capítulos 1 a 34 e as modelagens do caso ampliado e paleoclimático. Testados os novos scripts e os exemplos em R. Compilação HTML, verificação de navegação e inspeção das figuras concluídas.
 
 ## 0.8
 

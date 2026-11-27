@@ -66,7 +66,7 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 ## Testes realizados
 
-- v0.9. Testes R focais executados sobre a sequência de filtros, a separação do fundo, os denominadores, os hashes locais e os blocos dos cinco capítulos práticos. Quatro prévias reduzidas inspecionadas.
+- v0.9. Testes R focais executados sobre a sequência de filtros, a separação do fundo, os denominadores, os hashes locais e os blocos dos cinco capítulos práticos. Compilação HTML concluída com 44 entradas. Playwright verificou navegação, contraste, referências e carregamento de figuras. As quatro prévias e as cinco figuras dos estudos foram inspecionadas na largura de leitura.
 
 - Revisão do PR #58: causas de ausência da ponte mensal, chuva harmonizada, amortecimento de razões e áreas por domínio com ou sem novidade. Os hashes dos rasters e do RDS originais permaneceram idênticos.
 
