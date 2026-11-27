@@ -60,4 +60,42 @@ for (caso in c("rupicola-ampliada", "rupicola-declarada", "hoazin-declarada")) {
             all(m$p10>=0 & m$p10<=1), all(m$amplitude>=0),
             all(m$amplitude[m$ativos==0]<1e-12))
 }
+f <- read.csv("resultados/revisao-v09/hoazin-equador-faixas.csv")
+stopifnot(identical(f$presencas,c(7L,5L,9L,9L)),
+          identical(f$fundo_por_conjunto,c(5L,5L,2L,5L)),
+          all(f$presencas+2*f$fundo_por_conjunto<=f$celulas_equador),
+          all(f$celulas_equador<f$celulas_regional))
+for (dominio in c("equador","regional-pareado")) {
+  m <- read.csv(sprintf("resultados/revisao-v09/hoazin-%s-avaliacao.csv",dominio))
+  stopifnot(nrow(m)==80L, setequal(m$semente,91501:91510),
+            all(m$n_teste==f$presencas[m$bloco]),
+            all(m$fundo_teste==f$fundo_por_conjunto[m$bloco]),
+            all(m$auc>=0 & m$auc<=1),all(m$omissao>=0 & m$omissao<=1))
+}
+if (dir.exists(".trabalho-local/casos-v09-revisao")) {
+  source("scripts/R/fechamento_v09.R")
+  verificar_insumos_v09()
+  cartografia <- cartografia_v09()
+  stopifnot(any(cartografia$ADM0_A3=="ECU"))
+  caminho <- ".trabalho-local/casos-v09-revisao"
+  fechado <- readRDS(file.path(caminho,"hoazin.equador.rds"))
+  regional <- readRDS(file.path(caminho,"hoazin.declarada.rds"))
+  stopifnot(identical(fechado$p,regional$p))
+  for (s in 91501:91510) for (k in 1:4) {
+    for (dominio in c("analise","controle")) {
+      pares <- fechado[[dominio]]$particoes
+      a <- pares[[paste(s,"Clima",k)]]
+      b <- pares[[paste(s,"Fluvial",k)]]
+      grade <- if (dominio=="analise") fechado$grade else regional$grade
+      stopifnot(identical(a,b),setequal(a$teste,fechado$p$cell[fechado$p$bloco==k]),
+                setequal(a$treino,fechado$p$cell[fechado$p$bloco!=k]),
+                !anyDuplicated(unlist(a)),
+                length(a$fundo_teste)==f$fundo_por_conjunto[k],
+                length(a$fundo_treino)==sum(f$fundo_por_conjunto[-k]),
+                all(c(a$fundo_treino,a$fundo_teste) %in% grade$cell[grade$base]),
+                all(grade$bloco[match(a$fundo_teste,grade$cell)]==k),
+                all(grade$bloco[match(a$fundo_treino,grade$cell)]!=k))
+    }
+  }
+}
 cat("Testes v0.9 OK\n")

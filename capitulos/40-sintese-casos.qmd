@@ -14,4 +14,4 @@ As decisões mudam com a pergunta. Se o desfecho é reprodução, uma observaç�
 
 **Atividade integradora.** Escolha dois casos e descreva como uma única mudança de desenho, como trocar o fundo uniforme por listas com esforço, alteraria o significado da avaliação. Indique como registraria a decisão em ODMAP e qual resultado faria você desistir da interpretação inicial.
 
-[Planejamento prévio](../dados/metadados/plano-casos-v09.md) · [Protocolo e reprodução](../dados/metadados/casos-v09.md)
+[Planejamento prévio](../dados/metadados/plano-casos-v09.md) · [Protocolo original](../dados/metadados/casos-v09.md) · [Auditoria revisada e sensibilidade do fundo](../dados/metadados/revisao-v09.md)

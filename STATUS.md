@@ -52,6 +52,8 @@ O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) o
 
 ## Modelagens executadas
 
+- Fechamento do PR #66. Sensibilidade do cigano ao fundo equatoriano com 30 presenças, mesmas partições e sementes e controle regional com tamanhos pareados. AUC média de 0,482 e 0,465 para clima e clima mais rio no Equador, ante 0,634 e 0,623 no controle regional. O desenho informa sensibilidade ao domínio e não controla esforço.
+
 - Revisão do PR #66. Galo-da-serra com 84 células na coorte ampliada e contraste entre duas hipóteses de M em dez sorteios. Cigano com 30 células no contraste pareado de clima e distância à rede HydroRIVERS. Harpia e tesourinha permanecem como planejamento e diagnóstico, com proteção da harpia e sem inferência de trajetórias.
 
 - v0.9. Contraste exploratório de dois fundos para *Rupicola rupicola* com 18 células idênticas de presença e teste espacial compartilhado. Os casos de harpia, cigano e tesourinha ficaram na avaliação de viabilidade. O caso de tucano integra as saídas aprovadas.
@@ -67,6 +69,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 - v0.7: quatro configurações maxnet no cenário fictício, com ENMeval 2.0.6 e setor leste reservado. Escolha exploratória L com regularização 1. As amostras CC0 e histórica ficaram fora do ajuste.
 
 ## Testes realizados
+
+- Fechamento do PR #66. Testes focais conferiram SHA-256 do HydroRIVERS, dos JSON arquivados e da fronteira Natural Earth. Verificaram também igualdade dos fundos dentro de cada par, separação de treino e teste, tamanhos por faixa e execução dos exemplos R.
 
 - Revisão do PR #66. Testes R focais executados sobre as partições e as 80 avaliações de cada contraste e sobre os exemplos dos capítulos. As quatro prévias revisadas foram inspecionadas.
 

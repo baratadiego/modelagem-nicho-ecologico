@@ -1,17 +1,19 @@
 library(ggplot2)
 library(patchwork)
 library(sf)
+source("scripts/R/fechamento_v09.R")
 local <- ".trabalho-local/casos-v09-revisao"
 saida <- "figuras/graficos"
 base <- theme_minimal(base_size=13) + theme(panel.grid.minor=element_blank(),
   legend.position="bottom", plot.title=element_text(face="bold",size=12))
 para <- c("#00689D","#A7450B")
+paises <- cartografia_v09()
 salvar <- function(p,n,h=7) {
   ggsave(file.path(saida,paste0("revisao-v09-",n,".png")),p,width=11,height=h,dpi=300,bg="white")
   ggsave(file.path(saida,paste0("revisao-v09-",n,"-previa.png")),p,width=11,height=h,dpi=75,bg="white")
 }
 for (caso in c("rupicola","hoazin")) {
-  nome <- if (caso=="rupicola") "ampliada" else "declarada"
+  nome <- if (caso=="rupicola") "ampliada" else "equador"
   arquivo <- file.path(local,paste(caso,nome,"rds",sep="."))
   if (!file.exists(arquivo)) next
   o <- readRDS(arquivo)
@@ -24,34 +26,48 @@ for (caso in c("rupicola","hoazin")) {
   g <- merge(g,z,by="cell")
   g$delta <- g$acima.x-g$acima.y
   g$faixa <- factor(g$bloco)
+  faixas <- sprintf("%d (n=%d)",1:4,tabulate(o$p$bloco,4))
   # Exibimos centros das células da grade regional, sem pontos originais.
   dominios <- if(caso=="rupicola") {
     ant <- readRDS(".trabalho-local/casos-v09/rupicola-modelos.rds")
     st_sf(geometry=ant$m2)
   } else st_sf(geometry=st_transform(o$m,4326))
+  contorno <- geom_sf(data=paises,inherit.aes=FALSE,fill=NA,color="#6a6a6a",linewidth=.22)
+  pontos_pais <- if(caso=="hoazin") {
+    data.frame(x=c(-78.2,-75.35),y=c(-1.8,-2.65),nome=c("Equador","Peru"))
+  } else {
+    data.frame(x=c(-64.7,-59.6,-55.8),y=c(7.9,7.5,6.2),nome=c("Venezuela","Guiana","Suriname"))
+  }
   limites <- list(xlim=range(g$x)+c(-.3,.3),ylim=range(g$y)+c(-.3,.3),expand=FALSE)
   mapa <- ggplot(g,aes(x,y)) +
     geom_sf(data=dominios,inherit.aes=FALSE,fill="#e7e1cd",color="#5b5a51",linewidth=.2) +
     geom_tile(aes(fill=faixa),width=1/6,height=1/6) +
+    contorno + geom_text(data=pontos_pais,aes(label=nome),size=2.6,color="#383838") +
     geom_point(data=o$p,shape=21,size=1.1,fill="white",stroke=.25) +
     do.call(coord_sf,limites) +
-    scale_fill_manual(values=c("#eee1c5","#c1d6d2","#e0b78b","#91bbc6")) +
+    scale_fill_manual(values=c("#eee1c5","#c1d6d2","#e0b78b","#91bbc6"),labels=faixas) +
     labs(x=NULL,y=NULL,fill="Faixa",title=if(caso=="rupicola")
       "Células ocupadas e faixas em M1" else "Células e faixas") + base
-  difer <- ggplot(g,aes(x,y,fill=delta)) + geom_tile(width=1/6,height=1/6) +
-    do.call(coord_sf,limites) + scale_fill_gradient2(low=para[1],mid="#f6f6ee",high=para[2],limits=c(-1,1)) +
-    labs(x=NULL,y=NULL,fill="Diferença",title=if(caso=="rupicola")
-      "Frequência acima de P10: M2 − M1" else "Mudança acima de P10") + base
+  difer <- ggplot(g,aes(x,y,fill=100*delta)) +
+    geom_sf(data=dominios,inherit.aes=FALSE,fill="#d4d4d4",color=NA) +
+    geom_tile(width=1/6,height=1/6) + contorno +
+    do.call(coord_sf,limites) + scale_fill_gradient2(low=para[1],mid="#fff9df",high=para[2],limits=c(-100,100)) +
+    labs(x=NULL,y=NULL,fill="Diferença (p.p.)",title=if(caso=="rupicola")
+      "Acima de P10: M2 − M1" else "Acima de P10: fluvial − clima",
+      subtitle="Cinza: sem previsão") + base
   med <- rbind(transform(a,metrica="AUC",valor=auc),transform(a,metrica="Omissão P10",valor=omissao))
   comp <- ggplot(med,aes(factor(bloco),valor,color=ajuste,shape=ajuste)) +
     geom_point(alpha=.48,position=position_jitterdodge(jitter.width=.16,seed=91)) +
     facet_wrap(~metrica,nrow=1) + scale_y_continuous(limits=c(0,1)) +
+    scale_x_discrete(labels=faixas) +
     scale_color_manual(values=para) +
-    labs(title="Dez sorteios pareados no fundo",x="Faixa retida",y=NULL,color=NULL,shape=NULL) + base
+    labs(title=if(caso=="hoazin") "Fundo equatoriano: dez sorteios pareados" else "Dez sorteios pareados no fundo",
+         x="Faixa retida (células de presença)",y=NULL,color=NULL,shape=NULL) + base
   if (caso=="hoazin") {
     # A variável fluvial é mostrada na mesma grade de avaliação.
-    rede <- ggplot(g,aes(x,y,fill=expm1(rio))) + geom_tile(width=1/6,height=1/6) +
-      do.call(coord_sf,limites) + scale_fill_viridis_c(option="cividis",guide=guide_colorbar(barwidth=3)) +
+    rede <- ggplot(g,aes(x,y,fill=expm1(rio))) + geom_tile(width=1/6,height=1/6) + contorno +
+      do.call(coord_sf,limites) + scale_fill_viridis_c(option="cividis",breaks=c(5,10),
+                                                     guide=guide_colorbar(barwidth=4)) +
       labs(x=NULL,y=NULL,fill="km",title="Distância à rede") + base
     rotulos <- scale_x_continuous(breaks=c(-78,-76,-74))
     salvar(((mapa+rotulos) | (rede+rotulos) | (difer+rotulos)) / comp +

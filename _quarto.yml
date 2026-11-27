@@ -4,6 +4,7 @@ project:
     - dados/metadados/revisao-v09.md
     - scripts/automacao/obter_revisao_v09.ps1
     - scripts/R/revisao_v09.R
+    - scripts/R/fechamento_v09.R
     - scripts/R/figuras_revisao_v09.R
     - resultados/revisao-v09/*
     - figuras/graficos/revisao-v09-*-previa.png

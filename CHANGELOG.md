@@ -2,6 +2,8 @@
 
 ## 0.9 em revisão
 
+- Fechamento do PR #66. Sensibilidade ao recorte equatoriano, controle regional pareado, verificação de hashes, testes de separação das partições, cartografia e distinção de NoData. Esclarecidos os dois ensaios do galo-da-serra e o baixo desempenho na faixa oriental.
+
 - Revisão do PR #66. Auditoria da precisão e de registros omitidos por ausência de incerteza. Novas análises pareadas do galo-da-serra e do cigano, figuras integradas, código de ajuste comentado e denominadores corrigidos. Os capítulos e resultados aprovados do tucano foram preservados.
 
 - Incluídos os capítulos 35 a 40, com investigação integrada do tucano, contraste exploratório de área acessível do galo-da-serra e avaliação de viabilidade de harpia, cigano e tesourinha.

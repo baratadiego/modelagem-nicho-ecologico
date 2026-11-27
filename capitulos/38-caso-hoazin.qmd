@@ -12,17 +12,35 @@ Para testar uma hipótese fluvial regional, a consulta do Equador de 2000–2021
 
 Comparamos BIO12 e BIO15 com os mesmos preditores acrescidos da distância do centro da célula à rede HydroRIVERS de vazão média estimada ≥10 m³/s [@lehner2013hydrography]. Usamos `log1p(distância em km)` para amortecer grandes distâncias. A janela acessível combina ecorregiões amazônicas e excede a fronteira do Equador. Os testes retiveram quatro faixas latitudinais com 7, 5, 9 e 9 presenças. Cada par usa as mesmas presenças e fundo. Os dez sorteios produzem AUC média de 0,621 para clima e 0,613 para clima mais distância, com omissão média de 13,0% e 15,2%. A elevada variação entre faixas e a pequena amostra tornam essa comparação exploratória. O acréscimo da distância não melhorou a discriminação média neste desenho.
 
-![Contraste regional exploratório. A mostra células de presença e faixas. B mostra a distância à rede. C mostra a frequência de exceder P10 no ajuste fluvial menos a frequência no climático. D compara os resultados por faixa em dez sorteios.](../figuras/graficos/revisao-v09-hoazin.png){fig-alt="Células ocupadas, distância à rede, diferença de frequência acima do limiar e avaliação espacial por ajuste."}
+## Sensibilidade ao domínio equatoriano de observação
 
-A distância a rios mede um contexto que pode representar habitat ou acesso do observador. O desenho não corrige esforço. O mapa evidencia ainda uma assimetria: o sul do domínio tem cobertura climática e fluvial e carece de presenças na coorte do Equador. Os escores ali são extrapolações geográficas do desenho amostral. Uma comparação complementar pode restringir o domínio de avaliação à cobertura efetivamente amostrada e usar fundo de grupo-alvo com o mesmo protocolo ou listas completas, retendo sub-bacias. Uma hipótese sobre inundação requer outro dado, como água de superfície do JRC, com atenção à observação sob dossel e à cobertura temporal [@pekel2016agua]. [Fontes, licenças e reprodução](../dados/metadados/revisao-v09.md)
+As ecorregiões aproximam a área biologicamente acessível, M. A fronteira do Equador representa o recorte da consulta, dentro do qual as ocorrências poderiam entrar no estudo. Essa fronteira administrativa tampouco garante esforço uniforme. Para avaliar a consequência desse descompasso, restringimos simultaneamente o fundo de treino e o de teste às células da grade regional que tocam o Equador continental. Isso preserva células de fronteira ocupadas, mesmo quando seu centro está do outro lado da linha cartográfica. As 30 presenças, as quatro faixas e as sementes foram mantidas.
+
+Na faixa 3 sobraram quatro células de fundo elegíveis. Couberam duas para treino e duas para teste, em conjuntos disjuntos. Nas demais faixas mantivemos cinco por conjunto. Repetimos o contraste regional com os mesmos tamanhos por faixa para medir a mudança de domínio sem confundi-la com a do tamanho de fundo.
+
+| Fundo de treino e teste | AUC clima | AUC clima + rio | Omissão clima | Omissão clima + rio |
+|:--|--:|--:|--:|--:|
+| Regional original | 0,621 | 0,613 | 13,0% | 15,2% |
+| Regional com tamanhos pareados | 0,634 | 0,623 | 12,3% | 14,8% |
+| Equador com tamanhos pareados | 0,482 | 0,465 | 18,1% | 16,7% |
+
+As médias dão o mesmo peso às quatro faixas e aos dez sorteios. A queda da AUC nos dois ajustes mostra que a discriminação depende da disponibilidade usada para treinar e avaliar. A variável fluvial não elevou a AUC média no recorte equatoriano, embora a omissão média tenha diminuído ligeiramente. Como o P10 é recalculado no treino de cada modelo, as métricas respondem a perguntas diferentes. Duas células de fundo na terceira faixa tornam seu contraste frágil. Nenhuma das diferenças comprova preferência por margens, efeito de inundação ou controle do esforço. [Tamanhos por faixa](../resultados/revisao-v09/hoazin-equador-faixas.csv) · [Protocolo revisado](../dados/metadados/revisao-v09.md)
+
+![Sensibilidade ao fundo equatoriano. A mostra o domínio regional em bege e as células do recorte equatoriano por faixa e presença. B mostra a distância à rede nas células do recorte. C mostra, em pontos percentuais, a frequência acima de P10 no ajuste fluvial menos a frequência no climático. Bege claro indica diferença zero e cinza indica ausência de previsão dentro do domínio desenhado. D compara os resultados do recorte equatoriano, com o número de presenças por faixa.](../figuras/graficos/revisao-v09-hoazin.png){fig-alt="Equador, Peru e domínio regional, faixas com presenças, distância à rede, diferença de frequências e métricas do recorte equatoriano."}
+
+Cada célula do painel C foi predita pelo ajuste que reteve sua faixa. Comparamos quantos sorteios classificaram a célula acima do P10 próprio de cada treino. A diferença mostra a estabilidade relativa da classificação entre os sorteios. Ela não representa probabilidade de ocorrência nem uma previsão de um modelo final.
+
+A distância a rios mede um contexto que pode representar habitat ou acesso do observador. Uma comparação complementar poderia usar fundo de grupo-alvo com o mesmo protocolo ou listas completas, retendo sub-bacias. Uma hipótese sobre inundação requer outro dado, como água de superfície do JRC, com atenção à observação sob dossel e à cobertura temporal [@pekel2016agua]. [Fontes, licenças e reprodução](../dados/metadados/revisao-v09.md)
 
 ```r
-# Teste o efeito de acrescentar a distância, mantendo o fundo pareado.
+# Teste o efeito da distância dentro do recorte de observação.
 source("scripts/R/revisao_v09.R")
-o <- readRDS(".trabalho-local/casos-v09-revisao/hoazin.declarada.rds")
+o <- readRDS(".trabalho-local/casos-v09-revisao/hoazin.equador.rds")
+faixas <- read.csv("resultados/revisao-v09/hoazin-equador-faixas.csv")
 clima <- c("bio12", "bio15")
 r <- comparar_v09(o$p, o$grade, list(Clima = clima,
-  Fluvial = c(clima, "rio")), 91501:91502, "variaveis")
+  Fluvial = c(clima, "rio")), 91501:91502, "variaveis",
+  n_por_faixa = faixas$fundo_por_conjunto)
 aggregate(cbind(auc, omissao) ~ ajuste + bloco, r$metricas, mean)
 ```
 

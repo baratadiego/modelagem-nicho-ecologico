@@ -3,17 +3,20 @@ library(sf)
 library(maxnet)
 source("scripts/R/avaliacao_v07.R")
 
-comparar_v09 <- function(p, grade, vars, sementes, mode, nmax = 100L) {
+comparar_v09 <- function(p, grade, vars, sementes, mode, nmax = 100L, guardar_particoes = FALSE,
+                        n_por_faixa = NULL) {
   out <- list()
   scores <- list()
+  particoes <- list()
   for (s in sementes) {
     set.seed(s)
     eleg <- grade[!grade$cell %in% p$cell, ]
     pools <- split(eleg[eleg$base, ], eleg$bloco[eleg$base])
-    n <- min(nmax, vapply(pools,nrow,0L) %/% 2L)
-    stopifnot(n > 0L, length(unique(p$bloco)) == 4L)
+    capacidade <- vapply(pools,nrow,0L) %/% 2L
+    n <- if (is.null(n_por_faixa)) rep(min(nmax,capacidade),4L) else n_por_faixa
+    stopifnot(length(n)==4L, all(n>0L & n<=capacidade), length(unique(p$bloco)) == 4L)
     sorteio <- function(x) do.call(rbind, lapply(split(x, x$bloco), function(z) {
-      z[order(z$u)[seq_len(n)], ]
+      z[order(z$u)[seq_len(n[z$bloco[1]])], ]
     }))
     eleg$u <- runif(nrow(eleg))
     teste <- sorteio(eleg[eleg$base, ])
@@ -27,7 +30,7 @@ comparar_v09 <- function(p, grade, vars, sementes, mode, nmax = 100L) {
         ts <- p[p$bloco == k, ]
         bg <- b[b$bloco != k, ]
         bt <- teste[teste$bloco == k, ]
-        stopifnot(!any(bg$cell %in% c(ts$cell, bt$cell)), nrow(bt) == n)
+        stopifnot(!any(bg$cell %in% c(ts$cell, bt$cell)), nrow(bt) == n[k])
         treino <- rbind(tr[v], bg[v])
         y <- rep(c(1L, 0L), c(nrow(tr), nrow(bg)))
         fit <- maxnet(y, treino, maxnet.formula(y, treino, classes = "l"),
@@ -42,12 +45,30 @@ comparar_v09 <- function(p, grade, vars, sementes, mode, nmax = 100L) {
           fundo_teste=nrow(bt), ativos=sum(abs(fit$betas) > 1e-10),
           p10=limite, amplitude=diff(range(previsao)), auc=auc_v07(prova,pred(bt)),
           omissao=mean(prova < limite))
+        if (guardar_particoes) particoes[[chave]] <- list(
+          treino=tr$cell, teste=ts$cell, fundo_treino=bg$cell, fundo_teste=bt$cell)
         scores[[chave]] <- data.frame(cell=campo$cell, semente=s, ajuste=nome,
           bloco=k, escore=previsao, acima=previsao >= limite)
       }
     }
   }
-  list(metricas=do.call(rbind,out), escores=do.call(rbind,scores))
+  list(metricas=do.call(rbind,out), escores=do.call(rbind,scores), particoes=particoes)
+}
+
+verificar_sha_v09 <- function(arquivo, esperado) {
+  stopifnot(file.exists(arquivo), length(esperado)==1L,
+            identical(digest::digest(arquivo,file=TRUE,algo="sha256"), esperado))
+}
+
+verificar_insumos_v09 <- function(local=".trabalho-local/casos-v09-revisao") {
+  manifesto <- read.csv("resultados/revisao-v09/manifesto.csv")
+  stopifnot(!anyDuplicated(manifesto$arquivo),
+            setequal(manifesto$arquivo,list.files(local,"[.]json$")))
+  for (i in seq_len(nrow(manifesto))) {
+    verificar_sha_v09(file.path(local,manifesto$arquivo[i]),manifesto$sha256[i])
+  }
+  verificar_sha_v09(file.path(local,"HydroRIVERS_v10_sa_shp.zip"),
+                    readLines("resultados/revisao-v09/sha256-hydrorivers.txt"))
 }
 
 executar_revisao_v09 <- function() {
@@ -141,12 +162,13 @@ executar_revisao_v09 <- function() {
       vars <- list(M1=par,M2=par)
     } else {
       zip <- file.path(local,"HydroRIVERS_v10_sa_shp.zip")
+      verificar_sha_v09(zip,readLines(file.path(saida,"sha256-hydrorivers.txt")))
       shp <- unzip(zip,list=TRUE)$Name
       shp <- grep("[.]shp$",shp,value=TRUE)
       rios <- st_read(paste0("/vsizip/",normalizePath(zip,winslash="/"),"/",shp),
                       wkt_filter=st_as_text(st_as_sfc(st_bbox(c(xmin=-80,ymin=-7,xmax=-73,ymax=3),
                                                              crs=st_crs(4326))))[[1]],quiet=TRUE)
-      # Rede perene principal como proxy geométrica, com limiar documentado de vazão.
+      # Rede definida pela vazão média estimada, sem inferência de perenidade.
       rios <- rios[!is.na(rios$DIS_AV_CMS) & rios$DIS_AV_CMS>=10,]
       crs <- "+proj=laea +lat_0=-2 +lon_0=-76 +datum=WGS84 +units=m"
       xy <- st_transform(centro,crs)
@@ -155,7 +177,6 @@ executar_revisao_v09 <- function() {
       g$rio <- log1p(as.numeric(st_distance(xy,rios[perto,],by_element=TRUE))/1000)
       lim <- quantile(g$y[match(unique(estrita$cell),g$cell)],c(.25,.5,.75))
       vars <- list(Clima=par,Fluvial=c(par,"rio"))
-      writeLines(hash(zip),file.path(saida,"sha256-hydrorivers.txt"))
     }
     g$bloco <- findInterval(if(rup) g$x else g$y,lim)+1L
     res <- list()
