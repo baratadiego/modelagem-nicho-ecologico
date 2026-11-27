@@ -78,8 +78,8 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
       const caso = relative.match(/^capitulos\/(35|36|37|38|39)-/);
       if (caso) {
         const figuras = {
-          35: 'paleoclima-v08-fig6', 36: 'casos-v09-rupicola',
-          37: 'casos-v09-harpia', 38: 'casos-v09-hoazin', 39: 'casos-v09-tyrannus'
+          35: 'paleoclima-v08-fig6', 36: 'revisao-v09-rupicola',
+          37: 'revisao-v09-harpia', 38: 'revisao-v09-hoazin', 39: 'revisao-v09-tyrannus'
         };
         if (!info.images.some(img => img.src.endsWith(`/${figuras[caso[1]]}.png`))) {
           errors.push(`${relative}: falta a figura do estudo de caso`);

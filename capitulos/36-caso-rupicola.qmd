@@ -10,16 +10,29 @@ O GBIF listou 3.496 registros georreferenciados em 2000–2025 sob a consulta ge
 
 M1 combina florestas guianenses de terra baixa, piedemonte, terras altas e Pantepui. M2 acrescenta florestas vizinhas ao oeste e ao sul. Essas geometrias constituem hipóteses e incluem gradientes amplos. Usamos o mesmo conjunto de 18 células de presença nos dois contrastes. Sorteamos igual número de células de fundo por faixa e reservamos um único conjunto de fundo de teste dentro de M1. Em cada ajuste linear maxnet L/RM 2, retiramos uma das quatro faixas longitudinais. Só mudamos o domínio em que o fundo de treino poderia ser sorteado. As faixas próximas podem compartilhar autocorrelação e fonte. A escala de BIO12 e BIO15 permite testar um contraste macroclimático; a adequação temporal e a falta de relevo e geologia limitam a investigação de habitat. [Protocolo e fontes](../dados/metadados/casos-v09.md)
 
-![Hipóteses para M, perda de unidades ao passar de registros a células e desempenho com o mesmo teste. M2 inclui M1. As faixas têm quatro ou cinco células retidas. Países e rios atuais da Natural Earth.](../figuras/graficos/casos-v09-rupicola.png){fig-alt="Mapa de duas regiões acessíveis, contagens de filtragem e gráfico de AUC e omissão para quatro faixas."}
+## O que muda quando a precisão está ausente?
+
+A consulta ampliada encontrou 3.496 registros. A incerteza estava ausente em 2.969, entre 1 e 5.000 m em 483 e acima de 5.000 m em 44. Após auditar fonte, taxonomia, status, data, coordenadas, alertas e duplicação, a coorte ampliada tem 84 células em M1, com 39, 17, 17 e 11 por faixa. Entre os registros sem incerteza, 1.226 eventos aprovados em M1 ocupam 81 células. Classes podem ocupar as mesmas células. A primeira faixa concentra quase metade da amostra. Aceitar a ausência de metadado como análise de sensibilidade reduz a seleção por completude, mas admite possível erro de atribuição à célula.
+
+A grade de 10′ caracteriza macroclima a cerca de 18,5 km no equador. Um modelo de superfície Copernicus GLO-30 permitiria resumir amplitude de elevação e declividade por célula. Esses resumos podem enriquecer um contraste regional. Inferir habitat de reprodução exige dados de escarpas e erro posicional compatível. [Auditoria, fontes e escalas](../dados/metadados/revisao-v09.md)
+
+![Contraste ampliado. A mostra células de presença e faixas em M1. A área bege fora da grade indica a expansão M2 menos M1 na janela exibida. B mostra mudança na frequência de exceder o P10 entre M2 e M1. C mostra AUC e omissão em dez sorteios de fundo.](../figuras/graficos/revisao-v09-rupicola.png){fig-alt="Células ocupadas por faixa, diferença na frequência de exceder P10 e métricas espaciais em dez sorteios."}
 
 ## O que a comparação sustenta
 
 M1 obteve AUC 0,50 e omissão zero nas quatro faixas. Para M2, as duas faixas orientais tiveram AUC de 0,412 e 0,247, com omissão de 60% e 100%. Cada faixa tem poucas células. Um empate de escore pode deixar todas as presenças no limiar e produzir omissão zero, mesmo sem discriminação. Nos ajustes de todas as 18 células, a diferença contínua mediana entre M1 e M2 foi 0,018, e 25,6% das células de M1 mudaram de classe quando usamos o P10 próprio de cada ajuste. Esse contraste inclui o efeito de dois limiares estimados em treino. É evidência de sensibilidade metodológica neste recorte, insuficiente para publicar uma superfície de distribuição da espécie.
 
 ```r
-# Compare os ajustes no mesmo bloco de teste; preserve o denominador.
-a <- read.csv("resultados/casos-v09/rupicola-avaliacao.csv")
-a[a$bloco %in% c(3, 4), c("M", "bloco", "n_teste", "auc", "omissao")]
+# Após a reprodução arquivada, use as mesmas presenças e camadas.
+source("scripts/R/revisao_v09.R")
+o <- readRDS(".trabalho-local/casos-v09-revisao/rupicola.ampliada.rds")
+vars <- list(M1 = c("bio12", "bio15"), M2 = c("bio12", "bio15"))
+# Varie somente o domínio do fundo em dois sorteios pareados.
+r <- comparar_v09(o$p, o$grade, vars, 91501:91502, "M")
+aggregate(cbind(ativos, p10, amplitude, auc, omissao) ~ ajuste,
+          r$metricas, median)
 ```
 
-**Atividade.** Proponha um novo desenho de M e uma camada de relevo ou afloramentos compatível com a pergunta. Explique como validaria observações de arenas separadamente de registros de trânsito e alimentação.
+Na coorte declarada, M1 zerou os coeficientes em 38 de 40 ajustes. Coeficientes ativos e amplitude esclarecem quando AUC 0,5 e omissão zero decorrem de previsão constante. Na coorte ampliada, os dois domínios tiveram coeficiente ativo em todos os ajustes, com AUC média de 0,475 em M1 e 0,423 em M2. As sementes repetem sorteios no mesmo desenho espacial. A ampliação reduz o problema de escores empatados e mantém a limitação de transferência. [Resultados por ajuste, semente e faixa](../resultados/revisao-v09/rupicola-ampliada-avaliacao.csv)
+
+**Atividade.** Compare as medianas entre faixas e assinale onde a escolha de M é mais sensível ao fundo. Proponha uma camada para testar uma hipótese de relevo e explique por que precisaria validar observações de arenas.

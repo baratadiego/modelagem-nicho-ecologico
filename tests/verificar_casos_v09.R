@@ -42,7 +42,22 @@ for (file in list.files("capitulos", "^3[5-9]-caso-.*\\.qmd$", full.names = TRUE
   stopifnot(length(ini) > 0L)
   for (i in ini) {
     fim <- min(which(seq_along(linhas) > i & linhas == "```"))
-    eval(parse(text = linhas[seq.int(i + 1L, fim - 1L)]), new.env())
+    trecho <- linhas[seq.int(i + 1L, fim - 1L)]
+    codigo <- parse(text = trecho)
+    # Em CI, os insumos locais de ajuste não são baixados.
+    local_rds <- grepl("readRDS", trecho, fixed = TRUE)
+    if (any(local_rds) && !dir.exists(".trabalho-local/casos-v09-revisao")) next
+    eval(codigo, new.env())
   }
+}
+for (caso in c("rupicola-ampliada", "rupicola-declarada", "hoazin-declarada")) {
+  prefixo <- file.path("resultados/revisao-v09", caso)
+  m <- read.csv(paste0(prefixo,"-avaliacao.csv"))
+  b <- read.csv(paste0(prefixo,"-blocos.csv"))
+  stopifnot(nrow(m)==80L, length(unique(m$semente))==10L,
+            all(m$n_teste==b$celulas[match(m$bloco,b$bloco)]),
+            all(m$auc>=0 & m$auc<=1), all(m$omissao>=0 & m$omissao<=1),
+            all(m$p10>=0 & m$p10<=1), all(m$amplitude>=0),
+            all(m$amplitude[m$ativos==0]<1e-12))
 }
 cat("Testes v0.9 OK\n")

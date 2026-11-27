@@ -4,16 +4,26 @@ Em Llanos venezuelanos, @strahl1988hoazin descreveu territórios ao longo de cur
 
 ## Dados e comparação defensável
 
-A consulta georreferenciada 2000–2025 encontrou 49.297 registros. Com incerteza informada de 1–5 km, restaram 2.631 no índice. Equador e Peru respondem juntos por 1.751 desses registros. Uma mudança de concentração por país após o filtro pode refletir práticas de publicação, e os números não informam como as observações se distribuem entre sub-bacias, habitat ou trajetos navegáveis.
+A consulta georreferenciada de 2000–2025 encontrou 49.297 registros, dos quais 2.631 com incerteza declarada de 1 a 5.000 m. A soma das nove facetas nacionais coincide com o total de cada consulta. Equador e Peru respondem por 27.577/49.297 (55,9%) na consulta geral e 1.751/2.631 (66,6%) na consulta de precisão. Os denominadores incluem Bolívia, Brasil, Colômbia, Equador, Guiana, Guiana Francesa, Peru, Suriname e Venezuela. Mudanças de composição podem refletir práticas de registro e publicação. [Contagens por país](../resultados/casos-v09/hoazin-paises.csv)
 
-![Seis países com contribuição relevante na triagem de ocorrências de cigano. Os eixos de contagem têm escalas diferentes. As contagens mostram registros indexados, antes da deduplicação.](../figuras/graficos/casos-v09-hoazin.png){fig-alt="Duas séries de barras por país com destaque da concentração após o filtro de precisão no Equador e no Peru."}
+## Experimento regional com HydroRIVERS
 
-O diagnóstico só usou facetas agregadas. O ajuste hidroclimático foi **adiado** porque não havia camada de inundação auditada para o período e fundo com esforço comparável. A cartografia Natural Earth serve de orientação regional. Um produto de frequência de água superficial pode complementar redes e planícies fluviais, com verificação de resolução, lacunas e detecção de inundação sob dossel [@pekel2016agua]. O contraste futuro deve fixar a coorte, selecionar M por sub-bacias conectadas e comparar clima versus clima mais inundação ou vegetação ripária. Retenha sub-bacias no teste. Fundos com listas completas ou grupo-alvo de aves observadas nos mesmos locais e protocolos podem reduzir confusão com acesso. A disponibilidade de ambos os insumos e seus termos deve ser verificada antes de solicitar downloads para ajuste.
+Para testar uma hipótese fluvial regional, a consulta do Equador de 2000–2021 retornou 6.928 registros. Destes, 6.387 não informavam incerteza, 48 declaravam mais de 5.000 m e 493 estavam na faixa de 1 a 5.000 m. Na janela amazônica definida por ecorregiões, os registros na faixa declarada ocupam 30 células de 10′ após os filtros. Os registros sem incerteza aprovados ocupam 97 células, com sobreposição entre as duas classes. Mantivemos a coorte declarada no teste fluvial, pois atribuir a célula errada pode mudar a distância à rede.
+
+Comparamos BIO12 e BIO15 com os mesmos preditores acrescidos da distância do centro da célula à rede HydroRIVERS de vazão média estimada ≥10 m³/s [@lehner2013hydrography]. Usamos `log1p(distância em km)` para amortecer grandes distâncias. A janela acessível combina ecorregiões amazônicas e excede a fronteira do Equador. Os testes retiveram quatro faixas latitudinais com 7, 5, 9 e 9 presenças. Cada par usa as mesmas presenças e fundo. Os dez sorteios produzem AUC média de 0,621 para clima e 0,613 para clima mais distância, com omissão média de 13,0% e 15,2%. A elevada variação entre faixas e a pequena amostra tornam essa comparação exploratória. O acréscimo da distância não melhorou a discriminação média neste desenho.
+
+![Contraste regional exploratório. A mostra células de presença e faixas. B mostra a distância à rede. C mostra a frequência de exceder P10 no ajuste fluvial menos a frequência no climático. D compara os resultados por faixa em dez sorteios.](../figuras/graficos/revisao-v09-hoazin.png){fig-alt="Células ocupadas, distância à rede, diferença de frequência acima do limiar e avaliação espacial por ajuste."}
+
+A distância a rios mede um contexto que pode representar habitat ou acesso do observador. O desenho não corrige esforço. O mapa evidencia ainda uma assimetria: o sul do domínio tem cobertura climática e fluvial e carece de presenças na coorte do Equador. Os escores ali são extrapolações geográficas do desenho amostral. Uma comparação complementar pode restringir o domínio de avaliação à cobertura efetivamente amostrada e usar fundo de grupo-alvo com o mesmo protocolo ou listas completas, retendo sub-bacias. Uma hipótese sobre inundação requer outro dado, como água de superfície do JRC, com atenção à observação sob dossel e à cobertura temporal [@pekel2016agua]. [Fontes, licenças e reprodução](../dados/metadados/revisao-v09.md)
 
 ```r
-# Compare composição geográfica entre as duas consultas com denominadores próprios.
-h <- read.csv("resultados/casos-v09/hoazin-paises.csv")
-transform(h, fracao = n / ave(n, filtro, FUN = sum))
+# Teste o efeito de acrescentar a distância, mantendo o fundo pareado.
+source("scripts/R/revisao_v09.R")
+o <- readRDS(".trabalho-local/casos-v09-revisao/hoazin.declarada.rds")
+clima <- c("bio12", "bio15")
+r <- comparar_v09(o$p, o$grade, list(Clima = clima,
+  Fluvial = c(clima, "rio")), 91501:91502, "variaveis")
+aggregate(cbind(auc, omissao) ~ ajuste + bloco, r$metricas, mean)
 ```
 
 **Atividade.** Esboce como distinguir efeito de inundação de efeito de navegação se os dois estiverem correlacionados. Qual dado adicional seria mais informativo e como você o usaria?

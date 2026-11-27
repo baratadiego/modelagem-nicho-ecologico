@@ -52,6 +52,8 @@ O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) o
 
 ## Modelagens executadas
 
+- Revisão do PR #66. Galo-da-serra com 84 células na coorte ampliada e contraste entre duas hipóteses de M em dez sorteios. Cigano com 30 células no contraste pareado de clima e distância à rede HydroRIVERS. Harpia e tesourinha permanecem como planejamento e diagnóstico, com proteção da harpia e sem inferência de trajetórias.
+
 - v0.9. Contraste exploratório de dois fundos para *Rupicola rupicola* com 18 células idênticas de presença e teste espacial compartilhado. Os casos de harpia, cigano e tesourinha ficaram na avaliação de viabilidade. O caso de tucano integra as saídas aprovadas.
 
 - v0.8: reprodução de 16.423 previsões contemporâneas com diferença máxima zero. Transferência de BIO12/BIO15 para 6 ka e LGM com CCSM4 e MIROC-ESM, preservando RDS e limiares. A comparação usa áreas reais, analisa novidade, clamping, cobertura costeira, dois GCMs e sensibilidade à remoção de etiquetas *cuvieri*.
@@ -65,6 +67,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 - v0.7: quatro configurações maxnet no cenário fictício, com ENMeval 2.0.6 e setor leste reservado. Escolha exploratória L com regularização 1. As amostras CC0 e histórica ficaram fora do ajuste.
 
 ## Testes realizados
+
+- Revisão do PR #66. Testes R focais executados sobre as partições e as 80 avaliações de cada contraste e sobre os exemplos dos capítulos. As quatro prévias revisadas foram inspecionadas.
 
 - v0.9. Testes R focais executados sobre a sequência de filtros, a separação do fundo, os denominadores, os hashes locais e os blocos dos cinco capítulos práticos. Compilação HTML concluída com 44 entradas. Playwright verificou navegação, contraste, referências e carregamento de figuras. As quatro prévias e as cinco figuras dos estudos foram inspecionadas na largura de leitura.
 
