@@ -2,6 +2,8 @@
 
 Livro científico-didático de acesso aberto vinculado ao LAMEN/UNIFAP. Subtítulo: *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*. A v0.9 reúne estudos de caso nos capítulos 35 a 40, com síntese da transferência paleoclimática, contraste de área acessível e diagnósticos de viabilidade.
 
+A v0.10 acrescenta seis capítulos sobre projeções futuras com CMIP6. Os estudos de caso ocupam os capítulos 41 a 46 e preservam os caminhos anteriores.
+
 ## Comece aqui
 
 Leia [AGENTS.md](AGENTS.md), [STATUS.md](STATUS.md) e [PROJETO-EDITORIAL.md](PROJETO-EDITORIAL.md). A estrutura de capítulos está em `_quarto.yml`; código, dados, figuras e capturas são organizados nas pastas correspondentes.

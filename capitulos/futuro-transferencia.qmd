@@ -22,6 +22,8 @@ A reprodução em M conferiu 16.423 células, com diferença máxima zero em rel
 
 ![Adequabilidade de precipitação, transição pelo P10, novidade e concordância no fim do século. O cenário MIROC6 SSP2-4.5 ilustra a transferência na janela ampla. Coordenadas em graus, WGS 84, grade 10′. Branco indica ausência de previsão.](../figuras/mapas/futuro-tucano.png){#fig-futuro-tucano fig-alt="Dois mapas de escore contínuo com escala comum, um mapa de ganhos e perdas, um de novidade marginal e conjunta e um de zero a três GCMs acima do corte."}
 
+[Abrir o painel cartográfico em resolução integral](../figuras/mapas/futuro-tucano.png).
+
 Compare primeiro A e B da @fig-futuro-tucano. Pequenas mudanças de escore perto do P10 podem gerar mudanças de classe em C. O painel D mostra se a previsão depende de extrapolação e o painel E mostra onde a classificação varia entre GCMs. No contraste mostrado, novidade marginal e conjunta somaram aproximadamente 361 mil km² na janela ampla e 4,4 mil km² dentro de M. A diferença máxima entre escores com e sem clamping foi aproximadamente 0,206 na janela, com efeito muito menor em M. Esses diagnósticos medem sensibilidade da projeção e suporte ambiental do treino.
 
 [Tabelas de diagnóstico](../resultados/futuro-v010/diagnosticos.csv) · [Verificação contemporânea](../resultados/futuro-v010/reproducao.csv)
