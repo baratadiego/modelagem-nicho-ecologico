@@ -41,7 +41,7 @@ def classificar_figura(alvo):
             return "diagrama conceitual", "esquema hipotético"
         natureza = "síntese de registros históricos" if nome == "cap04-filtros.svg" else "esquema explicativo"
         return "esquema metodológico", natureza
-    if nome in {"futuro-tucano.png", "futuro-areas.png"}:
+    if nome in {"futuro-tucano.png", "futuro-areas.png", "futuro-acordo.png"}:
         return "resultado científico", "transferência com campos climáticos CMIP6"
     if nome.startswith(("cap04-", "cap07-", "cap08-", "cap20-", "paleoclima-", "revisao-v09-", "caso-")):
         return "resultado científico", "dados ou produtos reais arquivados"

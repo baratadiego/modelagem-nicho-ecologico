@@ -6,13 +6,17 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("destino", type=Path)
-destino = parser.parse_args().destino
+parser.add_argument("--futuro", action="store_true", help="inclui o roteiro da v0.10")
+args = parser.parse_args()
+destino = args.destino
 
 materiais = [
     "leia-me.md", "DEPENDENCIAS.md",
     "capitulos-10-25/atividade.md", "capitulos-10-25/precipitacao.R",
     "capitulos-29-34/transferencia.R", "capitulos-36-38/fundo.R",
 ]
+if args.futuro:
+    materiais.extend(["capitulos-35-40/atividade.md", "capitulos-35-40/transicoes.R"])
 percurso = [
     ".Rprofile", "renv.lock", "renv/activate.R",
     "scripts/R/ambiente_v05.R", "scripts/R/modelagem_v06.R", "scripts/R/avaliacao_v07.R",

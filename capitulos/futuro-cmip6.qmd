@@ -10,4 +10,16 @@ O CMIP6 coordena experimentos de intercomparação. Um GCM simula componentes do
 
 Na @fig-futuro-desenho, compare primeiro os GCMs mantendo o SSP e o período. Depois compare períodos dentro do mesmo GCM e SSP. SSP1-2.6, SSP2-4.5 e SSP5-8.5 cobrem contrastes de forçamento no conjunto ilustrativo do IPCC [@ipcc2021spm]. SSP3-7.0 ficou fora do desenho delimitado. Cada mapa representa uma média climática de vinte anos, e categorias de cenários e GCMs não recebem probabilidades nesta aplicação.
 
+## Como ler uma combinação
+
+Considere MIROC6, SSP2-4.5, 2081–2100. MIROC6 identifica o conjunto de equações e parametrizações. SSP2-4.5 identifica as condições externas prescritas para o experimento, como a evolução de gases de efeito estufa. O forçamento é a perturbação do balanço energético, expressa em W/m². O valor nominal do rótulo se refere a 2100. Já 2081–2100 define quais anos foram resumidos na climatologia entregue à modelagem ecológica. Uma célula de 150 mm em janeiro representa a média dos totais de janeiro desse intervalo.
+
+Quando se troca MIROC6 por MRI-ESM2-0 mantendo os demais elementos, muda a resposta simulada sob condições externas semelhantes. Quando se troca SSP dentro de MIROC6, muda a trajetória que alimenta o mesmo sistema de equações. Ao mudar o horizonte, muda a janela de resumo dentro da trajetória. Nenhum desses contrastes isola sozinho a variabilidade interna, que seria examinada com múltiplas realizações. O histórico de desempenho do GCM ajuda a justificar a amostra de modelos, mas não determina a direção da chuva futura regional [@oneill2016; @ipcc2021spm].
+
+![Sequência das climatologias estudadas no livro, do Último Máximo Glacial às três janelas futuras. As distâncias gráficas são conceituais.](../figuras/diagramas/futuro-linha-temporal.svg){#fig-futuro-tempo fig-alt="Passado: Último Máximo Glacial, cerca de 21 mil anos, e Holoceno Médio, cerca de 6 mil. Presente: referência 1970 a 2000. Futuro: 2041 a 2060, 2061 a 2080 e 2081 a 2100."}
+
+A @fig-futuro-tempo separa três tipos de evidência. Reconstruções caracterizam climas pretéritos, a climatologia observacional fornece a referência do ajuste, e cenários futuros descrevem condições possíveis sob trajetórias prescritas. A função ecológica permanece fixa. A origem dos preditores e as incertezas mudam.
+
+
+
 **Atividade.** Dois GCMs projetam sinais opostos de mudança de chuva para o mesmo SSP e horizonte. Explique o que se aprende ao comparar essas projeções e por que acrescentar um SSP não responde automaticamente à divergência entre modelos.

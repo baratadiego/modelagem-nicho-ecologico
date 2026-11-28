@@ -31,3 +31,25 @@ Na @fig-futuro-areas, as comparações em M usam 5,57 milhões de km² com cober
 No MIROC6 desse período e SSP, em M houve ganho bruto de 52 mil km² e perda de 313 mil km² pelo P10. Com o mínimo de treino, o saldo foi positivo em cerca de 11 mil km². No P10 da janela ampla, desligar o clamping mudou o saldo de aproximadamente −272 para −301 mil km². Restringir a análise ao suporte da envoltória exclui mais células e, portanto, muda a área comparável. Informe sempre essa área ao apresentar a sensibilidade.
 
 [Áreas e sensibilidade](../resultados/futuro-v010/areas.csv) · [Concordância por SSP, horizonte e domínio](../resultados/futuro-v010/acordo.csv)
+
+### Dividir pela área contemporânea comparável
+
+A estabilidade acima do P10 mais a perda bruta reconstituem a área contemporânea classificada no corte ou acima. Em M, essa base é de 4.682.509 km² nos 27 pares. Para o MIROC6 no SSP2-4.5 ao fim do século, dividimos −260.729 km² pela base e multiplicamos por 100, obtendo −5,57%. Usar toda a área comum de M responderia a outra pergunta, a fração do território comparável representada pelo saldo.
+
+| SSP em 2081–2100 | MIROC6 | MRI-ESM2-0 | IPSL-CM6A-LR |
+|:--|--:|--:|--:|
+| SSP1-2.6 | −3,39% | +0,60% | −2,76% |
+| SSP2-4.5 | −5,57% | +2,16% | −9,46% |
+| SSP5-8.5 | −11,73% | −3,66% | −16,00% |
+
+No SSP2-4.5 de fim de século, a mudança média de BIO12 em M, ponderada pela área de célula na cobertura comum, foi de −31,4 mm/ano para MIROC6, −14,9 para MRI-ESM2-0 e −29,3 para IPSL-CM6A-LR. Para BIO15, os valores correspondentes foram −0,31, +3,20 e +2,39 pontos percentuais. O MRI combina menor redução média de chuva anual com maior aumento de sazonalidade. Esse resumo ajuda a formular uma hipótese sobre o contraste. O sinal da área depende de onde os dois preditores mudam juntos, de quais escores estavam perto do corte e de onde a função extrapola. As médias espaciais sozinhas não explicam as transições.
+
+[Áreas e variações percentuais com denominadores](../resultados/futuro-v010/mudanca-percentual.csv)
+
+### Onde os GCMs concordam
+
+![Contagem de GCMs no P10 ou acima, por SSP e horizonte, na janela ampla. Contorno ocre delimita M. Branco indica NoData para a comparação. Grade de 10′ e WGS 84.](../figuras/mapas/futuro-acordo.png){#fig-futuro-acordo fig-alt="Nove mapas em três linhas de SSP e três colunas de período. A escala comum vai de zero a três modelos. Cor ocre marca o contorno de M, e branco marca células sem comparação."}
+
+[Abrir o painel de concordância em resolução integral](../figuras/mapas/futuro-acordo.png).
+
+Na @fig-futuro-acordo, zero significa que todos os três escores ficaram abaixo do corte. Um ou dois indicam discordância de classificação. Três indicam que os modelos concordaram acima do corte. A contagem é calculada sobre as células previstas pelos três GCMs naquele SSP e horizonte. Compare com os mapas de transição para distinguir concordância futura de estabilidade entre presente e futuro. A contagem só descreve o conjunto de GCMs selecionado.

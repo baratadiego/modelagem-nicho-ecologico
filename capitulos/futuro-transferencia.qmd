@@ -27,3 +27,11 @@ A reprodução em M conferiu 16.423 células, com diferença máxima zero em rel
 Compare primeiro A e B da @fig-futuro-tucano. Pequenas mudanças de escore perto do P10 podem gerar mudanças de classe em C. O painel D mostra se a previsão depende de extrapolação e o painel E mostra onde a classificação varia entre GCMs. No contraste mostrado, novidade marginal e conjunta somaram aproximadamente 361 mil km² na janela ampla e 4,4 mil km² dentro de M. A diferença máxima entre escores com e sem clamping foi aproximadamente 0,206 na janela, com efeito muito menor em M. Esses diagnósticos medem sensibilidade da projeção e suporte ambiental do treino.
 
 [Tabelas de diagnóstico](../resultados/futuro-v010/diagnosticos.csv) · [Verificação contemporânea](../resultados/futuro-v010/reproducao.csv)
+
+## Cobertura e suporte ambiental
+
+Os 27 cenários têm a mesma máscara, verificada célula por célula. Dentro de M, das 16.423 células contemporâneas, 16.401 ficaram na cobertura comum (5.572.748 km²). As 22 excluídas (7.501 km²) não tinham nenhum dos doze meses futuros. Na janela geométrica, 11.004 células já não tinham clima contemporâneo. Entre as células com referência contemporânea, 771 ficaram sem os doze meses futuros e uma apresentou precipitação anual zero, sem BIO15 calculado pela regra adotada. A janela teve 33.152 células comparáveis (11.170.816 km²), com 260.710 km² excluídos do domínio contemporâneo válido. Dentro da cobertura comum, as previsões com e sem clamping foram finitas em todas as combinações.
+
+Uma célula com combinação ambiental nova pode continuar com previsão. A novidade mede distância do suporte do treino conforme os diagnósticos marginal e conjunto. NoData indica que o par de previsões para a comparação não existe. Ao restringir a análise à envoltória, uma superfície originalmente predita é reduzida por uma decisão analítica, que altera o denominador.
+
+[Auditoria de cobertura e preditores](../resultados/futuro-v010/auditoria-cobertura.csv)

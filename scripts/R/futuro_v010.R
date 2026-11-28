@@ -17,6 +17,15 @@ areas_futuras <- function(atual, futuro, corte, km2, dominio = rep(TRUE, length(
              estavel_acima = areas[4], liquida = areas[2] - areas[3])
 }
 
+validar_matriz_futura <- function(fontes) {
+  esperado <- expand.grid(gcm = c("MIROC6", "MRI-ESM2-0", "IPSL-CM6A-LR"),
+    ssp = c("ssp126", "ssp245", "ssp585"),
+    periodo = c("2041-2060", "2061-2080", "2081-2100"))
+  chave <- function(x) with(x, paste(gcm, ssp, periodo, sep = "/"))
+  stopifnot(nrow(fontes) == nrow(esperado), !anyDuplicated(chave(fontes)),
+            setequal(chave(fontes), chave(esperado)))
+  invisible(fontes)
+}
 executar_futuro <- function(cache = ".trabalho-local/futuro-v010/insumos",
                             caso = ".trabalho-local/caso-ampliado-v071",
                             saida = ".trabalho-local/futuro-v010/produtos",
@@ -68,7 +77,8 @@ executar_futuro <- function(cache = ".trabalho-local/futuro-v010/insumos",
   stopifnot(all(abs(atual[m] - estimado) < 1e-10), is.finite(meta$p10))
   suporte <- rbind(o$treino[ped], o$b[ped])
 
-  fontes <- read.csv(file.path(cache, "fontes.csv"))
+  fontes <- read.csv("resultados/futuro-v010/fontes.csv")
+  validar_matriz_futura(fontes)
   stopifnot(nrow(fontes) > 0, !anyDuplicated(fontes[c("gcm", "ssp", "periodo")]),
             identical(hash_v08(file.path(cache, fontes$arquivo)), fontes$sha256),
             all(file.info(file.path(cache, fontes$arquivo))$size == fontes$bytes))
@@ -90,7 +100,8 @@ executar_futuro <- function(cache = ".trabalho-local/futuro-v010/insumos",
     f[valido] <- predict(modelo, bio[valido, ], clamp = TRUE, type = "cloglog")
     sem[valido] <- predict(modelo, bio[valido, ], clamp = FALSE, type = "cloglog")
     nov[valido] <- novidade_v08(suporte, bio[valido, ])$novidade
-    stopifnot(all(is.finite(f[valido]) & f[valido] >= 0 & f[valido] <= 1))
+    stopifnot(all(is.finite(f[valido]) & f[valido] >= 0 & f[valido] <= 1),
+              all(is.finite(sem[valido]) & sem[valido] >= 0 & sem[valido] <= 1))
     scores[, i] <- f
     writeRaster(setValues(alvo, f), file.path(saida, paste0("score-", i, ".tif")), overwrite = TRUE)
     writeRaster(setValues(alvo, nov), file.path(saida, paste0("novidade-", i, ".tif")), overwrite = TRUE)

@@ -6,8 +6,9 @@ project:
     - dados/metadados/atividades-v010.csv
     - dados/metadados/figuras-v010.csv
     - scripts/R/futuro_v010.R
+    - scripts/R/auditar_futuro_v010.R
     - scripts/R/figuras_futuro_v010.R
-    - materiais/capitulos-35-40/atividade.md
+    - materiais/capitulos-35-40/*
     - tests/verificar_futuro_v010.R
     - scripts/automacao/obter_futuro_v010.ps1
     - resultados/futuro-v010/*.csv

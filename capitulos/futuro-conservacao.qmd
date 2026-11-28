@@ -8,6 +8,16 @@ Compare GCMs dentro de um SSP e horizonte para observar a variação entre campo
 
 Duas hipóteses de acesso ajudam a formular levantamentos. Sob acesso restrito, examine persistência climática em localidades documentadas e em seu entorno definido previamente. Sob acesso amplo, investigue onde futuras condições análogas justificariam verificar conectividade e habitat. A janela ampla de transferência é um domínio de cálculo, sem equivalência automática a esse cenário de dispersão. Em nenhuma hipótese o mapa sozinho estabelece colonização, extinção, categoria IUCN ou mudança populacional.
 
+## Da sobreposição de mapas a uma decisão
+
+Suponha que a adequabilidade aumente do outro lado de um grande rio. Sob dispersão limitada, formule uma distância alcançável no intervalo estudado e verifique se há continuidade de habitat entre as áreas. Sob acesso amplo, examine todas as áreas no domínio definido e documente a hipótese de chegada. Reserve um terceiro resultado para células com previsão ausente. Misturar essas células às classificadas abaixo do P10 faria um corredor parecer interrompido por uma razão ecológica que o modelo não avaliou.
+
+Uma aplicação em conservação pode comparar três diagnósticos sobre a mesma zona: a concordância climática, a novidade ambiental e a conectividade observada. Alta concordância acompanhada de novidade pode justificar a coleta de observações de campo para testar a extrapolação. Uma área com boa cobertura, baixo grau de novidade e evidência independente de uso pode ser candidata a monitoramento de persistência. A escolha também depende de ameaças e viabilidade de amostragem. Cobertura florestal, extremos térmicos, interações e demografia exigem insumos próprios.
+
+A decisão muda com o objetivo. Para localizar áreas de levantamento, pode valer a pena incluir setores em que os modelos discordam. Para propor manejo de conectividade, é necessário examinar a matriz da paisagem e a capacidade de deslocamento. O mapa de votos mostra quantos GCMs alcançaram o corte, condicionado à função ecológica e à cobertura comuns. A frequência entre três modelos não representa probabilidade de persistência.
+
+
+
 **Atividade.** Uma área protegida aparece acima do corte em três GCMs, mas fica fora da envoltória nos três. Defina duas observações independentes que poderiam alterar a prioridade de investigação. Explique como separaria o efeito da acessibilidade daquele da mudança na chuva.
 
 Os [estudos de caso](35-caso-ramphastos.qmd) a seguir retomam essa distinção entre o desenho do modelo e as evidências necessárias para interpretar seus mapas.

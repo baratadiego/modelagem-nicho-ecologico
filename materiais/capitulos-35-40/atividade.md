@@ -19,10 +19,14 @@ O script confere os hashes e escreve rasters e tabelas na pasta privada. Os argu
 
 ## Atividade fictícia sem pacotes adicionais
 
-A partir da raiz, rode o teste comentado:
+Em um terminal com R padrão, rode o script independente:
 
 ```sh
-Rscript --vanilla tests/verificar_futuro_v010.R
+Rscript --vanilla capitulos-35-40/transicoes.R transicoes-ficticias.png
 ```
 
-As primeiras contas classificam cinco células fictícias e usam áreas desiguais. Altere o limiar e examine quais células mudam de classe. Compare ganho bruto, saldo e área excluída. Essa prática demonstra o cálculo, sem simular respostas do tucano a um cenário climático.
+A partir da raiz do repositório, anteponha `materiais/` ao caminho do script. A tabela imprime a classe de cada célula e a área por classe. No exemplo inicial, há 140 km² de ganho, 120 km² de perda e 100 km² estáveis acima. A mudança líquida de +20 km² corresponde a +9,09% dos 220 km² contemporâneos acima do corte na área comum. Os 50 km² sem previsão ficam fora da conta, mas aparecem no gráfico. Altere o corte e explique quais classes mudam. Em seguida, introduza outra ausência de previsão e compare o novo denominador com o anterior.
+
+### Outros sistemas e verificação do cache
+
+O script de aquisição usa PowerShell 7 e `Invoke-WebRequest`, disponíveis também em Linux e macOS. Use `-SomenteCache` para auditar arquivos existentes. Em um sistema sem PowerShell, descarregue cada URL do manifesto com o cliente HTTP local, mantendo o nome exato. Compare tamanho e SHA-256 com o congelado usando `sha256sum` (Linux) ou `shasum -a 256` (macOS). A rotina R repete a validação dos arquivos antes de calcular. Os 27 insumos são necessários para a reprodução integral.

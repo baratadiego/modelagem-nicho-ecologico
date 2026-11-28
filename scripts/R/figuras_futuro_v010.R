@@ -1,6 +1,16 @@
+rios_futuros <- function(carto = Sys.getenv("V071_ARQUIVO", ".trabalho-local/caso-v071")) {
+  caminho <- file.path(carto, "ne_50m_rivers_lake_centerlines")
+  if (!dir.exists(caminho)) return(NULL)
+  rios <- sf::st_read(caminho, quiet = TRUE)
+  rios <- rios[grepl("Amazon|Madeira|Negro|Orinoco|Tapaj|Xingu|Solim|Ucayali|Mara",
+                    rios$name, ignore.case = TRUE), ]
+  terra::vect(rios)
+}
+
 figuras_futuras <- function(privado = ".trabalho-local/futuro-v010/produtos",
                             publico = "resultados/futuro-v010",
-                            figuras = "figuras") {
+                            figuras = "figuras",
+                            caso = ".trabalho-local/caso-ampliado-v071") {
   dir.create(publico, recursive = TRUE, showWarnings = FALSE)
   for (nome in c("fontes", "areas", "diagnosticos", "acordo", "reproducao")) {
     stopifnot(file.copy(file.path(privado, paste0(nome, ".csv")), publico, overwrite = TRUE))
@@ -12,9 +22,13 @@ figuras_futuras <- function(privado = ".trabalho-local/futuro-v010/produtos",
   arquivos <- c("presente", paste0(c("score-", "transicao-", "novidade-"), i),
                 "acordo-ssp245-2081-2100")
   r <- lapply(arquivos, function(nome) terra::rast(file.path(privado, paste0(nome, ".tif"))))
+  rios <- rios_futuros()
   paises <- maps::map("world", plot = FALSE, fill = FALSE)
+  m <- terra::as.polygons(terra::rast(file.path(caso, "contemporaneo", "mascara-M.tif")))
   contorno <- function() {
     graphics::lines(paises$x, paises$y, col = "#555b60", lwd = .5)
+    if (!is.null(rios)) terra::lines(rios, col = "#6792a0", lwd = .65)
+    terra::lines(m, col = "#b25f05", lwd = .85)
 
   }
   png(file.path(figuras, "mapas/futuro-tucano.png"), width = 2700, height = 2100,
@@ -26,7 +40,7 @@ figuras_futuras <- function(privado = ".trabalho-local/futuro-v010/produtos",
                 main = c("A   Presente", "B   MIROC6 · 2081–2100")[j])
     contorno()
   }
-  trans <- c("#e9e0c9", "#247c92", "#ac5800", "#24604d")
+  trans <- c("#e9e0c9", "#247c92", "#9c3550", "#24604d")
   nov <- c("#d9e8de", "#326b9c", "#b45813")
   votos <- c("#dedede", "#bbc9e0", "#6c8dab", "#233f63")
   categ <- function(r, col, titulo) {
@@ -46,7 +60,7 @@ figuras_futuras <- function(privado = ".trabalho-local/futuro-v010/produtos",
          title = "D  Novidade", xjust = 0, cex = .86, bty = "n")
   legend(.02, .32, paste(0:3), fill = votos, horiz = TRUE,
          title = "E  GCMs no P10 ou acima", xjust = 0, cex = .86, bty = "n")
-  text(.02, .05, "Branco: sem previsão", adj = 0, cex = .88)
+  text(.02, .05, "Branco: sem previsão · linha ocre: M", adj = 0, cex = .88)
   invisible(dev.off())
 
   t <- subset(a, dominio == "M" & regra == "P10" & modo == "clamp")
@@ -71,4 +85,40 @@ figuras_futuras <- function(privado = ".trabalho-local/futuro-v010/produtos",
   }
   mtext("Mudança líquida em M (mil km²)", side = 2, outer = TRUE, line = .8)
   invisible(dev.off())
+}
+figura_acordo_futuro <- function(privado = ".trabalho-local/futuro-v010/produtos",
+                               caso = ".trabalho-local/caso-ampliado-v071",
+                               destino = "figuras/mapas/futuro-acordo.png") {
+  periodos <- c("2041-2060", "2061-2080", "2081-2100")
+  ssps <- c("ssp126", "ssp245", "ssp585")
+  rotulos <- c("SSP1-2.6", "SSP2-4.5", "SSP5-8.5")
+  cores <- c("#ecebe6", "#9fb9d7", "#4c759c", "#193e62")
+  rios <- rios_futuros()
+  paises <- maps::map("world", plot = FALSE, fill = FALSE)
+  m <- terra::as.polygons(terra::rast(file.path(caso, "contemporaneo", "mascara-M.tif")))
+  png(destino, width = 2700, height = 2650, res = 300, type = "cairo", bg = "white")
+  on.exit(dev.off())
+  layout(rbind(matrix(1:9, nrow = 3, byrow = TRUE), c(10, 10, 10)),
+         heights = c(1, 1, 1, .20))
+  par(oma = c(0, 2, 0, 0))
+  for (i in seq_along(ssps)) {
+    for (j in seq_along(periodos)) {
+      nome <- paste("acordo", ssps[i], periodos[j], sep = "-")
+      r <- terra::rast(file.path(privado, paste0(nome, ".tif")))
+      stopifnot(all(na.omit(terra::values(r)[,1]) %in% 0:3))
+      par(mar = c(.8, .4, 2, .4))
+      terra::plot(r, col = cores, breaks = -0.5 + 0:4, axes = FALSE, legend = FALSE)
+      graphics::lines(paises$x, paises$y, col = "#67727a", lwd = .6)
+      if (!is.null(rios)) terra::lines(rios, col = "#6792a0", lwd = .45)
+      terra::lines(m, col = "#b25f05", lwd = .85)
+      if (i == 1) title(gsub("-", "–", periodos[j]), line = .25)
+      if (j == 1) mtext(rotulos[i], side = 2, line = -.25, adj = .5, font = 2)
+    }
+  }
+  par(mar = rep(.1, 4))
+  plot.new()
+  legend("center", legend = c("0", "1", "2", "3", "NoData", "Área M"),
+         title = "GCMs no P10 ou acima", pch = c(rep(22, 5), NA),
+         pt.bg = c(cores, "white", NA), col = c(rep("#555555", 5), "#b25f05"),
+         lty = c(rep(NA, 5), 1), lwd = 1.5, horiz = TRUE, bty = "n")
 }

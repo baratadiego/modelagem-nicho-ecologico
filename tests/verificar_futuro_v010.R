@@ -45,3 +45,23 @@ for (chave in unique(g$chave)) {
   }
 }
 cat("Contas, manifesto, paridade arquivada, áreas e concordância conferidos.\n")
+
+validar_matriz_futura(f)
+invalido <- f
+invalido$gcm[invalido$gcm == "MIROC6"] <- "outro"
+stopifnot(inherits(try(validar_matriz_futura(invalido), silent = TRUE), "try-error"))
+cob <- ler("auditoria-cobertura")
+pct <- ler("mudanca-percentual")
+m <- subset(cob, dominio == "M")
+j <- subset(cob, dominio == "janela_geometrica")
+stopifnot(nrow(cob) == 54, nrow(pct) == 54, all(m$celulas == 16401),
+          all(m$mes_ausente_n == 22), all(m$todos_meses_ausentes_n == 22),
+          all(j$sem_presente_n == 11004), all(j$celulas == 33152),
+          all(j$mes_ausente_n == 771), all(j$chuva_anual_zero_n == 1),
+          all(abs(pct$presente_p10_km2 - pct$perda - pct$estavel_acima) < 1e-6),
+          all(abs(pct$liquida_pct - 100 * pct$liquida / pct$presente_p10_km2) < 1e-10))
+ult <- subset(pct, dominio == "M" & periodo == "2081-2100")
+ord <- expand.grid(gcm = c("MIROC6", "MRI-ESM2-0", "IPSL-CM6A-LR"), ssp = c("ssp126","ssp245","ssp585"))
+k <- match(paste(ord$gcm, ord$ssp), paste(ult$gcm, ult$ssp))
+stopifnot(identical(round(ult$liquida_pct[k], 2),
+                    c(-3.39, .60, -2.76, -5.57, 2.16, -9.46, -11.73, -3.66, -16.00)))
