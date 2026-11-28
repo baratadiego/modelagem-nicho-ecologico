@@ -2,6 +2,8 @@
 
 ## 0.9.1 em revisão
 
+- Aprofundados os nove capítulos prioritários na sexta rodada do PR #74, com derivação de MaxEnt, diagnóstico de complexidade, seleção de modelos, fundamentos da harmonização paleoclimática e síntese dos estudos de caso. Acrescentadas duas figuras conceituais e ampliado o teste de código literal.
+
 - Aplicado o padrão aprovado às sete partes, com transições e orientações de interpretação registradas por capítulo. Atualizados os denominadores de cobertura no P10 e a definição da entropia na transferência. Os ajustes e resultados históricos foram preservados.
 
 - Reestruturados os capítulos-piloto 22 e 30 com exemplos manuais, figuras autorais, blocos R testados e exercícios de interpretação. Preservados os produtos dos estudos aprovados.

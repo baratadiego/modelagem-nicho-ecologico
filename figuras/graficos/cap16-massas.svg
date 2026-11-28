@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 235" role="img" aria-labelledby="titulo">
+<title id="titulo">Distribuição da massa entre ambientes frios e quentes</title>
+<rect width="640" height="235" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#172b36">
+<text x="38" y="34">Disponibilidade ambiental</text>
+<rect x="38" y="48" width="448" height="48" fill="#22577a"/><rect x="486" y="48" width="112" height="48" fill="#f0bd69"/>
+<text x="262" y="79" fill="white" text-anchor="middle">Frio · 80%</text><text x="542" y="79" text-anchor="middle">Quente 20%</text>
+<text x="38" y="136">Massa após o ajuste</text>
+<rect x="38" y="150" width="224" height="48" fill="#22577a"/><rect x="262" y="150" width="336" height="48" fill="#f0bd69"/>
+<text x="150" y="181" fill="white" text-anchor="middle">Frio · 40%</text><text x="430" y="181" text-anchor="middle">Quente · 60%</text>
+</g></svg>

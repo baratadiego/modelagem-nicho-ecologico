@@ -202,3 +202,29 @@ O autor aprovou a expansão após a quinta revisão. A rodada preserva os cálcu
 | VII | [40](capitulos/40-sintese-casos.qmd) | Ao sintetizar os estudos, compare primeiro as decisões que foram efetivamente testadas. Uma extensão de domínio, uma mudança de época e uma mudança de esforço alteram contrastes diferentes. Use a atividade para ligar cada comparação a uma evidência que possa refutá-la. | Abertura e procedimentos preservados. |
 | VII | [Apêndice A](capitulos/caso-ampliado-ramphastos.qmd) | Fonte das proporções no P10 e da seleção contemporânea referida nos pilotos. | Preservado como documentação do desenho e dos valores arquivados. |
 | VII | [Apêndice B](capitulos/caso-ramphastos.qmd) | Contraste regional de 152 células, com ligação aos exercícios. | Preservado como estudo exploratório distinto do caso ampliado. |
+
+## Sexta rodada do PR #74
+
+| Capítulo | Desenvolvimento conceitual | Base e verificação |
+|:--|:--|:--|
+| 15 | Distingue a resposta observada da saída preditiva e interpreta o logito sobre uma cobertura conhecida. | Exemplo fictício e ligação à interface do Wallace. |
+| 16 | Deriva o coeficiente de calor pela razão ajustada em relação à disponível. Separa massa, razão e transformação de saída. | Phillips et al. (2006, 2017) e Elith et al. (2011). O primeiro bloco publicado foi executado e conferido. |
+| 19 | Confronta a flexibilidade com perdas de treino e de avaliação espacial em três configurações fictícias. | Roberts et al. (2017). Gráfico com valores explícitos e distinção por símbolos e traços. |
+| 24 | Ilustra como média e pior bloco sustentam escolhas diferentes e protege a avaliação reservada. | Kass et al. (2021). Contraste com configurações observadas na sessão histórica do Wallace. |
+| 26 | Separa dispersão entre decisões, mudança de classe perto do limiar e incerteza inferencial. | Zurell et al. (2020). Exemplo numérico de cruzamento de limiar. |
+| 28 | Distingue simulação global, redução de escala, tamanho de célula, climatologia e suporte observacional. | Fick e Hijmans (2017), Brown et al. (2018) e Karger et al. (2023). |
+| 29 | Compara fatores multiplicativos, anomalias aditivas, denominadores pequenos e cálculo de BIO15 após harmonizar meses. | Exercício de dois meses. Os produtos históricos preservam o método e os valores já aprovados. |
+| 34 | Explica por que diferenças contínuas e discordância binária respondem a perguntas distintas. Distingue incertezas climática, ecológica, observacional e metodológica. | Karger et al. (2023) e Owens et al. (2013). Mantém o contraste paleoclimático arquivado. |
+| 40 | Integra pergunta, resposta observada, disponibilidade, avaliação e transferência nos cinco casos. | Retoma os desenhos aprovados e propõe planejamento e critérios de revisão em ODMAP. |
+
+A pertinência foi conferida para a [formulação original de MaxEnt](https://www.schapire.net/papers/ecolmod.pdf), a [interpretação estatística](https://doi.org/10.1111/j.1472-4642.2010.00725.x), a [seleção e avaliação no ENMeval](https://doi.org/10.1111/2041-210X.13628) e a [reconstrução CHELSA-TraCE21k](https://cp.copernicus.org/articles/19/439/2023/).
+
+### Lista final de verificação
+
+- **Científica e didática.** Conferir com o autor se a profundidade dos nove capítulos atende ao padrão dos pilotos. Interpretar os casos históricos dentro dos desenhos e domínios já documentados.
+- **Computacional.** Os dois exemplos simulados em GLM do ZIP extraído produziram as tabelas e o gráfico previstos. Os trechos literais dos capítulos 16, 22 e 30 passaram no teste focal. Os percursos condicionados dependem dos insumos listados no guia de reprodutibilidade.
+- **Gráfica e editorial.** A prova HTML privada reúne texto, figuras e numeração. Conferir a capa e a leitura das capturas legadas na revisão de publicação.
+- **Decisões do autor.** Validar ordem e grafia da autoria, afiliações, créditos, capa e licença editorial. Registrar o encaminhamento de ficha catalográfica, ISBN e DOI.
+- **Bloqueios de publicação.** Concluir a autorização por produto para redistribuir dados e derivados e confirmar o mecanismo de acesso. A avaliação atual é realizada por prova privada.
+
+O Playwright conferiu a navegação, as âncoras e a ausência de rolagem horizontal indevida a 390 px. Foram capturadas individualmente 60 ocorrências de figuras na largura de leitura de 678 px em desktop. A triagem visual usou cinco pranchas e a inspeção ampliada priorizou as duas figuras novas. Rótulos pequenos nas capturas históricas do Wallace e do MaxEnt Java e legendas de alguns painéis cartográficos continuam a exigir ampliação em telas estreitas. Os originais e resultados foram preservados.

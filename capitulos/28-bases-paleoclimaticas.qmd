@@ -4,6 +4,16 @@ Para projetar o modelo do tucano em outra época, precisamos de campos que repre
 
 Um modelo de circulação global (GCM) calcula a evolução de componentes como atmosfera e oceano sob condições de contorno especificadas. Um raster de 10 minutos de arco pode resultar da redução de escala de uma simulação muito mais grossa. A célula pequena ajuda a representar gradientes topográficos, mas não aumenta a resolução física do GCM original.
 
+## Do clima simulado à camada que o modelo ecológico lê
+
+O GCM fornece uma resposta aproximada da circulação a forçantes e condições de contorno de uma época. Para o LGM, alterações em gelo e nível do mar ajudam a definir essa configuração. A simulação representa processos em uma malha física de grande escala. Uma climatologia resume as condições simuladas numa janela temporal, por exemplo médias de precipitação de cada mês. Um ano seco individual e a média climatológica de janeiro são grandezas diferentes.
+
+A redução de escala transpõe a informação da simulação para uma grade mais fina. Um método pode interpolar a mudança simulada e combiná-la com uma climatologia de referência com maior detalhe espacial. Em uma razão mensal, uma mudança de 0,8 no campo de grande escala pode ser aplicada tanto a uma célula de referência com 100 mm como a outra com 150 mm. As duas passam a 80 e 120 mm. O detalhe entre células vem da referência, enquanto a razão vem da simulação. A grade refinada não acrescenta observações do clima glacial. Outros produtos usam tratamento próprio da orografia, das superfícies de terra e da projeção. Leia a descrição do produto antes de equiparar as camadas [@brown2018paleo; @karger2023trace].
+
+A climatologia de referência também precisa ser compatível com o ajuste do tucano. Se o modelo aprendeu na escala do WorldClim 2.1, uma camada paleoclimática corrigida com referência do WorldClim 1.4 traz uma diferença a examinar. O próximo capítulo descreve a ponte mensal para o contraste do livro. Compare os dois GCMs dentro da mesma época para investigar sensibilidade, e compare épocas mantendo identificável o GCM. Esses são desenhos distintos.
+
+## Quais campos sustentam a prática
+
 | Produto | Janela e resolução | Papel no caso |
 |:--|:--|:--|
 | WorldClim 2.1 | 1970–2000, 10′ | Referência observacional interpolada utilizada na calibração [@fick2017]. |

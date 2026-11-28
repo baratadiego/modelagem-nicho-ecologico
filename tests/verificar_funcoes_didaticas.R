@@ -26,3 +26,14 @@ paleo <- new.env()
 eval(parse(text = linhas[seq.int(inicio + 1L, fim - 1L)]), paleo)
 stopifnot(identical(unname(paleo$escore >= paleo$p10), c(FALSE, TRUE)),
           identical(round(paleo$janela$discordancia_pct, 1), c(10.7, 22.9)))
+
+# Execute o exemplo publicado de MaxEnt, incluindo a normalização do peso.
+linhas <- readLines("capitulos/16-entendendo-maxent.qmd", encoding = "UTF-8")
+inicio <- match("```r", linhas)
+fim <- which(linhas == "```" & seq_along(linhas) > inicio)[1]
+stopifnot(!anyNA(c(inicio, fim)))
+maxent <- new.env()
+eval(parse(text = linhas[seq.int(inicio + 1L, fim - 1L)]), maxent)
+stopifnot(isTRUE(all.equal(unname(maxent$beta_calor), log(6))),
+          isTRUE(all.equal(sum(maxent$pesos), 2)),
+          isTRUE(all.equal(unname(maxent$massa / maxent$referencia), c(.5, 3))))

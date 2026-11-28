@@ -2,6 +2,19 @@
 
 Quando mapas de uma ave divergem, a origem pode ser a amostra de presenças, as partições, a complexidade, os preditores, a área de calibração ou o clima de transferência. Excluir uma fonte do exercício não implica que ela seja pequena. Aqui examinamos somente a sensibilidade a quatro configurações plausíveis, com dados, partições e projeção fixos. Para investigar incerteza de amostragem ou de M, mude uma dessas escolhas sob um desenho distinto.
 
+## Separar as fontes antes de resumir
+
+Imagine dois mapas do tucano que diferem perto da borda do domínio. Pode ter mudado o conjunto de ocorrências, a região disponível, a complexidade do ajuste ou a camada que alimenta a projeção. Se todas essas escolhas variam juntas, o mapa de diferença não identifica qual mudança produziu o contraste. Fixe as demais entradas, altere uma escolha e registre qual componente o exercício investiga [@zurell2020].
+
+| Componente | Exemplo de contraste | Evidência adicional |
+|:--|:--|:--|
+| Observacional | Registros brutos e registros com precisão revisada | Conferência independente de coordenadas e protocolos de observação. |
+| Metodológico | Classes de funções e regularização com dados e teste comuns | Diagnósticos por bloco e comparação do número de termos ativos. |
+| Ambiental | Mesma função aplicada a duas climatologias | Comparabilidade de unidade, período, resolução e cobertura. |
+| Ecológico | Relação mantida ou alterada entre regiões | Amostra independente e informação sobre dispersão, habitat e interações. |
+
+Neste capítulo, os quatro ajustes compartilham a amostra e o ambiente. O desvio entre valores é um resumo de sensibilidade às configurações. Para estimar quanto o mapa mudaria com novos levantamentos, precisaríamos incorporar a variação da amostragem. Uma classificação por maioria também depende do conjunto de candidatos admitidos e do limiar. Se mudar a máscara ou a escala de saída, compare primeiro a definição e a cobertura dos mapas [@zurell2020; @owens2013mop].
+
 ## Comparar previsões na mesma grade
 
 Imagine duas células com média de adequabilidade igual a 0,6. Na primeira, os quatro ajustes retornam 0,6. Na segunda, dois retornam 0,4 e dois retornam 0,8. A média esconde essa diferença. Se o corte é 0,5, a primeira célula recebe a mesma classe nos quatro ajustes, enquanto a segunda divide as classificações. Leia o mapa de tendência junto ao de variação. Aqui variamos configurações sobre a mesma amostra, portanto a dispersão descreve sensibilidade a essas escolhas, sem estimar a incerteza de amostrar outra população.

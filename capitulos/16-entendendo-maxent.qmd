@@ -8,7 +8,29 @@ Nesse problema, proximidade significa minimizar a divergência de Kullback–Lei
 
 Uma forma de escrever o contraste é $p(x) \propto q(x) \exp(\sum_j \beta_j f_j(x))$. A constante de normalização faz as massas somarem um no universo considerado. Os coeficientes modificam a referência na direção das condições em que as presenças foram registradas.
 
-## Um contraste numérico fictício
+## Calcular o peso antes de ajustar
+
+Suponha que a referência de uma ave tenha 80% de células frias e 20% quentes. Entre as presenças, as proporções observadas são 40% e 60%. A restrição didática pede que o modelo reproduza a frequência de calor entre presenças. Com $f(x)=1$ no quente e $0$ no frio, a média de $f$ é exatamente a massa da classe quente. Na ausência dessa restrição, a distribuição que minimiza $D_{KL}$ é a própria $q$. Com ela, o modelo redistribui massa entre classes e mantém a proporção relativa das células dentro de cada classe, onde nenhuma outra variável as distingue [@phillips2006; @elith2011].
+
+Para o frio, o peso inicial é $0{,}8\,e^0=0{,}8$. Para o quente, é $0{,}2\,e^\beta$. Divida uma classe pela outra. A constante comum desaparece:
+
+$$
+\frac{p(\mathrm{quente})}{p(\mathrm{fria})}
+=\frac{0{,}2}{0{,}8}e^\beta
+=\frac{0{,}6}{0{,}4}.
+$$
+
+Logo, $e^\beta=(0{,}6/0{,}4)/(0{,}2/0{,}8)=6$ e $\beta=\log 6\approx1{,}792$. O seis é o fator da razão quente/frio em relação à referência. Multiplicado por 0,2, produz peso 1,2. Ao dividir os pesos 0,8 e 1,2 por sua soma $Z=2$, obtemos massas 0,4 e 0,6. As razões normalizadas em relação à disponibilidade são $0{,}4/0{,}8=0{,}5$ e $0{,}6/0{,}2=3$. A razão entre esses dois contrastes continua sendo seis.
+
+![A mesma ave fictícia sob duas distribuições. A referência tem 20% de células quentes. O peso relativo seis e a normalização por dois levam a 60% da massa ajustada em células quentes.](../figuras/graficos/cap16-massas.svg){#fig-cap16-massas fig-alt="Duas barras de 100 por cento. A referência apresenta 80 por cento frio e 20 quente. O modelo apresenta 40 por cento frio e 60 quente. Frio e quente estão rotulados."}
+
+Na @fig-cap16-massas, a barra ajustada representa um total distribuído entre classes. Se o domínio tiver 100 células com referência uniforme, as 80 frias dividirão 0,4, e as 20 quentes dividirão 0,6. Uma célula fria terá massa 0,005 e uma quente, 0,03. A multiplicação por seis diz respeito ao peso relativo por célula. A massa 0,6 pertence ao conjunto das células quentes, sem interpretação como probabilidade de ocupação de cada uma.
+
+## Conferir a normalização em R
+
+O bloco implementa a conta sem ajustar um novo modelo. Compare as somas e confirme a diferença entre massa agregada de uma classe e razão em relação à referência.
+
+
 
 ```r
 # 20% das células disponíveis são quentes; 60% das presenças são quentes.
@@ -23,6 +45,12 @@ stopifnot(isTRUE(all.equal(massa, alvo)))
 ```
 
 Aqui há uma única restrição, sem penalização. A classe quente recebe 60% da massa ajustada, sem que isso indique chance de presença em cada célula quente. No caso contínuo, o contraste depende da cobertura do ambiente, da representatividade das presenças e do processo de coleta.
+
+## Por que a escala da saída importa
+
+Em um domínio fixo com 100 células uniformes, normalize os pesos para ler a saída como massa *raw* sobre a grade de calibração. Compare cada massa à referência $1/100$ para obter a razão 0,5 ou 3. A escala exponencial do maxnet é calculada como $\exp(\mathrm{link})$ e conserva a constante aprendida no ajuste. No exemplo teórico, o log da razão é $\beta f(x)-\log Z$. Em uma implementação, confirme o intercepto e o domínio sobre o qual foi feita a normalização antes de comparar valores entre programas [@elith2011; @merow2013; @phillips2017].
+
+A transformação que produz *cloglog* opera sobre a função linear e uma constante de escala do modelo. Para entender o efeito de uma intensidade \(\lambda\), suponha que ela seja 0,2 evento por célula fria e 1,2 por célula quente em um exemplo separado de processo de Poisson. As chances de pelo menos um evento seriam $1-e^{-0,2}\approx0{,}181$ e $1-e^{-1,2}\approx0{,}699$. A intensidade desse exemplo foi suposta. As massas de presença e fundo não a identificam por si. Se não há calibração independente da intensidade, o resultado do software é interpretado como adequabilidade relativa. A ordenação se preserva sob transformação estritamente crescente, mas o contraste numérico e o limiar têm outra escala.
 
 | Saída | Como ler |
 |:--|:--|

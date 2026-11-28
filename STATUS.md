@@ -146,3 +146,7 @@ Resultados históricos da v0.3:
 ## Política de compilação vigente
 
 O PR de desenvolvimento compila apenas HTML. PDF e EPUB e seus testes permanecem disponíveis via workflow manual para revisão final, publicação 1.0 ou solicitação do autor.
+
+## Fechamento focal da revisão editorial da v0.9.1
+
+A sexta rodada concentrou a revisão nos capítulos 15, 16, 19, 24, 26, 28, 29, 34 e 40. O relatório editorial registra o aprofundamento por capítulo e as decisões pendentes. O exemplo literal de normalização do MaxEnt passou junto dos testes dos pilotos. As duas práticas em GLM do ZIP extraído em diretório novo produziram as saídas esperadas. Os resultados científicos arquivados foram preservados.

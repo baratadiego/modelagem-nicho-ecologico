@@ -12,6 +12,18 @@ Imagine que duas aves fictícias respondam à temperatura: uma ocupa principalme
 
 Essas formas entram na função ajustada. Aplicar cloglog à soma pode mudar a aparência da curva, mesmo com L. O multiplicador de regularização altera a penalização dos termos. A quantidade de coeficientes ativos é um indício de flexibilidade, mas também importam seus valores, os nós e as interações.
 
+## O que se perde quando a curva é flexível demais
+
+Uma função linear acrescenta sempre a mesma mudança ao preditor linear para cada unidade de temperatura. Uma função quadrática permite uma mudança de inclinação. Funções *hinge* admitem uma mudança a partir de um nó. A figura de transformações mostra as formas disponíveis antes de elas receberem coeficientes. Um modelo com mais classes permitidas pode terminar com poucos termos ativos, porque a penalização elimina ou reduz contribuições que o contraste sustenta mal [@phillips2017; @warren2011].
+
+Pense em um exemplo ilustrativo de avaliação, sem ajuste novo. Três curvas comparáveis apresentam perdas fictícias de treino 0,31, 0,22 e 0,13. Nos blocos retidos, as perdas são 0,33, 0,25 e 0,40. A primeira curva deixa sinal útil sem representar, pois a perda é maior nos dois conjuntos do que na segunda. A terceira acompanha melhor as localidades de treino e erra mais fora delas. Isso é evidência compatível com sobreajuste ao desenho amostral. A curva intermediária generaliza melhor **nesse teste**. Uma partição que confunda região, clima e esforço pode mudar o diagnóstico [@roberts2017].
+
+Aumentar o multiplicador de regularização muda o custo de manter termos no modelo. Ele pode reduzir oscilações espúrias e também apagar relações reais se a penalização for forte demais. No painel do Wallace que compara classes e regularização, uma opção *LQ* descreve o conjunto de formas elegíveis. Procure os termos ativos e o desempenho nos blocos antes de concluir que o ajuste ficou mais complexo.
+
+![Perdas fictícias para as mesmas três curvas no treino e nos blocos retidos. A curva mais flexível teve a menor perda de treino, enquanto a intermediária teve a menor perda de avaliação.](../figuras/graficos/cap19-generalizacao.svg){#fig-cap19-perdas fig-alt="A perda de treino cai de 0,31 a 0,13. A perda espacial cai de 0,33 a 0,25 e sobe a 0,40."}
+
+A @fig-cap19-perdas mostra por que a diferença entre treino e avaliação ajuda a interpretar o ajuste. O desenho do teste determina a distância geográfica e ambiental que a curva precisou transpor.
+
 ## Inspecionar formas e comparar configurações fictícias
 
 ```r

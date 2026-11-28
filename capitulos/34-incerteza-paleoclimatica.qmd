@@ -4,6 +4,14 @@ Uma projeção pode ser sensível à reconstrução, ao modelo ecológico e à t
 
 Se dois escores ficarem em lados opostos do P10, a classificação muda mesmo quando os valores são próximos. Também é possível obter a mesma classe em dois mapas com escores bem diferentes. Por isso lemos os dois tipos de painel em conjunto. O contraste testa a sensibilidade aos campos adotados. Processos demográficos, mudanças de habitat e outras escolhas de reconstrução continuam fora dessa comparação.
 
+## Interpretar o que mudou no contraste
+
+Quando CCSM4 e MIROC-ESM discordam para o LGM sob a mesma função e limiar, o contraste isola sensibilidade aos dois campos climatológicos escolhidos. Ele deixa subordinados ao desenho a harmonização, os preditores e a regra de projeção. Uma nova referência, máscara costeira ou escala pode mudar as áreas comparáveis. O diagnóstico de novidade informa onde o contraste também depende de extrapolação [@karger2023trace; @owens2013mop].
+
+Há outras fontes. Na dimensão **observacional**, datas, coordenadas e atribuição taxonômica delimitam a amostra. Na dimensão **ecológica**, manter a relação chuva–adequabilidade ao longo do tempo é uma hipótese. Na dimensão **metodológica**, M, a regularização e o limiar definem a amplitude e o significado do contraste. Um mapa que combine todas essas escolhas sem registro de desenho dificulta a atribuição de causas. A documentação permite distinguir por que uma célula mudou de classe e qual informação ainda falta [@zurell2020; @thuiller2024].
+
+Para ler a figura, procure primeiro células previstas nos dois GCMs. Compare depois a classificação e a diferença contínua. Como exemplo de leitura, escores 0,40 e 0,43 ficam de lados opostos do P10 de cerca de 0,412, com diferença de 0,03. Já 0,60 e 0,80 têm diferença de 0,20 e a mesma classe acima do P10. Os dois exemplos são didáticos. A fração observada de discordância deve usar como denominador a área de previsão comum.
+
 ![Concordância de classes no P10 fixo e amplitude entre CCSM4 e MIROC-ESM. Bege indica ausência de estimativa conjunta na janela; branco fora dos painéis é margem da página. O tracejado delimita M. Países e rios atuais.](../figuras/mapas/paleoclima-v08-fig4.png){#fig-v08-acordo fig-alt="Mapas de concordância P10 e amplitude para Holoceno Médio e LGM, com contorno de M."}
 
 Em **10,98 milhões de km²** comparáveis, as reconstruções discordam em **1,17 milhão de km²** no Holoceno Médio e **2,51 milhões de km²** no LGM. As medianas da amplitude contínua foram 0,049 e 0,086 cloglog. O contraste é específico dos dois GCMs e do método de harmonização. A diferença mediana entre a projeção harmonizada e a projeção com campos legados sem ajuste ficou entre 0,022 e 0,024. A fração de mapa acima de um limiar também depende da área de projeção. Dentro da M original, a área P10 estável no LGM variou de 3,95 a 4,04 milhões de km²; a janela completa responde a outra pergunta espacial.
