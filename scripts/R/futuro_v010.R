@@ -76,7 +76,8 @@ executar_futuro <- function(cache = ".trabalho-local/futuro-v010/insumos",
   avisos <- compartimentos <- list()
   for (i in seq_len(nrow(fontes))) {
     r <- rast(file.path(cache, fontes$arquivo[i]))
-    stopifnot(nlyr(r) == 12L, same.crs(r, alvo),
+    meses <- as.integer(sub("^.*_", "", names(r)))
+    stopifnot(nlyr(r) == 12L, identical(meses, 1:12), same.crs(r, alvo),
               max(abs(res(r) - res(alvo))) < 1e-8, max(abs(origin(r) - origin(alvo))) < 1e-8)
     r <- crop(r, ext(alvo), snap = "near")
     stopifnot(compareGeom(r, alvo))

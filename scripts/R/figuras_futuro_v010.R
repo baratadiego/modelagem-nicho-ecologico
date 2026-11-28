@@ -26,24 +26,27 @@ figuras_futuras <- function(privado = ".trabalho-local/futuro-v010/produtos",
                 main = c("A   Presente", "B   MIROC6 · 2081–2100")[j])
     contorno()
   }
-  categ <- function(r, col, titulo, legenda) {
+  trans <- c("#e9e0c9", "#247c92", "#ac5800", "#24604d")
+  nov <- c("#d9e8de", "#326b9c", "#b45813")
+  votos <- c("#dedede", "#bbc9e0", "#6c8dab", "#233f63")
+  categ <- function(r, col, titulo) {
     terra::plot(r, col = col, breaks = seq(-.5, length(col) - .5), legend = FALSE,
                 axes = TRUE, main = titulo)
     contorno()
-    legend("bottomleft", legenda, fill = col, cex = .67, bg = "white", box.col = "#a8b2b9")
   }
-  categ(r[[3]], c("#e9e0c9","#247c92","#ac5800","#24604d"),
-        "C   Transição pelo P10", c("Estável abaixo", "Ganho", "Perda", "Estável acima"))
-  categ(r[[4]], c("#d9e8de","#326b9c","#b45813"),
-        "D   Novidade ambiental", c("Dentro da envoltória","Combinação nova","Fora da faixa"))
-  categ(r[[5]], c("#dedede","#bbc9e0","#6c8dab","#233f63"),
-        "E   Concordância no SSP2-4.5", paste(0:3, "de 3 GCMs"))
+  categ(r[[3]], trans, "C   Transição pelo P10")
+  categ(r[[4]], nov, "D   Novidade ambiental")
+  categ(r[[5]], votos, "E   Concordância no SSP2-4.5")
   plot.new()
-  text(.05, .80, "Complexo Ramphastos tucanus", adj = 0, font = 3, cex = 1.1)
-  text(.05, .66, "Cloglog · grade de 10′ · WGS 84", adj = 0)
-  text(.05, .52, "B–D: MIROC6 · SSP2-4.5 · 2081–2100", adj = 0)
-  text(.05, .38, "E: três GCMs · 2081–2100", adj = 0)
-  text(.05, .24, "Branco: sem previsão", adj = 0)
+  text(.02, .97, "Cloglog · 10′ · WGS 84", adj = 0, cex = .88)
+  text(.02, .88, "B–E: SSP2-4.5 · 2081–2100", adj = 0, cex = .88)
+  legend(.02, .81, c("Estável abaixo", "Ganho", "Perda", "Estável acima"), fill = trans,
+         title = "C  Transição", xjust = 0, cex = .86, bty = "n")
+  legend(.49, .81, c("Dentro da envoltória", "Combinação nova", "Fora da faixa"), fill = nov,
+         title = "D  Novidade", xjust = 0, cex = .86, bty = "n")
+  legend(.02, .32, paste(0:3), fill = votos, horiz = TRUE,
+         title = "E  GCMs no P10 ou acima", xjust = 0, cex = .86, bty = "n")
+  text(.02, .05, "Branco: sem previsão", adj = 0, cex = .88)
   invisible(dev.off())
 
   t <- subset(a, dominio == "M" & regra == "P10" & modo == "clamp")

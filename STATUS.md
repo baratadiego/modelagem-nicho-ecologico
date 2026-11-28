@@ -160,3 +160,5 @@ A sétima rodada acrescentou os esquemas prioritários, o laboratório espacial 
 ## Aplicação v0.10
 
 Foram processados 27 campos climáticos mensais WorldClim 2.1 CMIP6 e reproduzidas 16.423 células contemporâneas com diferença máxima zero. Os 46 capítulos mantêm os caminhos históricos dos casos, agora numerados de 41 a 46. Os rasters e objetos de calibração permanecem locais. A aplicação é condicional ao modelo de precipitação, com três GCMs e sem estimativa de ocupação, risco ou dispersão. A [metodologia e proveniência](dados/metadados/futuro-v010.md) documentam as decisões. A publicação e as licenças finais seguem pendentes.
+
+A prova HTML de 52 páginas passou nos testes locais de navegação e legibilidade. As três novas figuras foram conferidas em desktop e tela estreita. As transições pelo P10 foram verificadas diretamente nos 27 rasters privados. O PR #82 reúne as evidências e aguarda revisão independente.
