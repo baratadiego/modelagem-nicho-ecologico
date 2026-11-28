@@ -93,7 +93,16 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
       await mobile.goto(pathToFileURL(file).href);
       const overflow = await mobile.evaluate(() =>
         document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      if (overflow > 2) errors.push(`${relative}: rolagem horizontal da página a 390 px (${overflow}px)`);
+      if (overflow > 2) {
+        const salientes = await mobile.evaluate(() => {
+          const largura = document.documentElement.clientWidth;
+          return [...document.body.querySelectorAll('*')]
+            .filter(el => el.getBoundingClientRect().right > largura + 2)
+            .map(el => `${el.tagName}${el.id ? '#' + el.id : ''}`)
+            .slice(0, 12);
+        });
+        errors.push(`${relative}: rolagem horizontal a 390 px (${overflow}px), elementos: ${salientes.join(', ')}`);
+      }
     }
     await mobile.close();
   } finally { await browser.close(); }

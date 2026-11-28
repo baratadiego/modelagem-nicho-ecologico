@@ -19,6 +19,7 @@ main.content { min-width: 0; overflow-wrap: anywhere; }
 main pre { max-width: 100%; overflow-x: auto; }
 main :not(pre) > code { white-space: normal; }
 @media (max-width: 575.98px) {
+  html, body { max-width: 100%; overflow-x: clip; }
   main.content { overflow-x: clip; }
   main table { width: 100%; table-layout: fixed; }
   main.content > section, main .quarto-figure, main figure { min-width: 0; max-width: 100%; }
