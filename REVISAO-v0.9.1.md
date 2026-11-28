@@ -122,3 +122,12 @@ Na prova, o rodapé da capa passava sobre a última linha de contorno. A posiç�
 O pacote ZIP foi extraído em pasta nova. Os dois exercícios em R padrão produziram `areas.csv`, `comparacao.csv`, `comparacao.png` e `avaliacao.csv`. Em `percurso-r/`, o ensaio offline de `Rscript -e 'renv::restore(prompt=FALSE)'` com biblioteca vazia parou no bootstrap de renv 1.3.1 porque não havia pacote em cache acessível nem repositório offline. A tentativa não testa disponibilidade no CRAN. A instalação completa segue por validar em ambiente com repositório autorizado.
 
 As pendências científicas sobre Último Interglacial, paleolitoral e esforço amostral delimitam a interpretação e não exigem refazer os casos para a prova privada. Licenças dos produtos, autoria, afiliação, créditos, ficha catalográfica, ISBN e DOI da obra são decisões separadas de liberação pública. A conferência integral por capítulo, a pertinência bibliográfica fora das passagens verificadas e a inspeção individual das figuras históricas ainda estão em aberto.
+
+| Figura revista individualmente na largura do texto | Decisão |
+|:--|:--|
+| `cap02-nichos.svg` | Eixos e elipses legíveis. Mantida a indicação de cenário esquemático. |
+| `cap02-espacos.svg` | Letras A, B e C permitem comparar painéis sem depender da cor. Mantido. |
+| `cap02-bam.svg` | A interseção central é legível. Os rótulos A e B cruzam contornos laterais. Reposicionamento pendente na revisão gráfica. |
+| `wallace-01.png` | O limite de registros destacado pela seta é legível. Os textos secundários do painel exigem ampliação. Preservada a captura autêntica. |
+| `cap17/03-interface.png` | Configuração linear e seleção cloglog distinguíveis. Caminhos truncados pela própria interface. Use o roteiro textual para reproduzir os caminhos. |
+| `paleoclima-v08-fig3.png` | Títulos dos quatro cenários e classes de novidade distinguíveis. Atualizado o texto alternativo após conferir a localização dos sinais. |
