@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.10 em revisão
+
+- Revisão do PR #82. Aquisição convencional com manifesto congelado, auditoria espacial das máscaras, mudanças percentuais, painel de concordância 3 × 3 e atividade autocontida.
+- Inseridos seis capítulos de clima futuro e renumerados os casos no sumário, com URLs preservadas.
+- Reproduzida a previsão contemporânea e executadas 27 transferências CMIP6 do modelo fixo. Incluídos diagnósticos, áreas, figuras, inventários e práticas.
+
 ## 0.9.1 em revisão
 
 - Finalizados os esquemas de precipitação, rasters e novidade, aprimorada a redução de escala e acrescentados um laboratório espacial de limiares e barras dinâmicas no MaxEnt. Acabamento focal dos capítulos 19 e 40.

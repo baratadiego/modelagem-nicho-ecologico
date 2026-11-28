@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="264" viewBox="0 0 720 264" role="img">
+<title>Climas do passado, do presente e do futuro</title>
+<rect width="720" height="264" fill="white"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" font-size="19" fill="#173345">
+<rect x="15" y="20" width="215" height="162" rx="9" fill="#f3e8d5"/>
+<rect x="252" y="20" width="215" height="162" rx="9" fill="#dcebe2"/>
+<rect x="489" y="20" width="215" height="162" rx="9" fill="#dceaf3"/>
+<text x="122" y="49" font-weight="bold">Passado</text><text x="122" y="89">LGM (≈ 21 ka)</text><text x="122" y="123">Holoceno Médio</text><text x="122" y="152">(≈ 6 ka)</text>
+<text x="360" y="49" font-weight="bold">Presente</text><text x="360" y="92">1970–2000</text><text x="360" y="132">Referência do ajuste</text>
+<text x="596" y="49" font-weight="bold">Futuro</text><text x="596" y="89">2041–2060</text><text x="596" y="121">2061–2080</text><text x="596" y="153">2081–2100</text>
+<path d="M122 183v22h474m0-22v22m-236-22v22m228-7 8 7-8 7" fill="none" stroke="#54717c" stroke-width="3"/>
+<text x="360" y="246">Sequência conceitual, sem escala temporal proporcional</text>
+</g></svg>

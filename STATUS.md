@@ -1,10 +1,10 @@
 # Estado do projeto
 
-Atualizado em 27 de novembro de 2026. Este arquivo distingue trabalho executado de trabalho planejado.
+Atualizado em 28 de novembro de 2026. Este arquivo distingue trabalho executado de trabalho planejado.
 
 ## Versão atual
 
-0.9.1, na branch `desenvolvimento/v0.9.1`, em revisão editorial; a versão 0.9 está integrada à main. A [matriz de revisão](REVISAO-v0.9.1.md) registra as pendências de liberação.
+0.10, em desenvolvimento na branch desenvolvimento/v0.10. A versão 0.9.1 foi aprovada e consolidada na main.
 
 
 ## Capítulos concluídos
@@ -156,3 +156,13 @@ O renv restaurou 218 pacotes em biblioteca nova no Windows, com acesso ao CRAN e
 A diretriz de comunicação visual foi incorporada à v0.9.1. A cobertura dos temas e os recursos interativos selecionados constam do [inventário prioritário](figuras/INVENTARIO-PRIORITARIO-v091.md). A aprovação desta prova e as exportações editoriais finais seguem pendentes.
 
 A sétima rodada acrescentou os esquemas prioritários, o laboratório espacial de limiares e as barras do MaxEnt. As pendências de consolidação interna e de publicação estão separadas no relatório editorial.
+
+## Aplicação v0.10
+
+Foram processados 27 campos climáticos mensais WorldClim 2.1 CMIP6 e reproduzidas 16.423 células contemporâneas com diferença máxima zero. Os 46 capítulos mantêm os caminhos históricos dos casos, agora numerados de 41 a 46. Os rasters e objetos de calibração permanecem locais. A aplicação é condicional ao modelo de precipitação, com três GCMs e sem estimativa de ocupação, risco ou dispersão. A [metodologia e proveniência](dados/metadados/futuro-v010.md) documentam as decisões. A publicação e as licenças finais seguem pendentes.
+
+A prova HTML de 52 páginas passou nos testes locais de navegação e legibilidade. As três novas figuras foram conferidas em desktop e tela estreita. As transições pelo P10 foram verificadas diretamente nos 27 rasters privados. O PR #82 reúne as evidências e aguarda revisão independente.
+
+## Primeira revisão do PR #82
+
+Confirmadas as 27 combinações e os hashes congelados. As máscaras foram comparadas célula a célula e as 22 lacunas em M correspondem à ausência dos doze meses futuros. Acrescentados percentuais sobre a área contemporânea no P10 ou acima, contrastes de BIO12 e BIO15, painel de concordância e atividade em R padrão. O modelo e as previsões arquivadas foram preservados.

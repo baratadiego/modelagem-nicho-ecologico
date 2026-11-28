@@ -6,7 +6,7 @@ Consulte este arquivo, `STATUS.md` e `PROJETO-EDITORIAL.md` antes de iniciar qua
 
 - Livro científico-didático de acesso aberto do LAMEN/UNIFAP: **Modelagem de Nicho Ecológico e Distribuição de Espécies**; subtítulo: *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*.
 - Fundamentos aplicáveis a diferentes grupos taxonômicos; exemplos, exercícios e estudos de caso exclusivamente com aves, com ênfase amazônica e neotropical.
-- Primeira edição: modelagem do presente e do passado. Público: graduação e pós-graduação. Não integrar ao Moodle nesta etapa.
+- Primeira edição: modelagem do passado, do presente e do futuro. Público: graduação e pós-graduação. Não integrar ao Moodle nesta etapa.
 - Preserve decisões de `PROJETO-EDITORIAL.md` e capítulos aprovados pelo autor. Não presuma aprovação quando ela não estiver documentada.
 
 ## Ciência e pedagogia

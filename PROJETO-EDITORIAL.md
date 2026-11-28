@@ -1,6 +1,6 @@
 # Projeto editorial
 
-Escopo: fundamentos multitaxonômicos, exemplos exclusivamente de aves; passado e presente na primeira edição; sem Moodle. A obra deverá ter rigor científico e qualidade visual de uma referência acadêmica para graduação, pós-graduação e pesquisadores. Usar português brasileiro e nomes científicos em itálico. Explicar conceitos, parâmetros, resultados e interpretações de forma progressiva. Identificar exemplos fictícios, registrar versões e licenças e proteger coordenadas sensíveis.
+Escopo: fundamentos multitaxonômicos, exemplos exclusivamente de aves; passado, presente e futuro na primeira edição; sem Moodle. A obra deverá ter rigor científico e qualidade visual de uma referência acadêmica para graduação, pós-graduação e pesquisadores. Usar português brasileiro e nomes científicos em itálico. Explicar conceitos, parâmetros, resultados e interpretações de forma progressiva. Identificar exemplos fictícios, registrar versões e licenças e proteger coordenadas sensíveis.
 
 ## Níveis de conteúdo
 
@@ -32,6 +32,7 @@ O guia adotado desde a v0.7.1 especifica painéis identificados por A/B/C, tipog
 | v0.8 | Modelagem paleoclimática, após o caso real auditado, com compatibilidade de preditores, novidade ambiental e incerteza de transferência. |
 | v0.9 | Estudos de caso com perguntas, desenho e resultados rastreáveis. Cada caso ensina um problema distinto. A triagem anterior ao ajuste estabelece se a amostra, a resolução dos preditores e o esforço permitem responder à pergunta. Quando o desenho for inviável, apresentar evidência da triagem e condições para retomada, com proteção das localidades sensíveis. |
 | v0.9.1 | Revisão científica e gráfica integral com o guia v0.7.1. Conferir referências, limitações, licenças, autoria, acessibilidade e HTML, PDF e EPUB na revisão final autorizada. Preparar a lista de publicação. Issue #47. |
+| v0.10 | Transferência para climas futuros com CMIP6, avaliação de suporte, transições espaciais e interpretação para conservação. Seis capítulos novos antes dos estudos de caso. Issues #75–81. |
 | v1.0 | Publicação após aprovação científica, gráfica e editorial do autor. |
 
 O [relatório editorial da v0.9.1](REVISAO-v0.9.1.md) concentra a matriz dos capítulos, a situação da reprodutibilidade e os bloqueios de publicação. A preparação editorial usa o HTML como prova inicial. A geração de provas em PDF e EPUB depende de autorização explícita.

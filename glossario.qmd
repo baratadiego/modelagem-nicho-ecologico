@@ -16,3 +16,9 @@
 | Omissão | Fração das presenças avaliadas com escore abaixo do limiar aplicado. |
 | Reconstrução paleoclimática | Estimativa de condições climáticas passadas. O modelo de circulação, o método de espacialização e as máscaras afetam as inferências. |
 | Transferência | Aplicação do modelo ajustado a outra região ou período, com preditores compatíveis e indicação do suporte ambiental. |
+
+**CMIP6.** Sexta fase do projeto de intercomparação de modelos climáticos acoplados.
+
+**SSP.** Trajetória socioeconômica compartilhada. O rótulo completo do experimento futuro combina essa trajetória com um nível nominal de forçamento radiativo em 2100.
+
+**Horizonte climático.** Janela usada para sintetizar condições climáticas, como o conjunto de médias mensais de 2041–2060. A climatologia não é um mapa para um ano exato.

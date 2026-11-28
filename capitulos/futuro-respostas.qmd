@@ -1,0 +1,21 @@
+# Mudanças climáticas e respostas ecológicas das espécies
+
+Se a estação seca se prolongar, um tucano poderá encontrar frutos em outros meses, em outros locais ou em quantidade insuficiente para sustentar a reprodução. Essas hipóteses ligam chuva a mecanismos ecológicos que podem ser observados no campo. Um mapa de adequabilidade climática responde a uma pergunta anterior: onde a combinação de condições ambientais se parece com as condições associadas aos registros, dada a função ajustada?
+
+## Da mudança climática à mudança biológica
+
+Mudanças na temperatura, na chuva e nos extremos alteram o ambiente que as aves encontram. A resposta pode ocorrer na fenologia, no uso do habitat, no sucesso reprodutivo ou na distribuição. Nas montanhas do Peru, Forero-Medina e colaboradores encontraram deslocamento médio de 49 m para cima em 55 espécies entre dois levantamentos separados por 41 anos [@foreromedina2011]. A resposta média ficou aquém do deslocamento esperado a partir do aquecimento local. Esse resultado ilustra por que mapear uma isoterma e medir a resposta das aves são procedimentos distintos. O caso peruano informa uma pergunta geral sobre mecanismos e defasagens, sem fundamentar a extrapolação daquele deslocamento para o tucano amazônico.
+
+No complexo *Ramphastos tucanus* sensu lato, o modelo do livro usa chuva anual e sazonalidade. Uma associação com BIO15 pode refletir variações no ambiente florestal, história biogeográfica, covariação com preditores omitidos ou o desenho da amostragem. Separar essas hipóteses exige observações adicionais. Sem temperatura, extremos, cobertura e interações, o modelo permite caracterizar um componente da exposição climática, com alcance inferencial limitado [@zurell2020].
+
+## Quatro respostas que podem ocorrer juntas
+
+Uma ave pode mudar seu **comportamento ou desempenho fisiológico** em horas. Buscar sombra reduz a exposição ao calor, mas também pode reduzir o tempo de forrageamento. Para investigar esse mecanismo, combine medições no micro-habitat com observações de atividade. O escore de chuva desta aplicação não incorpora carga térmica corporal.
+
+Uma resposta **fenológica** altera a data de eventos, como reprodução ou uso de um recurso sazonal. Se o pico de frutificação adianta e o pico de demanda dos filhotes permanece, a sobreposição pode diminuir. Acompanhar apenas o mês da primeira observação mistura essa mudança com a detectabilidade. Um desenho com visitas repetidas e registros independentes da frutificação ajuda a separá-las.
+
+Uma resposta **demográfica** aparece em taxas como sobrevivência e recrutamento. Mesmo ocupando a mesma região, uma população pode diminuir se deixar de repor indivíduos. Uma resposta **espacial** pode ser observada quando a ocupação muda de posição ou extensão. Os levantamentos repetidos no Peru permitem comparar distribuições entre épocas [@foreromedina2011]. Um mapa de adequabilidade, por outro lado, pode sugerir onde repetir levantamentos ou instalar sensores. A hipótese de redistribuição só se fortalece se as observações mostrarem uma mudança comparável entre períodos e se explicações como mudança de esforço forem examinadas.
+
+
+
+**Atividade.** Proponha uma série de monitoramento capaz de separar mudança no calendário de frutificação, mudança na detecção do tucano e mudança na ocupação. Identifique a unidade de amostragem e o que deve permanecer comparável entre anos.

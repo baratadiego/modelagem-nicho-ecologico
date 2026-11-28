@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260">
+<title>Desenho das combinações CMIP6</title>
+<rect width="660" height="260" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="22" fill="#172b36" text-anchor="middle">
+<g fill="#e1edf2" stroke="#22577a"><rect x="14" y="14" width="196" height="145" rx="7"/><rect x="232" y="14" width="196" height="145" rx="7"/><rect x="450" y="14" width="196" height="145" rx="7"/></g>
+<text x="112" y="46" font-weight="bold">GCM</text><text x="112" y="78">MIROC6</text><text x="112" y="105">MRI-ESM2-0</text><text x="112" y="132">IPSL-CM6A-LR</text>
+<text x="330" y="46" font-weight="bold">SSP</text><text x="330" y="78">1-2.6</text><text x="330" y="105">2-4.5</text><text x="330" y="132">5-8.5</text>
+<text x="548" y="46" font-weight="bold">Horizonte</text><text x="548" y="78">2041–2060</text><text x="548" y="105">2061–2080</text><text x="548" y="132">2081–2100</text>
+<path d="M112 159v25h436v-25m-218 0v46m-8-8 8 8 8-8" stroke="#22577a" stroke-width="3" fill="none"/>
+<text x="330" y="238" font-weight="bold">27 climatologias mensais de 20 anos</text>
+</g></svg>
