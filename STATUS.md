@@ -71,6 +71,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 ## Testes realizados
 
+- Consolidação do livro-texto no PR #74. O teste executou literalmente o bloco de métricas do capítulo 22, com AUC 0,625 e omissão 0,5. A interface de harmonização reproduziu 88 mm no exemplo de razão mensal. A revisão dos capítulos prioritários está registrada na matriz. A revisão integral continua aberta.
+
 - Segunda rodada da v0.9.1. Práticas complementares dos capítulos 29–34, 36 e 38 executadas com R 4.5.3 e bibliotecas de usuário e de site vazias. Prova privada em HTML compilada e testada após extração do ZIP, incluindo âncoras locais. A restauração integral do lockfile em uma biblioteca nova segue pendente.
 
 - v0.9.1. Prova HTML com 46 entradas em cópia sem insumos privados. Testes R dos percursos fictícios v0.5–v0.7 e das atividades autocontidas da v0.9. Inspeção gráfica por folhas de contato e teste responsivo a 390 px. Instalação de pacotes de uma biblioteca vazia e práticas condicionadas permanecem por verificar.

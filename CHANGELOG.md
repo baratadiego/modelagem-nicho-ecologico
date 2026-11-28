@@ -2,6 +2,9 @@
 
 ## 0.9.1 em revisão
 
+- Incorporada a diretriz de livro-texto. Os capítulos prioritários passaram a explicitar o problema, as escolhas do desenho e a interpretação das figuras. O exemplo de métricas usa interfaces didáticas em R e é executado tal como publicado.
+- Ajustadas a leitura móvel do capítulo 12 e a apresentação do escopo prático em Wallace, MaxEnt e R.
+
 - Acrescentadas práticas independentes para a transferência paleoclimática e para o contraste entre fundos e preditores, testadas em R com bibliotecas novas. Registradas as dependências transitivas dos fluxos históricos.
 - Corrigida a descrição em km² do efeito da harmonização, ampliado o teste de âncoras HTML e atualizadas as informações editoriais sobre a versão aprovada. Preparada prova privada para leitura local.
 
