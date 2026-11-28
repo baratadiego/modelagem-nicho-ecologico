@@ -36,7 +36,7 @@ def classificar_figura(alvo):
     if "screenshots" in alvo.parts:
         return "esquema metodológico", "captura autêntica"
     if "diagramas" in alvo.parts:
-        if nome.startswith("cap02-"):
+        if nome.startswith("cap02-") or nome == "cap31-suporte.svg":
             return "diagrama conceitual", "esquema hipotético"
         natureza = "síntese de registros históricos" if nome == "cap04-filtros.svg" else "esquema explicativo"
         return "esquema metodológico", natureza

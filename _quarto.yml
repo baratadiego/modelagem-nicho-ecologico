@@ -6,6 +6,7 @@ project:
     - scripts/R/preparar_cap04.R
     - materiais/leia-me.md
     - materiais/DEPENDENCIAS.md
+    - materiais/capitulos-10-25/*
     - materiais/capitulos-29-34/transferencia.R
     - materiais/capitulos-36-38/fundo.R
     - dados/metadados/atividades-v091.csv

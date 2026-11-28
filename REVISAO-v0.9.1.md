@@ -236,3 +236,30 @@ Em Windows com R 4.5.3, a biblioteca nova do ZIP extraído recebeu 218 pacotes d
 O [inventário prioritário](figuras/INVENTARIO-PRIORITARIO-v091.md) registra cobertura, lacunas e decisões sobre os recursos sugeridos. O inventário por figura diferencia sua categoria didática da natureza dos dados. A primeira incorporação preserva os diagramas e resultados aprovados, acrescenta um esquema de redução de escala no capítulo 28 e três interações documentadas nos capítulos 16, 22 e 29. As contas estáticas permanecem no manuscrito para todos os formatos.
 
 O Playwright verificou as 46 páginas da prova HTML, incluindo os laboratórios com requisições HTTP bloqueadas, rótulos associados aos campos, respostas a entradas válidas e inválidas, denominador zero e leitura com JavaScript desativado. O modo de impressão do navegador preservou as contas do texto. As capturas dos controles e do novo SVG foram revisadas a 390 e 1.280 px. As exportações finais em PDF e EPUB dependem da rodada editorial autorizada.
+
+## Sétima rodada e fechamento focal
+
+| Capítulo | Produto | Evidência |
+|:--|:--|:--|
+| 10 | Perfis mensais fictícios com totais iguais. | O script em R base verifica BIO12 de 1.200 mm e BIO15 de 0 e 51,71%, conforme a convenção declarada. |
+| 11 | Esquema de recorte, máscara e incerteza posicional. | A célula mantém sua dimensão. O mapa existente permanece como exemplo da mudança de resolução. |
+| 16 | Barras dinâmicas da disponibilidade e da massa. | O exemplo estático permanece no capítulo. |
+| 19 | Legenda identifica as perdas como valores construídos. | Nenhum ajuste originou o gráfico de perdas. |
+| 25 | Grade contínua, classificação estática e laboratório espacial. | A classificação usa ≥, preserva NoData e conta somente células com previsão. |
+| 28 | Grades grosseira, fina de referência e fina resultante em extensão comum. | A razão 0,8 conserva o exemplo de 100/150 para 80/120 mm. |
+| 31 | Envoltória conceitual com três diagnósticos. | Os mapas históricos continuam a mostrar onde cada diagnóstico ocorre. |
+| 40 | Atividades integradas depois da síntese. | O capítulo termina com um plano de investigação avaliável. |
+
+### Consolidação interna
+
+- Conferir a prova HTML e o pacote de atividades, incluindo exemplos estáticos e integração dos novos esquemas na narrativa.
+- Registrar o aceite editorial do autor no PR #74 antes de qualquer integração.
+
+### Publicação e exportações
+
+- **Autoria:** aprovar nomes, ordem, afiliações, créditos, capa e ficha catalográfica.
+- **Direitos de publicação:** confirmar permissão de redistribuição dos dados originais, dados derivados, imagens e materiais de terceiros por produto.
+- **Licenciamento:** estabelecer licenças do texto e do código e documentar condições específicas dos dados e figuras.
+- **Exportação e distribuição:** obter autorização para provas PDF e EPUB, revisar paginação e acessibilidade, e decidir ISBN, DOI e canal de publicação.
+
+A prova de 46 páginas passou na validação local. A grade espacial foi testada com rede bloqueada, teclado, empate no corte, extremos 0 e 1, preservação do mapa contínuo e permanência de NoData fora da contagem. Os controles e as figuras focais foram inspecionados em 390 e 1.280 px. O exercício de chuva foi executado também a partir do ZIP extraído.

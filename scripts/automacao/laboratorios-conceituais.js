@@ -38,7 +38,9 @@
   };
 
   document.querySelectorAll("[data-laboratorio]").forEach(container => {
-    const { fields, calculate } = labs[container.dataset.laboratorio];
+    const kind = container.dataset.laboratorio;
+    const fieldConfig = kind === "limiar" ? { fields: [["Limiar", .5, 0, 1, .01]] } : labs[kind];
+    const { fields, calculate } = fieldConfig;
     const form = document.createElement("form");
     form.className = "laboratorio-conceitual";
     const group = document.createElement("fieldset");
@@ -58,14 +60,61 @@
     const result = document.createElement("output");
     result.setAttribute("aria-live", "polite");
     result.setAttribute("aria-atomic", "true");
+    const visual = document.createElement("div");
+    let draw;
+    if (kind === "maxent") {
+      const bars = ["Disponibilidade", "Massa ajustada"].map(title => {
+        const label = document.createElement("span");
+        const bar = document.createElement("div");
+        bar.className = "barra-maxent";
+        bar.setAttribute("aria-hidden", "true");
+        visual.append(label, bar);
+        return { title, label, bar };
+      });
+      draw = values => {
+        bars.forEach(({ title, label, bar }, i) => {
+          label.textContent = title + " — frio " + fmt(100 - values[i]) + "%, quente " + fmt(values[i]) + "%";
+          bar.style.setProperty("--quente", values[i] + "%");
+          bar.dataset.quente = values[i];
+        });
+        return calculate(values);
+      };
+    } else if (kind === "limiar") {
+      const source = document.querySelector("#grade-adequabilidade table");
+      const map = source.cloneNode(true);
+      map.classList.add("grade-limiar");
+      map.createCaption().textContent = "Classificação das células";
+      visual.append(map);
+      const original = [...source.tBodies[0].querySelectorAll("tr")]
+        .flatMap(row => [...row.cells].slice(1).map(cell => cell.textContent.trim()));
+      const scores = original.map(value => value === "NoData" ? null : Number(value.replace(",", ".")));
+      const cells = [...map.tBodies[0].querySelectorAll("tr")].flatMap(row => [...row.cells].slice(1));
+      const valid = scores.filter(value => value !== null).length;
+      draw = ([cutoff]) => {
+        let selected = 0;
+        cells.forEach((cell, i) => {
+          const score = scores[i];
+          const above = score !== null && score >= cutoff;
+          selected += Number(above);
+          cell.dataset.classe = score === null ? "nodata" : above ? "acima" : "abaixo";
+          cell.textContent = score === null ? "NoData" : above ? "No corte ou acima" : "Abaixo";
+        });
+        return selected + "/" + valid + " células no corte ou acima. " +
+          (valid - selected) + "/" + valid + " abaixo. NoData: " + (scores.length - valid) + " fora do denominador.";
+      };
+    } else {
+      draw = calculate;
+    }
     const update = () => {
-      result.textContent = controls.every(input => input.validity.valid)
-        ? calculate(controls.map(input => input.valueAsNumber))
+      const valid = controls.every(input => input.validity.valid);
+      visual.hidden = !valid;
+      result.textContent = valid
+        ? draw(controls.map(input => input.valueAsNumber))
         : "Preencha os campos com valores dentro dos intervalos permitidos.";
     };
     form.addEventListener("submit", event => event.preventDefault());
     form.addEventListener("input", update);
-    form.append(group, result);
+    form.append(group, visual, result);
     container.append(form);
     update();
   });

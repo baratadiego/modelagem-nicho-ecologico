@@ -143,6 +143,31 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
       assert.equal(await staticPage.locator('.laboratorio-conceitual input').count(), 0);
       assert.ok((await staticPage.locator('main').innerText()).includes(staticText), chapter);
     }
+    await mobile.goto(pathToFileURL(path.resolve('_book/capitulos/16-entendendo-maxent.html')).href);
+    const bars = mobile.locator('.barra-maxent');
+    assert.deepEqual(await bars.evaluateAll(items => items.map(item => item.dataset.quente)), ['20', '60']);
+    await mobile.locator('.laboratorio-conceitual input').first().fill('60');
+    assert.deepEqual(await bars.evaluateAll(items => items.map(item => item.dataset.quente)), ['60', '60']);
+
+    const thresholdUrl = pathToFileURL(path.resolve('_book/capitulos/25-limiares.html')).href;
+    await mobile.goto(thresholdUrl);
+    const continuous = mobile.locator('#grade-adequabilidade table');
+    const before = await continuous.innerText();
+    const counts = mobile.locator('.laboratorio-conceitual output');
+    const threshold = mobile.getByRole('spinbutton', { name: 'Limiar', exact: true });
+    assert.match(await counts.innerText(), /3\/5/);
+    await threshold.press('ArrowUp');
+    assert.equal(await threshold.inputValue(), '0.51');
+    assert.match(await counts.innerText(), /2\/5/);
+    for (const [value, expected] of [['0', '5/5'], ['0.75', '2/5'], ['1', '0/5']]) {
+      await threshold.fill(value);
+      assert.match(await counts.innerText(), new RegExp('^' + expected));
+      assert.equal(await mobile.locator('.grade-limiar [data-classe=nodata]').innerText(), 'NoData');
+    }
+    assert.equal(await continuous.innerText(), before);
+    await staticPage.goto(thresholdUrl);
+    assert.equal(await staticPage.locator('.grade-limiar').count(), 0);
+    assert.match(await staticPage.locator('main').innerText(), /três das cinco/);
     await staticPage.close();
     await mobile.close();
   } finally { await browser.close(); }

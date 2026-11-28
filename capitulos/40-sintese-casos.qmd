@@ -18,9 +18,6 @@ No [caso do cigano](38-caso-hoazin.qmd), o modelo com clima e o modelo com clima
 
 [Planejamento prévio](../dados/metadados/plano-casos-v09.md) · [Protocolo original](../dados/metadados/casos-v09.md) · [Auditoria revisada e sensibilidade do fundo](../dados/metadados/revisao-v09.md)
 
-**Atividade integradora.** Escolha dois casos e descreva como uma única mudança de desenho, como trocar o fundo uniforme por listas com esforço, alteraria o significado da avaliação. Indique como registraria a decisão em ODMAP e qual resultado faria você desistir da interpretação inicial.
-
-Ao sintetizar os estudos, compare primeiro as decisões que foram efetivamente testadas. Uma extensão de domínio, uma mudança de época e uma mudança de esforço alteram contrastes diferentes. Use a atividade para ligar cada comparação a uma evidência que possa refutá-la.
 ## Da pergunta à evidência
 
 No tucano-de-papo-branco, a pergunta histórica exigiu primeiro uma previsão contemporânea que pudesse ser reproduzida. A chuva anual e sua sazonalidade definem o contraste climático estudado. A região acessível estabelece as condições disponíveis no ajuste, enquanto a janela de projeção estabelece onde a função é avaliada. Manter o ajuste e o limiar ao transferi-los entre épocas permite atribuir diferenças na previsão às camadas preditoras e à cobertura comparável. Nesse percurso, a avaliação no setor contemporâneo reservado examina generalização espacial atual. A novidade ambiental mostra onde a previsão passada depende de extrapolação. A estabilidade entre reconstruções descreve onde o limiar foi alcançado nos cortes estudados, e a interpretação de um refúgio dependeria também de evidências históricas independentes [@barve2011; @owens2013mop; @zurell2020].
@@ -33,8 +30,10 @@ A harpia e a tesourinha mostram como o objetivo redefine a unidade amostral. Uma
 
 ## Planeje uma investigação
 
-Escolha uma ave neotropical e escreva uma pergunta que indique o fenômeno, a região e o período. Especifique que registro representa o fenômeno e quais processos podem determinar onde ele foi coletado. Descreva uma hipótese de M e explique como o background representará a disponibilidade relevante. Escolha um teste compatível com a distância ou a mudança ambiental em que pretende aplicar o modelo. Antes de ajustar, registre em ODMAP que resultado o levaria a restringir a previsão ou a rever a pergunta [@zurell2020].
+Compare dois dos estudos apresentados e identifique uma decisão de desenho que mudaria de significado entre eles. Use esse contraste como ponto de partida para o seu plano. Escolha uma ave neotropical e escreva uma pergunta que indique o fenômeno, a região e o período. Especifique que registro representa o fenômeno e quais processos podem determinar onde ele foi coletado. Descreva uma hipótese de M e explique como o background representará a disponibilidade relevante. Escolha um teste compatível com a distância ou a mudança ambiental em que pretende aplicar o modelo. Antes de ajustar, registre em ODMAP que resultado o levaria a restringir a previsão ou a rever a pergunta [@zurell2020].
 
 **Questão de interpretação.** Suponha que dois modelos tenham AUC semelhante, mas apenas um preserve a classificação no setor reservado ao variar o limiar. Qual resultado responde melhor à sua pergunta? Como sua resposta mudaria se quase todas as células desse setor ficassem acima do limiar, como no exemplo discutido no [capítulo de métricas](22-metricas.qmd)?
 
 **Questão de desenho.** Se o contraste entre modelos climáticos e fluviais desaparecesse ao padronizar o esforço, formule duas explicações e descreva uma observação independente capaz de distingui-las.
+
+O produto final é um plano que outro pesquisador possa examinar antes do ajuste. Ele deve mostrar como os registros sustentam a pergunta, onde a previsão pode ser avaliada e que evidência justificaria rever a interpretação.

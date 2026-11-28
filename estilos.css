@@ -44,3 +44,20 @@ main :not(pre) > code { white-space: normal; }
 @media print {
   .laboratorio-conceitual { display: none; }
 }
+
+.barra-maxent {
+  height: 1.4rem;
+  margin-block: .25rem .6rem;
+  border: 1px solid #314e58;
+  background: linear-gradient(to left, #f0bd69 var(--quente), #22577a var(--quente));
+}
+.grade-limiar {
+  width: 100%;
+  table-layout: fixed;
+  margin-block-start: .8rem;
+  font-size: .9em;
+}
+.grade-limiar td { overflow-wrap: anywhere; }
+.grade-limiar td[data-classe="acima"] { background: #cfe8dd; color: #172b36; }
+.grade-limiar td[data-classe="abaixo"] { background: #f3e3c8; color: #172b36; }
+.grade-limiar td[data-classe="nodata"] { background: #e4e6eb; color: #172b36; }

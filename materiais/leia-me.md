@@ -22,3 +22,5 @@ O arquivo de materiais inclui o manifesto por capítulo. Para o percurso com pac
 No ZIP complementar, a pasta `percurso-r/` também inclui o lockfile, o bootstrap do renv, os blocos dos capítulos 9–26 e os scripts dos percursos fictícios. A partir dessa pasta, use `Rscript -e "renv::restore(prompt = FALSE)"`. Depois rode os blocos em ordem, ou os testes `tests/verificar_v05.R`, `tests/verificar_v06.R` e `tests/verificar_v07.R`. Para encadear v0.5 e v0.6, defina `V05_SAIDA=dados/processados/cap-v05-v06-ficticio` antes do primeiro teste e use o mesmo diretório de trabalho. Não use uma pasta de saída já existente.
 
 Os protocolos do projeto descrevem os insumos históricos e seus hashes. Os arquivos de ocorrência, os rasters ambientais originais, os RDS históricos e o JAR do MaxEnt não integram este pacote. As duas práticas acima geram seus dados localmente e não reproduzem os estudos de caso reais.
+
+As práticas complementares de [precipitação e limiares](capitulos-10-25/atividade.md) incluem um gráfico reproduzível em R base e a alternativa estática do laboratório espacial.

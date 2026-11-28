@@ -2,6 +2,8 @@
 
 ## 0.9.1 em revisão
 
+- Finalizados os esquemas de precipitação, rasters e novidade, aprimorada a redução de escala e acrescentados um laboratório espacial de limiares e barras dinâmicas no MaxEnt. Acabamento focal dos capítulos 19 e 40.
+
 - Incorporada a diretriz de comunicação visual com inventário classificado, diagrama de redução de escala e três laboratórios offline com contas estáticas nos capítulos.
 
 - Aprofundados os nove capítulos prioritários na sexta rodada do PR #74, com derivação de MaxEnt, diagnóstico de complexidade, seleção de modelos, fundamentos da harmonização paleoclimática e síntese dos estudos de caso. Acrescentadas duas figuras conceituais e ampliado o teste de código literal.

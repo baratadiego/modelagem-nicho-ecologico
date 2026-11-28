@@ -44,6 +44,31 @@ for (i in seq_along(binarios)) {
 invisible(dev.off())
 ```
 
+## Da superfície contínua ao mapa de classes
+
+Compare a grade fictícia de adequabilidade de uma ave neotropical com a classificação das mesmas células no corte 0,50. As posições das células correspondem entre as duas grades.
+
+::: {#grade-adequabilidade}
+| Linha | Coluna 1 | Coluna 2 | Coluna 3 |
+|:--|--:|--:|--:|
+| Norte | 0,20 | 0,50 | 0,75 |
+| Sul | NoData | 0,40 | 0,90 |
+:::
+
+| Corte 0,50 | Coluna 1 | Coluna 2 | Coluna 3 |
+|:--|:--|:--|:--|
+| Norte | Abaixo | No corte ou acima | No corte ou acima |
+| Sul | NoData | Abaixo | No corte ou acima |
+
+No corte 0,50, três das cinco células com escore são classificadas no corte ou acima. No corte 0,75, são duas. A célula sem previsão permanece NoData e fica fora do denominador nos dois casos. Os escores da primeira grade são os mesmos qualquer que seja o corte. Em aplicações com células de áreas diferentes, use a soma em km² para comparar extensão geográfica.
+
+::: {.content-visible when-format="html"}
+<div data-laboratorio="limiar"></div>
+<script src="../scripts/automacao/laboratorios-conceituais.js" defer></script>
+:::
+
+O mapa seguinte aplica a mesma regra em domínio maior e marca com branco as células sem previsão.
+
 ![Domínio projetado total nos dois limiares, com clamping ligado. À esquerda da faixa branca fica a área interna (até 54° O), e à direita, o setor reservado (a partir de 53° O rumo a leste). Verde indica escore no limiar ou acima, bege indica escore abaixo e branco indica ausência de previsão.](../figuras/mapas/cap25-limiares.png){#fig-cap25-limiares fig-alt="Dois mapas binários na mesma extensão, com uma faixa branca vertical separando o domínio interno e o setor leste reservado."}
 
 A tabela separa a área projetada com dados válidos da parcela classificada no limiar ou acima. Ambas são somas geodésicas por célula. O domínio total é a soma das áreas interna e reservada. Zero identifica uma célula abaixo do corte. NA fica fora do cálculo. A omissão está preenchida somente para o setor reservado. As previsões limitaram valores e funções às faixas de treino (*clamping*); a comparação mantém essa opção fixa. Escolher um corte depois de ver o teste invalidaria sua função de teste final.

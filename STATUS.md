@@ -154,3 +154,5 @@ A sexta rodada concentrou a revisão nos capítulos 15, 16, 19, 24, 26, 28, 29, 
 O renv restaurou 218 pacotes em biblioteca nova no Windows, com acesso ao CRAN e reaproveitamento de cache. Os testes do percurso extraído passaram. A instalação em outros sistemas ou sem cache permanece por verificar. Os exemplos paleoclimáticos de harmonização e discordância também foram executados com os rasters arquivados.
 
 A diretriz de comunicação visual foi incorporada à v0.9.1. A cobertura dos temas e os recursos interativos selecionados constam do [inventário prioritário](figuras/INVENTARIO-PRIORITARIO-v091.md). A aprovação desta prova e as exportações editoriais finais seguem pendentes.
+
+A sétima rodada acrescentou os esquemas prioritários, o laboratório espacial de limiares e as barras do MaxEnt. As pendências de consolidação interna e de publicação estão separadas no relatório editorial.

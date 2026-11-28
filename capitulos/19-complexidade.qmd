@@ -20,7 +20,7 @@ Pense em um exemplo ilustrativo de avaliação, sem ajuste novo. Três curvas co
 
 Aumentar o multiplicador de regularização muda o custo de manter termos no modelo. Ele pode reduzir oscilações espúrias e também apagar relações reais se a penalização for forte demais. No painel do Wallace que compara classes e regularização, uma opção *LQ* descreve o conjunto de formas elegíveis. Procure os termos ativos e o desempenho nos blocos antes de concluir que o ajuste ficou mais complexo.
 
-![Perdas fictícias para as mesmas três curvas no treino e nos blocos retidos. A curva mais flexível teve a menor perda de treino, enquanto a intermediária teve a menor perda de avaliação.](../figuras/graficos/cap19-generalizacao.svg){#fig-cap19-perdas fig-alt="A perda de treino cai de 0,31 a 0,13. A perda espacial cai de 0,33 a 0,25 e sobe a 0,40."}
+![Valores de perda construídos para ilustrar três níveis de flexibilidade. Nenhuma curva foi ajustada para produzir esses valores. A curva mais flexível teve a menor perda de treino, enquanto a intermediária teve a menor perda de avaliação.](../figuras/graficos/cap19-generalizacao.svg){#fig-cap19-perdas fig-alt="A perda de treino cai de 0,31 a 0,13. A perda espacial cai de 0,33 a 0,25 e sobe a 0,40."}
 
 A @fig-cap19-perdas mostra por que a diferença entre treino e avaliação ajuda a interpretar o ajuste. O desenho do teste determina a distância geográfica e ambiental que a curva precisou transpor.
 

@@ -10,6 +10,7 @@ destino = parser.parse_args().destino
 
 materiais = [
     "leia-me.md", "DEPENDENCIAS.md",
+    "capitulos-10-25/atividade.md", "capitulos-10-25/precipitacao.R",
     "capitulos-29-34/transferencia.R", "capitulos-36-38/fundo.R",
 ]
 percurso = [
