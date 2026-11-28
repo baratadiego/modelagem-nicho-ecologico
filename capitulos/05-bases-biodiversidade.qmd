@@ -1,7 +1,5 @@
 # Conhecendo as bases de dados de biodiversidade
 
-**Exercício regional.** Compare a contagem do índice do GBIF com a amostra compatível com a pergunta regional. Repare no efeito da incerteza declarada e na diferença entre GBIF e EBD. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
-
 Imagine que você queira saber se o tucano-de-papo-branco (*Ramphastos tucanus*) foi registrado em uma área da Amazônia antes de 1980. Uma pele de museu com data e localidade pode ser a melhor pista. Para estimar a frequência de detecção em visitas atuais, você precisaria de outro tipo de dado: listas com informação sobre como e quando as pessoas procuraram aves.
 
 Um **registro de ocorrência** documenta uma observação ou evidência de um organismo em determinado lugar e momento. A qualidade depende da pergunta. Uma identificação com espécime testemunho pode ser verificável mesmo que a localidade histórica tenha vários quilômetros de incerteza. Uma foto nítida confirma características da ave, mas a página da foto pode indicar apenas um município. Já uma lista completa registra todas as espécies que a pessoa conseguiu identificar naquela visita. A falta do tucano na lista fornece uma **não detecção**, condicionada ao protocolo, à duração, ao observador e à detectabilidade da ave [@johnston2021].
@@ -38,3 +36,7 @@ A licença informa em que condições o material pode ser usado ou compartilhado
 ## Atividade
 
 Escolha fontes para investigar dois problemas. Há evidência verificável de uma ave florestal no Amapá em 1975? Em quais visitas recentes ela deixou de ser detectada? Para cada problema, justifique a unidade de análise, identifique o que você precisaria conferir nas coordenadas e proponha como confrontaria registros publicados em mais de um portal.
+
+**Exercício regional.** Compare a contagem do índice do GBIF com a amostra compatível com a pergunta regional. Repare no efeito da incerteza declarada e na diferença entre GBIF e EBD. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
+
+Na atividade, compare o que uma pele de museu e uma lista completa podem documentar sobre o tucano. O exemplar pode sustentar uma identificação antiga. A lista registra o protocolo da visita. Essa diferença orienta a consulta a seguir e ajuda a decidir quais campos preservar.

@@ -18,7 +18,7 @@ const chapters = [
   '35-caso-ramphastos', '36-caso-rupicola', '37-caso-harpia',
   '38-caso-hoazin', '39-caso-tyrannus', '40-sintese-casos'
 ];
-const pages = ['index.html', ...chapters.map(name => `capitulos/${name}.html`),
+const pages = ['index.html', 'reproducibilidade.html', 'glossario.html', ...chapters.map(name => `capitulos/${name}.html`),
   'capitulos/caso-ramphastos.html', 'capitulos/caso-ampliado-ramphastos.html', 'referencias.html'];
 function rgb(s) { return (s.match(/[\d.]+/g) || []).slice(0,3).map(Number); }
 function luminance(color) {
@@ -50,10 +50,10 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
         const u = new URL(href);
         const target = fileURLToPath(u);
         if (!fs.existsSync(target)) errors.push(`${relative}: link interno ausente: ${href}`);
-        if (u.hash && /^caso-(?:ampliado-)?ramphastos\.html$/.test(path.basename(target)) && fs.existsSync(target)) {
+        if (u.hash && target.endsWith('.html') && fs.existsSync(target)) {
           const id = decodeURIComponent(u.hash.slice(1));
           if (!fs.readFileSync(target, 'utf8').includes(`id="${id}"`)) {
-            errors.push(`${relative}: seção do caso ausente: ${id}`);
+            errors.push(`${relative}: âncora ausente em ${path.basename(target)}: ${id}`);
           }
         }
       }
@@ -86,6 +86,90 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
         }
       }
     }
+    const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+    for (const relative of pages) {
+      const file = path.join(process.cwd(), '_book', relative);
+      if (!fs.existsSync(file)) continue;
+      await mobile.goto(pathToFileURL(file).href);
+      const overflow = await mobile.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (/^capitulos\/(22|30)-/.test(relative)) {
+        const fora = await mobile.locator('main figure img, main table, main div.sourceCode').evaluateAll(els =>
+          els.filter(el => {
+            const r = el.getBoundingClientRect();
+            return r.width === 0 || r.left < -2 || r.right > document.documentElement.clientWidth + 2
+              || getComputedStyle(el).visibility !== 'visible'
+              || (el.tagName === 'TABLE' && el.scrollWidth > el.clientWidth + 2);
+          }).map(el => el.tagName));
+        if (fora.length) errors.push(`${relative}: elementos ilegíveis ou fora da tela: ${fora.join(', ')}`);
+      }
+      if (overflow > 2) {
+        const salientes = await mobile.evaluate(() => {
+          const largura = document.documentElement.clientWidth;
+          return [...document.body.querySelectorAll('*')]
+            .filter(el => el.getBoundingClientRect().right > largura + 2)
+            .map(el => `${el.tagName}${el.id ? '#' + el.id : ''}`)
+            .slice(0, 12);
+        });
+        errors.push(`${relative}: rolagem horizontal a 390 px (${overflow}px), elementos: ${salientes.join(', ')}`);
+      }
+    }
+    // Os controles usam apenas o script local. As contas também ficam no texto.
+    const assert = require('node:assert/strict');
+    const exemplos = [
+      ['16-entendendo-maxent', 'Coeficiente: 1,7918', [60, 60], 'Coeficiente: 0', 'coeficiente vale zero'],
+      ['22-metricas', 'AUC: 0,625', [.3, .81], 'Omissão: 2/2', '0,875'],
+      ['29-harmonizacao-paleoclimatica', '88 mm', [80, 0, 110], 'Harmonização indisponível', '176 mm']
+    ];
+    await mobile.route(/^https?:/, route => route.abort());
+    const staticPage = await browser.newPage({ javaScriptEnabled: false });
+    for (const [chapter, initial, values, changed, staticText] of exemplos) {
+      const url = pathToFileURL(path.resolve('_book', 'capitulos', chapter + '.html')).href;
+      await mobile.goto(url);
+      const output = mobile.locator('.laboratorio-conceitual output');
+      await output.waitFor();
+      assert.ok((await output.innerText()).includes(initial), chapter);
+      const controls = mobile.locator('.laboratorio-conceitual input');
+      assert.deepEqual(await controls.evaluateAll(inputs => inputs.map(input => input.labels.length)),
+        values.map(() => 1));
+      for (const [i, value] of values.entries()) await controls.nth(i).fill(String(value));
+      assert.ok((await output.innerText()).includes(changed), chapter);
+      await controls.first().fill('');
+      assert.match(await output.innerText(), /Preencha os campos/);
+      await mobile.emulateMedia({ media: 'print' });
+      assert.equal(await output.isVisible(), false);
+      await mobile.emulateMedia({ media: 'screen' });
+      await staticPage.goto(url);
+      assert.equal(await staticPage.locator('.laboratorio-conceitual input').count(), 0);
+      assert.ok((await staticPage.locator('main').innerText()).includes(staticText), chapter);
+    }
+    await mobile.goto(pathToFileURL(path.resolve('_book/capitulos/16-entendendo-maxent.html')).href);
+    const bars = mobile.locator('.barra-maxent');
+    assert.deepEqual(await bars.evaluateAll(items => items.map(item => item.dataset.quente)), ['20', '60']);
+    await mobile.locator('.laboratorio-conceitual input').first().fill('60');
+    assert.deepEqual(await bars.evaluateAll(items => items.map(item => item.dataset.quente)), ['60', '60']);
+
+    const thresholdUrl = pathToFileURL(path.resolve('_book/capitulos/25-limiares.html')).href;
+    await mobile.goto(thresholdUrl);
+    const continuous = mobile.locator('#grade-adequabilidade table');
+    const before = await continuous.innerText();
+    const counts = mobile.locator('.laboratorio-conceitual output');
+    const threshold = mobile.getByRole('spinbutton', { name: 'Limiar', exact: true });
+    assert.match(await counts.innerText(), /3\/5/);
+    await threshold.press('ArrowUp');
+    assert.equal(await threshold.inputValue(), '0.51');
+    assert.match(await counts.innerText(), /2\/5/);
+    for (const [value, expected] of [['0', '5/5'], ['0.75', '2/5'], ['1', '0/5']]) {
+      await threshold.fill(value);
+      assert.match(await counts.innerText(), new RegExp('^' + expected));
+      assert.equal(await mobile.locator('.grade-limiar [data-classe=nodata]').innerText(), 'NoData');
+    }
+    assert.equal(await continuous.innerText(), before);
+    await staticPage.goto(thresholdUrl);
+    assert.equal(await staticPage.locator('.grade-limiar').count(), 0);
+    assert.match(await staticPage.locator('main').innerText(), /três das cinco/);
+    await staticPage.close();
+    await mobile.close();
   } finally { await browser.close(); }
   if (errors.length) { console.error(errors.join('\n')); process.exitCode=1; }
 })().catch(e => { console.error(e); process.exitCode=1; });

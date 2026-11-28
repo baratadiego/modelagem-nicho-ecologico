@@ -15,3 +15,49 @@ html { color-scheme: light; background: #F5F4EF; }
 body { background: #F5F4EF; color: #252B29; }
 main a:not(.anchorjs-link) { text-underline-offset: .16em; }
 figcaption { color: #34463E; }
+main.content { min-width: 0; overflow-wrap: anywhere; }
+main pre { max-width: 100%; overflow-x: auto; }
+main :not(pre) > code { white-space: normal; }
+@media (max-width: 575.98px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  main.content { overflow-x: clip; }
+  main table { width: 100%; table-layout: fixed; }
+  main.content > section, main .quarto-figure, main figure { min-width: 0; max-width: 100%; }
+  main figure img { max-width: 100%; height: auto; }
+  main div.sourceCode { min-width: 0; max-width: 100%; overflow-x: auto; }
+}
+
+.laboratorio-conceitual {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid #566f73;
+}
+.laboratorio-conceitual label,
+.laboratorio-conceitual output {
+  display: block;
+  margin-block: .5rem;
+}
+.laboratorio-conceitual input {
+  display: block;
+  width: min(100%, 12rem);
+}
+@media print {
+  .laboratorio-conceitual { display: none; }
+}
+
+.barra-maxent {
+  height: 1.4rem;
+  margin-block: .25rem .6rem;
+  border: 1px solid #314e58;
+  background: linear-gradient(to left, #f0bd69 var(--quente), #22577a var(--quente));
+}
+.grade-limiar {
+  width: 100%;
+  table-layout: fixed;
+  margin-block-start: .8rem;
+  font-size: .9em;
+}
+.grade-limiar td { overflow-wrap: anywhere; }
+.grade-limiar td[data-classe="acima"] { background: #cfe8dd; color: #172b36; }
+.grade-limiar td[data-classe="abaixo"] { background: #f3e3c8; color: #172b36; }
+.grade-limiar td[data-classe="nodata"] { background: #e4e6eb; color: #172b36; }

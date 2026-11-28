@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Transferência e suporte ambiental</title>
+  <desc id="descricao">O mesmo modelo ajustado no presente é aplicado ao clima de outro período. Ambientes com pouco suporte recebem um diagnóstico separado.</desc>
+  <rect width="960" height="390" fill="#fff"/>
+  <g font-family="sans-serif" font-size="24" fill="#15313e">
+    <rect x="30" y="40" width="264" height="120" rx="8" fill="#e4eff2" stroke="#275d76" stroke-width="3"/>
+    <text x="52" y="82" font-weight="bold">A · Calibrar</text>
+    <text x="52" y="119">Presenças e fundo</text><text x="52" y="147">no clima de referência</text>
+    <rect x="348" y="40" width="264" height="120" rx="8" fill="#e4eff2" stroke="#275d76" stroke-width="3"/>
+    <text x="370" y="82" font-weight="bold">B · Transferir</text>
+    <text x="370" y="119">Mesma função</text><text x="370" y="147">e outro clima</text>
+    <rect x="666" y="40" width="264" height="120" rx="8" fill="#e4eff2" stroke="#275d76" stroke-width="3"/>
+    <text x="688" y="82" font-weight="bold">C · Interpretar</text>
+    <text x="688" y="119">Previsão e suporte</text><text x="688" y="147">devem ser lidos juntos</text>
+    <path d="M296 100h48m-10-9 10 9-10 9M614 100h48m-10-9 10 9-10 9M480 164v45m-9-10 9 10 9-10" fill="none" stroke="#275d76" stroke-width="3"/>
+    <rect x="165" y="216" width="630" height="130" rx="8" fill="#fbefe0" stroke="#8b4c19" stroke-width="3"/>
+    <text x="188" y="255" font-weight="bold">Verificar novidade ambiental</text>
+    <text x="188" y="290">Verificar limites por variável e combinações novas.</text>
+    <text x="188" y="321">Separar área sem dados de área com pouco suporte.</text>
+  </g>
+</svg>

@@ -1,7 +1,5 @@
 # Background e pseudoausências
 
-**Exercício regional.** Compare fundo estratificado por bloco com uma alternativa baseada em esforço. Descreva qual disponibilidade cada desenho representaria. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).
-
 Um mapa de registros de tucanos não informa em quais lugares a espécie estava ausente. Em **presença-background**, as presenças são contrastadas com uma amostra dos ambientes disponíveis em uma região de calibração. Esse background pode incluir células com a ave. Em **presença-ausência**, as duas classes vêm de evidências de levantamento, e o processo de detecção precisa ser considerado. Uma lista completa sem a ave fornece uma não detecção naquela visita. Converter isso em ausência exige um desenho e uma interpretação que levem em conta observações repetidas e detectabilidade.
 
 **Pseudoausências** são locais selecionados por regra para representar a classe negativa em algoritmos que exigem essa entrada, quando faltam ausências observadas. Podem ser sorteadas de células elegíveis, com exclusões justificadas por objetivos e desenho. MaxEnt usa background. Um GLM binomial com pseudoausências compara presenças e a classe criada pela regra de seleção. Valores ajustados e limiares dependem do desenho, dos pesos relativos e da proporção de amostras [@elith2011; @barbet2012]. Mantenha o rótulo do produto fiel ao procedimento.
@@ -101,3 +99,7 @@ Verifique a fração a oeste e as médias de BIO1 e BIO12 em cada repetição. P
 Com as sementes 531 e 832, a fração a oeste foi aproximadamente 59% e 47% nos dois sorteios uniformes e 87% e 79% nos ponderados. Com a primeira semente, BIO1 teve média de 26,05 °C no sorteio uniforme e 25,98 °C no ponderado. Neste caso, uma mudança espacial clara coexistiu com pequena diferença nessa média. Examine também a dispersão e outros preditores.
 
 **Exercício.** Troque os pesos 4:1 por 2:1 e repita com duas sementes, em uma pasta nova. Que mudança persiste nas duas repetições? Como justificaria uma regra de exclusão e um tamanho amostral para um desenho de pseudoausência voltado à sua pergunta?
+
+**Exercício regional.** Compare fundo estratificado por bloco com uma alternativa baseada em esforço. Descreva qual disponibilidade cada desenho representaria. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).
+
+Veja se o sorteio ponderado alterou a distribuição das variáveis em relação ao uniforme. Os registros de presença permanecem iguais. O contraste disponível muda. Leve essa observação aos próximos capítulos, nos quais a mesma resposta será usada para comparar formas de ajuste.

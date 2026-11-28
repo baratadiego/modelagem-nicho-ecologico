@@ -1,6 +1,15 @@
 project:
   type: book
   resources:
+    - scripts/automacao/laboratorios-conceituais.js
+    - scripts/R/funcoes_didaticas.R
+    - scripts/R/preparar_cap04.R
+    - materiais/leia-me.md
+    - materiais/DEPENDENCIAS.md
+    - materiais/capitulos-10-25/*
+    - materiais/capitulos-29-34/transferencia.R
+    - materiais/capitulos-36-38/fundo.R
+    - dados/metadados/atividades-v091.csv
     - dados/metadados/revisao-v09.md
     - scripts/automacao/obter_revisao_v09.ps1
     - scripts/R/revisao_v09.R
@@ -66,10 +75,11 @@ project:
 book:
   title: 'Modelagem de Nicho Ecológico e Distribuição de Espécies'
   subtitle: 'Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace'
-  cover-image: figuras/capa-v031.svg
+  cover-image: figuras/capa-revisao.svg
   cover-image-alt: 'Capa verde-floresta com título, subtítulo e linhas de contorno.'
   chapters:
     - index.qmd
+    - reproducibilidade.qmd
     - part: 'Primeiros passos'
       chapters:
         - capitulos/01-introducao.qmd
@@ -124,6 +134,7 @@ book:
         - capitulos/38-caso-hoazin.qmd
         - capitulos/39-caso-tyrannus.qmd
         - capitulos/40-sintese-casos.qmd
+    - glossario.qmd
     - referencias.qmd
   appendices:
     - capitulos/caso-ampliado-ramphastos.qmd

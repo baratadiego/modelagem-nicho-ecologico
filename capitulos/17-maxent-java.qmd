@@ -1,7 +1,5 @@
 # MaxEnt Java em lote e roteiro da interface
 
-**Exercício regional.** Veja o uso de tabelas SWD para entregar presenças e background explícitos ao MaxEnt Java. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
-
 O MaxEnt Java é um aplicativo independente. O [American Museum of Natural History](https://biodiversityinformatics.amnh.org/open_source/maxent/) distribui a versão 3.4.4 sob licença MIT e indica o repositório oficial do código. Obtenha a versão indicada, extraia o ZIP e confira o Java com `java -version`. Se o ZIP do AMNH retornar HTTP 403, use o [JAR arquivado pelos mantenedores na tag v3.4.4](https://github.com/mrmaxent/Maxent/tree/v3.4.4/ArchivedReleases/3.4.4). O JDK Temurin 17.0.21.1 executou a sessão documentada. Para abrir a interface, use `java -jar maxent.jar` na pasta do aplicativo. Guarde o programa fora do repositório do livro [@phillips2017].
 
 ## Preparar a entrada sem baixar rasters
@@ -70,3 +68,7 @@ A sessão registrada foi executada em lote, com o mesmo motor Java da interface.
 Ao executar, confira o relatório HTML, a tabela `maxentResults.csv`, os parâmetros no log e o raster ou grade da previsão. Registre os avisos. Se uma ocorrência for descartada, confira se a coordenada pertence à máscara, se a ordem é longitude–latitude e se os nomes dos preditores coincidem. Use a saída apenas como demonstração do contraste treinado. AUC de treino compara presenças e background usados no ajuste e não mede desempenho independente.
 
 **Exercício.** Localize no log o limite de pontos de background e compare com o número de células disponíveis. Explique como uma diferença nessa seleção pode afetar as previsões mesmo usando as mesmas duas bandas.
+
+**Exercício regional.** Veja o uso de tabelas SWD para entregar presenças e background explícitos ao MaxEnt Java. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
+
+A entrada em tabela permite conferir que Java e R leem as mesmas presenças e a mesma disponibilidade. Guarde junto aos insumos os nomes de bandas e as configurações escolhidas. O próximo capítulo usa essa correspondência para interpretar diferenças entre as implementações.

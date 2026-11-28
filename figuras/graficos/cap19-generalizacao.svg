@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" role="img" aria-labelledby="title">
+<title id="title">Perdas ilustrativas de treino e avaliação para três níveis de flexibilidade</title>
+<rect width="640" height="370" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="19" fill="#172b36">
+<text x="26" y="30">Perda (menor é melhor)</text>
+<path d="M90 54V270H550 M90 60H550 M90 165H550" fill="none" stroke="#80939c"/>
+<text x="78" y="66" text-anchor="end">0,40</text><text x="78" y="171" text-anchor="end">0,25</text><text x="78" y="276" text-anchor="end">0,10</text>
+<polyline points="145,123 320,186 500,249" fill="none" stroke="#22577a" stroke-width="4"/>
+<polyline points="145,109 320,165 500,60" fill="none" stroke="#a54b00" stroke-width="4" stroke-dasharray="9 5"/>
+<g fill="#22577a"><circle cx="145" cy="123" r="5"/><circle cx="320" cy="186" r="5"/><circle cx="500" cy="249" r="5"/></g>
+<g fill="#a54b00"><rect x="140" y="104" width="10" height="10"/><rect x="315" y="160" width="10" height="10"/><rect x="495" y="55" width="10" height="10"/></g>
+<g text-anchor="middle"><text x="145" y="300">Baixa</text><text x="320" y="300">Intermediária</text><text x="500" y="300">Alta</text></g>
+<path d="M80 336H119" stroke="#22577a" stroke-width="4"/><text x="130" y="342">Treino</text>
+<path d="M254 336H293" stroke="#a54b00" stroke-width="4" stroke-dasharray="9 5"/><text x="304" y="342">Avaliação espacial</text>
+</g></svg>

@@ -1,7 +1,5 @@
 # Resolução espacial, escala e processamento de rasters
 
-**Exercício regional.** Observe como a resolução da grade muda o número de unidades amostrais e como a máscara mantém apenas células de clima completo. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).
-
 Quando uma ave é registrada perto da borda entre floresta e pasto, uma camada de 10 minutos de arco descreve a região da ocorrência. Uma camada de 30 m descreve uma vizinhança muito menor. Use a resolução que faz sentido para o processo ecológico e para a precisão do registro. Uma coordenada com 5 km de incerteza não permite atribuir com segurança uma classe de 30 m ao local visitado.
 
 Um raster tem **extensão** (limites), **resolução** (passos da grade), **CRS** (sistema de referência) e **origem** (posição da grade). Dois arquivos com mesma resolução e CRS podem ter centros deslocados. `NA` pode indicar água, dados ausentes ou um recorte deliberado. Registre o motivo. Em WGS 84, a dimensão norte–sul de uma célula de 10 minutos é aproximadamente 18,5 km no equador. A largura leste–oeste varia com a latitude. Para medir áreas, use um método geodésico ou uma projeção equivalente apropriada.
@@ -41,6 +39,10 @@ terra::plot(alinhado, col = cores, range = escala, type = "continuous", main = "
 invisible(dev.off())
 ```
 
+![Recorte e máscara em uma grade esquemática. O recorte reduz a extensão e a máscara retém três células. O tamanho da célula permanece igual.](../figuras/diagramas/cap11-recorte-mascara.svg){#fig-cap11-recorte fig-alt="A: um retângulo destaca seis células da grade original. B: três células são mantidas dentro do recorte. O círculo de incerteza ao redor do registro cruza células mantidas e excluídas."}
+
+Na @fig-cap11-recorte, o centro do registro cai numa célula mantida, mas posições plausíveis alcançam outras células. Verifique se uma extração pontual responde à pergunta na resolução adotada. O mapa seguinte mostra outro procedimento, em que a resolução é alterada.
+
 ![BIO1 em uma janela em torno dos registros CC0, antes e depois de agregar de 10 para 20 minutos de arco e interpolar de volta. Painéis com escala comum.](../figuras/mapas/cap11-grade.png){#fig-cap11-grade fig-alt="Dois mapas de temperatura mostram a mesma região e a suavização depois da agregação e do realinhamento."}
 
 O resultado volta à mesma malha, mas não recupera o detalhe original. A diferença média usa somente células com valor nos dois mapas. Inspecione as bordas e a máscara antes de interpretar o resumo. Em pesquisa, mantenha a grade original sempre que a operação final permitir.
@@ -68,3 +70,7 @@ stopifnot(any(is.finite(codigos)), all(codigos[is.finite(codigos)] %in% 1:2))
 **Exercício.** Refaça a comparação em uma pasta nova com `fator <- 3`. O que se perde perto de gradientes abruptos? Por que calcular a média de códigos de floresta e pasto não gera uma nova categoria de habitat?
 
 A reprodução da operação em QGIS fica para validação específica. Esta prática foi executada em R.
+
+**Exercício regional.** Observe como a resolução da grade muda o número de unidades amostrais e como a máscara mantém apenas células de clima completo. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).
+
+Um recorte pode preservar a resolução original e ainda incluir células sem todos os preditores. Ao comparar o mapa antes e depois da máscara, identifique quais células foram retiradas e qual denominador permanece. Conte apenas essas células quando comparar domínios no próximo capítulo.

@@ -1,11 +1,11 @@
 # Apresentação {.unnumbered}
 
 **LAMEN — Universidade Federal do Amapá**  
-Versão 0.9 · Texto em desenvolvimento para revisão editorial
+Versão 0.9.1 · Prova em revisão editorial
 
 Por que algumas aves ocorrem em praticamente toda a Amazônia, enquanto outras estão restritas a determinadas regiões? Como podemos investigar se mudanças climáticas do passado alteraram a distribuição potencial dessas espécies? E como transformar registros de observação e informações ambientais em hipóteses que possam ser examinadas cientificamente?
 
-Este livro foi elaborado para ajudar você a investigar perguntas como essas. Seu objetivo é apresentar os fundamentos da modelagem de nicho ecológico e da distribuição de espécies, acompanhados de atividades práticas em Wallace, MaxEnt, R e QGIS.
+Este livro reúne fundamentos da modelagem de nicho ecológico e da distribuição de espécies com práticas em Wallace, MaxEnt e R. O primeiro roteiro no Wallace dá uma visão do fluxo completo. Os capítulos seguintes mostram como examinar as decisões de calibração e avaliação com R e MaxEnt.
 
 Embora os conceitos sejam aplicáveis a diferentes organismos, todos os exemplos e exercícios serão voltados às aves, com destaque para a região Neotropical. A primeira edição abordará o clima contemporâneo e reconstruções paleoclimáticas. Não é necessário ter experiência prévia em programação; os conhecimentos necessários serão introduzidos ao longo do percurso.
 
@@ -26,4 +26,6 @@ Um mapa produzido por um modelo não é uma observação direta da distribuiçã
 - Transferir modelos para condições paleoclimáticas e reconhecer as incertezas envolvidas.
 - Comunicar resultados com mapas, textos e códigos reproduzíveis.
 
-Os capítulos serão incorporados progressivamente. Nesta versão, estão disponíveis a introdução, os fundamentos do nicho e o planejamento da pesquisa. O primeiro tutorial computacional apresenta uma modelagem exploratória no Wallace.
+Os 40 capítulos seguem da pergunta ecológica ao planejamento, aos dados, à calibração, à avaliação e à transferência paleoclimática. Os estudos de caso finais comparam investigações, diagnósticos exploratórios e propostas condicionadas à disponibilidade de dados. Os apêndices registram os dois desenhos contemporâneos com o tucano-de-papo-branco em mais detalhe.
+
+Antes de executar uma atividade, confira o tipo de insumo no [guia de reprodução](reproducibilidade.qmd). Use o [glossário](glossario.qmd) para comparar termos empregados em partes diferentes do livro.

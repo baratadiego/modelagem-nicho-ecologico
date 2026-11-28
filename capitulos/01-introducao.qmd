@@ -51,7 +51,7 @@ Quando utilizarmos somente variáveis climáticas, interpretaremos o resultado c
 
 ## Um caminho de trabalho
 
-![Do problema à interpretação. Uma avaliação fraca pode levar de volta à seleção dos dados, do recorte ou da pergunta, com as mudanças documentadas.](../figuras/diagramas/cap01-fluxo.svg){#fig-cap01-fluxo fig-alt="Fluxograma com quatro etapas: formular a pergunta, preparar registros e ambiente, ajustar e avaliar, interpretar e documentar."}
+![Do problema à interpretação. A seta tracejada indica que, diante de avaliação fraca, podemos rever a pergunta, os dados ou o recorte e documentar a mudança.](../figuras/diagramas/cap01-fluxo.svg){#fig-cap01-fluxo fig-alt="Quatro etapas vão da pergunta à interpretação. Uma seta tracejada retorna da avaliação à pergunta para indicar a revisão do desenho."}
 
 | Etapa | Pergunta que precisamos responder |
 |---|---|
@@ -84,3 +84,5 @@ Compare os estudos de aves citados neste capítulo. Escolha um deles e escreva u
 3. Escreva uma pergunta científica que compare a adequabilidade contemporânea e glacial de uma ave.
 
 **Para conferir seu raciocínio:** diferencie ausência de registros de ausência confirmada; considere esforço de observação, dispersão e habitat; formule uma pergunta que possa ser respondida com os dados disponíveis.
+
+Antes de olhar a cor mais intensa de um mapa de adequabilidade, volte à pergunta inicial. Se os vazios nos registros coincidirem com áreas pouco visitadas, a próxima coleta pode ser mais informativa que um ajuste mais complexo. O capítulo seguinte introduz o nicho para separar essa falta de informação das condições em que uma população poderia persistir.

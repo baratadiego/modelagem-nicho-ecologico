@@ -49,4 +49,6 @@ Para uma ave migratória, como a tesourinha (*Tyrannus savana*), considere se a 
 
 Imagine uma ave florestal amazônica. Compare uma delimitação baseada em ecorregiões com outra baseada em um buffer ao redor dos registros. Escreva quais processos ecológicos cada alternativa representa, quais ambientes poderia excluir e como compararia a sensibilidade dos resultados às duas escolhas.
 
-Não existe uma resposta geométrica única. O produto esperado é uma justificativa testável e transparente, não apenas um polígono.
+Para interpretar a comparação, descreva um ambiente que esteja disponível em apenas um dos recortes e explique por que ele poderia mudar os escores. Se for testar as duas hipóteses, mantenha constantes as presenças, os preditores e o conjunto de avaliação. O [caso do galo-da-serra](36-caso-rupicola.qmd) mostra como aplicar esse princípio.
+
+No diagrama BAM, cada conjunto responde a uma pergunta diferente sobre um lugar. A precipitação pode ser favorável, mas os recursos de nidificação podem faltar ou uma barreira pode impedir o acesso. Ao passar para o planejamento, explicite qual desses componentes os seus dados descrevem e qual ficará como hipótese.

@@ -1,6 +1,28 @@
 # Histórico
 
-## 0.9 em revisão
+## 0.9.1 em revisão
+
+- Finalizados os esquemas de precipitação, rasters e novidade, aprimorada a redução de escala e acrescentados um laboratório espacial de limiares e barras dinâmicas no MaxEnt. Acabamento focal dos capítulos 19 e 40.
+
+- Incorporada a diretriz de comunicação visual com inventário classificado, diagrama de redução de escala e três laboratórios offline com contas estáticas nos capítulos.
+
+- Aprofundados os nove capítulos prioritários na sexta rodada do PR #74, com derivação de MaxEnt, diagnóstico de complexidade, seleção de modelos, fundamentos da harmonização paleoclimática e síntese dos estudos de caso. Acrescentadas duas figuras conceituais e ampliado o teste de código literal.
+
+- Aplicado o padrão aprovado às sete partes, com transições e orientações de interpretação registradas por capítulo. Atualizados os denominadores de cobertura no P10 e a definição da entropia na transferência. Os ajustes e resultados históricos foram preservados.
+
+- Reestruturados os capítulos-piloto 22 e 30 com exemplos manuais, figuras autorais, blocos R testados e exercícios de interpretação. Preservados os produtos dos estudos aprovados.
+
+- Incorporada a diretriz de livro-texto. Os capítulos prioritários passaram a explicitar o problema, as escolhas do desenho e a interpretação das figuras. O exemplo de métricas usa interfaces didáticas em R e é executado tal como publicado.
+- Ajustadas a leitura móvel do capítulo 12 e a apresentação do escopo prático em Wallace, MaxEnt e R.
+
+- Acrescentadas práticas independentes para a transferência paleoclimática e para o contraste entre fundos e preditores, testadas em R com bibliotecas novas. Registradas as dependências transitivas dos fluxos históricos.
+- Corrigida a descrição em km² do efeito da harmonização, ampliado o teste de âncoras HTML e atualizadas as informações editoriais sobre a versão aprovada. Preparada prova privada para leitura local.
+
+- Corrigida a versão na capa e na apresentação. Acrescentados guia de atividades, glossário, matriz editorial de 40 capítulos e dois apêndices e inventários de figuras e blocos.
+- Esclarecidos o papel da reserva de avaliação e o diagnóstico de suporte na transferência por meio de um diagrama autoral. Mantidos os resultados históricos e adicionados diagnósticos de insumo nas atividades condicionadas.
+- Acrescentado retorno explícito no fluxograma inicial e orientação à atividade sobre M. Corrigida a rolagem lateral em HTML móvel, com teste de regressão a 390 px.
+
+## 0.9
 
 - Fechamento do PR #66. Sensibilidade ao recorte equatoriano, controle regional pareado, verificação de hashes, testes de separação das partições, cartografia e distinção de NoData. Esclarecidos os dois ensaios do galo-da-serra e o baixo desempenho na faixa oriental.
 

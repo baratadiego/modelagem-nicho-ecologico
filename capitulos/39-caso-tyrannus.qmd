@@ -19,3 +19,5 @@ do.call(rbind, lapply(split(x, x$pais), function(z) z[which.max(z$fracao), ]))
 ```
 
 **Atividade.** Proponha uma combinação de listas completas e informação de origem para distinguir coortes. Explique por que reter anos inteiros seria útil e que tipo de hipótese poderia ser avaliado.
+
+Compare os meses do calendário da tesourinha com a frequência de visitas, se essa informação estiver disponível. Uma concentração sazonal de registros sugere uma pergunta para outro desenho. Trajetórias exigem dados que vinculem um indivíduo ou uma coorte ao movimento.

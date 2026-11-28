@@ -1,7 +1,5 @@
 # Limpeza, validação e qualidade dos registros
 
-**Exercício regional.** Acompanhe as perdas por chave taxonômica, coordenada e célula climática na amostra arquivada. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
-
 Uma coordenada no centro de um município pode indicar o local onde uma ave foi vista ou apenas o ponto escolhido para representar uma localidade vaga. Antes de excluir o registro, confira a descrição original, a precisão declarada e a resolução da análise. **Limpeza** aplica regras explícitas. **Validação** confronta as evidências com a pergunta biológica.
 
 ## Decisões que antecedem o filtro
@@ -56,3 +54,7 @@ Com acesso autorizado às cinco respostas arquivadas do Capítulo 4, execute `Rs
 ## Atividade
 
 Partindo da @fig-cap07-limpeza, identifique uma célula onde a contagem diminuiu. Proponha uma consulta aos metadados que ajude a identificar o filtro responsável. Explique quando uma observação próxima de uma instituição poderia ser verdadeira e como confirmaria isso. Para cada exclusão adicional, registre regra, evidência, motivo e efeito na contagem.
+
+**Exercício regional.** Acompanhe as perdas por chave taxonômica, coordenada e célula climática na amostra arquivada. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
+
+A cada exclusão, guarde o identificador e o motivo. Uma ocorrência pode passar pela conferência taxonômica e mesmo assim ter coordenada incompatível com o desenho. Compare o denominador de cada etapa antes de interpretar a perda, pois o capítulo seguinte tratará da concentração que permanece depois dos filtros.

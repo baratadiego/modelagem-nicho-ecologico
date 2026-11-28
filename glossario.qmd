@@ -1,0 +1,18 @@
+# Glossário {.unnumbered}
+
+| Termo | Sentido neste livro |
+|:--|:--|
+| Adequabilidade | Escore produzido por um modelo em relação ao ambiente e à referência usados no ajuste. Sua interpretação depende dos dados e do desenho. |
+| Área acessível (M) | Hipótese sobre as regiões acessíveis ao táxon ao longo de um período e dadas as barreiras e possibilidades de dispersão. |
+| Área de projeção | Região ou período para os quais se calculam escores com um modelo ajustado. |
+| AUC | Quanto as presenças recebem escores superiores aos dos pontos de referência. O significado muda com o fundo, a área e a partição usados. |
+| Background (fundo) | Amostra da disponibilidade ambiental usada como referência. Pode conter locais ocupados. |
+| Calibração | Estimação dos parâmetros do modelo a partir dos dados de treino. |
+| Avaliação | Medição do desempenho para uma tarefa definida, usando dados separados do ajuste segundo um desenho explícito. |
+| Clamping | Restrição de valores de preditores aos limites definidos no treino antes da previsão, quando o algoritmo oferece essa opção. |
+| Extrapolação | Projeção diante de valores ou combinações ambientais com suporte insuficiente nos dados de calibração. |
+| Limiar | Regra que transforma um escore contínuo em classes. P10 designa o décimo percentil dos escores das presenças de treino, conforme o procedimento especificado. |
+| NoData | Falta de valor em uma célula, por máscara ou ausência de insumo. Deve ser distinguida de zero. |
+| Omissão | Fração das presenças avaliadas com escore abaixo do limiar aplicado. |
+| Reconstrução paleoclimática | Estimativa de condições climáticas passadas. O modelo de circulação, o método de espacialização e as máscaras afetam as inferências. |
+| Transferência | Aplicação do modelo ajustado a outra região ou período, com preditores compatíveis e indicação do suporte ambiental. |

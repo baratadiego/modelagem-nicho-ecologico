@@ -1,10 +1,16 @@
 # Calibração e seleção de modelos com ENMeval
 
-**Exercício regional.** Verifique como a omissão no bloco mais difícil muda a escolha que seria feita pela maior AUC média. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
-
 Configurações do MaxEnt podem mudar bastante a superfície. Calibrar significa comparar escolhas plausíveis antes de congelar um modelo. Vamos variar somente classes L/LQ e multiplicadores 1/2. A comparação usa quatro blocos internos fixos e o mesmo background. O setor leste permanece fora da entrada [@kass2021].
 
 Defina a regra antes de olhar os resultados. Para o objetivo fictício de reduzir omissões, retenha configurações a até 0,05 da menor omissão interna P10. Entre elas, considere as que estiverem a até duas unidades do menor AICc finito. Se nenhum AICc nessa etapa for finito, use apenas omissão e parcimônia. Escolha o menor número de termos, depois menor omissão e identificador para desempate. A tolerância é didática e deverá ser justificada pelo custo dos erros em uma aplicação.
+
+## Uma regra que corresponda à decisão de campo
+
+O ENMeval organiza candidatos, valida dentro das partições e devolve resultados comparáveis quando entradas e métricas foram mantidas. A pergunta vem antes do ranqueamento. Para uma busca de campo com custo alto de perder presenças, omissão no pior bloco pode ser mais importante que a AUC média. Para escolher alvos numa paisagem já bem coberta, a discriminação em um setor relevante pode receber mais peso. O AICc aborda ajuste e parcimônia sob uma verossimilhança comparável. Nenhum desses resumos serve sozinho para as três perguntas [@kass2021; @warren2011].
+
+Imagine dois candidatos com omissão média 0,10. Um tem omissão 0,40 num bloco e zero nos demais. O outro tem 0,10 em cada bloco. As médias empatam e a perda máxima é diferente. Se aquele bloco representa uma margem de difícil acesso, a regra de omissão máxima favorece a segunda configuração. Registre a regra antes da avaliação e use o mapa das partições para interpretar o que foi retido [@roberts2017].
+
+Na sessão do [Wallace](04-primeiro-modelo.qmd), a tabela de avaliação acompanha as configurações da interface. Aqui fazemos a mesma distinção entre desenho espacial, ajuste candidato e métrica, com as escolhas guardadas em código. O setor reservado não orienta os pesos da regra nem a seleção de classes. Depois de congelar o modelo, o capítulo seguinte verifica o que acontece quando esse setor finalmente é usado.
 
 ## Ajustar quatro combinações
 
@@ -62,3 +68,7 @@ Na execução registrada, as quatro combinações tiveram métricas válidas nos
 Compare com a tabela já publicada no Capítulo 4. No caso histórico do Wallace, LQ com regularização 1 teve o menor AICc, enquanto L com regularização 2 teve a menor omissão média P10. Esses resultados, reutilizados sem novo ajuste, mostram por que convém declarar o critério e a prioridade de cada métrica. Os valores das duas experiências respondem a amostras, domínios e partições diferentes.
 
 **Exercício.** Compare o candidato de maior AUC com a regra adotada. Identifique quais blocos influenciam a omissão e discuta se a tolerância de 0,05 faria sentido para uma ave rara.
+
+**Exercício regional.** Verifique como a omissão no bloco mais difícil muda a escolha que seria feita pela maior AUC média. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
+
+Compare a regra de escolha do exercício com o critério do tucano. A métrica do pior bloco pode mudar a decisão mesmo quando as médias são próximas. Ao congelar a configuração, registre o critério e deixe o setor reservado para o teste que se segue.

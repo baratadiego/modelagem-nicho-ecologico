@@ -31,3 +31,5 @@ Refúgio biogeográfico pressupõe persistência de populações, que não pode 
 O trabalho de @sawakuchi2022aves oferece um exemplo de integração de geocronologia e inferência demográfica em aves de ambientes sazonalmente inundados. Os autores investigaram a expansão de habitats fluviais durante o Holoceno. A dinâmica de várzea mostra por que um mapa de chuva, sozinho, descreve apenas parte do ambiente acessível.
 
 **Exercício.** Compare o P10 e o mínimo na tabela. Proponha uma hipótese de refúgio e duas observações independentes que ajudariam a testá-la. Explique como trataria as células exclusivas do clima paleo.
+
+Observe que uma célula acima do mesmo corte em três épocas é estável segundo a classificação desses mapas. Confirmar persistência populacional exige outras evidências. Para saber quão sensível é essa classificação, o próximo capítulo confronta os campos climáticos de cada época.

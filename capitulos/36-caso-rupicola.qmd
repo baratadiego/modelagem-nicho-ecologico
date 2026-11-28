@@ -29,7 +29,10 @@ Na análise ampliada com 84 células, a quarta faixa reteve 11 presenças. Sua A
 ```r
 # Após a reprodução arquivada, use as mesmas presenças e camadas.
 source("scripts/R/revisao_v09.R")
-o <- readRDS(".trabalho-local/casos-v09-revisao/rupicola.ampliada.rds")
+pasta <- Sys.getenv("V09_REVISAO_LOCAL", ".trabalho-local/casos-v09-revisao")
+arquivo <- file.path(pasta, "rupicola.ampliada.rds")
+if (!file.exists(arquivo)) stop("Prepare os insumos indicados no protocolo da revisão v0.9.")
+o <- readRDS(arquivo)
 vars <- list(M1 = c("bio12", "bio15"), M2 = c("bio12", "bio15"))
 # Varie somente o domínio do fundo em dois sorteios pareados.
 r <- comparar_v09(o$p, o$grade, vars, 91501:91502, "M")
@@ -39,4 +42,6 @@ aggregate(cbind(ativos, p10, amplitude, auc, omissao) ~ ajuste,
 
 Na coorte declarada, M1 zerou os coeficientes em 38 de 40 ajustes. Coeficientes ativos e amplitude esclarecem quando AUC 0,5 e omissão zero decorrem de previsão constante. Na coorte ampliada, os dois domínios tiveram coeficiente ativo em todos os ajustes, com AUC média de 0,475 em M1 e 0,423 em M2. As sementes repetem sorteios no mesmo desenho espacial. A ampliação reduz o problema de escores empatados e mantém a limitação de transferência. [Resultados por ajuste, semente e faixa](../resultados/revisao-v09/rupicola-ampliada-avaliacao.csv)
 
-**Atividade.** Compare as medianas entre faixas e assinale onde a escolha de M é mais sensível ao fundo. Proponha uma camada para testar uma hipótese de relevo e explique por que precisaria validar observações de arenas.
+**Atividade.** Compare as medianas entre faixas e assinale onde a escolha de M é mais sensível ao fundo. Proponha uma camada para testar uma hipótese de relevo e explique por que precisaria validar observações de arenas. No [exercício fictício](../materiais/leia-me.md), mantenha a fórmula fixa ao comparar os dois domínios de fundo.
+
+Ao comparar recortes para o galo-da-serra, separe casos baseados em precisão declarada de análises com mais células. Uma diferença entre as duas amostras pode refletir composição e completude, além da hipótese de M. Para relacionar o resultado a arenas, procure dados independentes sobre locais usados para exibição.

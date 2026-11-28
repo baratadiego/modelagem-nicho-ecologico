@@ -4,7 +4,7 @@ Os mapas abaixo aplicam a mesma relação contemporânea do complexo *Ramphastos
 
 ![Presente, localização de M e projeções para 6 ka e LGM em CCSM4 e MIROC-ESM. Painel B mostra o contorno de M dentro da janela de projeção. Adequabilidade harmonizada WorldClim 2.1, cloglog 0–1, com clamping. Limites e rios atuais da Natural Earth, grade WGS 84 a 10′. Bege nos mapas de adequabilidade indica ausência de escore.](../figuras/mapas/paleoclima-v08-fig1.png){#fig-v08-predicoes fig-alt="Cinco mapas com escala comum e um localizador da região de calibração M na janela de projeção."}
 
-Leia primeiro o mapa contínuo e compare as duas reconstruções de cada época. Depois confira o suporte ambiental no capítulo anterior. Uma diferença concentrada em área de novidade estrita merece cautela adicional. O clamping evita respostas extremas decorrentes de valores fora da faixa, mas não informa se a floresta, as interações e as possibilidades de dispersão eram semelhantes às atuais.
+Comece pelo painel B e localize M na janela de projeção. Na mesma célula, compare as cores das duas reconstruções de cada época. Depois consulte o mapa de suporte ambiental. Uma diferença em área de novidade estrita depende mais da extrapolação do ajuste. O clamping restringe valores usados na previsão, mas a classificação ainda pode ser sensível a combinações inéditas [@owens2013mop]. Para comparar áreas, confira se a célula recebeu escore nos dois mapas. Uma lacuna costeira pode refletir a máscara climática e requer evidência independente de paleolitoral.
 
 O mapa abrange quase 11 milhões de km² comparáveis; M responde por cerca de 5,57 milhões. A discriminação interna do modelo foi baixa em alguns blocos contemporâneos. Essa limitação importa tanto dentro como fora de M, onde a transferência também depende do ambiente disponível. [Avaliação contemporânea](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste)
 
@@ -23,3 +23,5 @@ A média acima descreve a diferença de escores por célula, sem ponderar por á
 No LGM, os rasters têm aproximadamente 664 mil km² com precipitação paleoclimática disponível e sem cobertura bioclimática atual. Essa diferença é compatível com mudanças da cobertura costeira nas fontes. A verificação usa a disponibilidade nativa de dados, sem reconstruir uma paleolinha de costa independente. Nessas células, a harmonização por razão não produz previsão. O próximo capítulo preserva essa categoria no mapa, separadamente das mudanças de classe climática nas células comparáveis.
 
 **Exercício.** Escolha uma faixa costeira sem escore e esboce como uma máscara de paleotopografia independente ajudaria a distinguir área potencialmente emergida de uma lacuna do produto.
+
+Ao comparar Holoceno Médio e LGM, comece pelo domínio comum e só depois examine as diferenças de adequabilidade. Se uma célula costeira estiver vazia, investigue a máscara antes de interpretá-la como perda. Essa regra também governa o mapa de estabilidade.

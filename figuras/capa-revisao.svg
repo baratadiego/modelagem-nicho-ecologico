@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1120" width="800" height="1120" role="img" aria-labelledby="titulo">
+  <title id="titulo">Modelagem de Nicho Ecológico e Distribuição de Espécies</title>
+  <rect width="800" height="1120" fill="#153D32"/>
+  <path d="M0 810 Q185 720 356 825 T800 815 M0 862 Q185 772 356 877 T800 867 M0 914 Q185 824 356 929 T800 919 M0 966 Q185 876 356 981 T800 971" fill="none" stroke="#527966" stroke-width="4"/>
+  <path d="M105 87h95" stroke="#D6C39A" stroke-width="6"/>
+  <g fill="#F5F4EF" font-family="serif" font-size="66">
+    <text x="105" y="257">Modelagem de</text>
+    <text x="105" y="338">Nicho Ecológico</text>
+    <text x="105" y="419">e Distribuição</text>
+    <text x="105" y="500">de Espécies</text>
+  </g>
+  <g fill="#F5F4EF" font-family="sans-serif" font-size="28">
+    <text x="105" y="610">Fundamentos, métodos e aplicações</text>
+    <text x="105" y="650">práticas em R, MaxEnt e Wallace</text>
+  </g>
+  <text x="105" y="1080" fill="#D6C39A" font-family="sans-serif" font-size="25">LAMEN / UNIFAP · Prova editorial 0.9.1</text>
+</svg>

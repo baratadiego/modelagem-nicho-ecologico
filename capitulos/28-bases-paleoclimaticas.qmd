@@ -1,6 +1,22 @@
 # Bases paleoclimáticas e modelos de circulação global
 
+Para projetar o modelo do tucano em outra época, precisamos de campos que representem as mesmas grandezas usadas no treino. Dois produtos podem ter uma camada chamada BIO15 e divergir na referência climática, nas máscaras ou na regra usada para calcular sazonalidade. Antes de comparar mapas, confira o período, a origem da reconstrução e a definição de cada variável. A tabela organiza essa escolha para a aplicação do livro.
+
 Um modelo de circulação global (GCM) calcula a evolução de componentes como atmosfera e oceano sob condições de contorno especificadas. Um raster de 10 minutos de arco pode resultar da redução de escala de uma simulação muito mais grossa. A célula pequena ajuda a representar gradientes topográficos, mas não aumenta a resolução física do GCM original.
+
+## Do clima simulado à camada que o modelo ecológico lê
+
+O GCM fornece uma resposta aproximada da circulação a forçantes e condições de contorno de uma época. Para o LGM, alterações em gelo e nível do mar ajudam a definir essa configuração. A simulação representa processos em uma malha física de grande escala. Uma climatologia resume as condições simuladas numa janela temporal, por exemplo médias de precipitação de cada mês. Um ano seco individual e a média climatológica de janeiro são grandezas diferentes.
+
+A redução de escala transpõe a informação da simulação para uma grade mais fina. Um método pode interpolar a mudança simulada e combiná-la com uma climatologia de referência com maior detalhe espacial. Em uma razão mensal, uma mudança de 0,8 no campo de grande escala pode ser aplicada tanto a uma célula de referência com 100 mm como a outra com 150 mm. As duas passam a 80 e 120 mm. O detalhe entre células vem da referência, enquanto a razão vem da simulação. A grade refinada não acrescenta observações do clima glacial. Outros produtos usam tratamento próprio da orografia, das superfícies de terra e da projeção. Leia a descrição do produto antes de equiparar as camadas [@brown2018paleo; @karger2023trace].
+
+![Redução de escala em um exemplo simplificado. Os três painéis têm a mesma extensão. A razão mensal da célula grosseira é aplicada à climatologia fina, convertendo 100 e 150 mm em 80 e 120 mm.](../figuras/diagramas/cap28-reducao-escala.svg){#fig-cap28-escala fig-alt="Uma razão mensal de 0,8 da simulação é combinada com duas células de referência de 100 e 150 milímetros. O resultado na grade fina é de 80 e 120 milímetros."}
+
+Na @fig-cap28-escala, a diferença de 40 mm entre células decorre da referência e da aplicação de um fator comum. Para avaliar se o contraste local é plausível, examine como a climatologia representa gradientes de relevo e quanto detalhe a mudança simulada realmente sustenta.
+
+A climatologia de referência também precisa ser compatível com o ajuste do tucano. Se o modelo aprendeu na escala do WorldClim 2.1, uma camada paleoclimática corrigida com referência do WorldClim 1.4 traz uma diferença a examinar. O próximo capítulo descreve a ponte mensal para o contraste do livro. Compare os dois GCMs dentro da mesma época para investigar sensibilidade, e compare épocas mantendo identificável o GCM. Esses são desenhos distintos.
+
+## Quais campos sustentam a prática
 
 | Produto | Janela e resolução | Papel no caso |
 |:--|:--|:--|
@@ -13,6 +29,8 @@ Um modelo de circulação global (GCM) calcula a evolução de componentes como 
 
 Uma única climatologia suaviza anos chuvosos e secos. Comparar 6 ka com o LGM exige manter separadas as épocas, mesmo escolhendo os mesmos dois GCMs. Comparar GCMs dentro de uma época avalia sensibilidade a reconstruções. Dois GCMs com um pipeline comum não fornecem uma distribuição amostral de futuros ou passados possíveis.
 
-O plano limitou a aquisição a seis arquivos de precipitação. A inclusão depende de definição, unidades, grade, cobertura, licença e baseline, além do nome da variável. O WorldClim restringe redistribuição e uso comercial, e o portal indica uso não comercial para MIROC-ESM. Conservamos as camadas em cache local. O Último Interglacial e os outros produtos foram inventariados, sem transferência neste estudo. [Plano e fontes oficiais](../dados/metadados/plano-paleoclima-v08.md) · [Arquivos e SHA-256](../resultados/paleoclima-v08/fontes.csv)
+O plano limitou a aquisição a seis arquivos de precipitação. A inclusão depende de definição, unidades, grade, cobertura, licença e baseline, além do nome da variável. O WorldClim restringe redistribuição e uso comercial, e o portal indica uso não comercial para MIROC-ESM. O Último Interglacial e os outros produtos foram inventariados, sem transferência neste estudo. [Plano e fontes oficiais](../dados/metadados/plano-paleoclima-v08.md) · [Proveniência dos arquivos](../resultados/paleoclima-v08/fontes.csv)
 
 **Exercício.** Se dois produtos trazem BIO15 no Holoceno Médio, liste três verificações necessárias antes de comparar suas previsões. Explique por que coincidência de resolução é insuficiente.
+
+Antes de escolher um produto, confronte o que a camada mede com os preditores do ajuste. Uma grade aparentemente compatível pode ocultar diferenças de referência, definição ou cobertura. A harmonização seguinte trata dessas diferenças sem assumir que toda fonte possa ser usada.

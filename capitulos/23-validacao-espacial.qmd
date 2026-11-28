@@ -1,7 +1,5 @@
 # Estratégias de validação espacial
 
-**Exercício regional.** Compare as faixas longitudinais usadas no caso real com o setor reservado da simulação. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
-
 Registros vizinhos podem compartilhar clima, acesso e observadores. Dividir registros ao acaso pode avaliar interpolação entre locais próximos. Para prever além de uma região visitada, segurar blocos contíguos pode produzir um teste mais próximo do uso pretendido. As métricas respondem a perguntas diferentes. Blocos grandes podem excluir climas do treino, enquanto blocos pequenos podem deixar vizinhos quase contíguos dos dois lados [@roberts2017].
 
 ## Comparar distâncias e balanço
@@ -51,6 +49,10 @@ O número de casos por grupo pode ser idêntico e as distâncias muito diferente
 
 Na simulação, as medianas das distâncias ao vizinho de treino variaram de 62 a 81 km nos grupos aleatórios e de 250 a 348 km nos blocos. Cada grupo teve 20 presenças e 60 células de background. Essa é uma comparação do desenho, sem calcular AUC aleatória. A avaliação do próximo capítulo usa os blocos por representar melhor a transferência espacial da pergunta.
 
-Distância geográfica não mede novidade ambiental. Consulte a @sec-novidade para interpretar projeções em combinações ambientais novas. O diagnóstico de transferência não deve reabrir a seleção com os resultados do setor reservado.
+Distância geográfica não mede novidade ambiental. Consulte a [seção de novidade ambiental](26-incerteza.qmd#sec-novidade) para interpretar projeções em combinações ambientais novas. O diagnóstico de transferência não deve reabrir a seleção com os resultados do setor reservado.
 
 **Exercício.** Troque a semente aleatória e compare as distâncias. Se o objetivo for transferir entre bacias, que separação e que comparação ambiental fariam sentido?
+
+**Exercício regional.** Compare as faixas longitudinais usadas no caso real com o setor reservado da simulação. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
+
+Antes de escolher faixas, descreva para onde o modelo será transferido. Uma divisão por margem pode favorecer uma pergunta biogeográfica. Um teste com localidades próximas favorece uma pergunta de interpolação. A geometria das partições orienta a interpretação das métricas usadas na calibração.

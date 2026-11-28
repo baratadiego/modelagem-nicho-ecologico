@@ -1,7 +1,5 @@
 # Fundamentos dos algoritmos de modelagem
 
-**Exercício regional.** Identifique o contraste ambiental que o modelo aprende a partir de presenças e disponibilidade regional. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
-
 Imagine que a equipe de campo tenha procurado uma ave amazônica sob protocolos comparáveis em locais com diferentes coberturas florestais. A **resposta** pode ser uma detecção por visita. A cobertura é um **preditor**. O **ajuste** estima parâmetros que fazem a resposta prevista concordar com os dados segundo uma função objetivo, como a log-verossimilhança binomial. Uma previsão aplica os parâmetros ajustados a novos valores de cobertura. A **generalização** depende de como o modelo se comporta fora das observações que orientaram o ajuste [@elith2009; @roberts2017].
 
 Em modelos correlativos, a relação é estimada a partir de dados observados. Em modelos mecanicistas, equações representam processos como balanço térmico e restrições fisiológicas [@kearney2009]. Ambos exigem hipóteses sobre escala e condições de aplicação. Uma relação positiva com cobertura pode refletir alimento, microclima ou esforço desigual.
@@ -17,6 +15,16 @@ Em modelos correlativos, a relação é estimada a partir de dados observados. E
 | Random Forest | Combina muitas árvores com aleatoriedade no ajuste [@breiman2001]. | A resposta depende dos rótulos, da amostragem e da calibração. |
 
 Em presença-ausência, a resposta vem do desenho de levantamento. Em presença-background, o grupo de referência representa o ambiente disponível. O mesmo número entre zero e um pode ter significados diferentes nesses dois desenhos. A escolha depende da pergunta e dos dados.
+
+## Da pergunta à função que será ajustada
+
+Suponha que duas visitas à mesma floresta produzam uma detecção e uma não detecção. O GLM deste capítulo modela a chance de **detecção em uma visita sob o protocolo adotado**. O zero observado não identifica com certeza uma ausência. Já as células de fundo do MaxEnt entram porque seus ambientes estão disponíveis para comparação. Algumas podem abrigar a ave. Mesmo quando os dois métodos devolvem valores entre zero e um, a unidade da resposta e o significado da saída são diferentes [@elith2009; @elith2011].
+
+Em um GLM binomial com ligação logit, escrevemos $\log[\pi/(1-\pi)]=a+bx$, onde $x$ é a fração de floresta e $\pi$ é a chance de detecção. Para entender a ligação antes de ajustar, imagine valores hipotéticos $a=-2$ e $b=4$. Em uma localidade com 25% de floresta, o preditor linear é $-1$ e a previsão é $1/(1+e^1)\approx0{,}27$. Com 75%, obtemos $1/(1+e^{-1})\approx0{,}73$. Em ambos os casos, usamos fração de cobertura. Inserir 25 em vez de 0,25 mudaria a grandeza sobre a qual o coeficiente atua.
+
+Na @fig-cap15-fluxo, a seta para dados de avaliação e a seta para a grade representam operações diferentes. A primeira compara previsões com evidência retida. A segunda calcula escores para localidades sem resposta disponível. Se os dados de avaliação também ajudaram a selecionar o modelo, o desempenho descreve uma comparação interna. Para estimar transferência, reserve dados que reproduzam a separação espacial da pergunta [@roberts2017].
+
+Na sessão do [Wallace](04-primeiro-modelo.qmd), esse encadeamento aparece na passagem das partições para o ajuste e a avaliação. A interface organiza as operações. O leitor ainda precisa decidir que observações entram em cada etapa e que contraste justifica a interpretação.
 
 ## Ajustar uma relação em dados fictícios
 
@@ -35,3 +43,7 @@ print(novos)
 Uma curva crescente resume o padrão dessas visitas inventadas. Em um estudo, a probabilidade estimada se refere à detecção no protocolo, sem equivaler automaticamente à ocupação. O ajuste usa a amostra de treino. A avaliação deve confrontá-lo com observações adequadas e separadas. A projeção espacial aplica o modelo a uma grade comparável. Um raster com cobertura de 0 a 100 exigiria conversão para fração antes do uso.
 
 **Exercício.** Inclua uma classe com cobertura de 50% e poucas detecções. Compare o ajuste e discuta o que precisaria medir para distinguir efeito da cobertura de efeito do observador.
+
+**Exercício regional.** Identifique o contraste ambiental que o modelo aprende a partir de presenças e disponibilidade regional. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
+
+Compare a unidade da resposta antes de comparar algoritmos. Uma visita com busca comparável oferece um tipo de medição. Uma presença acompanhada de células de fundo oferece outro. No MaxEnt, a interpretação depende dessa segunda referência e da região que ela representa.

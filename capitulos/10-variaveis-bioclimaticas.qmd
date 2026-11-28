@@ -1,7 +1,5 @@
 # Variáveis bioclimáticas e interpretação ecológica
 
-**Exercício regional.** Relacione os significados de BIO12 e BIO15 com a hipótese sobre a chuva e a escala regional. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
-
 Imagine duas localidades com a mesma chuva anual. Uma recebe chuva ao longo do ano, e a outra passa por uma estação seca pronunciada. Para uma ave frugívora, a sazonalidade pode estar associada à época de frutificação e à disponibilidade de alimento. A chuva de cada célula resume exposição regional e precisa ser confrontada com dados locais para testar esse mecanismo.
 
 As variáveis abaixo derivam de séries mensais. Um **trimestre climático** corresponde a três meses consecutivos, escolhidos para cada célula por extremos de temperatura ou chuva, incluindo janelas que cruzam a virada do ano. Os meses do trimestre mais seco podem mudar entre localidades. Extremos mensais resumem condições de meses climatológicos. Um pico observado em um dia pode ser bem diferente. [Definições oficiais do WorldClim](https://www.worldclim.org/data/bioclim.html)
@@ -33,7 +31,15 @@ As variáveis abaixo derivam de séries mensais. Um **trimestre climático** cor
 
 BIO1 e BIO4 ajudam a distinguir calor médio e variação ao longo do ano. BIO12 e BIO15 ajudam a comparar volume e regularidade de chuva. BIO17 poderia aproximar a intensidade da estação seca ao formular hipóteses sobre aves florestais. Essas relações são hipóteses sobre disponibilidade de alimento ou condições fisiológicas. O raster não registra diretamente o que a ave experimentou no dossel ou no sub-bosque, nem o tempo meteorológico na data do registro.
 
+Em dois ambientes fictícios de uma ave neotropical, um recebe 100 mm em cada mês. No outro, seis meses recebem 50 mm e seis recebem 150 mm. O total anual é 1.200 mm nos dois casos.
+
+![Dois regimes fictícios de precipitação com o mesmo total anual.](../figuras/graficos/cap10-perfis.svg){#fig-cap10-perfis fig-alt="A linha regular fica em 100 mm nos doze meses. A linha sazonal fica em 50 mm nos seis primeiros meses e em 150 mm nos seis últimos."}
+
+Na @fig-cap10-perfis, BIO12 não distingue os regimes. Pela convenção usada no [capítulo de harmonização](29-harmonizacao-paleoclimatica.qmd), BIO15 é 100 vezes o desvio padrão amostral das chuvas mensais dividido pela média mensal acrescida de 1 mm. O perfil regular tem BIO15 igual a 0% e o sazonal, 51,71%. O índice descreve a dispersão mensal, sem identificar em quais meses chove mais.
+
 ## Extrair valores em localidades
+
+O que significa associar um registro recente do tucano à chuva de 1970–2000? A extração descreve a climatologia de referência da localidade, conforme o produto [@fick2017]. Para interpretá-la como representação do período das observações, assumimos que o contraste espacial relevante se manteve. Essa hipótese fica frágil quando tendências regionais ou secas recentes alteram as relações entre localidades. Uma análise de sensibilidade pode restringir a janela de ocorrências ou comparar climatologias calculadas para períodos próximos, com as mesmas unidades, grade e máscara. Se a pergunta for sobre a seca de um ano específico, use dados ambientais daquele período e datas de ocorrência compatíveis.
 
 O código lê a célula que contém cada par de coordenadas. Mantém as linhas mesmo quando faltam valores. O resumo exclui valores não finitos e ajuda a encontrar unidades incompatíveis, sem substituir a documentação.
 
@@ -79,3 +85,7 @@ Se uma linha estiver vazia, confira extensão, máscara, ordem das coordenadas e
 Nas 31 posições da consulta CC0 arquivada, as quatro bandas tinham valor. BIO1 variou de 24,71 a 26,86 °C e BIO12 de 1.882 a 2.763 mm. BIO4 variou de 33,03 a 77,41 na escala do índice e BIO15 variou de 26,44% a 70,97%. Esses intervalos descrevem as células amostradas. Estimar tolerância climática exigiria avaliar a cobertura e o processo de amostragem.
 
 **Exercício.** Compare a ocorrência com menor BIO12 à de menor BIO15. Se forem diferentes, explique por que um local menos chuvoso não precisa ser mais sazonal.
+
+**Exercício regional.** Relacione os significados de BIO12 e BIO15 com a hipótese sobre a chuva e a escala regional. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
+
+Na atividade, compare duas localidades com o mesmo total anual e distribuições mensais distintas. BIO12 não vai separá-las pelo volume anual. BIO15 pode distingui-las pela sazonalidade. Antes de levar essa interpretação ao ajuste, verifique se os valores das duas bandas vêm de células alinhadas.

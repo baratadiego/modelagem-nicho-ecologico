@@ -27,6 +27,12 @@ jobs:
           r-version: '4.5.3'
       - name: Conferir resultados agregados e exemplos dos estudos de caso
         run: Rscript tests/verificar_casos_v09.R
+      - name: Executar práticas complementares com R padrão
+        shell: bash
+        run: |
+          Rscript --vanilla tests/verificar_funcoes_didaticas.R
+          Rscript --vanilla materiais/capitulos-29-34/transferencia.R "$RUNNER_TEMP/transferencia"
+          Rscript --vanilla materiais/capitulos-36-38/fundo.R "$RUNNER_TEMP/fundo"
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Compilar e conferir avisos de citações e figuras

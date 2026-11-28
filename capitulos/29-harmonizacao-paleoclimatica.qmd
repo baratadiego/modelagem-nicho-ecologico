@@ -10,20 +10,38 @@ Para cada mês, calculamos a razão entre a precipitação paleoclimática legad
 
 O portal confirma que a precipitação paleo é mensal, em mm, com redução de escala e correção de viés sobre WorldClim 1.4. O método do provedor usa mudanças relativas para chuva. Nossa ponte preserva essa razão mensal ao passar da climatologia 1960–1990 para 1970–2000. Isso supõe que a mudança relativa possa ser transportada entre as referências, apesar das diferenças de período, estações e interpolação. O acréscimo de 1 mm no BIO15 reproduz numericamente o produto enviado ao ajuste. Um CV convencional pode usar a média diretamente. [Dados paleo WorldClim 1.4](https://worldclim.org/data/v1.4/paleo1.4.html) · [Método de redução de escala](https://worldclim.org/data/downscaling.html)
 
+**Experimento conceitual.** Compare referências legadas de 100, 50 e 0 mm mantendo o passado em 80 mm e a referência moderna em 110 mm. A saída passa de 88 para 176 mm e depois fica indisponível. Uma razão grande pede diagnóstico da referência antes de ser interpretada como mudança climática.
+
+::: {.content-visible when-format="html"}
+<div data-laboratorio="chuva"></div>
+<script src="../scripts/automacao/laboratorios-conceituais.js" defer></script>
+:::
+
+### Por que harmonizar os meses antes de derivar BIO15?
+
+Considere dois meses numa demonstração simplificada. A referência legada contém 100 e 20 mm, a moderna contém 110 e 30 mm e o passado legado contém 80 e 10 mm. As razões mensais são 0,8 e 0,5. Aplicadas à referência moderna, produzem 88 e 15 mm. A diferença aditiva produziria 90 e 20 mm. Os dois métodos mudam tanto o total como o contraste entre meses. No exercício real usamos os 12 meses. Aplicar um fator anual diretamente a BIO15 ignoraria a forma como a variabilidade mensal e a média entram no índice.
+
+A ponte multiplicativa preserva a mudança proporcional estimada para cada mês. Ela depende de uma referência legada positiva e de que a mudança relativa conserve significado entre climatologias. Um zero no denominador é falta de suporte para a razão. Na grade do tucano, a ausência de qualquer mês deixa a célula indisponível para derivar os dois preditores. Verifique a máscara antes de contar áreas, pois ausência de previsão e chuva zero têm consequências distintas. A climatologia moderna e o detalhe da grade também dependem da interpolação e da cobertura de estações [@fick2017].
+
+O bloco aplica a razão célula por célula. Ao inspecionar a saída, procure a faixa de BIO12, as lacunas e a convenção de BIO15. O acréscimo de 1 mm no denominador foi mantido para compatibilidade com o preditor do treino.
+
 ```r
 # Na raiz, com os ZIP já extraídos. Trabalhe em um recorte de 2° por 2°.
 source("scripts/R/paleoclima_v08.R")
+source("scripts/R/funcoes_didaticas.R")
 x <- exemplo_mensal_v08("cc-lgm")
 # Cada linha é uma célula, cada coluna um mês; lacunas ficam como NA.
-mensal <- delta_v08(x$paleo, x$legado, x$moderno)
+mensal <- harmonizar_precipitacao(x$paleo, x$legado, x$moderno)
 bio <- bio_v08(mensal, divisor = 11, acrescimo = 1)
 summary(bio)
 ```
 
 Na área com BIO atual e clima paleo nativo, o denominador zero explicou **447.307 km²** sem harmonização em todos os cenários. No Último Máximo Glacial, faltaram também meses no legado em **5.761 km²**. As coberturas completas mensal e bioclimática da v2.1 coincidiram no recorte. Houve chuva anual paleo zero em parte da cobertura nativa, mas nenhuma célula com média harmonizada zero no domínio comparável. Esses registros descrevem os arquivos e suas máscaras. A existência de dados mensais não valida que uma célula fosse terrestre no passado.
 
-Entre 390.732 pares célula-mês elegíveis por cenário, 9.798 tiveram referência legada positiva de até 5 mm. Razões abaixo de 0,25 ou acima de 4 chegaram a 2,19% no MIROC-ESM do LGM. A maior chuva mensal harmonizada foi 1.008 mm e o maior total anual foi 7.990 mm. São valores finitos e não negativos, sem excedência do sinalizador de 3.000 mm/mês, que serve para auditoria e não para validação independente. O contraste alternativo soma 5 mm ao numerador e denominador para atenuar razões em meses secos. Mantendo o domínio de comparação, mudou o P10 em 15 a 39 mil km² e a mediana de escore em até 0,0019. As projeções originais foram preservadas. [Causas da ausência](../resultados/paleoclima-v08/revisao-causas-harmonizacao.csv) · [Auditoria das razões](../resultados/paleoclima-v08/revisao-razoes.csv) · [Sensibilidade ao amortecimento](../resultados/paleoclima-v08/revisao-amortecimento.csv)
+Entre 390.732 pares célula-mês elegíveis por cenário, 9.798 tiveram referência legada positiva de até 5 mm. Razões abaixo de 0,25 ou acima de 4 chegaram a 2,19% no MIROC-ESM do LGM. A maior chuva mensal harmonizada foi 1.008 mm e o maior total anual foi 7.990 mm. São valores finitos e não negativos, sem excedência do sinalizador de 3.000 mm/mês, que serve para auditoria e não para validação independente. O contraste alternativo soma 5 mm ao numerador e denominador para atenuar razões em meses secos. Mantendo o domínio de comparação, mudou a área classificada acima do P10 em 15 a 39 mil km² e a mediana de escore em até 0,0019. As projeções originais foram preservadas. [Causas da ausência](../resultados/paleoclima-v08/revisao-causas-harmonizacao.csv) · [Auditoria das razões](../resultados/paleoclima-v08/revisao-razoes.csv) · [Sensibilidade ao amortecimento](../resultados/paleoclima-v08/revisao-amortecimento.csv)
 
 Os rasters passaram pelos testes de CRS, espaçamento, extensão e origem da grade. O fluxo recorta o domínio de projeção mantendo a grade nativa de 10′. Uma grade desalinhada exige decisão explícita. Avalie interpolação contínua para precipitação e vizinho mais próximo para classes de máscara, com teste costeiro separado. Não permita que interpolação atravesse pixels aquáticos ou crie dados em NoData. [Diagnósticos de harmonização](../resultados/paleoclima-v08/diagnosticos.csv)
 
 **Exercício.** Compare o resultado do exemplo com uma diferença aditiva de −20 mm. Em quais condições a escolha entre razão e diferença pode alterar mais a sazonalidade de um local seco?
+
+No exemplo de 80, 100 e 110 mm, compare a razão com a diferença aditiva mantendo o mesmo mês. Se o denominador for muito pequeno, uma mudança absoluta modesta pode produzir uma razão grande. Confira o efeito no preditor derivado antes de aplicar a função.

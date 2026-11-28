@@ -1,7 +1,5 @@
 # Bases de dados ambientais
 
-**Exercício regional.** Identifique a janela do WorldClim e compare com as datas de ocorrência. Discuta quais inferências ainda são defensáveis. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
-
 Uma ocorrência de tucano-de-papo-branco (*Ramphastos tucanus*) pode cair em uma célula com alta precipitação anual e, ao mesmo tempo, em uma paisagem local de pastagens. Clima, relevo e cobertura respondem a perguntas diferentes. Antes de juntar camadas, decida o que cada variável pode representar na escala de movimento, alimentação ou persistência da ave.
 
 | Produto e versão | O que mede e como é construído | Resolução, tempo, unidades e uso |
@@ -41,3 +39,7 @@ Para repetir um exercício, reinicie R, ative a linha `Sys.setenv(V05_SAIDA = "d
 Você deve ver quatro camadas e uma resolução próxima de 0,1667°. Isso equivale a 10 minutos de arco. Se o arquivo ou a resolução não coincidir, confira a versão e os nomes dos GeoTIFFs antes de prosseguir. A tabela associa as unidades documentadas aos arquivos; o nome de uma banda sozinho não verifica a unidade de um produto diferente.
 
 **Exercício.** Para estudar associações de uma ave de floresta com cobertura, qual camada você escolheria no presente? O que precisaria mudar para a pergunta ser sobre clima no passado? Registre produto, versão, período, unidade, resolução, licença e citação.
+
+**Exercício regional.** Identifique a janela do WorldClim e compare com as datas de ocorrência. Discuta quais inferências ainda são defensáveis. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
+
+Ao escolher uma camada para o tucano, escreva a pergunta em termos da escala do processo. A chuva regional pode ser pertinente para um contraste entre regiões. A cobertura perto de uma observação responde a outra pergunta. Use essa diferença para justificar a resolução e o período antes de comparar fontes.

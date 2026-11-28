@@ -22,3 +22,5 @@ flowchart LR
 Em aves amazônicas de terra firme, @silva2019umidade combinaram evidências filogenéticas e ambientais para investigar gradientes de umidade e barreiras fluviais. Esse desenho inspira a separação entre a projeção climática e evidências sobre a história de populações. Para *Ramphastos tucanus* em sentido amplo, nosso teste mede sensibilidade climática de um modelo contemporâneo e indica hipóteses espaciais para investigação posterior.
 
 **Exercício.** Se o mapa previr adequabilidade nas duas margens do rio Negro, proponha um teste de conectividade histórica e descreva qual evidência poderia refutar a hipótese de dispersão entre margens.
+
+Para avaliar uma hipótese de conectividade entre margens, a compatibilidade com a chuva é uma primeira linha de evidência. Paleocanais, vegetação e história das linhagens oferecem testes distintos. A próxima etapa é identificar quais épocas e reconstruções podem ser comparadas com o ajuste disponível.

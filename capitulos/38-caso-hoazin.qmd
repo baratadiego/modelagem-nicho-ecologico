@@ -35,7 +35,10 @@ A distância a rios mede um contexto que pode representar habitat ou acesso do o
 ```r
 # Teste o efeito da distância dentro do recorte de observação.
 source("scripts/R/revisao_v09.R")
-o <- readRDS(".trabalho-local/casos-v09-revisao/hoazin.equador.rds")
+pasta <- Sys.getenv("V09_REVISAO_LOCAL", ".trabalho-local/casos-v09-revisao")
+arquivo <- file.path(pasta, "hoazin.equador.rds")
+if (!file.exists(arquivo)) stop("Execute o roteiro de fechamento indicado no protocolo da revisão v0.9.")
+o <- readRDS(arquivo)
 faixas <- read.csv("resultados/revisao-v09/hoazin-equador-faixas.csv")
 clima <- c("bio12", "bio15")
 r <- comparar_v09(o$p, o$grade, list(Clima = clima,
@@ -44,4 +47,6 @@ r <- comparar_v09(o$p, o$grade, list(Clima = clima,
 aggregate(cbind(auc, omissao) ~ ajuste + bloco, r$metricas, mean)
 ```
 
-**Atividade.** Esboce como distinguir efeito de inundação de efeito de navegação se os dois estiverem correlacionados. Qual dado adicional seria mais informativo e como você o usaria?
+**Atividade.** Esboce como distinguir efeito de inundação de efeito de navegação se os dois estiverem correlacionados. Qual dado adicional seria mais informativo e como você o usaria? No [exercício fictício](../materiais/leia-me.md), isole a troca de preditores mantendo as mesmas células de treino e teste.
+
+Ao interpretar a distância à rede no caso do cigano, considere o rio como ambiente e como via de observação. O recorte comum permite estudar sensibilidade ao fundo. Um desenho com listas e protocolos comparáveis seria necessário para separar melhor as explicações.

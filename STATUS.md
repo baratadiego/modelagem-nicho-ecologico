@@ -4,7 +4,8 @@ Atualizado em 27 de novembro de 2026. Este arquivo distingue trabalho executado 
 
 ## Versão atual
 
-0.9, na branch `desenvolvimento/v0.9`, para revisão independente. A v0.8 foi aprovada e integrada à main.
+0.9.1, na branch `desenvolvimento/v0.9.1`, em revisão editorial; a versão 0.9 está integrada à main. A [matriz de revisão](REVISAO-v0.9.1.md) registra as pendências de liberação.
+
 
 ## Capítulos concluídos
 
@@ -12,11 +13,13 @@ A versão 0.6 consolidou os capítulos 1 a 20. O fluxo didático do Capítulo 4 
 
 ## Capítulos aprovados pelo autor
 
-O autor aprovou os capítulos 1 a 34, os estudos contemporâneos da v0.7.1 e a aplicação paleoclimática da v0.8, integrados à main.
+O autor aprovou a v0.9, com 40 capítulos, dois apêndices e resultados contemporâneos e paleoclimáticos. Essa versão está integrada à main.
 
 ## Capítulos em desenvolvimento
 
-- Capítulos 35 a 40, com síntese do tucano, diagnóstico de M para o galo-da-serra, triagens para harpia, cigano e tesourinha e síntese comparativa das decisões.
+- O autor aprovou os capítulos-piloto 22 e 30 como referência. A aplicação às sete partes está documentada na matriz do PR #74 e segue em revisão.
+
+- Revisão científica, textual e gráfica dos capítulos existentes e preparação de materiais de reprodução externa no PR #74.
 
 
 ## Orientação editorial e próximos marcos
@@ -69,6 +72,12 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 - v0.7: quatro configurações maxnet no cenário fictício, com ENMeval 2.0.6 e setor leste reservado. Escolha exploratória L com regularização 1. As amostras CC0 e histórica ficaram fora do ajuste.
 
 ## Testes realizados
+
+- Consolidação do livro-texto no PR #74. O teste executou literalmente o bloco de métricas do capítulo 22, com AUC 0,625 e omissão 0,5. A interface de harmonização reproduziu 88 mm no exemplo de razão mensal. A revisão dos capítulos prioritários está registrada na matriz. A revisão integral continua aberta.
+
+- Segunda rodada da v0.9.1. Práticas complementares dos capítulos 29–34, 36 e 38 executadas com R 4.5.3 e bibliotecas de usuário e de site vazias. Prova privada em HTML compilada e testada após extração do ZIP, incluindo âncoras locais. A restauração integral do lockfile em uma biblioteca nova segue pendente.
+
+- v0.9.1. Prova HTML com 46 entradas em cópia sem insumos privados. Testes R dos percursos fictícios v0.5–v0.7 e das atividades autocontidas da v0.9. Inspeção gráfica por folhas de contato e teste responsivo a 390 px. Instalação de pacotes de uma biblioteca vazia e práticas condicionadas permanecem por verificar.
 
 - Fechamento do PR #66. Testes focais conferiram SHA-256 do HydroRIVERS, dos JSON arquivados e da fronteira Natural Earth. Verificaram também igualdade dos fundos dentro de cada par, separação de treino e teste, tamanhos por faixa e execução dos exemplos R.
 
@@ -130,10 +139,20 @@ Resultados históricos da v0.3:
 
 ## Próximas tarefas
 
-1. Aguardar a revisão independente da v0.9. Revisar com o autor a suficiência didática do contraste de M e a apresentação dos casos que ficaram na triagem.
-2. Antes de ampliar os casos, auditar esforço e habitat, acordar condições de uso dos dados de reprodução de harpia e estabelecer critérios para coortes da tesourinha. O autor pode solicitar o DWCA com DOI pelo roteiro preparado para o tucano.
+1. Submeter a prova HTML privada e os materiais complementares à revisão independente do PR #74.
+2. Conferir as práticas com dependências externas, a pertinência das fontes e as condições dos produtos derivados. A obtenção de um novo DWCA com DOI só é necessária para uma nova análise que o utilize.
 3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
 
 ## Política de compilação vigente
 
 O PR de desenvolvimento compila apenas HTML. PDF e EPUB e seus testes permanecem disponíveis via workflow manual para revisão final, publicação 1.0 ou solicitação do autor.
+
+## Fechamento focal da revisão editorial da v0.9.1
+
+A sexta rodada concentrou a revisão nos capítulos 15, 16, 19, 24, 26, 28, 29, 34 e 40. O relatório editorial registra o aprofundamento por capítulo e as decisões pendentes. O exemplo literal de normalização do MaxEnt passou junto dos testes dos pilotos. As duas práticas em GLM do ZIP extraído em diretório novo produziram as saídas esperadas. Os resultados científicos arquivados foram preservados.
+
+O renv restaurou 218 pacotes em biblioteca nova no Windows, com acesso ao CRAN e reaproveitamento de cache. Os testes do percurso extraído passaram. A instalação em outros sistemas ou sem cache permanece por verificar. Os exemplos paleoclimáticos de harmonização e discordância também foram executados com os rasters arquivados.
+
+A diretriz de comunicação visual foi incorporada à v0.9.1. A cobertura dos temas e os recursos interativos selecionados constam do [inventário prioritário](figuras/INVENTARIO-PRIORITARIO-v091.md). A aprovação desta prova e as exportações editoriais finais seguem pendentes.
+
+A sétima rodada acrescentou os esquemas prioritários, o laboratório espacial de limiares e as barras do MaxEnt. As pendências de consolidação interna e de publicação estão separadas no relatório editorial.

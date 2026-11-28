@@ -228,3 +228,5 @@ Entregue um mapa de ocorrências, um mapa contínuo de adequabilidade, uma tabel
 5. Que informações adicionais seriam necessárias para transferir o modelo ao Último Máximo Glacial?
 
 Neste capítulo, aprendemos a percorrer uma modelagem contemporânea exploratória. Nos próximos capítulos, estudaremos como construir conjuntos de dados auditáveis, justificar os parâmetros e preparar projeções temporais. O objetivo não é apenas chegar ao mapa, mas entender as decisões que o produziram.
+
+Na sessão do Wallace, observe a ordem das decisões. Preparar as ocorrências define a evidência que entra no ajuste. A extensão do estudo define o conjunto de ambientes disponíveis. A partição determina a pergunta de avaliação. Compare essa sequência com o [desenho espacial em R](23-validacao-espacial.qmd) quando chegar à etapa de avaliação.

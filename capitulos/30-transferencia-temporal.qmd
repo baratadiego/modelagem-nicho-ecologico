@@ -1,24 +1,53 @@
 # Transferência temporal de modelos de nicho
 
-Transferir um modelo é manter fixa a função estimada e mudar os valores dos preditores. Para o complexo *Ramphastos tucanus*, reutilizamos o maxnet linear com regularização 2 da v0.7.1. O treino incluiu 283 células de presença e 4.000 de background. O setor reservado da v0.7.1 continuou excluído do ajuste.
+O tucano-de-papo-branco ocorre hoje em florestas atravessadas por grandes rios e gradientes de chuva. Se a chuva se redistribuiu entre o Último Máximo Glacial (LGM) e o Holoceno Médio, que partes da paisagem teriam permanecido climaticamente compatíveis com os registros atuais? A biogeografia histórica oferece outras evidências para essa pergunta, como mudanças de drenagem, vegetação e linhagens. A modelagem fornece uma comparação explícita entre épocas. Vamos construir essa comparação e separar o que foi calculado do que exigiria evidência independente [@silva2019umidade; @thuiller2024].
 
-Antes de avaliar o passado, conferimos o tamanho e o SHA-256 dos produtos contemporâneos, inclusive o RDS e as máscaras, e repetimos as 16.423 previsões de referência em M. A diferença máxima foi zero. O modelo principal usa BIO12 e BIO15 na mesma ordem e com a mesma escala cloglog. A projeção usa uma janela fixa de 82° W a 43° W e 20° S a 12° N. A região M delimita o que esteve disponível ao ajuste. A janela inclui regiões adicionais para investigar transferência e requer diagnóstico ambiental [@barve2011].
+## Uma relação contemporânea, outros ambientes
+
+Primeiro calibramos uma relação entre os registros atuais e o ambiente disponível. Na transferência, congelamos os coeficientes e aplicamos a função a valores ambientais reconstruídos. A operação depende de que as associações aprendidas no presente ainda sejam informativas para a pergunta histórica. A hipótese pode falhar por mudança de tolerâncias, interações, acesso a ambientes ou descompasso entre presença e clima. No caso do tucano, BIO12 e BIO15 representam a precipitação anual e sua sazonalidade. O contraste mede adequabilidade associada à precipitação. Temperatura, vegetação e interações ficam fora da função ajustada.
+
+O [estudo contemporâneo](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste) usou 283 células de presença e 4.000 células de fundo. A comparação entre candidatos priorizou reduzir a maior omissão P10 entre blocos. Os lineares empataram e o multiplicador de regularização 2 prevaleceu. O setor reservado ficou fora da escolha e do ajuste. Ele apresentou AUC de 0,647 e nenhuma omissão P10 entre 98 presenças. Esse teste informa o desempenho em outra região contemporânea, nas condições avaliadas. A equivalência da relação ecológica no passado continua uma hipótese.
+
+![Etapas da transferência temporal do tucano. A calibração fixa a função, a transferência troca os campos climáticos e a interpretação reúne previsão e suporte ambiental.](../figuras/diagramas/cap30-transferencia.svg){#fig-transferencia-roteiro fig-alt="Fluxo de calibração, transferência e interpretação. Um ramo a partir da transferência indica a necessidade de diagnosticar novidade antes da inferência."}
+
+Na @fig-transferencia-roteiro, a verificação de suporte acompanha a passagem do ajuste à interpretação. M representa os ambientes disponíveis no desenho contemporâneo. A janela de transferência, de 82° O a 43° O e 20° S a 12° N, permite examinar um domínio maior. Calcular um escore fora de M não demonstra que a ave alcançou aquela área [@barve2011; @owens2013mop].
+
+## O que fica fixo na equação
+
+Para duas funções lineares, a relação pode ser escrita como $\eta_t=\alpha+\beta_{12}x_{12,t}+\beta_{15}x_{15,t}$, em que $x_{12,t}$ e $x_{15,t}$ são as camadas ambientais da época $t$. A saída cloglog do maxnet é $s_t=1-\exp[-\exp(\eta_t+H)]$, com $H$ igual à entropia armazenada no objeto maxnet durante o ajuste sobre o fundo. Mantemos $\alpha$, os dois coeficientes e $H$ fixos. A escala vai de 0 a 1 e expressa adequabilidade no desenho. Se usarmos clamping, a função recebe os preditores e as funções limitados pelas faixas armazenadas. Mesmo com termos lineares, podem ocorrer combinações pouco sustentadas pelo treino [@elith2011; @owens2013mop].
+
+Imagine uma célula cujo valor de $\eta_t+H$ passa de −1,2 no presente a −0,5 em um cenário fictício. Antes de usar uma calculadora, note que $\exp(-0{,}5)$ é maior que $\exp(-1{,}2)$. Logo, o segundo escore aumenta. Com a transformação completa, os valores ficam em torno de 0,260 e 0,455. Se o P10 for aproximadamente 0,412, a célula passa de abaixo para acima do corte. O exemplo usa valores fictícios do preditor linear acrescido da entropia. Ele mostra o efeito de mudar o ambiente sem mudar a função ou a regra de classificação.
+
+## Dar às camadas o mesmo significado
+
+Para que a substituição seja interpretável, BIO12 e BIO15 precisam conservar unidade, ordem e definição. Resolução, origem, extensão e máscara devem permitir ler a célula que o modelo está avaliando. O [capítulo de harmonização](29-harmonizacao-paleoclimatica.qmd) mostra como transportar razões mensais de precipitação entre referências climáticas e reconstruir BIO12 e BIO15 antes de prever. A razão de 80 mm no passado para 100 mm na referência legada, aplicada a 110 mm na referência moderna, produz 88 mm. Esse cálculo depende de um denominador válido. Uma célula sem referência fica sem previsão. A área de comparação deve refletir quais células têm dados nos dois cenários, especialmente perto do litoral. Os arquivos, a verificação da previsão contemporânea e a rastreabilidade estão no [protocolo paleoclimático](../dados/metadados/paleoclima-v08.md).
+
+O diagnóstico de novidade responde a duas perguntas. Algum preditor ficou fora dos valores conhecidos? A combinação de valores é nova mesmo dentro das faixas de cada variável? O [capítulo 31](31-novidade-paleoclimatica.qmd) desenvolve essa distinção. Um escore alto em célula nova pode refletir a forma da função em região pouco sustentada. Já uma célula sem dados carece de escore. Nenhuma dessas situações permite classificar retrospectivamente a ocupação.
+
+## Aplicação em R com o limiar e as áreas arquivados
+
+O bloco usa os produtos tabulares da aplicação real. Primeiro reproduz a transformação didática. Depois lê o P10 do treino e a tabela de concordância. A janela comum está em km². Dividir as áreas discordantes pelo domínio comum permite interpretar a escala da discordância sem recalibrar um modelo.
 
 ```r
-# Transfira o ajuste salvo para um recorte da grade do Holoceno Médio.
-source("scripts/R/paleoclima_v08.R")
-caso <- Sys.getenv("V08_CASO", ".trabalho-local/caso-ampliado-v071")
-modelo <- readRDS(file.path(caso, "contemporaneo/modelo-treino-283.rds"))
-trecho <- exemplo_mensal_v08("cc-mid")
-bio <- bio_v08(delta_v08(trecho$paleo, trecho$legado, trecho$moderno), 11, 1)
-ok <- complete.cases(bio)
-escore <- rep(NA_real_, nrow(bio))
-# O vetor segue a ordem de células do raster original, inclusive onde falta clima.
-escore[ok] <- prever_v07(modelo, bio[ok, ])
-mapa <- terra::setValues(trecho$grade, escore)
-range(terra::values(mapa), na.rm = TRUE)
+areas <- read.csv("resultados/paleoclima-v08/areas.csv")
+p10 <- unique(areas$valor[areas$limiar == "P10"])
+stopifnot(length(p10) == 1)
+eta_com_entropia <- c(presente = -1.2, cenario = -.5)
+escore <- -expm1(-exp(eta_com_entropia))
+print(data.frame(escore, acima = escore >= p10))
+
+d <- read.csv("resultados/paleoclima-v08/revisao-acordo.csv")
+janela <- subset(d, dominio == "Janela" & filtro == "Todos")
+janela$discordancia_pct <- 100 * janela$discordam / janela$km2_comuns
+print(janela[c("epoca", "km2_comuns", "discordam", "discordancia_pct")])
 ```
 
-O P10 e o mínimo de treino são mantidos em todas as épocas. Reestimar o corte usando cada mapa faria a classificação depender do conjunto ambiental de destino. A repetição com 23 células de treino rotuladas como *cuvieri* retiradas foi um ajuste secundário de sensibilidade de **etiquetas publicadas**. A identificação inespecífica de muitas ocorrências impossibilita interpretar a remoção como comparação limpa entre espécies. O modelo principal foi preservado. [Sensibilidade de etiquetas](../resultados/paleoclima-v08/sensibilidade-rotulo.csv)
+Espere P10 próximo de 0,412 e uma mudança de classe na célula fictícia. Nos resultados do tucano, em cerca de 10,98 milhões de km² comparáveis, as reconstruções discordam em 1,17 milhão de km² no Holoceno Médio e 2,51 milhões de km² no LGM, aproximadamente 10,7% e 22,9%. A @fig-cap30-discordancia mostra esse contraste com uma escala comum. A diferença pertence a essas duas reconstruções, à harmonização e à janela analisada. A área discordante não mede a perda de distribuição da espécie.
 
-**Exercício.** Uma região bem classificada fora de M pode representar oportunidade climática, extrapolação ambiental ou clima favorável inacessível à ave. Descreva uma maneira de examinar as três possibilidades.
+![Discordância de classificação no P10 entre CCSM4 e MIROC-ESM. A fração usa o domínio comum de previsão na janela de transferência.](../figuras/graficos/cap30-discordancia.svg){#fig-cap30-discordancia fig-alt="Barras de 10,7 por cento de discordância no Holoceno Médio e 22,9 por cento no Último Máximo Glacial, em uma escala comum."}
+
+Para experimentar a etapa raster sem insumos privados, use a [simulação complementar](../materiais/leia-me.md). Ela permite alterar a razão mensal de precipitação e examinar o efeito no mapa usando um GLM didático. O P10 da aplicação real pertence ao maxnet contemporâneo. Na simulação, o limiar vem do treino fictício correspondente.
+
+**Atividades.** Calcule o escore para $\eta_t+H=-0{,}9$ e decida a classe pelo mesmo P10. Explique por que calcular um novo percentil na projeção comprometeria a comparação. Depois interprete uma célula de escore alto fora de M em dois contextos, com e sem novidade ambiental. Em cada situação, proponha uma evidência independente que ajudaria a examinar acesso, habitat ou ocupação. Os capítulos seguintes mostram como localizar essas células e comparar a concordância entre épocas.
+
+Na leitura da equação, separe a parte substituída pelas camadas ambientais das quantidades que vieram do ajuste. Manter a entropia e os coeficientes fixos permite atribuir a diferença numérica à mudança dos preditores sob o mesmo modelo. O suporte desse contraste é examinado a seguir.

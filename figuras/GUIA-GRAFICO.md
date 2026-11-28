@@ -25,3 +25,9 @@ reconhecível. O gráfico de métricas também é fornecido em SVG.
 Gere as figuras com código versionado. Use ggplot2 e patchwork para layouts, terra e sf para máscaras e geometria. Os três protótipos usam PNG a 300 dpi, 3.000 × 2.100 px, com fundo branco. Para impressão, preserve fonte vetorial quando a geometria comportar e rasterize camadas densas na resolução especificada pela editora. Guarde o script e as tabelas ou objetos necessários à reconstrução.
 
 Confira visualmente os painéis no tamanho final: ordem, legibilidade, ausência de recorte, associação de legendas, eixos, contraste, unidades e correspondência com os resultados. No Quarto, acrescente texto alternativo e faça referência aos painéis na explicação científica.
+
+## Figuras e laboratórios conceituais
+
+Classifique cada figura por função principal como diagrama conceitual, esquema metodológico, figura didática ou figura de resultado científico. Registre separadamente a natureza do material, como simulação, captura autêntica ou resultado de dados reais. Use o [inventário prioritário](INVENTARIO-PRIORITARIO-v091.md) para conferir o que já existe e identificar lacunas. Antecipe no texto a pergunta que a figura ajuda a responder e oriente sua leitura depois.
+
+Prefira SVG para esquemas autorais e scripts R para figuras quantitativas quando pertinentes. Verifique fundo, contraste, unidades, denominadores e NoData no tamanho final. Se houver interação, mantenha o HTML funcional offline, com rótulos de campos, operação por teclado e atualização textual. Preserve a conta resolvida ou figura estática no corpo do capítulo para leitura sem JavaScript e para PDF e EPUB.
