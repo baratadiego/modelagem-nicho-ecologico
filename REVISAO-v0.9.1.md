@@ -109,3 +109,15 @@ A defesa de avaliação estruturada no capítulo 21 é compatível com o artigo 
 Os dois scripts novos passaram com R 4.5.3, `--vanilla` e bibliotecas de usuário e de site vazias. A sessão manteve apenas a biblioteca padrão do R além dos dois diretórios vazios. A restauração de todos os pacotes do livro, a conferência científica e textual integral de cada unidade e a inspeção individual de todos os painéis históricos ainda não estão certificadas.
 
 Na prova, o rodapé da capa passava sobre a última linha de contorno. A posição foi ajustada para separar identificação e ornamento. O título do diagnóstico no diagrama de transferência foi encurtado para preservar margem interna no tamanho de leitura.
+
+### Terceira rodada
+
+| Passagem | Evidência e intervenção |
+|:--|:--|
+| Capítulo 20, parágrafo de clamping | A ordem era ambígua. O preditor é limitado antes da transformação. Os valores das funções são limitados depois. Essa distinção orienta a leitura do mapa sem confundir o diagnóstico com suporte ambiental. [Implementação de previsão do maxnet](https://github.com/mrmaxent/maxnet/blob/master/R/predict.maxnet.R#L39-L49) |
+| Capítulo 31, figura de novidade | O texto alternativo identificava apenas a região e a quantidade de mapas. Agora resume onde se concentram os sinais de novidade. A máscara, as classes e os mapas originais permanecem. |
+| Atividades dos capítulos 29–34 e 36–38 | Documentados o GLM binomial, a fórmula de BIO15, a máscara comum, os zeros simulados e a limitação de um único sorteio pareado. A legenda do mapa fictício separa as duas classes de NoData. |
+
+O pacote ZIP foi extraído em pasta nova. Os dois exercícios em R padrão produziram `areas.csv`, `comparacao.csv`, `comparacao.png` e `avaliacao.csv`. Em `percurso-r/`, o ensaio offline de `Rscript -e 'renv::restore(prompt=FALSE)'` com biblioteca vazia parou no bootstrap de renv 1.3.1 porque não havia pacote em cache acessível nem repositório offline. A tentativa não testa disponibilidade no CRAN. A instalação completa segue por validar em ambiente com repositório autorizado.
+
+As pendências científicas sobre Último Interglacial, paleolitoral e esforço amostral delimitam a interpretação e não exigem refazer os casos para a prova privada. Licenças dos produtos, autoria, afiliação, créditos, ficha catalográfica, ISBN e DOI da obra são decisões separadas de liberação pública. A conferência integral por capítulo, a pertinência bibliográfica fora das passagens verificadas e a inspeção individual das figuras históricas ainda estão em aberto.

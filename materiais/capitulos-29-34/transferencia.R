@@ -61,9 +61,13 @@ write.csv(resumo,file.path(saida,"areas.csv"),row.names=FALSE)
 write.csv(cbind(g,comum,discorda,estavel),file.path(saida,"comparacao.csv"),row.names=FALSE)
 png(file.path(saida,"comparacao.png"),width=960,height=500,res=110)
 par(mfrow=c(1,2))
-mapa <- function(z,titulo) image(unique(g$lon),unique(g$lat),matrix(as.integer(z),20,20),
-  col=c("#e7dfc3","#176b78"),zlim=c(0,1),asp=1,xlab="Longitude",ylab="Latitude",
-  main=titulo)
+mapa <- function(z,titulo) {
+  paleta <- c("#e7dfc3","#176b78","#b5b5b5")
+  valores <- ifelse(is.na(z),2L,as.integer(z))
+  image(unique(g$lon),unique(g$lat),matrix(valores,20,20),col=paleta,
+        breaks=c(-.5,.5,1.5,2.5),asp=1,xlab="Longitude",ylab="Latitude",main=titulo)
+  legend("bottomleft",legend=c("Não","Sim","Sem dados"),fill=paleta,bg="white",cex=.7)
+}
 mapa(discorda,"Discordância entre A e B")
 mapa(estavel,"Acima do P10 nos três cortes")
 dev.off()

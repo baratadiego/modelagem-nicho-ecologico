@@ -6,7 +6,7 @@ No caso do tucano, usamos presenças e background efetivamente fornecidos ao aju
 
 Clamping limita o uso de valores além das faixas conhecidas pelo ajuste. Comparamos as previsões com e sem clamping sobre a mesma máscara. A maior diferença foi de cerca de 0,078 cloglog. O mapa de diferença mostra efeito no escore. Um valor zero pode ocorrer em combinações novas e quando a previsão responde pouco ao preditor. A interpretação deve confrontar os dois mapas. Preservamos as previsões em áreas novas e mostramos a novidade em painel próprio.
 
-![Novidade ambiental para quatro cenários. As cores distinguem novidade estrita, combinação fora da envoltória e valores dentro dela. Células sem previsão aparecem em bege. WorldClim harmonizado, grade de 10′, WGS 84.](../figuras/mapas/paleoclima-v08-fig3.png){#fig-v08-novidade fig-alt="Quatro mapas de novidade no norte da América do Sul."}
+![Novidade ambiental para quatro cenários. As cores distinguem novidade estrita, combinação fora da envoltória e valores dentro dela. Células sem previsão aparecem em bege. WorldClim harmonizado, grade de 10′, WGS 84.](../figuras/mapas/paleoclima-v08-fig3.png){#fig-v08-novidade fig-alt="Quatro mapas mostram áreas predominantemente dentro da envoltória do treino. Combinações novas e valores fora da faixa ocupam áreas descontínuas, sobretudo no setor oeste."}
 
 ![Diferença absoluta entre escore com clamping e sem clamping. Roxo escuro indica diferença próxima de zero, bege indica ausência de previsão. Limites e rios atuais.](../figuras/mapas/paleoclima-v08-fig5.png){#fig-v08-clamping fig-alt="Quatro mapas de efeito do clamping. As maiores diferenças aparecem perto do limite sudoeste da janela."}
 
