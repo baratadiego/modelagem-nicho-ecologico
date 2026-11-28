@@ -114,6 +114,36 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
         errors.push(`${relative}: rolagem horizontal a 390 px (${overflow}px), elementos: ${salientes.join(', ')}`);
       }
     }
+    // Os controles usam apenas o script local. As contas também ficam no texto.
+    const assert = require('node:assert/strict');
+    const exemplos = [
+      ['16-entendendo-maxent', 'Coeficiente: 1,7918', [60, 60], 'Coeficiente: 0', 'coeficiente vale zero'],
+      ['22-metricas', 'AUC: 0,625', [.3, .81], 'Omissão: 2/2', '0,875'],
+      ['29-harmonizacao-paleoclimatica', '88 mm', [80, 0, 110], 'Harmonização indisponível', '176 mm']
+    ];
+    await mobile.route(/^https?:/, route => route.abort());
+    const staticPage = await browser.newPage({ javaScriptEnabled: false });
+    for (const [chapter, initial, values, changed, staticText] of exemplos) {
+      const url = pathToFileURL(path.resolve('_book', 'capitulos', chapter + '.html')).href;
+      await mobile.goto(url);
+      const output = mobile.locator('.laboratorio-conceitual output');
+      await output.waitFor();
+      assert.ok((await output.innerText()).includes(initial), chapter);
+      const controls = mobile.locator('.laboratorio-conceitual input');
+      assert.deepEqual(await controls.evaluateAll(inputs => inputs.map(input => input.labels.length)),
+        values.map(() => 1));
+      for (const [i, value] of values.entries()) await controls.nth(i).fill(String(value));
+      assert.ok((await output.innerText()).includes(changed), chapter);
+      await controls.first().fill('');
+      assert.match(await output.innerText(), /Preencha os campos/);
+      await mobile.emulateMedia({ media: 'print' });
+      assert.equal(await output.isVisible(), false);
+      await mobile.emulateMedia({ media: 'screen' });
+      await staticPage.goto(url);
+      assert.equal(await staticPage.locator('.laboratorio-conceitual input').count(), 0);
+      assert.ok((await staticPage.locator('main').innerText()).includes(staticText), chapter);
+    }
+    await staticPage.close();
     await mobile.close();
   } finally { await browser.close(); }
   if (errors.length) { console.error(errors.join('\n')); process.exitCode=1; }

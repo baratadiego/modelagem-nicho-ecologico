@@ -10,6 +10,13 @@ Para cada mês, calculamos a razão entre a precipitação paleoclimática legad
 
 O portal confirma que a precipitação paleo é mensal, em mm, com redução de escala e correção de viés sobre WorldClim 1.4. O método do provedor usa mudanças relativas para chuva. Nossa ponte preserva essa razão mensal ao passar da climatologia 1960–1990 para 1970–2000. Isso supõe que a mudança relativa possa ser transportada entre as referências, apesar das diferenças de período, estações e interpolação. O acréscimo de 1 mm no BIO15 reproduz numericamente o produto enviado ao ajuste. Um CV convencional pode usar a média diretamente. [Dados paleo WorldClim 1.4](https://worldclim.org/data/v1.4/paleo1.4.html) · [Método de redução de escala](https://worldclim.org/data/downscaling.html)
 
+**Experimento conceitual.** Compare referências legadas de 100, 50 e 0 mm mantendo o passado em 80 mm e a referência moderna em 110 mm. A saída passa de 88 para 176 mm e depois fica indisponível. Uma razão grande pede diagnóstico da referência antes de ser interpretada como mudança climática.
+
+::: {.content-visible when-format="html"}
+<div data-laboratorio="chuva"></div>
+<script src="../scripts/automacao/laboratorios-conceituais.js" defer></script>
+:::
+
 ### Por que harmonizar os meses antes de derivar BIO15?
 
 Considere dois meses numa demonstração simplificada. A referência legada contém 100 e 20 mm, a moderna contém 110 e 30 mm e o passado legado contém 80 e 10 mm. As razões mensais são 0,8 e 0,5. Aplicadas à referência moderna, produzem 88 e 15 mm. A diferença aditiva produziria 90 e 20 mm. Os dois métodos mudam tanto o total como o contraste entre meses. No exercício real usamos os 12 meses. Aplicar um fator anual diretamente a BIO15 ignoraria a forma como a variabilidade mensal e a média entram no índice.

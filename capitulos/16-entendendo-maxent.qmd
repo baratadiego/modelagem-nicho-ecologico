@@ -26,6 +26,13 @@ Logo, $e^\beta=(0{,}6/0{,}4)/(0{,}2/0{,}8)=6$ e $\beta=\log 6\approx1{,}792$. O 
 
 Na @fig-cap16-massas, a barra ajustada representa um total distribuído entre classes. Se o domínio tiver 100 células com referência uniforme, as 80 frias dividirão 0,4, e as 20 quentes dividirão 0,6. Uma célula fria terá massa 0,005 e uma quente, 0,03. A multiplicação por seis diz respeito ao peso relativo por célula. A massa 0,6 pertence ao conjunto das células quentes, sem interpretação como probabilidade de ocupação de cada uma.
 
+**Experimento conceitual.** Mantenha 60% das presenças no quente e aumente a disponibilidade de 20% para 60%. Se as duas proporções coincidirem, a razão quente/frio relativa à referência vale 1 e o coeficiente vale zero. Se a disponibilidade subir a 80%, o coeficiente fica negativo, embora a maioria das presenças continue no quente.
+
+::: {.content-visible when-format="html"}
+<div data-laboratorio="maxent"></div>
+<script src="../scripts/automacao/laboratorios-conceituais.js" defer></script>
+:::
+
 ## Conferir a normalização em R
 
 O bloco implementa a conta sem ajustar um novo modelo. Compare as somas e confirme a diferença entre massa agregada de uma classe e razão em relação à referência.

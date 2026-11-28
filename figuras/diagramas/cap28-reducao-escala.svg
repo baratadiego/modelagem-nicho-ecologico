@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="titulo">
+  <title id="titulo">Da mudança simulada à precipitação mensal na grade fina</title>
+  <rect width="640" height="380" fill="#fff"/>
+  <g font-family="Arial,sans-serif" font-size="23" text-anchor="middle" fill="#172b36">
+    <rect x="20" y="20" width="286" height="111" rx="8" fill="#e4eff3" stroke="#22577a" stroke-width="2"/>
+    <rect x="334" y="20" width="286" height="111" rx="8" fill="#fbefd9" stroke="#825312" stroke-width="2"/>
+    <text x="163" y="63" font-weight="bold">Simulação global</text>
+    <text x="163" y="98">Razão mensal 0,8</text>
+    <text x="477" y="63" font-weight="bold">Referência em grade fina</text>
+    <text x="477" y="98">100 mm e 150 mm</text>
+    <path d="M163 131v38H477v-38 M320 169v53m-9-11 9 11 9-11" fill="none" stroke="#314e58" stroke-width="3"/>
+    <rect x="140" y="235" width="360" height="102" rx="8" fill="#edf2ea" stroke="#365c4d" stroke-width="2"/>
+    <text x="320" y="274" font-weight="bold">Precipitação reduzida à escala</text>
+    <text x="320" y="310">80 mm e 120 mm</text>
+  </g>
+</svg>

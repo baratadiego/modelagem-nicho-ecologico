@@ -23,6 +23,13 @@ A curva ROC coloca a fração de presenças classificadas no eixo vertical e a f
 
 O primeiro triângulo da @fig-cap22-roc tem área $0{,}5\times0{,}5/2=0{,}125$. O retângulo à direita acrescenta $0{,}5$. Também podemos calcular a AUC pelas quatro comparações. A presença 0,30 vence 0,20 e perde de 0,80. A presença 0,80 vence 0,20 e empata com 0,80. O empate vale meio ponto: $(2+0{,}5)/4=0{,}625$. Essa leitura evidencia por que o domínio importa. Colocar no fundo muitos ambientes que recebem escores muito baixos pode elevar a AUC sem melhorar a ordenação nas localidades onde precisamos decidir [@lobo2008].
 
+**Experimento conceitual.** Com os escores da figura, elevar o limiar de 0,40 para 0,81 aumenta a omissão de 1/2 para 2/2, sem alterar a AUC de 0,625. Se a primeira presença passar de 0,30 para 0,90, a ordenação muda e a AUC sobe para 0,875. Observe por que fundo classificado acima do corte e falsos positivos exigem referências diferentes.
+
+::: {.content-visible when-format="html"}
+<div data-laboratorio="roc"></div>
+<script src="../scripts/automacao/laboratorios-conceituais.js" defer></script>
+:::
+
 ## Escolher um limiar muda a pergunta
 
 Se o menor escore das presenças de treino foi 0,40, podemos usá-lo como corte didático. Uma das duas presenças de teste fica abaixo dele: omissão de $1/2$. A sensibilidade é a fração de positivos que alcança o corte, aqui $1/2$. O P10 oferece outro compromisso ao usar o décimo percentil dos escores de treino. Empates, interpolação e diferenças entre treino e teste afetam a omissão observada. Escolher o corte depois de examinar o teste compromete a avaliação final. O [capítulo de limiares](25-limiares.qmd) discute como esse corte muda o mapa [@liu2013].

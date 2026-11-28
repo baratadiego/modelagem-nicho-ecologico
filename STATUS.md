@@ -152,3 +152,5 @@ O PR de desenvolvimento compila apenas HTML. PDF e EPUB e seus testes permanecem
 A sexta rodada concentrou a revisão nos capítulos 15, 16, 19, 24, 26, 28, 29, 34 e 40. O relatório editorial registra o aprofundamento por capítulo e as decisões pendentes. O exemplo literal de normalização do MaxEnt passou junto dos testes dos pilotos. As duas práticas em GLM do ZIP extraído em diretório novo produziram as saídas esperadas. Os resultados científicos arquivados foram preservados.
 
 O renv restaurou 218 pacotes em biblioteca nova no Windows, com acesso ao CRAN e reaproveitamento de cache. Os testes do percurso extraído passaram. A instalação em outros sistemas ou sem cache permanece por verificar. Os exemplos paleoclimáticos de harmonização e discordância também foram executados com os rasters arquivados.
+
+A diretriz de comunicação visual foi incorporada à v0.9.1. A cobertura dos temas e os recursos interativos selecionados constam do [inventário prioritário](figuras/INVENTARIO-PRIORITARIO-v091.md). A aprovação desta prova e as exportações editoriais finais seguem pendentes.

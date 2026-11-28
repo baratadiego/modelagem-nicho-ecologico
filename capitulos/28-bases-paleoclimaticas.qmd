@@ -10,6 +10,10 @@ O GCM fornece uma resposta aproximada da circulação a forçantes e condições
 
 A redução de escala transpõe a informação da simulação para uma grade mais fina. Um método pode interpolar a mudança simulada e combiná-la com uma climatologia de referência com maior detalhe espacial. Em uma razão mensal, uma mudança de 0,8 no campo de grande escala pode ser aplicada tanto a uma célula de referência com 100 mm como a outra com 150 mm. As duas passam a 80 e 120 mm. O detalhe entre células vem da referência, enquanto a razão vem da simulação. A grade refinada não acrescenta observações do clima glacial. Outros produtos usam tratamento próprio da orografia, das superfícies de terra e da projeção. Leia a descrição do produto antes de equiparar as camadas [@brown2018paleo; @karger2023trace].
 
+![Redução de escala em um exemplo simplificado. A mudança de precipitação de um mês vem da simulação global. A climatologia de referência fornece o contraste entre as duas células.](../figuras/diagramas/cap28-reducao-escala.svg){#fig-cap28-escala fig-alt="Uma razão mensal de 0,8 da simulação é combinada com duas células de referência de 100 e 150 milímetros. O resultado na grade fina é de 80 e 120 milímetros."}
+
+Na @fig-cap28-escala, a diferença de 40 mm entre células decorre da referência e da aplicação de um fator comum. Para avaliar se o contraste local é plausível, examine como a climatologia representa gradientes de relevo e quanto detalhe a mudança simulada realmente sustenta.
+
 A climatologia de referência também precisa ser compatível com o ajuste do tucano. Se o modelo aprendeu na escala do WorldClim 2.1, uma camada paleoclimática corrigida com referência do WorldClim 1.4 traz uma diferença a examinar. O próximo capítulo descreve a ponte mensal para o contraste do livro. Compare os dois GCMs dentro da mesma época para investigar sensibilidade, e compare épocas mantendo identificável o GCM. Esses são desenhos distintos.
 
 ## Quais campos sustentam a prática

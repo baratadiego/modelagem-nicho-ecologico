@@ -31,6 +31,21 @@ def gravar(nome, cabecalho, linhas):
         writer.writerows(linhas)
 
 
+def classificar_figura(alvo):
+    nome = alvo.name
+    if "screenshots" in alvo.parts:
+        return "esquema metodológico", "captura autêntica"
+    if "diagramas" in alvo.parts:
+        if nome.startswith("cap02-"):
+            return "diagrama conceitual", "esquema hipotético"
+        natureza = "síntese de registros históricos" if nome == "cap04-filtros.svg" else "esquema explicativo"
+        return "esquema metodológico", natureza
+    if nome.startswith(("cap04-", "cap07-", "cap08-", "cap20-", "paleoclima-", "revisao-v09-", "caso-")):
+        return "resultado científico", "dados ou produtos reais arquivados"
+    if nome == "cap30-discordancia.svg":
+        return "resultado científico", "síntese dos produtos paleoclimáticos arquivados"
+    return "figura didática e exemplo matemático", "exemplo ou simulação didática"
+
 def inventariar():
     atividades, figuras = [], []
     for fonte in sorted((ROOT / "capitulos").glob("*.qmd")):
@@ -51,9 +66,9 @@ def inventariar():
             if not alvo.is_file():
                 raise FileNotFoundError(f"{fonte.name}: {imagem}")
             alt = re.search(r'fig-alt="([^"]+)"', attrs or "")
-            figuras.append((fonte.name, alvo.relative_to(ROOT).as_posix(), legenda, alt.group(1) if alt else ""))
+            figuras.append((fonte.name, alvo.relative_to(ROOT).as_posix(), legenda, alt.group(1) if alt else "", *classificar_figura(alvo)))
     gravar("atividades-v091.csv", ["capitulo", "linha", "linguagem", "classe", "dependencia"], atividades)
-    gravar("figuras-v091.csv", ["capitulo", "arquivo", "legenda", "texto_alternativo"], figuras)
+    gravar("figuras-v091.csv", ["capitulo", "arquivo", "legenda", "texto_alternativo", "categoria", "natureza"], figuras)
     print(f"{len(atividades)} blocos, {len(figuras)} ocorrências de figuras")
 
 

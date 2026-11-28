@@ -2,6 +2,8 @@
 
 ## 0.9.1 em revisão
 
+- Incorporada a diretriz de comunicação visual com inventário classificado, diagrama de redução de escala e três laboratórios offline com contas estáticas nos capítulos.
+
 - Aprofundados os nove capítulos prioritários na sexta rodada do PR #74, com derivação de MaxEnt, diagnóstico de complexidade, seleção de modelos, fundamentos da harmonização paleoclimática e síntese dos estudos de caso. Acrescentadas duas figuras conceituais e ampliado o teste de código literal.
 
 - Aplicado o padrão aprovado às sete partes, com transições e orientações de interpretação registradas por capítulo. Atualizados os denominadores de cobertura no P10 e a definição da entropia na transferência. Os ajustes e resultados históricos foram preservados.

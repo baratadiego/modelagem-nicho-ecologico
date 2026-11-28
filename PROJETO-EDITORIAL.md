@@ -65,3 +65,7 @@ A proposta editorial 0.3.1 usa citações APA 7, tema claro, capa provisória e 
 ## Compilação econômica
 
 A prévia de desenvolvimento e a validação normal de pull requests usam HTML. PDF e EPUB ficam para revisão editorial final, publicação 1.0 ou solicitação explícita do autor, via workflow manual de exportação. Roteiros e resultados previamente validados são reaproveitados.
+
+## Diretriz de comunicação visual da v0.9.1
+
+A revisão gráfica parte do [inventário prioritário](figuras/INVENTARIO-PRIORITARIO-v091.md). Figuras existentes, tabelas e exercícios sustentam a decisão de preservar, complementar ou criar uma representação. Laboratórios conceituais curtos podem complementar o HTML quando variar os parâmetros ajuda a interpretar o método. As contas resolvidas ficam no corpo do capítulo para leitura offline, sem JavaScript e nas edições de fluxo estático.

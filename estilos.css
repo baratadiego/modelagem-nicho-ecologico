@@ -26,3 +26,21 @@ main :not(pre) > code { white-space: normal; }
   main figure img { max-width: 100%; height: auto; }
   main div.sourceCode { min-width: 0; max-width: 100%; overflow-x: auto; }
 }
+
+.laboratorio-conceitual {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid #566f73;
+}
+.laboratorio-conceitual label,
+.laboratorio-conceitual output {
+  display: block;
+  margin-block: .5rem;
+}
+.laboratorio-conceitual input {
+  display: block;
+  width: min(100%, 12rem);
+}
+@media print {
+  .laboratorio-conceitual { display: none; }
+}
