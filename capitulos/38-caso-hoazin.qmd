@@ -35,7 +35,10 @@ A distância a rios mede um contexto que pode representar habitat ou acesso do o
 ```r
 # Teste o efeito da distância dentro do recorte de observação.
 source("scripts/R/revisao_v09.R")
-o <- readRDS(".trabalho-local/casos-v09-revisao/hoazin.equador.rds")
+pasta <- Sys.getenv("V09_REVISAO_LOCAL", ".trabalho-local/casos-v09-revisao")
+arquivo <- file.path(pasta, "hoazin.equador.rds")
+if (!file.exists(arquivo)) stop("Execute o roteiro de fechamento indicado no protocolo da revisão v0.9.")
+o <- readRDS(arquivo)
 faixas <- read.csv("resultados/revisao-v09/hoazin-equador-faixas.csv")
 clima <- c("bio12", "bio15")
 r <- comparar_v09(o$p, o$grade, list(Clima = clima,

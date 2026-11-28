@@ -2,6 +2,10 @@
 
 Transferir um modelo é manter fixa a função estimada e mudar os valores dos preditores. Para o complexo *Ramphastos tucanus*, reutilizamos o maxnet linear com regularização 2 da v0.7.1. O treino incluiu 283 células de presença e 4.000 de background. O setor reservado da v0.7.1 continuou excluído do ajuste.
 
+![Etapas da transferência temporal e diagnóstico do suporte da previsão. Diagrama autoral. Para uma visão geral da modelagem de nicho, consulte @thuiller2024.](../figuras/diagramas/cap30-transferencia.svg){#fig-transferencia-roteiro fig-alt="A calibração fixa a função no clima de referência. A transferência usa outro clima. A interpretação reúne o mapa previsto e a avaliação do suporte ambiental."}
+
+Na @fig-transferencia-roteiro, o diagnóstico de novidade acompanha a projeção. Uma previsão em clima pouco representado no treino merece cautela mesmo quando o algoritmo retorna um escore alto. Consulte o [capítulo de novidade ambiental](31-novidade-paleoclimatica.qmd) para distinguir novidade em um preditor de combinações novas.
+
 Antes de avaliar o passado, conferimos o tamanho e o SHA-256 dos produtos contemporâneos, inclusive o RDS e as máscaras, e repetimos as 16.423 previsões de referência em M. A diferença máxima foi zero. O modelo principal usa BIO12 e BIO15 na mesma ordem e com a mesma escala cloglog. A projeção usa uma janela fixa de 82° W a 43° W e 20° S a 12° N. A região M delimita o que esteve disponível ao ajuste. A janela inclui regiões adicionais para investigar transferência e requer diagnóstico ambiental [@barve2011].
 
 ```r

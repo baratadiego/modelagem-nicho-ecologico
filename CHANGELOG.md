@@ -1,6 +1,11 @@
 # Histórico
 
-## 0.9 em revisão
+## 0.9.1 em revisão
+
+- Corrigida a versão na capa e na apresentação. Acrescentados guia de atividades, glossário, matriz editorial de 40 capítulos e dois apêndices e inventários de figuras e blocos.
+- Esclarecidos o papel da reserva de avaliação e o diagnóstico de suporte na transferência por meio de um diagrama autoral. Mantidos os resultados históricos e adicionados diagnósticos de insumo nas atividades condicionadas.
+
+## 0.9
 
 - Fechamento do PR #66. Sensibilidade ao recorte equatoriano, controle regional pareado, verificação de hashes, testes de separação das partições, cartografia e distinção de NoData. Esclarecidos os dois ensaios do galo-da-serra e o baixo desempenho na faixa oriental.
 

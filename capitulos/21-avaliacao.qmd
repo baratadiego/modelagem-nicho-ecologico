@@ -8,6 +8,8 @@ Imagine que você ajustou um modelo para uma ave florestal amazônica usando obs
 
 A validação interna usa divisões da amostra para comparar decisões. A avaliação independente usa observações que não orientaram o ajuste nem a seleção. Um conjunto reservado na mesma campanha permite um teste separado, mas ainda pode compartilhar observadores, protocolos e viés. Uma campanha independente pode examinar outros aspectos. Mesmo um desempenho alto não prova validade ecológica: medidas de esforço, identificação, escala e representatividade continuam importantes.
 
+Na @fig-cap21-avaliacao, o teste reservado vem depois da escolha da configuração e do limiar. Se você voltar a escolher preditores ou regularização com base nesse teste, ele passa a orientar a seleção. Nesse caso, procure outra amostra para avaliar a configuração revista.
+
 Com presença-background, os controles são condições disponíveis. O modelo pode ordenar presenças acima dessas condições sem estimar probabilidade de ocupação. Com presença-ausência observada, ou com levantamentos repetidos para estimar detecção, outras perguntas e métricas tornam-se possíveis.
 
 ## Preparar uma ave fictícia

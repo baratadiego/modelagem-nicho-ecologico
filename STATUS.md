@@ -4,7 +4,8 @@ Atualizado em 27 de novembro de 2026. Este arquivo distingue trabalho executado 
 
 ## Versão atual
 
-0.9, na branch `desenvolvimento/v0.9`, para revisão independente. A v0.8 foi aprovada e integrada à main.
+0.9.1, na branch `desenvolvimento/v0.9.1`, em revisão editorial; a versão 0.9 está integrada à main. A [matriz de revisão](REVISAO-v0.9.1.md) registra as pendências de liberação.
+
 
 ## Capítulos concluídos
 

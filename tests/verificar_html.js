@@ -18,7 +18,7 @@ const chapters = [
   '35-caso-ramphastos', '36-caso-rupicola', '37-caso-harpia',
   '38-caso-hoazin', '39-caso-tyrannus', '40-sintese-casos'
 ];
-const pages = ['index.html', ...chapters.map(name => `capitulos/${name}.html`),
+const pages = ['index.html', 'reproducibilidade.html', 'glossario.html', ...chapters.map(name => `capitulos/${name}.html`),
   'capitulos/caso-ramphastos.html', 'capitulos/caso-ampliado-ramphastos.html', 'referencias.html'];
 function rgb(s) { return (s.match(/[\d.]+/g) || []).slice(0,3).map(Number); }
 function luminance(color) {

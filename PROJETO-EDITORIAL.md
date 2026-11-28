@@ -26,6 +26,8 @@ O guia a consolidar na v0.7.1 deverá especificar painéis identificados por A/B
 | v0.9.1 | Revisão científica e gráfica integral com o guia v0.7.1. Conferir referências, limitações, licenças, autoria, acessibilidade e HTML, PDF e EPUB na revisão final autorizada. Preparar a lista de publicação. Issue #47. |
 | v1.0 | Publicação após aprovação científica, gráfica e editorial do autor. |
 
+O [relatório editorial da v0.9.1](REVISAO-v0.9.1.md) concentra a matriz dos capítulos, a situação da reprodutibilidade e os bloqueios de publicação. A preparação editorial usa o HTML como prova inicial. A geração de provas em PDF e EPUB depende de autorização explícita.
+
 As 16 presenças CC0 permanecem um exemplo exploratório. A base principal deverá ser adequada à pergunta e à cobertura necessária, sem meta arbitrária de tamanho ou ampliação artificial dessa amostra. Receitas de obtenção devem registrar versões, hashes e limites de consultas dinâmicas. A formalização do roadmap encerra a revisão da v0.7. A implementação dos marcos seguintes aguarda aprovação.
 
 ## Roteiro proposto (em revisão)

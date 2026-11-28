@@ -1,0 +1,76 @@
+# Relatório de revisão editorial da v0.9.1
+
+Base aprovada: `060b4c5`. A matriz identifica a passagem a conferir, o tratamento editorial e o limite científico que a edição deve manter. A revisão não recalibrou os modelos históricos. Os inventários registram blocos, figuras e metadados separados.
+
+## Matriz por capítulo
+
+| Unidade | Evidência temática | Correção ou limite a conferir em revisão independente |
+|:--|:--|:--|
+| 01 | Fluxograma e distinção entre adequabilidade e ocupação | Manter a decisão de retorno ao desenho diante de avaliação fraca. Conferir escala do fluxograma na prova. |
+| 02 | Nicho fundamental e realizado, espaços e BAM | Manter a interseção como esquema geográfico de condições e acessibilidade. Elipses e círculos são esquemáticos. |
+| 03 | Ficha de planejamento e ODMAP | Garantir que o período, a unidade amostral e os critérios de exclusão sejam declarados antes da calibração. |
+| 04 | Roteiro Wallace e caso histórico | Conferir versão 2.2.1, clamping e restauração parcial descrita. Reprodução exata depende do arquivo histórico. |
+| 05 | Plataformas e evidência de ocorrência | Não combinar licença de dado, mídia e condições de acesso. Conferir documentação antes de reutilização. |
+| 06 | Consulta e download autenticado | Distinguir resultado dinâmico do instantâneo com DOI. O roteiro pela interface depende de checagem manual. |
+| 07 | Triagem taxonômica e duplicação | Coordenadas e nomes aceitos são verificações diferentes. Conservar a trilha de exclusões e avisos. |
+| 08 | Agregação e viés de observação | Filtragem espacial pode mudar a amostra. Não a equiparar à correção do esforço. |
+| 09 | Duas entradas no percurso ambiental | Roteiro limpo prioriza a prática fictícia e pasta nova. Insumos reais autorizados são opcionais. |
+| 10 | BIOs e extração | Verificar unidade, escala do produto e ordem dos preditores. |
+| 11 | Alinhamento, recorte e máscara | Verificar método de reamostragem, origem e área válida. Máscara vazia é condição de erro. |
+| 12 | Duas hipóteses de M | O ganho de área em um recorte é geométrico, não evidência de dispersão. |
+| 13 | Correlação e VIF | Diagnóstico condicionado ao domínio e ao fundo de cálculo. Sem limiar universal. |
+| 14 | Fundo uniforme e ponderado | Fundo referencia disponibilidade. Ponderação por proxy tem pressupostos distintos de probabilidade de detecção. |
+| 15 | Contrastes entre algoritmos | Preservar cenário fictício e separação entre ajuste, teste e interpretação. |
+| 16 | Contraste numérico do MaxEnt | Escalas de saída e background afetam a interpretação. O exercício não estima ocupação. |
+| 17 | MaxEnt Java, SWD e capturas | Priorizar versão arquivada e insumos simulados. Teste da interface de execução direta permanece específico. |
+| 18 | Ajuste com maxnet | Arquivo RDS depende do ambiente. Conferir preditores e regularização antes de comparar com Java. |
+| 19 | Classes de funções e regularização | Preservar o desenho comparável. Complexidade nominal difere de coeficientes ativos. |
+| 20 | Projeções e curvas condicionais | Manter a diferença entre curvas condicionais e efeitos causais. |
+| 21 | Partições internas e reserva | Acrescentado o efeito de reutilizar a reserva para seleção. |
+| 22 | AUC, omissão e outras métricas | AUC depende da referência. Comparações entre desenhos diferentes precisam declarar os denominadores. |
+| 23 | Validação espacial | Uma faixa retida testa transferência naquele recorte. Distância espacial não garante independência de fonte. |
+| 24 | ENMeval e escolha | Conservar critério de seleção definido e reserva sem ajuste. |
+| 25 | P10 e mapa binário | Estimar limiar em treino. Informar sua dependência da amostra e sua finalidade. |
+| 26 | Incerteza e novidade | Distinguir variação entre configurações da imprecisão observacional e do suporte ambiental. |
+| 27 | Pressupostos da transferência temporal | Clima, dispersão e interações mudam. Mapas passados não documentam ocupação histórica. |
+| 28 | Bases, modelos e períodos | Preservar a limitação do Último Interglacial. Comparar versões e composição das variáveis antes de transferir. |
+| 29 | Harmonização de BIO12/BIO15 | Manter ponte mensal e critérios de denominador e plausibilidade. |
+| 30 | Função fixa e previsão em outro clima | Inserido diagrama autoral com diagnóstico de suporte e vínculo para o capítulo 31. |
+| 31 | Novidade e clamping | A comparação com e sem clamping não elimina extrapolação por combinações ambientais novas. |
+| 32 | Adequabilidade e extensão | Áreas reais em km² e domínios comparáveis. Manter costa não resolvida como limitação. |
+| 33 | Estabilidade e refúgios | Diferenciar concordância entre cortes de persistência demográfica. |
+| 34 | Incerteza entre reconstruções | Concordância entre os dois modelos climáticos não esgota a incerteza. |
+| 35 | Integração de produtos do tucano | Conservar resultados, limiares e distinção entre reserva contemporânea e transferência temporal. |
+| 36 | Galo-da-serra, 18 e 84 células | Preservar os dois desenhos e a baixa discriminação oriental. Prática de ajuste usa RDS local. |
+| 37 | Harpia, diagnóstico agregado | Planejamento. Não divulgar coordenadas. Não estender a inferência para reprodução. |
+| 38 | Cigano, fundos regional e equatoriano | Sensibilidade ao domínio de observação. Distância fluvial não identifica mecanismo causal nem esforço. |
+| 39 | Tesourinha, calendário de registros | Planejamento. As frações descrevem datas do índice, sem inferência de trajetórias. |
+| 40 | Síntese dos desenhos | Preservar contraste metodológico em lugar de ranking entre espécies pela AUC. |
+| A | Tucano ampliado, treino de 283 células | Manter conceito amplo, 4.000 células de fundo e limites de validação externa. |
+| B | Estudo regional do tucano | Distinguir 152 células e subconjunto de localidades do Wallace. Preservar resultado histórico. |
+
+## Pendências de liberação para o autor
+
+- Decidir autoria, afiliação formal, créditos, agradecimentos e licença da obra, do código e das figuras. Completar `CITATION.cff` somente com autoria aprovada. A capa atual permanece em prova e depende de aceite do autor.
+- Confirmar autorização para os derivados e atribuição dos dados por conjunto. Solicitar um download autenticado do GBIF se a edição incluir novo conjunto de ocorrências. Guardar credenciais fora do Git e usar o DOI novo apenas para aquela consulta.
+- Validar os insumos permitidos para as atividades condicionadas. Disponibilizar rotas públicas de execução para as práticas consideradas centrais pelo autor. O pacote histórico não deve ser descrito como integralmente reproduzível se faltar acesso ao instantâneo.
+- Aprovar eventual prova em PDF e EPUB. Na revisão por formato, conferir paginação, tabelas, escalas, fontes, equações, acessibilidade, navegação, metadados e funcionamento offline.
+- Antes da publicação, definir política de catalogação, ISBN e DOI. Planejar implantação manual de GitHub Pages a partir de versão autorizada e, separadamente, depósito em Zenodo dos arquivos autorizados com metadados aprovados. A v0.9.1 é uma candidata editorial interna.
+
+## Licenciamento e atribuição
+
+| Insumo | Condição de uso e liberação |
+|:--|:--|
+| Ocorrências GBIF | Aplicar CC0, CC BY ou CC BY-NC por conjunto, com atribuição e proteção de localidades sensíveis. Usar DOI somente do download correspondente. Conferir atribuições nos protocolos. [GBIF](https://www.gbif.org/terms) |
+| WorldClim atual e legado | A licença geral prevê uso acadêmico e não comercial e exige permissão para redistribuir dados. Ela permite mapas em artigos acadêmicos. Para esta edição, conferir o regime do produto e da versão e a extensão da autorização ao formato de livro e a eventuais GeoTIFFs. [WorldClim](https://www.worldclim.org/about.html) |
+| Campos paleoclimáticos e GCMs | Conferir separadamente WorldClim legado, PaleoClim, CHELSA e condições dos GCMs e versões realmente usados. A atribuição está no protocolo v0.8. Os arquivos climáticos brutos ficam fora da distribuição. |
+| HydroRIVERS | Conferir termos HydroSHEDS de atribuição e redistribuição antes da publicação de mapas derivados. O ZIP regional fica local, com hash no protocolo da v0.9. [HydroRIVERS](https://www.hydrosheds.org/products/hydrorivers) |
+| Natural Earth | Cartografia de domínio público. Manter identificação de fonte, versão e escala. [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) |
+| RESOLVE Ecoregions 2017 | Registrar provedores, versão e CC BY 4.0. Conferir atributos e condições do arquivo efetivamente empregado. [Catálogo](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017) |
+| Capturas, diagramas, texto e código | A versão editorial inclui capturas de execuções reais e composições autorais. Confirmar direitos de interface, dados visíveis e termos de redistribuição para cada produto. |
+
+## Bibliografia e inventários
+
+A [auditoria de metadados](dados/metadados/auditoria-bibliografica-v091.csv) registra o retorno do Crossref para 49 entradas e a conferência em catálogo ou periódico para Elton e Thuiller. O resultado automatizado confirma o registro associado ao DOI. A verificação editorial corrige a notação isotópica do título de Lisiecki e Raymo e acrescenta o DOI da digitalização de Elton, identificado pelo catálogo BHL. A leitura de pertinência científica foi focal nas passagens da matriz; a auditoria não substitui a releitura integral das fontes primárias.
+
+O [inventário de atividades](dados/metadados/atividades-v091.csv) e o [inventário gráfico](dados/metadados/figuras-v091.csv) registram 47 blocos e 56 aparições de figuras nos capítulos e apêndices. A inspeção visual em prova é uma etapa distinta da conferência automática de caminhos, legendas e texto alternativo.

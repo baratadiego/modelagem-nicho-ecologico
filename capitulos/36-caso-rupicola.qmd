@@ -29,7 +29,10 @@ Na análise ampliada com 84 células, a quarta faixa reteve 11 presenças. Sua A
 ```r
 # Após a reprodução arquivada, use as mesmas presenças e camadas.
 source("scripts/R/revisao_v09.R")
-o <- readRDS(".trabalho-local/casos-v09-revisao/rupicola.ampliada.rds")
+pasta <- Sys.getenv("V09_REVISAO_LOCAL", ".trabalho-local/casos-v09-revisao")
+arquivo <- file.path(pasta, "rupicola.ampliada.rds")
+if (!file.exists(arquivo)) stop("Prepare os insumos indicados no protocolo da revisão v0.9.")
+o <- readRDS(arquivo)
 vars <- list(M1 = c("bio12", "bio15"), M2 = c("bio12", "bio15"))
 # Varie somente o domínio do fundo em dois sorteios pareados.
 r <- comparar_v09(o$p, o$grade, vars, 91501:91502, "M")
