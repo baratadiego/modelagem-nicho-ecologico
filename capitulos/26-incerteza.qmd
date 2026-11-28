@@ -6,6 +6,8 @@ Quando mapas de uma ave divergem, a origem pode ser a amostra de presenças, as 
 
 ## Comparar previsões na mesma grade
 
+Imagine duas células com média de adequabilidade igual a 0,6. Na primeira, os quatro ajustes retornam 0,6. Na segunda, dois retornam 0,4 e dois retornam 0,8. A média esconde essa diferença. Se o corte é 0,5, a primeira célula recebe a mesma classe nos quatro ajustes, enquanto a segunda divide as classificações. Leia o mapa de tendência junto ao de variação. Aqui variamos configurações sobre a mesma amostra, portanto a dispersão descreve sensibilidade a essas escolhas, sem estimar a incerteza de amostrar outra população.
+
 O desvio padrão entre previsões mostra onde as configurações discordam. Ele não é um intervalo de confiança. Cada modelo usa um P10 próprio calculado nas presenças internas. A fração de modelos com classe 1 permite localizar discordância binária, aqui resumida por $4p(1-p)$: zero quando todos concordam e um quando metade vota em cada classe. Não use o voto como probabilidade de ocorrência.
 
 ```r

@@ -6,6 +6,11 @@ calcular_aicc <- function(logver, n, k) aicc_v07(logver, n, k)
 calcular_limiares <- function(treino) limiares_v07(treino)
 prever_adequabilidade <- function(modelo, dados) prever_v07(modelo, dados)
 
+# Usada no percurso temporal após carregar scripts/R/paleoclima_v08.R.
+harmonizar_precipitacao <- function(passado, referencia, atual) {
+  delta_v08(passado, referencia, atual)
+}
+
 calcular_omissao <- function(presencas, limiar) {
   stopifnot(length(presencas) > 0L, all(is.finite(presencas)),
             length(limiar) == 1L, is.finite(limiar))

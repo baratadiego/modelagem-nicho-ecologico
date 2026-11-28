@@ -6,6 +6,8 @@ Na quarta rodada, o capítulo 10 passou a explicar a hipótese temporal implíci
 
 O log remoto da revisão anterior identificou 4 px de rolagem lateral no capítulo 12 a 390 px. A correção limita a largura de figuras, seções e blocos de código em telas estreitas, mantendo o teste existente.
 
+No capítulo 18, o contraste com o clima disponível passa a motivar o fundo. O capítulo 26 usa um exemplo numérico para distinguir média, variação e classe. Os capítulos 28 e 29 encadeiam a escolha dos campos e a harmonização com uma interface estável. Nos capítulos 32 e 34, a orientação começa no painel de localização de M e separa novidade, lacuna de previsão, diferença contínua e discordância de classe. A revisão de ritmo, fontes e integração visual de todas as unidades continua aberta.
+
 Base aprovada: `060b4c5`. A matriz identifica a passagem a conferir, o tratamento editorial e o limite científico que a edição deve manter. A revisão não recalibrou os modelos históricos. Os inventários registram blocos, figuras e metadados separados.
 
 ## Matriz por capítulo

@@ -1,5 +1,7 @@
 # Bases paleoclimáticas e modelos de circulação global
 
+Para projetar o modelo do tucano em outra época, precisamos de campos que representem as mesmas grandezas usadas no treino. Dois produtos podem ter uma camada chamada BIO15 e divergir na referência climática, nas máscaras ou na regra usada para calcular sazonalidade. Antes de comparar mapas, confira o período, a origem da reconstrução e a definição de cada variável. A tabela organiza essa escolha para a aplicação do livro.
+
 Um modelo de circulação global (GCM) calcula a evolução de componentes como atmosfera e oceano sob condições de contorno especificadas. Um raster de 10 minutos de arco pode resultar da redução de escala de uma simulação muito mais grossa. A célula pequena ajuda a representar gradientes topográficos, mas não aumenta a resolução física do GCM original.
 
 | Produto | Janela e resolução | Papel no caso |

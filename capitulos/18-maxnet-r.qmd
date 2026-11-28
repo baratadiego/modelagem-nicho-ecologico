@@ -1,5 +1,7 @@
 # Modelagem em R com maxnet
 
+Uma localidade chuvosa pode ser frequente entre os registros do tucano simplesmente porque há muita chuva na área disponível. O ajuste em maxnet contrasta as condições das presenças com a disponibilidade representada pelo fundo. Para comparar com Java, mantenha constantes as bandas, a amostra de fundo e a configuração. Diferenças entre ajustes só são interpretáveis depois de alinhar essas escolhas [@phillips2017; @merow2013].
+
 **Exercício regional.** Compare o ajuste final do maxnet ao Java sob o mesmo fundo, mantendo as métricas de treino separadas da avaliação. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
 
 Vamos aplicar um contraste presença-background ao mesmo tipo de insumo do Capítulo 14. No cenário CC0 há somente 16 presenças em células distintas. Usaremos duas bandas e termos lineares como demonstração. As 119 localidades históricas do Wallace pertencem a outro desenho e não entram aqui. A prática fictícia tem oito presenças e ilustra o procedimento sem inferência ecológica.

@@ -13,9 +13,10 @@ O portal confirma que a precipitação paleo é mensal, em mm, com redução de 
 ```r
 # Na raiz, com os ZIP já extraídos. Trabalhe em um recorte de 2° por 2°.
 source("scripts/R/paleoclima_v08.R")
+source("scripts/R/funcoes_didaticas.R")
 x <- exemplo_mensal_v08("cc-lgm")
 # Cada linha é uma célula, cada coluna um mês; lacunas ficam como NA.
-mensal <- delta_v08(x$paleo, x$legado, x$moderno)
+mensal <- harmonizar_precipitacao(x$paleo, x$legado, x$moderno)
 bio <- bio_v08(mensal, divisor = 11, acrescimo = 1)
 summary(bio)
 ```
