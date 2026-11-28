@@ -86,6 +86,16 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
         }
       }
     }
+    const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+    for (const relative of pages) {
+      const file = path.join(process.cwd(), '_book', relative);
+      if (!fs.existsSync(file)) continue;
+      await mobile.goto(pathToFileURL(file).href);
+      const overflow = await mobile.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (overflow > 2) errors.push(`${relative}: rolagem horizontal da página a 390 px (${overflow}px)`);
+    }
+    await mobile.close();
   } finally { await browser.close(); }
   if (errors.length) { console.error(errors.join('\n')); process.exitCode=1; }
 })().catch(e => { console.error(e); process.exitCode=1; });

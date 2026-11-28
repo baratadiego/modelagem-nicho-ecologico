@@ -51,7 +51,7 @@ Quando utilizarmos somente variáveis climáticas, interpretaremos o resultado c
 
 ## Um caminho de trabalho
 
-![Do problema à interpretação. Uma avaliação fraca pode levar de volta à seleção dos dados, do recorte ou da pergunta, com as mudanças documentadas.](../figuras/diagramas/cap01-fluxo.svg){#fig-cap01-fluxo fig-alt="Fluxograma com quatro etapas: formular a pergunta, preparar registros e ambiente, ajustar e avaliar, interpretar e documentar."}
+![Do problema à interpretação. A seta tracejada indica que, diante de avaliação fraca, podemos rever a pergunta, os dados ou o recorte e documentar a mudança.](../figuras/diagramas/cap01-fluxo.svg){#fig-cap01-fluxo fig-alt="Quatro etapas vão da pergunta à interpretação. Uma seta tracejada retorna da avaliação à pergunta para indicar a revisão do desenho."}
 
 | Etapa | Pergunta que precisamos responder |
 |---|---|

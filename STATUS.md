@@ -71,6 +71,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 ## Testes realizados
 
+- v0.9.1. Prova HTML com 46 entradas em cópia sem insumos privados. Testes R dos percursos fictícios v0.5–v0.7 e das atividades autocontidas da v0.9. Inspeção gráfica por folhas de contato e teste responsivo a 390 px. Instalação de pacotes de uma biblioteca vazia e práticas condicionadas permanecem por verificar.
+
 - Fechamento do PR #66. Testes focais conferiram SHA-256 do HydroRIVERS, dos JSON arquivados e da fronteira Natural Earth. Verificaram também igualdade dos fundos dentro de cada par, separação de treino e teste, tamanhos por faixa e execução dos exemplos R.
 
 - Revisão do PR #66. Testes R focais executados sobre as partições e as 80 avaliações de cada contraste e sobre os exemplos dos capítulos. As quatro prévias revisadas foram inspecionadas.

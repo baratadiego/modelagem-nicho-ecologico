@@ -4,6 +4,7 @@
 
 - Corrigida a versão na capa e na apresentação. Acrescentados guia de atividades, glossário, matriz editorial de 40 capítulos e dois apêndices e inventários de figuras e blocos.
 - Esclarecidos o papel da reserva de avaliação e o diagnóstico de suporte na transferência por meio de um diagrama autoral. Mantidos os resultados históricos e adicionados diagnósticos de insumo nas atividades condicionadas.
+- Acrescentado retorno explícito no fluxograma inicial e orientação à atividade sobre M. Corrigida a rolagem lateral em HTML móvel, com teste de regressão a 390 px.
 
 ## 0.9
 
