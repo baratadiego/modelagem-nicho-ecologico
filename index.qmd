@@ -1,7 +1,7 @@
 # Apresentação {.unnumbered}
 
 **LAMEN — Universidade Federal do Amapá**  
-Versão 0.9.1 · Prova em revisão editorial
+Versão 0.10 · Prova em revisão
 
 Por que algumas aves ocorrem em praticamente toda a Amazônia, enquanto outras estão restritas a determinadas regiões? Como podemos investigar se mudanças climáticas do passado alteraram a distribuição potencial dessas espécies? E como transformar registros de observação e informações ambientais em hipóteses que possam ser examinadas cientificamente?
 
@@ -26,6 +26,6 @@ Um mapa produzido por um modelo não é uma observação direta da distribuiçã
 - Transferir modelos para condições paleoclimáticas e reconhecer as incertezas envolvidas.
 - Comunicar resultados com mapas, textos e códigos reproduzíveis.
 
-Os 40 capítulos seguem da pergunta ecológica ao planejamento, aos dados, à calibração, à avaliação e à transferência paleoclimática. Os estudos de caso finais comparam investigações, diagnósticos exploratórios e propostas condicionadas à disponibilidade de dados. Os apêndices registram os dois desenhos contemporâneos com o tucano-de-papo-branco em mais detalhe.
+Os 46 capítulos seguem da pergunta ecológica ao planejamento, aos dados, à calibração, à avaliação e à transferência para climas do passado e do futuro. Os estudos de caso finais comparam investigações, diagnósticos exploratórios e propostas condicionadas à disponibilidade de dados. Os apêndices registram os dois desenhos contemporâneos com o tucano-de-papo-branco em mais detalhe.
 
 Antes de executar uma atividade, confira o tipo de insumo no [guia de reprodução](reproducibilidade.qmd). Use o [glossário](glossario.qmd) para comparar termos empregados em partes diferentes do livro.

@@ -1,0 +1,23 @@
+# Obtenção e preparação das projeções climáticas futuras
+
+O primeiro teste da transferência é semântico. Se a coluna BIO15 representa sazonalidade no ajuste e outra fórmula na projeção, uma diferença de escore pode decorrer da definição da variável. Mesmo com CRS e resolução idênticos, o contraste ecológico perde seu significado.
+
+## Reconstruir os preditores na escala de treino
+
+O WorldClim distribui precipitação mensal em mm sobre grade de 10′. Os campos futuros já foram reduzidos de escala e corrigidos em relação ao WorldClim 2.1. Mantemos essa referência, sem aplicar a ponte legada usada no paleoclima. As janelas são 2041–2060, 2061–2080 e 2081–2100. A escolha de MIROC6 e MRI-ESM2-0 leva em conta a avaliação histórica da chuva na Amazônia brasileira [@monteverde2022]. IPSL-CM6A-LR amplia o contraste de família do modelo. Isso não garante diversidade das respostas regionais da chuva nem representa todos os modelos plausíveis.
+
+Para cada célula, somamos os doze meses para BIO12. Para BIO15, calculamos o desvio padrão amostral dos totais mensais e dividimos pela média mensal acrescida de 1 mm, multiplicando por 100. A auditoria contemporânea do [capítulo de harmonização](29-harmonizacao-paleoclimatica.qmd) sustenta essa convenção. Reconstruir ambas as variáveis das bandas mensais controla a definição e evita baixar também os produtos bioclimáticos. A grade é recortada na origem nativa. CRS, extensão após recorte, origem, resolução e cobertura são verificados antes da previsão.
+
+```r
+# Dois locais fictícios. Uma estação seca se intensifica no segundo.
+mensal <- rbind(rep(100, 12), rep(c(50, 150), each = 6))
+bio12 <- rowSums(mensal)
+bio15 <- 100 * apply(mensal, 1, sd) / (rowMeans(mensal) + 1)
+stopifnot(all(bio12 == 1200), identical(round(bio15, 2), c(0, 51.71)))
+```
+
+O total anual coincide e os perfis sazonais divergem. Ao interpretar a sazonalidade, considere também quais meses concentram as mudanças. BIO15 é insensível à ordem das chuvas mensais.
+
+[Catálogo oficial WorldClim](https://worldclim.org/data/cmip6/cmip6_clim10m.html) · [Protocolo e condições de uso](../dados/metadados/futuro-v010.md)
+
+**Atividade.** Explique como um deslocamento de meia célula pode afetar comparações perto da costa e por que excluir uma célula sem um dos meses é diferente de imputar chuva zero.

@@ -24,3 +24,5 @@ No ZIP complementar, a pasta `percurso-r/` também inclui o lockfile, o bootstra
 Os protocolos do projeto descrevem os insumos históricos e seus hashes. Os arquivos de ocorrência, os rasters ambientais originais, os RDS históricos e o JAR do MaxEnt não integram este pacote. As duas práticas acima geram seus dados localmente e não reproduzem os estudos de caso reais.
 
 As práticas complementares de [precipitação e limiares](capitulos-10-25/atividade.md) incluem um gráfico reproduzível em R base e a alternativa estática do laboratório espacial.
+
+Para clima futuro, use a [atividade de transferência e áreas dos capítulos 35–40](capitulos-35-40/atividade.md). Ela distingue obtenção autorizada e exercício fictício offline.

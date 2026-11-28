@@ -1,0 +1,31 @@
+# Expansão, contração e deslocamento da adequabilidade ambiental
+
+Uma floresta pode perder 120 km² de área classificada acima do corte em um setor e ganhar 140 km² em outro. A diferença líquida de +20 km² oculta os 260 km² que mudaram de classe. Além disso, um pixel com previsão em apenas um período não informa ganho ou perda.
+
+## Comparar com cobertura comum
+
+Classificamos a mesma célula com P10 em ambos os períodos. Estável acima indica escore no corte ou acima nos dois mapas. Ganho corresponde à passagem de abaixo para acima, e perda à transição inversa. Permanência abaixo completa a partição. A área comum é a soma das quatro classes. As áreas são calculadas em km² por célula, considerando sua geometria e latitude.
+
+```r
+source("scripts/R/futuro_v010.R")
+# Células fictícias de áreas desiguais e uma célula sem previsão.
+a <- areas_futuras(c(.6,.2,.7,.4,.7), c(.2,.9,.7,.4,NA), .5,
+                   c(120,140,100,80,50))
+stopifnot(a$liquida == 20, a$comum == 440, a$excluida == 50)
+```
+
+Descreva separadamente M e a janela mais ampla. Compare também P10 e o mínimo de treino, clamping ligado e desligado e exclusão de células com novidade. Ao confrontar três GCMs, um mapa de unanimidade usa apenas as células em que todos produzem previsão. A frequência de 2/3 significa dois votos entre os três modelos escolhidos. Ela não é uma probabilidade de adequabilidade.
+
+O centroide de uma área binária pode deslocar-se porque houve perda em uma margem, mesmo sem ganho na margem oposta. A análise principal privilegia mudanças por célula e suas áreas, com interpretação dos mapas e sem estimativa de movimento individual.
+
+**Atividade.** No exemplo acima, calcule o ganho bruto como porcentagem da área comparável e depois como porcentagem da área inicialmente acima. Explique qual denominador comunica melhor a sua decisão.
+
+## Interpretar as 27 combinações
+
+![Mudança líquida em M por horizonte, GCM e SSP, usando o P10 contemporâneo e clamping. A linha horizontal pontilhada marca mudança zero. As linhas ligam climatologias de vinte anos.](../figuras/graficos/futuro-areas.png){#fig-futuro-areas fig-alt="O MIROC6 e o IPSL têm mudança negativa nos três cenários. O MRI tem mudança positiva na maioria das combinações e negativa no SSP5-8.5 no fim do século."}
+
+Na @fig-futuro-areas, as comparações em M usam 5,57 milhões de km² com cobertura pareada e deixam cerca de 7,5 mil km² sem comparação. Em 2081–2100 sob SSP2-4.5, o MRI-ESM2-0 produziu ganho líquido de cerca de 101 mil km², enquanto MIROC6 e IPSL-CM6A-LR produziram perdas líquidas de 261 e 443 mil km². Em cerca de 3,86 milhões de km² de M, os três GCMs classificaram as células no P10 ou acima. Em cerca de 1,17 milhão de km² a classificação dependeu do GCM. A direção da mudança pode depender de qual campo climático alimenta a mesma função.
+
+No MIROC6 desse período e SSP, em M houve ganho bruto de 52 mil km² e perda de 313 mil km² pelo P10. Com o mínimo de treino, o saldo foi positivo em cerca de 11 mil km². No P10 da janela ampla, desligar o clamping mudou o saldo de aproximadamente −272 para −301 mil km². Restringir a análise ao suporte da envoltória exclui mais células e, portanto, muda a área comparável. Informe sempre essa área ao apresentar a sensibilidade.
+
+[Áreas e sensibilidade](../resultados/futuro-v010/areas.csv) · [Concordância por SSP, horizonte e domínio](../resultados/futuro-v010/acordo.csv)

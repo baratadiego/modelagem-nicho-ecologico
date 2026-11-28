@@ -1,4 +1,5 @@
 """Inventário editorial dos blocos e imagens ligados no texto Quarto."""
+import argparse
 import csv
 import re
 from pathlib import Path
@@ -40,13 +41,15 @@ def classificar_figura(alvo):
             return "diagrama conceitual", "esquema hipotético"
         natureza = "síntese de registros históricos" if nome == "cap04-filtros.svg" else "esquema explicativo"
         return "esquema metodológico", natureza
+    if nome in {"futuro-tucano.png", "futuro-areas.png"}:
+        return "resultado científico", "transferência com campos climáticos CMIP6"
     if nome.startswith(("cap04-", "cap07-", "cap08-", "cap20-", "paleoclima-", "revisao-v09-", "caso-")):
         return "resultado científico", "dados ou produtos reais arquivados"
     if nome == "cap30-discordancia.svg":
         return "resultado científico", "síntese dos produtos paleoclimáticos arquivados"
     return "figura didática e exemplo matemático", "exemplo ou simulação didática"
 
-def inventariar():
+def inventariar(versao):
     atividades, figuras = [], []
     for fonte in sorted((ROOT / "capitulos").glob("*.qmd")):
         texto = fonte.read_text(encoding="utf-8-sig")
@@ -56,6 +59,8 @@ def inventariar():
             modo, nota = MODOS.get(n, ("autocontida", "Arquivos versionados ou produtos didáticos da sequência."))
             if n == 4 and ("install" in codigo or "wallace::" in codigo):
                 modo, nota = "condicionada a insumos", "Instalação e versão do Wallace."
+            if fonte.name == "futuro-transferencia.qmd":
+                modo, nota = "condicionada a insumos", "Pacote contemporâneo autorizado e rasters mensais WorldClim CMIP6."
             if n == 31 and "readRDS" not in codigo:
                 nota = "Continua a prática anterior do capítulo."
             linha = texto.count("\n", 0, bloco.start()) + 1
@@ -67,10 +72,12 @@ def inventariar():
                 raise FileNotFoundError(f"{fonte.name}: {imagem}")
             alt = re.search(r'fig-alt="([^"]+)"', attrs or "")
             figuras.append((fonte.name, alvo.relative_to(ROOT).as_posix(), legenda, alt.group(1) if alt else "", *classificar_figura(alvo)))
-    gravar("atividades-v091.csv", ["capitulo", "linha", "linguagem", "classe", "dependencia"], atividades)
-    gravar("figuras-v091.csv", ["capitulo", "arquivo", "legenda", "texto_alternativo", "categoria", "natureza"], figuras)
+    gravar(f"atividades-{versao}.csv", ["capitulo", "linha", "linguagem", "classe", "dependencia"], atividades)
+    gravar(f"figuras-{versao}.csv", ["capitulo", "arquivo", "legenda", "texto_alternativo", "categoria", "natureza"], figuras)
     print(f"{len(atividades)} blocos, {len(figuras)} ocorrências de figuras")
 
 
 if __name__ == "__main__":
-    inventariar()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--versao", default="v091", choices=["v091", "v010"])
+    inventariar(parser.parse_args().versao)

@@ -15,6 +15,7 @@ const chapters = [
   '27-fundamentos-paleoclimaticos', '28-bases-paleoclimaticas', '29-harmonizacao-paleoclimatica',
   '30-transferencia-temporal', '31-novidade-paleoclimatica', '32-adequabilidade-no-passado',
   '33-estabilidade-e-refugios', '34-incerteza-paleoclimatica',
+  'futuro-respostas', 'futuro-cmip6', 'futuro-insumos', 'futuro-transferencia', 'futuro-mudancas', 'futuro-conservacao',
   '35-caso-ramphastos', '36-caso-rupicola', '37-caso-harpia',
   '38-caso-hoazin', '39-caso-tyrannus', '40-sintese-casos'
 ];

@@ -1,0 +1,13 @@
+# Modelos climáticos, CMIP6 e cenários SSP
+
+Imagine manter a mesma pergunta sobre a chuva amazônica e receber dois mapas diferentes para meados do século. Um contraste pode resultar da trajetória de emissões, do modelo climático, da variabilidade interna ou do método usado para levar a simulação a uma grade mais fina. Para interpretar o mapa do tucano, precisamos primeiro identificar qual desses componentes mudou.
+
+## Modelo, trajetória e horizonte
+
+O CMIP6 coordena experimentos de intercomparação. Um GCM simula componentes do sistema climático e suas trocas. O ScenarioMIP define experimentos futuros sob trajetórias comuns para permitir comparações [@oneill2016]. As SSP descrevem trajetórias socioeconômicas. No rótulo SSP2-4.5, o primeiro número identifica a trajetória e o segundo indica aproximadamente o nível nominal de forçamento radiativo em W/m² em 2100. As RCPs, utilizadas no CMIP5, descrevem trajetórias de concentração e forçamento. Um rótulo com o mesmo forçamento em duas gerações de experimentos não implica o mesmo campo regional de chuva.
+
+![Desenho da aplicação. Cada combinação cruza um modelo climático, uma trajetória e uma média de vinte anos.](../figuras/diagramas/futuro-desenho.svg){#fig-futuro-desenho fig-alt="Três caixas mostram três GCMs, três SSPs e três horizontes. Cada produto combina os três e entrega uma climatologia de vinte anos."}
+
+Na @fig-futuro-desenho, compare primeiro os GCMs mantendo o SSP e o período. Depois compare períodos dentro do mesmo GCM e SSP. SSP1-2.6, SSP2-4.5 e SSP5-8.5 cobrem contrastes de forçamento no conjunto ilustrativo do IPCC [@ipcc2021spm]. SSP3-7.0 ficou fora do desenho delimitado. Cada mapa representa uma média climática de vinte anos, e categorias de cenários e GCMs não recebem probabilidades nesta aplicação.
+
+**Atividade.** Dois GCMs projetam sinais opostos de mudança de chuva para o mesmo SSP e horizonte. Explique o que se aprende ao comparar essas projeções e por que acrescentar um SSP não responde automaticamente à divergência entre modelos.
