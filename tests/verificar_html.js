@@ -50,10 +50,10 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
         const u = new URL(href);
         const target = fileURLToPath(u);
         if (!fs.existsSync(target)) errors.push(`${relative}: link interno ausente: ${href}`);
-        if (u.hash && /^caso-(?:ampliado-)?ramphastos\.html$/.test(path.basename(target)) && fs.existsSync(target)) {
+        if (u.hash && target.endsWith('.html') && fs.existsSync(target)) {
           const id = decodeURIComponent(u.hash.slice(1));
           if (!fs.readFileSync(target, 'utf8').includes(`id="${id}"`)) {
-            errors.push(`${relative}: seção do caso ausente: ${id}`);
+            errors.push(`${relative}: âncora ausente em ${path.basename(target)}: ${id}`);
           }
         }
       }

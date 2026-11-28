@@ -11,6 +11,8 @@ Execute os comandos a partir da raiz de uma cópia autorizada do repositório. U
 
 Para começar sem rede, siga os capítulos 9 a 14 do modo fictício e use uma pasta de saída nova. O fluxo do capítulo 21 gera uma segunda simulação autocontida, usada até o capítulo 26. Os resultados das simulações servem para comparar decisões sob condições conhecidas.
 
+O [pacote de materiais complementares](materiais/leia-me.md) inclui duas alternativas que usam somente o R padrão. A primeira percorre harmonização, transferência e comparação de mapas nos capítulos 29 a 34. A segunda isola o contraste de fundo e preditores dos capítulos 36 e 38. Ambas geram seus próprios dados fictícios.
+
 Para dados reais, preserve o arquivo original e anote a consulta, a data, as licenças, a versão e o SHA-256. No Windows, use `Get-FileHash -Algorithm SHA256 caminho`; no Linux, `sha256sum caminho`; no macOS, `shasum -a 256 caminho`. Siga os capítulos de obtenção e os protocolos vinculados a cada prática. Aguarde autorização específica antes de redistribuir dados ou depositar produtos derivados.
 
 Os exemplos paleoclimáticos aceitam `V08_CASO` e `V08_LOCAL` para localizar os produtos. Nos capítulos 36 e 38, `V09_REVISAO_LOCAL` localiza os RDS já preparados. Na falta deles, use as tabelas versionadas do [contraste de M](resultados/revisao-v09/rupicola-ampliada-avaliacao.csv) e do [contraste equatoriano](resultados/revisao-v09/hoazin-equador-avaliacao.csv) para interpretar as métricas por faixa.

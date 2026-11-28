@@ -47,4 +47,4 @@ r <- comparar_v09(o$p, o$grade, list(Clima = clima,
 aggregate(cbind(auc, omissao) ~ ajuste + bloco, r$metricas, mean)
 ```
 
-**Atividade.** Esboce como distinguir efeito de inundação de efeito de navegação se os dois estiverem correlacionados. Qual dado adicional seria mais informativo e como você o usaria?
+**Atividade.** Esboce como distinguir efeito de inundação de efeito de navegação se os dois estiverem correlacionados. Qual dado adicional seria mais informativo e como você o usaria? No [exercício fictício](../materiais/leia-me.md), isole a troca de preditores mantendo as mesmas células de treino e teste.

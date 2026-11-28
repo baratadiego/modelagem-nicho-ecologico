@@ -81,3 +81,31 @@ O [inventário de atividades](dados/metadados/atividades-v091.csv) e o [inventá
 - Em R, passaram os roteiros fictícios dos capítulos 9–14, os blocos R da v0.6 e a avaliação fictícia dos capítulos 21–26, inclusive ENMeval 2.0.6. Também passaram os testes sobre os agregados e exemplos autocontidos dos estudos de caso. As práticas que requerem rasters históricos, serviços externos ou Shiny não foram repetidas nessa cópia.
 - O Quarto produziu 46 entradas HTML. O teste Playwright verifica navegação, figuras, textos alternativos e contraste. A verificação a 390 px identificou estouro lateral em nove páginas, corrigido com quebra de URLs e palavras longas, preservação da rolagem do código e ajuste de tabelas em telas estreitas.
 - Todas as 56 aparições foram capturadas na largura de leitura. A inspeção visual foi feita por folhas de contato para o conjunto legado e leitura ampliada para as composições ajustadas. Capturas de interfaces e painéis antigos com letras pequenas precisam de uma conferência ampliada na prova final. O roteiro versionado `scripts/automacao/conferir_figuras_v091.js` reproduz as prévias locais.
+
+## Evidências da revisão do PR #74
+
+| Parte e passagem | Evidência e decisão | Situação |
+|:--|:--|:--|
+| Primeiros passos, capítulos 1–4 | O fluxograma explicita o retorno da avaliação à pergunta. O roteiro Wallace usa `scripts/R/preparar_cap04.R`, que faltava nos recursos HTML. Incluído o script. Os produtos originais continuam sujeitos à proveniência documentada no Capítulo 4. | Corrigido. Validação da interface histórica fora desta prova. |
+| Dados, capítulos 5–8 | O exemplo L01 do capítulo 5 registra visita, pessoa, protocolo e lista completa antes de discutir não detecção. Mantida a distinção. O manifesto liga o RDS da consulta à triagem e ao CSV usado no diagnóstico. | Encadeamento documentado. Consultas externas não repetidas. |
+| Ambiente, capítulos 9–14 | O Capítulo 13 contrasta correlação em dois recortes e pede nova semente. O 14 altera os pesos mantendo o recorte. Mantidos porque separam dependência ambiental de sensibilidade amostral. | Percurso fictício executado na primeira rodada. |
+| Modelagem, capítulos 15–20 | O Capítulo 17 exige saída `execucao.rds` da etapa anterior. Seu caminho padrão difere da saída temporária criada quando o teste v0.5 é chamado sem `V05_SAIDA`. A instrução de preparação permanece explícita e foi acrescentada ao mapa de dependências. O JAR e o JDK seguem externos. | Dependência transitiva documentada. |
+| Avaliação, capítulos 21–26 | No Capítulo 22, o exemplo de AUC dá dois pares favoráveis e um empate em quatro, coerente com 0,625. A discussão sobre extensão e falta de calibração absoluta está alinhada ao artigo original de Lobo et al. O Capítulo 25 mostra AUC 0,374 e omissão zero no mesmo setor, combinação possível quando quase todos os escores superam um corte pouco exigente. Mantidos exemplo e interpretação. [Lobo et al.](https://doi.org/10.1111/j.1466-8238.2007.00358.x) | Conferência focal. |
+| Paleoclima, capítulos 27–34 | O capítulo 29 dizia que o amortecimento mudou o P10 em km². O limiar é adimensional. A quantidade alterada foi área acima do P10. Corrigida a unidade da interpretação, sem tocar nas tabelas. Acrescentado um percurso fictício de harmonização, limiar fixo, novidade e área por célula. | Corrigido e exercício novo executado sem dependências externas. |
+| Estudos de caso, capítulos 35–40 e apêndices | Nos capítulos 36 e 38, os dados históricos mantêm protocolos próprios. A prática nova permite separar efeito do fundo e efeito do preditor, com teste espacial fixo. Nenhum dado real integra a simulação. | Percurso novo executado. Auditoria das análises reais permanece restrita às evidências arquivadas. |
+
+A defesa de avaliação estruturada no capítulo 21 é compatível com o artigo original de Roberts et al. A separação em blocos deve acompanhar a pergunta de generalização. Ela não garante independência de protocolo. O acesso às páginas editoriais de Barve et al. e Owens et al. retornou HTTP 403 nesta rodada. Seus metadados anteriores permanecem disponíveis, mas a conferência de texto integral dessas e das demais fontes segue pendente. [Roberts et al.](https://doi.org/10.1111/ecog.02881)
+
+### Produtos e direitos
+
+| Produto da prova | Condição antes da liberação pública |
+|:--|:--|
+| HTML e capa | Uso interno para avaliação. O autor aprova a capa, autoria, afiliação, créditos e licença editorial. |
+| CFF | A versão atual é provisória. A ausência de autores impede a liberação como metadado validado. O arquivo não integra a prova nem o pacote de práticas. |
+| Mapas climáticos e derivados HydroRIVERS | Conferir termos da versão usada, atribuição na figura e distinção entre imagem para leitura e dados redistribuíveis. |
+| Capturas Wallace e MaxEnt | Verificar atribuição de interface e basemap, termos de exibição e dados individualizados visíveis. Revisar controles e anotações em zoom de leitura. |
+| Scripts e dados simulados dos materiais | Os dados são gerados no computador do leitor. O autor ainda deve aprovar a licença final de distribuição dos scripts. |
+
+Os dois scripts novos passaram com R 4.5.3, `--vanilla` e bibliotecas de usuário e de site vazias. A sessão manteve apenas a biblioteca padrão do R além dos dois diretórios vazios. A restauração de todos os pacotes do livro, a conferência científica e textual integral de cada unidade e a inspeção individual de todos os painéis históricos ainda não estão certificadas.
+
+Na prova, o rodapé da capa passava sobre a última linha de contorno. A posição foi ajustada para separar identificação e ornamento. O título do diagnóstico no diagrama de transferência foi encurtado para preservar margem interna no tamanho de leitura.

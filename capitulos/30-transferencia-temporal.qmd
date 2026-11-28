@@ -6,6 +6,8 @@ Transferir um modelo é manter fixa a função estimada e mudar os valores dos p
 
 Na @fig-transferencia-roteiro, o diagnóstico de novidade acompanha a projeção. Uma previsão em clima pouco representado no treino merece cautela mesmo quando o algoritmo retorna um escore alto. Consulte o [capítulo de novidade ambiental](31-novidade-paleoclimatica.qmd) para distinguir novidade em um preditor de combinações novas.
 
+Para praticar sem o RDS histórico, siga o [roteiro com campos fictícios](../materiais/leia-me.md). Use o mesmo P10 nos três cortes e compare primeiro as áreas na máscara comum.
+
 Antes de avaliar o passado, conferimos o tamanho e o SHA-256 dos produtos contemporâneos, inclusive o RDS e as máscaras, e repetimos as 16.423 previsões de referência em M. A diferença máxima foi zero. O modelo principal usa BIO12 e BIO15 na mesma ordem e com a mesma escala cloglog. A projeção usa uma janela fixa de 82° W a 43° W e 20° S a 12° N. A região M delimita o que esteve disponível ao ajuste. A janela inclui regiões adicionais para investigar transferência e requer diagnóstico ambiental [@barve2011].
 
 ```r

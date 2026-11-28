@@ -2,6 +2,9 @@
 
 ## 0.9.1 em revisão
 
+- Acrescentadas práticas independentes para a transferência paleoclimática e para o contraste entre fundos e preditores, testadas em R com bibliotecas novas. Registradas as dependências transitivas dos fluxos históricos.
+- Corrigida a descrição em km² do efeito da harmonização, ampliado o teste de âncoras HTML e atualizadas as informações editoriais sobre a versão aprovada. Preparada prova privada para leitura local.
+
 - Corrigida a versão na capa e na apresentação. Acrescentados guia de atividades, glossário, matriz editorial de 40 capítulos e dois apêndices e inventários de figuras e blocos.
 - Esclarecidos o papel da reserva de avaliação e o diagnóstico de suporte na transferência por meio de um diagrama autoral. Mantidos os resultados históricos e adicionados diagnósticos de insumo nas atividades condicionadas.
 - Acrescentado retorno explícito no fluxograma inicial e orientação à atividade sobre M. Corrigida a rolagem lateral em HTML móvel, com teste de regressão a 390 px.

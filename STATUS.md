@@ -13,11 +13,11 @@ A versão 0.6 consolidou os capítulos 1 a 20. O fluxo didático do Capítulo 4 
 
 ## Capítulos aprovados pelo autor
 
-O autor aprovou os capítulos 1 a 34, os estudos contemporâneos da v0.7.1 e a aplicação paleoclimática da v0.8, integrados à main.
+O autor aprovou a v0.9, com 40 capítulos, dois apêndices e resultados contemporâneos e paleoclimáticos. Essa versão está integrada à main.
 
 ## Capítulos em desenvolvimento
 
-- Capítulos 35 a 40, com síntese do tucano, diagnóstico de M para o galo-da-serra, triagens para harpia, cigano e tesourinha e síntese comparativa das decisões.
+- Revisão científica, textual e gráfica dos capítulos existentes e preparação de materiais de reprodução externa no PR #74.
 
 
 ## Orientação editorial e próximos marcos
@@ -70,6 +70,8 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 - v0.7: quatro configurações maxnet no cenário fictício, com ENMeval 2.0.6 e setor leste reservado. Escolha exploratória L com regularização 1. As amostras CC0 e histórica ficaram fora do ajuste.
 
 ## Testes realizados
+
+- Segunda rodada da v0.9.1. Práticas complementares dos capítulos 29–34, 36 e 38 executadas com R 4.5.3 e bibliotecas de usuário e de site vazias. Prova privada em HTML compilada e testada após extração do ZIP, incluindo âncoras locais. A restauração integral do lockfile em uma biblioteca nova segue pendente.
 
 - v0.9.1. Prova HTML com 46 entradas em cópia sem insumos privados. Testes R dos percursos fictícios v0.5–v0.7 e das atividades autocontidas da v0.9. Inspeção gráfica por folhas de contato e teste responsivo a 390 px. Instalação de pacotes de uma biblioteca vazia e práticas condicionadas permanecem por verificar.
 
@@ -133,8 +135,8 @@ Resultados históricos da v0.3:
 
 ## Próximas tarefas
 
-1. Aguardar a revisão independente da v0.9. Revisar com o autor a suficiência didática do contraste de M e a apresentação dos casos que ficaram na triagem.
-2. Antes de ampliar os casos, auditar esforço e habitat, acordar condições de uso dos dados de reprodução de harpia e estabelecer critérios para coortes da tesourinha. O autor pode solicitar o DWCA com DOI pelo roteiro preparado para o tucano.
+1. Submeter a prova HTML privada e os materiais complementares à revisão independente do PR #74.
+2. Conferir as práticas com dependências externas, a pertinência das fontes e as condições dos produtos derivados. A obtenção de um novo DWCA com DOI só é necessária para uma nova análise que o utilize.
 3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
 
 ## Política de compilação vigente
