@@ -93,6 +93,16 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
       await mobile.goto(pathToFileURL(file).href);
       const overflow = await mobile.evaluate(() =>
         document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (/^capitulos\/(22|30)-/.test(relative)) {
+        const fora = await mobile.locator('main figure img, main table, main div.sourceCode').evaluateAll(els =>
+          els.filter(el => {
+            const r = el.getBoundingClientRect();
+            return r.width === 0 || r.left < -2 || r.right > document.documentElement.clientWidth + 2
+              || getComputedStyle(el).visibility !== 'visible'
+              || (el.tagName === 'TABLE' && el.scrollWidth > el.clientWidth + 2);
+          }).map(el => el.tagName));
+        if (fora.length) errors.push(`${relative}: elementos ilegíveis ou fora da tela: ${fora.join(', ')}`);
+      }
       if (overflow > 2) {
         const salientes = await mobile.evaluate(() => {
           const largura = document.documentElement.clientWidth;

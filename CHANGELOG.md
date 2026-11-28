@@ -2,6 +2,8 @@
 
 ## 0.9.1 em revisão
 
+- Reestruturados os capítulos-piloto 22 e 30 com exemplos manuais, figuras autorais, blocos R testados e exercícios de interpretação. Preservados os produtos dos estudos aprovados.
+
 - Incorporada a diretriz de livro-texto. Os capítulos prioritários passaram a explicitar o problema, as escolhas do desenho e a interpretação das figuras. O exemplo de métricas usa interfaces didáticas em R e é executado tal como publicado.
 - Ajustadas a leitura móvel do capítulo 12 e a apresentação do escopo prático em Wallace, MaxEnt e R.
 

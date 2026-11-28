@@ -17,6 +17,8 @@ O autor aprovou a v0.9, com 40 capítulos, dois apêndices e resultados contempo
 
 ## Capítulos em desenvolvimento
 
+- Capítulos-piloto 22 e 30 aguardam avaliação do autor quanto ao padrão científico, didático, textual e visual. A expansão aos demais capítulos depende desse aceite.
+
 - Revisão científica, textual e gráfica dos capítulos existentes e preparação de materiais de reprodução externa no PR #74.
 
 

@@ -1,5 +1,19 @@
 # Relatório de revisão editorial da v0.9.1
 
+## Capítulos-piloto para aprovação do autor
+
+| Decisão editorial | Capítulo 22 · métricas | Capítulo 30 · transferência |
+|:--|:--|:--|
+| Problema de partida | Uma busca de campo exige ordenar localidades, estimar probabilidades ou selecionar áreas. Cada decisão tem uma métrica e um denominador. | A distribuição da chuva pode mudar mesmo com a função fixa. A pergunta biogeográfica motiva separar adequabilidade, acesso e ocupação. |
+| Sequência | Pares e ROC à mão, limiar e erros de classificação, probabilidades e Brier, seleção por AICc, aplicação em R e interpretação do tucano. | Hipótese ecológica, seleção contemporânea, equação e exemplo mental, harmonização e suporte, leitura de produtos arquivados e exercício. |
+| Figuras | ROC autoral reproduz os escores e o empate do exemplo. Os eixos rotulam presença e fundo. | Diagrama de transferência preservado. Barras autorais comparam a discordância no P10 em domínio comum, com denominador declarado. |
+| Teste leve | O bloco publicado calcula AUC, omissão, TSS, Brier e AICc. O teste reconstrói a ROC a partir dos escores e confere a paridade da área. | O bloco publicado aplica cloglog a valores fictícios, usa o P10 arquivado e calcula a discordância com os CSVs já aprovados. |
+| Passagens mantidas | AUC não mede calibração probabilística. Comparações com fundo e ausências têm interpretações diferentes. O teste espacial continua necessário. | Mantidos a configuração, o limiar, a janela e os resultados aprovados. Proveniência e trilha de custódia remetidas ao protocolo. A prática GLM continua explicitamente simulada. |
+
+As novas entradas bibliográficas apoiam as definições de TSS e do escore probabilístico. As fontes sobre AUC, MaxEnt, limiares e novidade sustentam as restrições dos exemplos. [Allouche et al.](https://doi.org/10.1111/j.1365-2664.2006.01214.x) · [Brier](https://journals.ametsoc.org/view/journals/mwre/78/1/1520-0493_1950_078_0001_vofeit_2_0_co_2.xml) · [Warren e Seifert](https://doi.org/10.1890/10-1171.1) · [Owens et al.](https://doi.org/10.1016/j.ecolmodel.2013.04.011)
+
+Os capítulos 22 e 30 são propostas de padrão editorial. A expansão às demais unidades depende do aceite do autor.
+
 ## Consolidação do livro-texto
 
 Na quarta rodada, o capítulo 10 passou a explicar a hipótese temporal implícita na extração de normais. O capítulo 22 liga cálculo, denominador e leitura das métricas, com teste que executa seu bloco literal. O capítulo 30 explicita o alcance do modelo de chuva e a seleção anterior à transferência. O capítulo 40 compara os fundos do cigano com os valores dos dois domínios. A apresentação agora descreve o escopo prático entregue em Wallace, MaxEnt e R. Os resultados arquivados e as implementações históricas foram preservados.

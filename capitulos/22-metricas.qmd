@@ -1,29 +1,75 @@
 # Métricas de desempenho e suas limitações
 
-**Exercício regional.** Reordene os resultados por AUC e por omissão. As métricas destacam os mesmos problemas? [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-atividade). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
+Uma equipe tem poucas semanas para procurar o tucano-de-papo-branco em localidades novas. Um mapa que ponha registros conhecidos no topo da lista pode ajudar a ordenar as visitas. Se a pergunta for quantas localidades estarão ocupadas, a equipe precisa de probabilidades interpretáveis. Se a decisão for excluir áreas da busca, importa ainda saber quantas presenças uma regra de corte perderia. Um bom modelo precisa ser avaliado para a decisão que vai apoiar e com dados separados das escolhas de ajuste. Neste capítulo, vamos calcular as métricas à mão, identificar seus denominadores e ler resultados que parecem contraditórios.
 
-Um modelo pode separar bem as presenças de uma ave e ainda errar a escala de sua resposta. **Discriminação** é capacidade de ordenar casos. **Calibração probabilística** é concordância entre probabilidades previstas e frequências observadas sob um desenho apropriado. A adequabilidade relativa de um modelo presença-background não fornece essa calibração.
+## Ordenar é diferente de prever uma frequência
 
-**AUC ROC.** Na comparação presença-background, a AUC é a fração de pares em que a presença tem escore maior que o background, contando empates pela metade. M e a amostragem dos controles alteram o contraste. Uma AUC alta em uma extensão enorme pode esconder dificuldade na região em que a decisão importa [@lobo2008].
+**Discriminação** é a capacidade de atribuir valores maiores às presenças que às observações de referência. **Calibração probabilística** é outra propriedade. Entre localidades com probabilidade prevista próxima de 0,7, espera-se observar o evento em cerca de 70% sob o mesmo protocolo e em amostra suficientemente grande. Uma transformação crescente dos escores conserva a ordenação. Por exemplo, elevar probabilidades ao quadrado mantém as posições relativas e muda a frequência prevista. Uma curva de calibração compara a frequência observada com a probabilidade prevista. Para ocupação, o protocolo precisa lidar com não detecção. Os escores de adequabilidade do MaxEnt com presença-background, por si, não sustentam essa leitura como probabilidade de ocupação [@elith2011; @merow2013].
 
-**Omissão.** Após definir um limiar no treino, calcule a fração de presenças de teste abaixo dele. Igualdade é considerada acima ou no limiar nesta prática. A omissão não mede a frequência de falsos positivos porque o background pode conter presenças. TSS (sensibilidade + especificidade − 1) e especificidade requerem rótulos negativos interpretáveis para o sentido usual. Com probabilidades e rótulos confiáveis em um levantamento, o escore de Brier, a média do erro quadrático, e uma curva de calibração respondem a outras perguntas.
+## A curva ROC, com quatro comparações
 
-**AICc.** Com a mesma amostra, domínio e verossimilhança comparável, a forma usada no exercício é $-2\ell + 2k + 2k(k+1)/(n-k-1)$, onde $n$ é o número de presenças e $k$ a contagem de termos ativos conforme a implementação. A correção é indefinida quando $n \le k+1$. Em MaxEnt, a normalização da superfície no domínio e a contagem dos termos afetam o cálculo. O AICc é um critério relativo de ajuste e parcimônia, sem substituir teste espacial [@warren2011].
+Considere duas presenças de teste com escores 0,30 e 0,80 e duas células de fundo com 0,20 e 0,80. Comece com um limiar superior a 0,80 e baixe-o. Contamos os valores iguais ao limiar como classificados acima ou no corte.
 
-Compare um par de presenças de teste com dois pontos de fundo. A AUC usa os quatro pares possíveis. Para calcular a omissão, fixe antes o menor escore de treino. Com isso, acrescentar controles muda a primeira métrica sem alterar o corte da segunda.
+| Limiar | Presenças no corte ou acima | Fundo no corte ou acima |
+|:--|--:|--:|
+| Acima de 0,80 | 0/2 | 0/2 |
+| 0,80 | 1/2 | 1/2 |
+| 0,30 | 2/2 | 1/2 |
+| 0,20 | 2/2 | 2/2 |
+
+A curva ROC coloca a fração de presenças classificadas no eixo vertical e a fração da referência classificada no horizontal. Com ausências observadas adequadamente, o eixo horizontal é a taxa de falsos positivos. Com fundo, é a fração do fundo no corte ou acima. Uma célula de fundo pode estar ocupada. A curva liga os pontos de corte e trata o empate de 0,80 como um único passo diagonal.
+
+![Curva ROC para duas presenças e duas células de fundo fictícias. A linha pontilhada representa ordenação ao acaso. A área azul sob a curva é 0,625.](../figuras/graficos/cap22-roc.svg){#fig-cap22-roc fig-alt="A curva vai da origem a 0,5 em ambos os eixos, sobe verticalmente até a fração de presenças 1 e segue até a fração de fundo 1."}
+
+O primeiro triângulo da @fig-cap22-roc tem área $0{,}5\times0{,}5/2=0{,}125$. O retângulo à direita acrescenta $0{,}5$. Também podemos calcular a AUC pelas quatro comparações. A presença 0,30 vence 0,20 e perde de 0,80. A presença 0,80 vence 0,20 e empata com 0,80. O empate vale meio ponto: $(2+0{,}5)/4=0{,}625$. Essa leitura evidencia por que o domínio importa. Colocar no fundo muitos ambientes que recebem escores muito baixos pode elevar a AUC sem melhorar a ordenação nas localidades onde precisamos decidir [@lobo2008].
+
+## Escolher um limiar muda a pergunta
+
+Se o menor escore das presenças de treino foi 0,40, podemos usá-lo como corte didático. Uma das duas presenças de teste fica abaixo dele: omissão de $1/2$. A sensibilidade é a fração de positivos que alcança o corte, aqui $1/2$. O P10 oferece outro compromisso ao usar o décimo percentil dos escores de treino. Empates, interpolação e diferenças entre treino e teste afetam a omissão observada. Escolher o corte depois de examinar o teste compromete a avaliação final. O [capítulo de limiares](25-limiares.qmd) discute como esse corte muda o mapa [@liu2013].
+
+Para entender a **especificidade**, imagine outro levantamento, agora com duas presenças e duas ausências confiáveis. Um corte retém uma presença e classifica corretamente uma ausência abaixo dele. A sensibilidade é $1/2$ e a especificidade também é $1/2$. O **TSS**, a soma das duas menos 1, vale zero. Ele vai de −1 a 1. Um valor de 1 exige classificar todas as presenças e ausências corretamente. O TSS depende do corte, do desenho de avaliação e da qualidade dos rótulos. Com presença-background, é possível calcular um contraste análogo, mas a fração de fundo abaixo do corte não estima especificidade para ausências reais [@allouche2006].
+
+## Quando a previsão é uma probabilidade
+
+Volte ao levantamento com rótulos confiáveis. Suponha probabilidades 0,10, 0,40, 0,60 e 0,90 e resultados observados 0, 1, 0 e 1. Na forma binária, o **escore de Brier** é a média de $(p_i-y_i)^2$. Os erros quadráticos são 0,01, 0,36, 0,36 e 0,01. A média é 0,185, menor que os 0,25 obtidos ao prever 0,5 para todos. Menor é melhor para essa perda. Como o escore resume o erro das probabilidades, examine também a curva de calibração para localizar desvios sistemáticos. Aplicar a mesma conta a adequabilidade e rótulos de fundo não avalia a calibração da ocupação [@brier1950; @merow2013].
+
+## Comparar modelos candidatos
+
+AUC, omissão e Brier usam dados de avaliação para perguntas diferentes. Um critério de informação compara modelos ajustados sob uma verossimilhança definida. O **AICc** penaliza a complexidade e acrescenta uma correção para amostras pequenas. Na convenção do exercício,
+
+$$
+\mathrm{AICc}=-2\ell+2k+\frac{2k(k+1)}{n-k-1},
+$$
+
+em que $\ell$ é a log-verossimilhança, $k$ é o número de parâmetros usado pela implementação, e $n$ é o tamanho amostral daquela verossimilhança. Na aplicação do MaxEnt discutida aqui, usa-se o número de presenças e contam-se os termos ativos conforme o procedimento. Com $\ell=-12$, $k=2$ e $n=10$, obtemos $24+4+12/7\approx29{,}71$. Para $n=3$, o denominador é zero. Compare valores apenas sob amostra, domínio e cálculo de verossimilhança comparáveis. Um AICc menor apoia uma escolha relativa dentro do conjunto de candidatos. A avaliação em um setor retido continua necessária [@warren2011].
+
+## Conferir as contas em R
+
+A primeira parte reproduz a área sob a curva e a omissão com os escores fictícios. A segunda usa os rótulos observados do exemplo probabilístico. Mantemos as duas entradas separadas para que fique explícito o que cada denominador representa.
 
 ```r
-source("scripts/R/funcoes_didaticas.R")
-# Escores inventados para presenças e células de referência de uma ave.
+source("scripts/R/funcoes_didaticas.R", local = TRUE)
 escores_p <- c(.3, .8)
 escores_b <- c(.2, .8)
 auc <- auc_pb(escores_p, escores_b)
-corte <- calcular_limiares(c(.4, .7, .8, .9))["Minimo"]
+corte <- calcular_limiares(c(.4, .7, .8, .9))[["Minimo"]]
 omissao <- calcular_omissao(escores_p, corte)
-criterios <- c(AICc = calcular_aicc(-12, 10, 2), indefinido = calcular_aicc(-12, 3, 2))
-print(c(AUC = auc, omissao = omissao, criterios))
+
+p <- c(.1, .4, .6, .9)
+y <- c(0, 1, 0, 1)
+sensibilidade <- mean(p[y == 1] >= .5)
+especificidade <- mean(p[y == 0] < .5)
+tss <- sensibilidade + especificidade - 1
+brier <- mean((p - y)^2)
+criterios <- c(AICc = calcular_aicc(-12, 10, 2),
+               indefinido = calcular_aicc(-12, 3, 2))
+print(c(AUC = auc, omissao = omissao, TSS = tss, Brier = brier, criterios))
 ```
 
-A saída traz AUC de 0,625 (dois pares favoráveis e um empate) e omissão de 0,5 (uma das duas presenças abaixo do corte). O segundo AICc é indefinido porque três presenças não bastam para o denominador da correção com dois termos ativos.
+Espere AUC 0,625, omissão 0,5, TSS zero, Brier 0,185 e AICc próximo de 29,71. O NA identifica o cálculo indefinido. Se elevar as quatro probabilidades ao quadrado, a ordenação se mantém. Recalcule o Brier para ver o efeito da mudança na escala probabilística.
 
-**Exercício.** Acrescente controles de ambientes muito diferentes e recalcule a AUC. Explique por que isso pode mudar a métrica sem alterar nenhuma previsão de presença ou a omissão.
+## Voltar ao tucano
+
+No [caso ampliado](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste), o quarto bloco teve AUC de 0,382 e omissão P10 de 1,4%. A maioria das presenças atingiu o corte, mas o fundo recebeu escores altos com frequência. No setor reservado, a AUC foi 0,647, com zero omissões entre 98 presenças. Ao interpretar esse zero, observe que 83,9% das células de M ficaram no P10 ou acima. Se a decisão é fazer uma busca em campo, uma regra que retém uma parte tão ampla do domínio pode ser útil para evitar exclusões e pouco seletiva para reduzir o esforço. O desenho avalia o contraste geográfico com o fundo usado, sem quantificar a ocupação histórica ou a probabilidade de detectar a espécie em uma visita.
+
+**Atividades.** Refaça à mão a AUC acrescentando uma célula de fundo de escore 0,05. Justifique o que acontece com a omissão no corte 0,40. Em seguida, compare dois candidatos para uma próxima campanha, um com menor omissão e outro com maior AUC no setor retido. Especifique a decisão de campo, a área de aplicação e o teste adicional que permitiria escolher entre eles. O [capítulo seguinte](23-validacao-espacial.qmd) mostra como organizar esse teste no espaço.
