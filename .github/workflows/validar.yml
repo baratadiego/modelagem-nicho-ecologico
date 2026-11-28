@@ -30,6 +30,7 @@ jobs:
       - name: Executar práticas complementares com R padrão
         shell: bash
         run: |
+          Rscript --vanilla tests/verificar_funcoes_didaticas.R
           Rscript --vanilla materiais/capitulos-29-34/transferencia.R "$RUNNER_TEMP/transferencia"
           Rscript --vanilla materiais/capitulos-36-38/fundo.R "$RUNNER_TEMP/fundo"
       - run: npm ci

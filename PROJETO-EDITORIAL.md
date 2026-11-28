@@ -4,6 +4,12 @@ Escopo: fundamentos multitaxonômicos, exemplos exclusivamente de aves; passado 
 
 ## Níveis de conteúdo
 
+A obra é um livro-texto acadêmico para graduação, pós-graduação, docência e pesquisa. Quando pertinente, a investigação sobre *Ramphastos tucanus* liga pergunta, registros, disponibilidade ambiental, calibração, avaliação e transferência. Os outros casos mostram como o desenho muda com a pergunta.
+
+A leitura articula três níveis: percurso conceitual, aplicação metodológica e computacional e aprofundamento científico e matemático. A abertura deve criar uma necessidade para o conceito. Figuras e exemplos ajudam a formular e interpretar uma decisão. Código entra depois da explicação do que será calculado e de como julgar a saída. As atividades devem pedir justificativas e a conclusão deve preparar a próxima decisão, com ritmo e estrutura adaptados a cada capítulo.
+
+Verifique correção, profundidade, fluidez, ritmo, carga cognitiva, fontes, integração entre texto e figuras, continuidade, qualidade das atividades e reprodutibilidade. Registre intervenções concretas por capítulo. Versões, PRs, hashes e caminhos privados pertencem à documentação de proveniência. A compilação executa somente verificações leves. Preserve implementações e resultados históricos.
+
 1. **Fundamentação conceitual.** Definições, pressupostos, diagramas autorais, exemplos matemáticos e simulações controladas com finalidade didática explícita. A simulação da v0.7 permanece como laboratório para demonstrar seleção, transferência e comportamento de métricas.
 2. **Aplicações práticas.** Procedimentos reprodutíveis com dados reais de aves sempre que adequados. Oferecer código modificável, entradas rastreáveis, verificação das saídas e exercícios de interpretação. Identificar exemplos fictícios quando necessários para isolar um mecanismo ou permitir execução offline.
 3. **Aplicações científicas.** Perguntas ecológicas relevantes, dados reais auditados, justificativas de escala e desenho, distinção entre seleção interna e avaliação independente, limitações verificáveis e figuras com qualidade de publicação. Manter exemplos históricos identificados e respeitar os termos de acesso e redistribuição.

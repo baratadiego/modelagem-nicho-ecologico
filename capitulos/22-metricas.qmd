@@ -10,14 +10,20 @@ Um modelo pode separar bem as presenças de uma ave e ainda errar a escala de su
 
 **AICc.** Com a mesma amostra, domínio e verossimilhança comparável, a forma usada no exercício é $-2\ell + 2k + 2k(k+1)/(n-k-1)$, onde $n$ é o número de presenças e $k$ a contagem de termos ativos conforme a implementação. A correção é indefinida quando $n \le k+1$. Em MaxEnt, a normalização da superfície no domínio e a contagem dos termos afetam o cálculo. O AICc é um critério relativo de ajuste e parcimônia, sem substituir teste espacial [@warren2011].
 
+Compare um par de presenças de teste com dois pontos de fundo. A AUC usa os quatro pares possíveis. Para calcular a omissão, fixe antes o menor escore de treino. Com isso, acrescentar controles muda a primeira métrica sem alterar o corte da segunda.
+
 ```r
+source("scripts/R/funcoes_didaticas.R")
 # Escores inventados para presenças e células de referência de uma ave.
 escores_p <- c(.3, .8)
 escores_b <- c(.2, .8)
-print(auc_v07(escores_p, escores_b)) # dois pares favoráveis e um empate: 0,625
-corte <- limiares_v07(c(.4, .7, .8, .9))["Minimo"]
-print(mean(escores_p < corte)) # 0,5: uma presença de teste abaixo do corte
-print(c(AICc = aicc_v07(-12, 10, 2), indefinido = aicc_v07(-12, 3, 2)))
+auc <- auc_pb(escores_p, escores_b)
+corte <- calcular_limiares(c(.4, .7, .8, .9))["Minimo"]
+omissao <- calcular_omissao(escores_p, corte)
+criterios <- c(AICc = calcular_aicc(-12, 10, 2), indefinido = calcular_aicc(-12, 3, 2))
+print(c(AUC = auc, omissao = omissao, criterios))
 ```
+
+A saída traz AUC de 0,625 (dois pares favoráveis e um empate) e omissão de 0,5 (uma das duas presenças abaixo do corte). O segundo AICc é indefinido porque três presenças não bastam para o denominador da correção com dois termos ativos.
 
 **Exercício.** Acrescente controles de ambientes muito diferentes e recalcule a AUC. Explique por que isso pode mudar a métrica sem alterar nenhuma previsão de presença ou a omissão.

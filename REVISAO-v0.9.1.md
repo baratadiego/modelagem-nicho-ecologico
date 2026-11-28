@@ -1,5 +1,11 @@
 # Relatório de revisão editorial da v0.9.1
 
+## Consolidação do livro-texto
+
+Na quarta rodada, o capítulo 10 passou a explicar a hipótese temporal implícita na extração de normais. O capítulo 22 liga cálculo, denominador e leitura das métricas, com teste que executa seu bloco literal. O capítulo 30 explicita o alcance do modelo de chuva e a seleção anterior à transferência. O capítulo 40 compara os fundos do cigano com os valores dos dois domínios. A apresentação agora descreve o escopo prático entregue em Wallace, MaxEnt e R. Os resultados arquivados e as implementações históricas foram preservados.
+
+O log remoto da revisão anterior identificou 4 px de rolagem lateral no capítulo 12 a 390 px. A correção limita a largura de figuras, seções e blocos de código em telas estreitas, mantendo o teste existente.
+
 Base aprovada: `060b4c5`. A matriz identifica a passagem a conferir, o tratamento editorial e o limite científico que a edição deve manter. A revisão não recalibrou os modelos históricos. Os inventários registram blocos, figuras e metadados separados.
 
 ## Matriz por capítulo

@@ -5,7 +5,7 @@ Versão 0.9.1 · Prova em revisão editorial
 
 Por que algumas aves ocorrem em praticamente toda a Amazônia, enquanto outras estão restritas a determinadas regiões? Como podemos investigar se mudanças climáticas do passado alteraram a distribuição potencial dessas espécies? E como transformar registros de observação e informações ambientais em hipóteses que possam ser examinadas cientificamente?
 
-Este livro foi elaborado para ajudar você a investigar perguntas como essas. Seu objetivo é apresentar os fundamentos da modelagem de nicho ecológico e da distribuição de espécies, acompanhados de atividades práticas em Wallace, MaxEnt, R e QGIS.
+Este livro reúne fundamentos da modelagem de nicho ecológico e da distribuição de espécies com práticas em Wallace, MaxEnt e R. O primeiro roteiro no Wallace dá uma visão do fluxo completo. Os capítulos seguintes mostram como examinar as decisões de calibração e avaliação com R e MaxEnt.
 
 Embora os conceitos sejam aplicáveis a diferentes organismos, todos os exemplos e exercícios serão voltados às aves, com destaque para a região Neotropical. A primeira edição abordará o clima contemporâneo e reconstruções paleoclimáticas. Não é necessário ter experiência prévia em programação; os conhecimentos necessários serão introduzidos ao longo do percurso.
 

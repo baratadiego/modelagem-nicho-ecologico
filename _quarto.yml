@@ -1,6 +1,7 @@
 project:
   type: book
   resources:
+    - scripts/R/funcoes_didaticas.R
     - scripts/R/preparar_cap04.R
     - materiais/leia-me.md
     - materiais/DEPENDENCIAS.md

@@ -14,4 +14,6 @@ As decisões mudam com a pergunta. Se o desfecho é reprodução, uma observaç�
 
 **Atividade integradora.** Escolha dois casos e descreva como uma única mudança de desenho, como trocar o fundo uniforme por listas com esforço, alteraria o significado da avaliação. Indique como registraria a decisão em ODMAP e qual resultado faria você desistir da interpretação inicial.
 
+No [caso do cigano](38-caso-hoazin.qmd), o modelo com clima e o modelo com clima e distância à rede tiveram AUC média de 0,634 e 0,623 no controle regional pareado. No recorte equatoriano, obtiveram 0,482 e 0,465. As presenças foram mantidas e os fundos de treino e teste mudaram. Portanto, a comparação informa quanto a separação entre presenças e fundo depende do domínio. Na terceira faixa, o teste usou só duas células de fundo. Essa limitação deve acompanhar qualquer interpretação da queda da AUC.
+
 [Planejamento prévio](../dados/metadados/plano-casos-v09.md) · [Protocolo original](../dados/metadados/casos-v09.md) · [Auditoria revisada e sensibilidade do fundo](../dados/metadados/revisao-v09.md)

@@ -1,6 +1,8 @@
 # Transferência temporal de modelos de nicho
 
-Transferir um modelo é manter fixa a função estimada e mudar os valores dos preditores. Para o complexo *Ramphastos tucanus*, reutilizamos o maxnet linear com regularização 2 da v0.7.1. O treino incluiu 283 células de presença e 4.000 de background. O setor reservado da v0.7.1 continuou excluído do ajuste.
+Se a distribuição das chuvas muda, onde se manteriam as condições associadas aos registros atuais do tucano? Para testar essa hipótese, mantemos fixa a função estimada e substituímos os valores de precipitação anual (BIO12) e sazonalidade da precipitação (BIO15). O resultado descreve adequabilidade associada à precipitação. Temperatura, interações e outros componentes do nicho climático ficam fora desse contraste.
+
+No [desenho contemporâneo](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste), o critério de omissão máxima entre blocos levou ao maxnet com funções lineares e multiplicador de regularização 2. A escolha precedeu a transferência. O ajuste usou 283 células de presença e 4.000 de fundo, com o setor reservado fora do treino. A forma linear pode prolongar uma tendência além das condições amostradas. Leia o escore junto com o diagnóstico de suporte ambiental e com os limites da avaliação contemporânea.
 
 ![Etapas da transferência temporal e diagnóstico do suporte da previsão. Diagrama autoral. Para uma visão geral da modelagem de nicho, consulte @thuiller2024.](../figuras/diagramas/cap30-transferencia.svg){#fig-transferencia-roteiro fig-alt="A calibração fixa a função no clima de referência. A transferência usa outro clima. A interpretação reúne o mapa previsto e a avaliação do suporte ambiental."}
 

@@ -35,6 +35,8 @@ BIO1 e BIO4 ajudam a distinguir calor médio e variação ao longo do ano. BIO12
 
 ## Extrair valores em localidades
 
+O que significa associar um registro recente do tucano à chuva de 1970–2000? A extração descreve a climatologia de referência da localidade, conforme o produto [@fick2017]. Para interpretá-la como representação do período das observações, assumimos que o contraste espacial relevante se manteve. Essa hipótese fica frágil quando tendências regionais ou secas recentes alteram as relações entre localidades. Uma análise de sensibilidade pode restringir a janela de ocorrências ou comparar climatologias calculadas para períodos próximos, com as mesmas unidades, grade e máscara. Se a pergunta for sobre a seca de um ano específico, use dados ambientais daquele período e datas de ocorrência compatíveis.
+
 O código lê a célula que contém cada par de coordenadas. Mantém as linhas mesmo quando faltam valores. O resumo exclui valores não finitos e ajuda a encontrar unidades incompatíveis, sem substituir a documentação.
 
 ```r
