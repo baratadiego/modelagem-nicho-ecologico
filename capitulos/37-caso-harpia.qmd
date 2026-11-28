@@ -20,3 +20,5 @@ h <- subset(inventario, id == "harpia")
 ```
 
 **Atividade.** Proponha uma regra de divulgação espacial para um produto autorizado e explique como a escala de incerteza limita a escolha de métricas de borda.
+
+Na proposta da harpia, escolha primeiro a resposta. Uma ocorrência pode sustentar uma pergunta sobre uso da paisagem. Uma pergunta sobre reprodução requer evidências e autorizações próprias. Essa distinção determina a janela de cobertura da floresta e o nível seguro de divulgação.

@@ -1,17 +1,16 @@
 # Limiares e mapas binários
 
-**Exercício regional.** Compare as frações de células acima do mínimo de treino e do P10. Relacione essa diferença ao objetivo do mapa. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
-
 Um mapa contínuo permite ordenar condições. Uma decisão de triagem para procurar uma ave pode exigir uma área prioritária, e um corte transforma escores em duas classes. O corte depende do objetivo e do custo de omitir áreas. As classes indicam posição em relação a uma regra, sem confirmar presença ou ausência. O valor 0,5 é apenas um número na escala de adequabilidade.
 
 Compare dois limiares usando **somente presenças internas** no modelo escolhido. O mínimo protege a menor previsão de treino e pode ser sensível a um único registro. O percentil 10 tolera escores baixos de parte das presenças internas. Omissão no teste pode exceder 10% porque a distribuição de escores muda entre regiões, e empates e interpolação também afetam a contagem [@liu2013].
 
 ```r
-limiares <- limiares_v07(prever_v07(escolhido, treino_p[colunas]))
+source("scripts/R/funcoes_didaticas.R", local = TRUE)
+limiares <- calcular_limiares(prever_adequabilidade(escolhido, treino_p[colunas]))
 # Abra os escores do setor reservado somente depois de congelar a escolha.
-p_reservado <- prever_v07(escolhido, teste_p[colunas])
-b_reservado <- prever_v07(escolhido, teste_b[colunas])
-print(auc_v07(p_reservado, b_reservado))
+p_reservado <- prever_adequabilidade(escolhido, teste_p[colunas])
+b_reservado <- prever_adequabilidade(escolhido, teste_b[colunas])
+print(auc_pb(p_reservado, b_reservado))
 
 valores <- as.data.frame(terra::values(sim$grade))
 validas <- which(complete.cases(valores))
@@ -52,3 +51,7 @@ A tabela separa a área projetada com dados válidos da parcela classificada no 
 No setor reservado, nenhum dos dois cortes omitiu as 20 presenças, mas a AUC foi de 0,374. O background frequentemente recebeu escores tão altos quanto, ou maiores que, os das presenças. A AUC baixa indica discriminação fraca nesse contraste e não implica ausência de adequabilidade. O P10 reduziu a área classificada no limiar ou acima de 2,53 para 1,85 milhão de km² no domínio total. A redução ocorreu no domínio interno, de 2,09 para 1,41 milhão de km². O setor reservado permaneceu todo classificado no limiar ou acima, cerca de 0,44 milhão de km², nos dois cortes. Isso não informa quantos falsos positivos existem.
 
 **Exercício.** Antes de calcular novos resultados, proponha outro custo de erro e descreva qual limiar de treino examinaria. Em um estudo, de onde viria a informação para quantificar comissão?
+
+**Exercício regional.** Compare as frações de células acima do mínimo de treino e do P10. Relacione essa diferença ao objetivo do mapa. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
+
+Ao ler o mapa binário, localize a classe abaixo do corte e as células sem previsão. Só a primeira recebeu um escore que ficou abaixo do limiar. Essa distinção será indispensável ao comparar mapas de sensibilidade com coberturas diferentes.

@@ -1,7 +1,5 @@
 # Entendendo o MaxEnt
 
-**Exercício regional.** Relacione o contraste entre ambientes às configurações de regularização no estudo do tucano. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
-
 Imagine uma área acessível com muitas células frias e poucas quentes. Se as observações de uma ave se concentram em células quentes, é preciso comparar o padrão das ocorrências com a disponibilidade de calor. Em MaxEnt, o *background* aproxima a distribuição de referência $q(x)$ dos ambientes. Alterar seus limites ou sua amostragem altera a referência [@phillips2006; @elith2011].
 
 A máxima entropia procura uma distribuição tão próxima da referência quanto possível, sob restrições que refletem características observadas nas presenças. Se $f_j(x)$ é uma função do preditor, como temperatura ou seu quadrado, suas médias na distribuição ajustada são informadas pelas médias nas presenças. A regularização relaxa a exigência de coincidência e penaliza coeficientes grandes ou complexidade excessiva [@phillips2006; @phillips2017].
@@ -35,3 +33,7 @@ Aqui há uma única restrição, sem penalização. A classe quente recebe 60% d
 MaxEnt Java e maxnet compartilham ideias e classes de funções. Implementações, penalização, seleção de background e opções padrão podem divergir. Mesmo com as entradas aparentando ser iguais, verifique escalas e escolhas antes de confrontar saídas.
 
 **Exercício.** Mantenha 60% de presenças quentes e altere a referência para 60% de células quentes. O que acontece com o coeficiente? Associe o resultado à escolha da região de calibração.
+
+**Exercício regional.** Relacione o contraste entre ambientes às configurações de regularização no estudo do tucano. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
+
+No contraste numérico, igualar a proporção de ambientes quentes entre presença e fundo elimina o sinal daquele preditor. Essa conta dá um ponto de referência para a leitura de coeficientes. Ao passar à interface Java, confira se a tabela de fundo representa o domínio escolhido.

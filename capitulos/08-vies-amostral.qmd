@@ -1,7 +1,5 @@
 # Viés amostral e autocorrelação espacial
 
-**Exercício regional.** Examine a concentração temporal e geográfica. Uma presença por célula reduz repetição sem igualar o esforço entre setores. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
-
 Imagine registros de tucanos concentrados perto de estradas na Amazônia. Isso pode refletir onde os observadores puderam caminhar, onde a ave usa bordas ou ambos. O mapa mostra a **agregação** dos pontos. Para explicar a agregação, precisamos de informação sobre o processo de observação e sobre o ambiente oferecido à ave [@phillips2009; @johnston2021].
 
 **Esforço amostral** registra quanto e como procuramos, por exemplo, o número de visitas e o tempo de observação. **Detectabilidade** é a chance de registrar a ave quando ela está presente, dadas as condições de observação. **Viés amostral** ocorre quando alguns lugares, períodos ou condições têm maior chance de entrar na amostra de maneira sistemática. **Autocorrelação espacial** descreve a associação entre valores de uma variável em função da distância. Ela pode aparecer na vegetação, nas contagens, no esforço ou nos erros de um modelo. Contagens concentradas em poucas células, por si sós, não demonstram autocorrelação dos erros [@roberts2017].
@@ -49,3 +47,7 @@ O resultado de 0,5 indica associação positiva nessa configuração. Vizinhos n
 ## Atividade de interpretação
 
 Use o mapa agregado do Capítulo 7 para escolher duas regiões com contagens diferentes. Proponha um dado independente de esforço que permita comparar as regiões. Depois descreva como testaria duas distâncias de filtragem e um background ponderado. Registre número de localidades retidas, cobertura climática e diferenças dos mapas. Explique duas razões pelas quais um mapa menos concentrado ainda poderia ser enviesado.
+
+**Exercício regional.** Examine a concentração temporal e geográfica. Uma presença por célula reduz repetição sem igualar o esforço entre setores. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
+
+Se uma presença por célula diminuir a concentração de registros em estradas, examine onde ainda faltam visitas. A filtragem pode reduzir a repetição, mas o fundo precisa representar a referência relevante para a pergunta. Para investigar essa referência, primeiro precisamos saber o que cada camada ambiental representa.

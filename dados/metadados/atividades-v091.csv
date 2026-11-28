@@ -4,33 +4,33 @@ capitulo,linha,linguagem,classe,dependencia
 04-primeiro-modelo.qmd,26,r,condicionada a insumos,Instalação e versão do Wallace.
 04-primeiro-modelo.qmd,100,bash,obtenção autorizada,Histórico Wallace separado. GBIF e WorldClim para nova execução.
 04-primeiro-modelo.qmd,107,r,obtenção autorizada,Histórico Wallace separado. GBIF e WorldClim para nova execução.
-06-obtencao-registros.qmd,19,bash,obtenção autorizada,"Consulta GBIF, rgbif ou portal."
-07-limpeza-registros.qmd,19,bash,obtenção autorizada,RDS gerado no capítulo 6.
-08-vies-amostral.qmd,27,bash,obtenção autorizada,CSV do capítulo 7 e raster opcional.
-08-vies-amostral.qmd,33,bash,obtenção autorizada,CSV do capítulo 7 e raster opcional.
-09-bases-ambientais.qmd,22,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-10-variaveis-bioclimaticas.qmd,42,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-11-processamento-rasters.qmd,13,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-11-processamento-rasters.qmd,52,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-12-area-acessivel.qmd,13,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-13-selecao-variaveis.qmd,13,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-14-background-pseudoausencias.qmd,13,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-15-algoritmos.qmd,23,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-16-entendendo-maxent.qmd,15,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-17-maxent-java.qmd,11,r,condicionada a insumos,Sequência fictícia 9–14 e distribuição MaxEnt para Java.
-17-maxent-java.qmd,55,powershell,condicionada a insumos,Sequência fictícia 9–14 e distribuição MaxEnt para Java.
-18-maxnet-r.qmd,11,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-19-complexidade.qmd,19,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-20-predicoes.qmd,9,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-20-predicoes.qmd,74,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-21-avaliacao.qmd,19,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+06-obtencao-registros.qmd,17,bash,obtenção autorizada,"Consulta GBIF, rgbif ou portal."
+07-limpeza-registros.qmd,17,bash,obtenção autorizada,RDS gerado no capítulo 6.
+08-vies-amostral.qmd,25,bash,obtenção autorizada,CSV do capítulo 7 e raster opcional.
+08-vies-amostral.qmd,31,bash,obtenção autorizada,CSV do capítulo 7 e raster opcional.
+09-bases-ambientais.qmd,20,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+10-variaveis-bioclimaticas.qmd,40,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+11-processamento-rasters.qmd,11,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+11-processamento-rasters.qmd,50,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+12-area-acessivel.qmd,11,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+13-selecao-variaveis.qmd,11,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+14-background-pseudoausencias.qmd,11,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+15-algoritmos.qmd,21,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+16-entendendo-maxent.qmd,13,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+17-maxent-java.qmd,9,r,condicionada a insumos,Sequência fictícia 9–14 e distribuição MaxEnt para Java.
+17-maxent-java.qmd,53,powershell,condicionada a insumos,Sequência fictícia 9–14 e distribuição MaxEnt para Java.
+18-maxnet-r.qmd,9,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+19-complexidade.qmd,17,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+20-predicoes.qmd,7,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+20-predicoes.qmd,72,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+21-avaliacao.qmd,17,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 22-metricas.qmd,50,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-23-validacao-espacial.qmd,11,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-24-enmeval.qmd,13,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-24-enmeval.qmd,39,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-25-limiares.qmd,9,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-26-incerteza.qmd,13,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-26-incerteza.qmd,40,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+23-validacao-espacial.qmd,9,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+24-enmeval.qmd,11,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+24-enmeval.qmd,37,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+25-limiares.qmd,7,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+26-incerteza.qmd,11,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+26-incerteza.qmd,38,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 27-fundamentos-paleoclimaticos.qmd,11,mermaid,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 29-harmonizacao-paleoclimatica.qmd,13,r,condicionada a insumos,Recortes mensais WorldClim e reconstrução do protocolo v0.8.
 30-transferencia-temporal.qmd,31,r,condicionada a insumos,RDS contemporâneo e clima paleoclimático.

@@ -84,3 +84,5 @@ Compare os estudos de aves citados neste capítulo. Escolha um deles e escreva u
 3. Escreva uma pergunta científica que compare a adequabilidade contemporânea e glacial de uma ave.
 
 **Para conferir seu raciocínio:** diferencie ausência de registros de ausência confirmada; considere esforço de observação, dispersão e habitat; formule uma pergunta que possa ser respondida com os dados disponíveis.
+
+Antes de olhar a cor mais intensa de um mapa de adequabilidade, volte à pergunta inicial. Se os vazios nos registros coincidirem com áreas pouco visitadas, a próxima coleta pode ser mais informativa que um ajuste mais complexo. O capítulo seguinte introduz o nicho para separar essa falta de informação das condições em que uma população poderia persistir.

@@ -1,7 +1,5 @@
 # Avaliação de modelos de nicho ecológico
 
-**Exercício regional.** Distinga desempenho espacial interno de validação independente quando o domínio usa todas as ocorrências. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
-
 Imagine que você ajustou um modelo para uma ave florestal amazônica usando observações de fácil acesso. O ajuste resume relações dentro da amostra, mas a pergunta pode ser como o modelo se comporta em outra margem do rio. Medir concordância com o treino informa se o modelo representa seus dados. Medir **generalização** exige uma amostra separada e um desenho coerente com a distância, o período e o ambiente da aplicação [@roberts2017].
 
 ![Fluxo de desenho, seleção interna e avaliação reservada.](../figuras/diagramas/cap21-avaliacao.svg){#fig-cap21-avaliacao fig-alt="Dados internos vão à avaliação em partições e à seleção. Dados reservados entram somente após fixar configuração e limiares."}
@@ -39,3 +37,7 @@ Verifique as 80 presenças e 240 células de referência internas e as 20 presen
 Para repetir os blocos, defina outra pasta com `Sys.setenv(V07_SAIDA = "dados/processados/cap-v07-repeticao")` e reinicie a sequência. Esta prática gera seus insumos sem rede e sem depender dos RDS locais de Wallace ou maxnet dos capítulos anteriores.
 
 **Exercício.** Descreva um desenho diferente para avaliar uma ave na mesma margem, mas em outra estação. Quais dependências espaciais e temporais ainda poderiam permanecer?
+
+**Exercício regional.** Distinga desempenho espacial interno de validação independente quando o domínio usa todas as ocorrências. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
+
+Na passagem do Wallace para o desenho em R, relacione a partição da interface ao papel das observações retidas. Um bloco interno pode orientar a seleção. Depois de aberta a reserva, use suas métricas para descrever o desempenho da configuração já escolhida.

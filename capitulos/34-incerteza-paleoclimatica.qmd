@@ -33,3 +33,5 @@ O teste de etiquetas *cuvieri* aplica o P10 de referência a dois ajustes. O esc
 **Exercício.** Localize uma área de discordância binária com pequena amplitude contínua. Explique como um limiar pode produzir essa combinação. Indique uma fonte de incerteza que o mapa de GCMs deixa de fora.
 
 [Protocolo ODMAP e reprodução](../dados/metadados/paleoclima-v08.md)
+
+Se os dois GCMs concordarem sobre uma classe, verifique a diferença contínua e a área disponível nos dois mapas. A concordância pode coexistir com escores distintos. O estudo integrado a seguir usa esses diagnósticos para formular inferências limitadas sobre o tucano.

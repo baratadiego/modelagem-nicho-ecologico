@@ -28,3 +28,5 @@ Entre 390.732 pares célula-mês elegíveis por cenário, 9.798 tiveram referên
 Os rasters passaram pelos testes de CRS, espaçamento, extensão e origem da grade. O fluxo recorta o domínio de projeção mantendo a grade nativa de 10′. Uma grade desalinhada exige decisão explícita. Avalie interpolação contínua para precipitação e vizinho mais próximo para classes de máscara, com teste costeiro separado. Não permita que interpolação atravesse pixels aquáticos ou crie dados em NoData. [Diagnósticos de harmonização](../resultados/paleoclima-v08/diagnosticos.csv)
 
 **Exercício.** Compare o resultado do exemplo com uma diferença aditiva de −20 mm. Em quais condições a escolha entre razão e diferença pode alterar mais a sazonalidade de um local seco?
+
+No exemplo de 80, 100 e 110 mm, compare a razão com a diferença aditiva mantendo o mesmo mês. Se o denominador for muito pequeno, uma mudança absoluta modesta pode produzir uma razão grande. Confira o efeito no preditor derivado antes de aplicar a função.

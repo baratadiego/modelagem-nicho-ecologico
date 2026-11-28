@@ -1,7 +1,5 @@
 # Seleção de variáveis ambientais e multicolinearidade
 
-**Exercício regional.** Leia a correlação de Spearman à luz de uma hipótese sobre precipitação e sazonalidade. A interpretação das curvas depende da combinação entre os preditores. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).
-
 Para formular uma hipótese sobre clima e um tucano frugívoro, comece pelo processo ecológico. BIO1 resume temperatura média, e BIO15 resume concentração sazonal da chuva. BIO12 pode fazer mais sentido se a pergunta for sobre volume total de chuva. Escolher uma camada só porque o modelo se ajusta bem pode confundir o atributo que se quer estudar com outros que variam junto com ele.
 
 **Correlação** expressa associação entre duas variáveis. Pearson mede associação linear e é sensível a valores extremos. Spearman aplica a análise aos postos e é útil para associações monotônicas. **Redundância** é sobreposição de informação para a pergunta estudada. **Multicolinearidade** ocorre quando um preditor pode ser aproximado pela combinação de outros. Ela pode dificultar a interpretação de coeficientes mesmo que nenhuma correlação entre pares pareça extrema. Em regiões ou períodos novos, essas relações podem mudar e afetar a transferência [@dormann2013].
@@ -74,3 +72,7 @@ Registre uma hipótese antes de ajustar modelos. Por exemplo, para temperatura m
 No recorte de 25 km, BIO12 e BIO15 tiveram associação negativa de cerca de −0,70 por Pearson e −0,73 por Spearman. Nesta amostra, células com maior total de chuva tenderam a apresentar menor variação relativa entre meses. Essa tendência não implica um efeito causal nem vale necessariamente em outra região. BIO12 teve o maior VIF nesse diagnóstico, 2,82. Para estudar sazonalidade, BIO15 pode permanecer como hipótese inicial, com BIO12 avaliada em um conjunto alternativo.
 
 **Exercício.** Identifique o par que mais mudou entre recortes na sua execução. Rode outra semente e veja se o padrão se mantém. Explique por que uma correlação entre chuva e temperatura não demonstra efeito de uma sobre a outra nem sobre a ave.
+
+**Exercício regional.** Leia a correlação de Spearman à luz de uma hipótese sobre precipitação e sazonalidade. A interpretação das curvas depende da combinação entre os preditores. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).
+
+Antes de retirar uma variável correlacionada, descreva o que ela representa na hipótese e confira se a correlação se mantém no domínio alternativo. Uma associação que muda com o recorte não autoriza uma regra universal de exclusão. A amostragem de fundo pode mudar novamente a frequência desses ambientes.

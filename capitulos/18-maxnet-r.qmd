@@ -2,8 +2,6 @@
 
 Uma localidade chuvosa pode ser frequente entre os registros do tucano simplesmente porque há muita chuva na área disponível. O ajuste em maxnet contrasta as condições das presenças com a disponibilidade representada pelo fundo. Para comparar com Java, mantenha constantes as bandas, a amostra de fundo e a configuração. Diferenças entre ajustes só são interpretáveis depois de alinhar essas escolhas [@phillips2017; @merow2013].
 
-**Exercício regional.** Compare o ajuste final do maxnet ao Java sob o mesmo fundo, mantendo as métricas de treino separadas da avaliação. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
-
 Vamos aplicar um contraste presença-background ao mesmo tipo de insumo do Capítulo 14. No cenário CC0 há somente 16 presenças em células distintas. Usaremos duas bandas e termos lineares como demonstração. As 119 localidades históricas do Wallace pertencem a outro desenho e não entram aqui. A prática fictícia tem oito presenças e ilustra o procedimento sem inferência ecológica.
 
 No Capítulo 17, `insumos_v06()` verificou os nomes e a ordem das bandas, o CRS, a resolução e a extensão do GeoTIFF contra o manifesto. Conferiu a correspondência de cada célula, coordenada e conjunto de valores finitos entre raster e CSV. O ajuste usa somente o sorteio **Uniforme, semente 531**, de 150 células. Os quatro sorteios do Capítulo 14 são alternativas. Empilhá-los daria pesos involuntários a células repetidas. A entrada preserva os rótulos do desenho.
@@ -39,3 +37,7 @@ saveRDS(ajuste_v06, file.path(saida_v06, "maxnet-ajuste.rds"))
 O resumo de ajuste por grupo serve para inspecionar se a previsão está finita e se os grupos apresentam contraste na amostra. Um contraste de treino pode decorrer do desenho de amostragem e requer avaliação em dados apropriados antes de ser generalizado.
 
 **Exercício.** Examine `formula_v06` e os termos com coeficiente ativo. Sem ajustar outro modelo, explique por que um sorteio ponderado não constituiria uma amostra de ausências e por que seus coeficientes poderiam ser diferentes.
+
+**Exercício regional.** Compare o ajuste final do maxnet ao Java sob o mesmo fundo, mantendo as métricas de treino separadas da avaliação. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
+
+No resultado, procure o sinal dos termos ativos e compare seus efeitos na escala de saída. Com duas bandas e uma amostra pequena, esta prática é útil para entender a mecânica do ajuste. A avaliação da complexidade exige examinar como uma configuração se sai em dados retidos.

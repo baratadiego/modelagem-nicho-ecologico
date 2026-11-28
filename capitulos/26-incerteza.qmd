@@ -1,7 +1,5 @@
 # Incerteza, sensibilidade e interpretação
 
-**Exercício regional.** Localize a discordância quando M é ampliado e identifique as fontes de incerteza que ficaram fora deste teste. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
-
 Quando mapas de uma ave divergem, a origem pode ser a amostra de presenças, as partições, a complexidade, os preditores, a área de calibração ou o clima de transferência. Excluir uma fonte do exercício não implica que ela seja pequena. Aqui examinamos somente a sensibilidade a quatro configurações plausíveis, com dados, partições e projeção fixos. Para investigar incerteza de amostragem ou de M, mude uma dessas escolhas sob um desenho distinto.
 
 ## Comparar previsões na mesma grade
@@ -66,3 +64,7 @@ Procure regiões em que um desvio contínuo pequeno coincide com discordância a
 Na figura, a discordância aparece em manchas pequenas no domínio interno. No setor leste, as classificações coincidem apesar da baixa AUC local do modelo selecionado. Concordância entre configurações próximas não é evidência de acerto. Essa leitura ajuda a distinguir sensibilidade a uma escolha de avaliação de desempenho com observações reservadas.
 
 **Exercício.** Indique qual fonte de variação testaria primeiro em um estudo amazônico e como isolaria seu efeito. Justifique por que quatro versões do mesmo conjunto de dados não equivalem a quatro levantamentos independentes.
+
+**Exercício regional.** Localize a discordância quando M é ampliado e identifique as fontes de incerteza que ficaram fora deste teste. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).
+
+Se a mesma célula muda de classe entre ajustes, compare também os escores contínuos. Um limiar atravessado por pouca diferença pode gerar discordância binária mesmo quando os mapas contínuos se parecem. Na transferência paleoclimática, a comparação acrescentará uma fonte de variação: os campos climáticos.

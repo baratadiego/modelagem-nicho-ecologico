@@ -1,12 +1,10 @@
 # Obtendo registros de ocorrência
 
-**Exercício regional.** Reconstitua os predicados da consulta pública e identifique quais etapas requerem um instantâneo para serem repetidas. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
-
 Vamos montar uma busca de *Ramphastos tucanus* no Brasil. O objetivo é obter uma amostra rastreável para praticar. A consulta restringe anos e licença, o que altera quais coleções e protocolos podem aparecer. Uma busca para pesquisa precisa justificar essas restrições em função da pergunta.
 
 ## Pela interface web
 
-O roteiro abaixo segue a documentação do GBIF. Nesta revisão, a interface devolveu HTTP 403 na verificação automatizada. A conferência visual dos passos e uma eventual captura ficam para revisão manual. O roteiro em R usa a API pública.
+O roteiro abaixo segue a documentação do GBIF. A seção descreve o fluxo documentado de consulta. Rótulos e posições dos controles podem variar no portal. O roteiro em R usa a API pública.
 
 Abra a [busca de ocorrências do GBIF](https://www.gbif.org/occurrence/search). Selecione a espécie pelo nome científico e confira a ficha do táxon interpretado. Acrescente Brasil, anos de 2001 a 2025, presença, coordenadas informadas e CC0. Abra alguns registros na tabela e confira o nome fornecido, o nome interpretado, o país, o provedor e a licença. Os pontos no mapa ajudam a encontrar casos para inspeção. Eles ainda podem conter coordenadas imprecisas, duplicatas e registros sem evidência adequada para a pergunta.
 
@@ -39,3 +37,7 @@ Uma nova consulta pode mudar de tamanho ou composição. Para repetir exatamente
 ## Atividade
 
 Repita a busca para o tucano em outro intervalo. Compare o número de linhas recuperadas, as chaves distintas e os tipos de registro. Escolha uma razão pela qual os números poderiam mudar mesmo com o mesmo intervalo. Indique que arquivo e identificador permitirão a outra pessoa auditar sua consulta.
+
+**Exercício regional.** Reconstitua os predicados da consulta pública e identifique quais etapas requerem um instantâneo para serem repetidas. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-registros). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-dados).
+
+Ao conferir a consulta, verifique se o nome informado, a chave taxonômica e o critério de licença correspondem à pergunta. Registre a data antes de classificar uma diferença de contagem como erro. O portal lista os dados indexados naquele momento. O próximo capítulo acompanha o que acontece com os registros depois da obtenção.

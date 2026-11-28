@@ -1,7 +1,5 @@
 # Complexidade, classes de funções e regularização
 
-**Exercício regional.** Acompanhe a escolha entre classes lineares e quadráticas com duas intensidades de regularização. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
-
 Imagine que duas aves fictícias respondam à temperatura: uma ocupa principalmente o extremo quente do ambiente disponível e outra se concentra em temperaturas intermediárias. Um termo linear oferece uma tendência simples. Combinar termos permite curvas mais flexíveis, mas pode ajustar peculiaridades de poucos registros e gerar previsões instáveis [@phillips2006; @merow2013].
 
 | Classe | Exemplo de função | O que muda no preditor linear |
@@ -74,3 +72,7 @@ Na figura, as duas configurações constantes se sobrepõem. A curva não consta
 A simulação usa a grade e o background do Capítulo 14, mas seleciona vinte presenças fictícias próximas da temperatura mediana, com semente 670. L com multiplicador 1 e LQ com multiplicador 2 ficaram constantes. LQ com multiplicador 1 reteve dois termos e teve diferença absoluta média de 0,016 em relação a L na grade. O resultado ilustra como classes permitidas e regularização atuam juntas. No percurso original de oito presenças fictícias, o ajuste linear também ficou constante. Na amostra real, mantivemos somente o ajuste linear. A comparação sistemática e a avaliação espacial ficam para outra etapa.
 
 **Exercício.** Identifique a configuração com menos termos ativos. Proponha um desenho de avaliação que permita saber se a redução de complexidade ajuda em localidades novas. Por que olhar somente para as presenças usadas no treino é insuficiente?
+
+**Exercício regional.** Acompanhe a escolha entre classes lineares e quadráticas com duas intensidades de regularização. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-ajuste).
+
+Uma classe de funções determina quais formas podem entrar no modelo. Os termos efetivamente ativos dependem da amostra e da penalização. Compare a curva que aparece com as condições que sustentam suas extremidades e veja, no capítulo seguinte, como essa relação aparece na grade.

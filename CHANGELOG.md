@@ -2,6 +2,8 @@
 
 ## 0.9.1 em revisão
 
+- Aplicado o padrão aprovado às sete partes, com transições e orientações de interpretação registradas por capítulo. Atualizados os denominadores de cobertura no P10 e a definição da entropia na transferência. Os ajustes e resultados históricos foram preservados.
+
 - Reestruturados os capítulos-piloto 22 e 30 com exemplos manuais, figuras autorais, blocos R testados e exercícios de interpretação. Preservados os produtos dos estudos aprovados.
 
 - Incorporada a diretriz de livro-texto. Os capítulos prioritários passaram a explicitar o problema, as escolhas do desenho e a interpretação das figuras. O exemplo de métricas usa interfaces didáticas em R e é executado tal como publicado.

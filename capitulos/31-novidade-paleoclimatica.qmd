@@ -35,3 +35,5 @@ alvo <- data.frame(bio12 = c(1700, 2400, 3000), bio15 = c(40, 70, 70))
 # 0 dentro da envoltória, 1 nova combinação, 2 fora de faixa.
 novidade_v08(treino, alvo)
 ```
+
+Localize uma célula climática nova nos mapas e compare as duas classificações. Uma combinação pode cair dentro das faixas de chuva e sazonalidade quando examinadas separadamente e fora da envoltória quando reunidas. A comparação de adequabilidade precisa manter essa informação ao lado do escore.

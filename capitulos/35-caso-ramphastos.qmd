@@ -12,7 +12,7 @@ O ENMeval selecionou o maxnet linear com regularização 2 pelo critério de omi
 
 O modelo de treino reproduziu 16.423 escores contemporâneos com diferença zero. Na transferência, preservaram-se o modelo e os limiares. As razões mensais dos campos CCSM4 e MIROC-ESM foram harmonizadas com o WorldClim 2.1. A janela geográfica excede M. O suporte conjunto e o clamping tornam explícitos os riscos de extrapolação, inclusive onde mudanças de faixa podem alterar o escore [@barve2011; @owens2013mop]. [Desenho e resultados paleoclimáticos](33-estabilidade-e-refugios.qmd)
 
-![Adequabilidade nos três cortes climáticos para CCSM4 e MIROC-ESM no P10 contemporâneo. O terceiro painel resume o acordo e o traço delimita M. A figura é a mesma composição aprovada na v0.8.](../figuras/mapas/paleoclima-v08-fig6.png){fig-alt="Dois mapas com a quantidade de cortes adequados, seguidos do acordo entre GCMs no norte da América do Sul."}
+![Adequabilidade nos três cortes climáticos para CCSM4 e MIROC-ESM no P10 contemporâneo. O terceiro painel resume o acordo e o traço delimita M.](../figuras/mapas/paleoclima-v08-fig6.png){fig-alt="Dois mapas com a quantidade de cortes adequados, seguidos do acordo entre GCMs no norte da América do Sul."}
 
 Na janela, ambos os GCMs concordaram em 5,23 milhões de km² acima do P10 nos três cortes; em M, 3,28 milhões. Exigir suporte conjunto em todos os cortes reduz as estimativas para 5,07 e 3,18 milhões. Esses recortes mostram estabilidade **entre cortes avaliados**. Para interpretar possível refúgio, seriam necessárias evidências de persistência de habitat e de populações, com paleolitoral independente. A modelagem também não distinguiu esforço, clima e outros componentes de habitat.
 
@@ -24,3 +24,5 @@ transform(e, percentual_estavel = 100 * estaveis / km2_comuns)
 ```
 
 **Atividade.** Diferencie a pergunta respondida pelo setor reservado daquela respondida pela concordância entre GCMs. Formule uma hipótese biogeográfica testável a partir da figura e indique uma fonte de evidência independente.
+
+Compare o setor contemporâneo retido com o cenário paleoclimático. No primeiro, há observações para avaliar a ordenação. No segundo, confrontamos previsões condicionadas às reconstruções. Essa diferença permite escolher evidências adequadas para cada hipótese.

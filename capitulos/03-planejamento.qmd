@@ -79,3 +79,5 @@ Uma ficha preenchida, acompanhada de referências e um esboço da área de estud
 
 {{< include ../exercicios/ficha-planejamento-odmap.md >}}
 :::
+
+Compare as fichas da atividade procurando uma decisão que possa ser registrada antes de abrir o Wallace. Por exemplo, se a pergunta é transferir para outra margem, indique quais localidades ficarão reservadas e por quê. O exercício seguinte oferece um primeiro percurso completo para testar se esse plano é operacional.

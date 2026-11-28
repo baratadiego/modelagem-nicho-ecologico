@@ -23,3 +23,5 @@ A média acima descreve a diferença de escores por célula, sem ponderar por á
 No LGM, os rasters têm aproximadamente 664 mil km² com precipitação paleoclimática disponível e sem cobertura bioclimática atual. Essa diferença é compatível com mudanças da cobertura costeira nas fontes. A verificação usa a disponibilidade nativa de dados, sem reconstruir uma paleolinha de costa independente. Nessas células, a harmonização por razão não produz previsão. O próximo capítulo preserva essa categoria no mapa, separadamente das mudanças de classe climática nas células comparáveis.
 
 **Exercício.** Escolha uma faixa costeira sem escore e esboce como uma máscara de paleotopografia independente ajudaria a distinguir área potencialmente emergida de uma lacuna do produto.
+
+Ao comparar Holoceno Médio e LGM, comece pelo domínio comum e só depois examine as diferenças de adequabilidade. Se uma célula costeira estiver vazia, investigue a máscara antes de interpretá-la como perda. Essa regra também governa o mapa de estabilidade.
