@@ -7,11 +7,15 @@ number-sections: false
 
 *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*
 
-Prova privada da primeira edição, v1.0-rc.1. Projeto vinculado ao Laboratório de Modelagem de Nicho Ecológico da Universidade Federal do Amapá (LAMEN/UNIFAP).
+Prova privada da primeira edição, v1.0-rc.1. Projeto vinculado ao LAMEN, Universidade Federal do Amapá (UNIFAP). A denominação por extenso do laboratório aguarda confirmação.
 
 ## Expediente da primeira edição
 
-Autoria, afiliações, créditos de produção e revisão, agradecimentos e identificação editorial aguardam confirmação. O prefácio integra a edição caso seja aprovado. A capa desta prova é provisória.
+Autoria, afiliações, créditos de produção e revisão, agradecimentos e identificação editorial aguardam confirmação. O prefácio integra a edição caso seja aprovado.
+
+## Créditos da capa
+
+A capa foi aprovada pelo autor. Sua cartografia é uma **ilustração conceitual**: o contorno da América do Sul, o destaque da Amazônia, o gradiente de cores e as camadas sobrepostas não representam dados, limites oficiais, projeção cartográfica nem resultados dos modelos deste livro. Autoria e créditos da ilustração serão informados após confirmação.
 
 ## Citação e direitos
 

@@ -70,3 +70,51 @@ if (all(vapply(c("terra", "sf", "maxnet"), requireNamespace, logical(1), quietly
 } else {
   message("Exemplo do triângulo requer terra, sf e maxnet.")
 }
+
+# Capítulos 25 e 31: os blocos publicados usam apenas as interfaces didáticas.
+chamadas_historicas <- function(expr) {
+  nomes <- unique(unlist(lapply(expr, all.names)))
+  grep("_v0[0-9]+$", nomes, value = TRUE)
+}
+stopifnot(!length(chamadas_historicas(ler_exemplo_r("capitulos/25-limiares.qmd", "limiares-projecao"))),
+          !length(chamadas_historicas(ler_exemplo_r("capitulos/31-novidade-paleoclimatica.qmd", "novidade-recorte"))),
+          !length(chamadas_historicas(triangulo)))
+
+# Equivalência das novas interfaces com as implementações históricas preservadas.
+if (all(vapply(c("terra", "sf", "maxnet"), requireNamespace, logical(1), quietly = TRUE))) {
+  eq <- new.env()
+  sys.source("scripts/R/paleoclima_v08.R", envir = eq)
+  sys.source("scripts/R/funcoes_didaticas.R", envir = eq)
+
+  # Regiões da simulação: grade que cruza o setor interno, a faixa excluída e o reservado.
+  g <- terra::rast(nrows = 2, ncols = 6, xmin = -57, xmax = -51, ymin = -2, ymax = 0)
+  validas <- setdiff(seq_len(terra::ncell(g)), terra::cellFromXY(g, cbind(-53.5, c(-.5, -1.5))))
+  stopifnot(identical(eq$separar_regioes_simulacao(g, validas), eq$regioes_v07(g, validas)),
+            length(eq$separar_regioes_simulacao(g, validas)$Reservado) == 4L)
+
+  # BIO12/BIO15 e harmonização com chuva mensal fictícia, incluindo NA e referência nula.
+  set.seed(31)
+  m <- function() matrix(round(runif(48, 10, 400)), 4, 12)
+  passado <- m(); legado <- m(); moderno <- m()
+  legado[2, 5] <- 0; passado[3, 1] <- NA
+  stopifnot(identical(eq$harmonizar_precipitacao(passado, legado, moderno),
+                      eq$delta_v08(passado, legado, moderno)),
+            identical(eq$calcular_bio12_bio15(moderno), eq$bio_v08(moderno, 11, 1)),
+            identical(eq$calcular_bio12_bio15(moderno, 12, 0), eq$bio_v08(moderno, 12, 0)))
+
+  # Previsão cloglog com clamping, na ordem das linhas.
+  dados <- data.frame(bio12 = c(runif(30, 1500, 3000), runif(60, 800, 3500)),
+                      bio15 = c(runif(30, 20, 50), runif(60, 10, 90)))
+  ajuste <- maxnet::maxnet(rep(1:0, c(30, 60)), dados, maxnet::maxnet.formula(rep(1:0, c(30, 60)), dados, classes = "l"))
+  alvo_prev <- data.frame(bio12 = c(500, 2000, 4000), bio15 = c(5, 40, 95))
+  stopifnot(identical(eq$prever_adequabilidade(ajuste, alvo_prev), eq$prever_v07(ajuste, alvo_prev)))
+
+  # O recorte mensal depende de insumos locais: confira o repasse dos argumentos.
+  eq$exemplo_mensal_v08 <- function(cenario, limites) list(cenario = cenario, limites = limites)
+  repasse <- eq$ler_recorte_mensal("mr-lgm")
+  stopifnot(identical(repasse$cenario, "mr-lgm"),
+            identical(as.vector(repasse$limites), as.vector(terra::ext(-62, -60, -4, -2))))
+  cat("Interfaces dos capítulos 25 e 31 equivalentes às implementações históricas.\n")
+} else {
+  message("Equivalência das interfaces requer terra, sf e maxnet.")
+}

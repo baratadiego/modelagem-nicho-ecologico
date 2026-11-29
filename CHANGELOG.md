@@ -5,6 +5,10 @@
 - Interfaces didáticas de classificação por limiar e diagnóstico de novidade, com exemplos R identificados.
 - Fundamentação pontual sobre transferência, extrapolação e sazonalidade térmica na Amazônia.
 - Expediente, prova HTML privada e checklist de publicação. A capa definitiva, os créditos e as licenças aguardam decisão do autor.
+- Fechamento do PR #94. Integrada a capa aprovada pelo autor (PNG original, 1055 × 1491 px, SHA-256 registrado), com texto alternativo e crédito de ilustração conceitual no expediente.
+- Criadas aberturas para as oito partes, com fundo creme, título verde-floresta, filete dourado e curvas topográficas vetoriais próprias de baixo contraste. A numeração dos 46 capítulos foi preservada.
+- Capítulos 25 e 31 passam a usar apenas interfaces didáticas (`separar_regioes_simulacao`, `calcular_bio12_bio15`, `ler_recorte_mensal`, `harmonizar_precipitacao`, `prever_adequabilidade`). Teste de equivalência com as implementações históricas e tabela de dependências remanescentes em `CONTRIBUTING.md`.
+- Acrescentada a avaliação regional do IPCC AR6 sobre temperatura (alta confiança) e precipitação na região de monção sul-americana (baixa confiança). Denominação por extenso do LAMEN retirada até confirmação.
 
 ## 0.10.1 em revisão
 

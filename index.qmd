@@ -35,4 +35,4 @@ Antes de executar uma atividade, confira o tipo de insumo no [guia de reproduç�
 **Modelagem de Nicho Ecológico e Distribuição de Espécies**\
 *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*
 
-A capa e esta folha de rosto são propostas para conferência. Esta prova identifica o projeto LAMEN/UNIFAP. A autoria, as afiliações individuais, os créditos, os agradecimentos, o expediente e a citação da edição serão completados após aprovação. Use o título e a versão para identificar esta prova em comentários editoriais.
+A capa foi aprovada pelo autor. Esta folha de rosto é uma proposta para conferência. Esta prova identifica o projeto LAMEN/UNIFAP. A autoria, as afiliações individuais, os créditos, os agradecimentos, o expediente e a citação da edição serão completados após aprovação. Use o título e a versão para identificar esta prova em comentários editoriais.

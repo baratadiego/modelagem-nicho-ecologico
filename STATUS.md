@@ -8,6 +8,7 @@ Atualizado em 29 de novembro de 2026. Este arquivo distingue trabalho executado 
 - **v0.10 consolidada.** Os 46 capítulos e dois apêndices foram aprovados. O PR #82 foi integrado em 7e2c6e16c262c3c20879075f9dcb244be0898ca5.
 - **v0.10.1 consolidada.** O PR #89 foi integrado em 9bae853896f28caf2c23a077ae2dadb7b892d0ac.
 - **v1.0-rc.1 em revisão.** A prova privada mantém os 46 capítulos, dois apêndices e quatro laboratórios. Consulte o [checklist da candidata](REVISAO-v1.0-rc.1.md).
+- **Fechamento do PR #94.** Capa aprovada integrada, oito aberturas de parte com a identidade da capa, interfaces dos capítulos 25 e 31 com teste de equivalência, fundamentação regional do IPCC e perguntas do expediente ao autor. Testes R e Playwright aprovados; somente HTML compilado.
 - **Publicação 1.0 pendente.** A versão segue condicionada ao aceite editorial e às decisões de publicação abaixo.
 
 ## Orientação editorial e próximos marcos
@@ -127,7 +128,7 @@ Resultados históricos da v0.3:
 
 ## Decisões do autor e publicação
 
-1. Aprovar a prova e os materiais do PR #89 e encaminhar a capa definitiva. A direção visual registrada prevê fundo creme, curvas topográficas, camadas cartográficas e uma única silhueta de passeriforme. Enquanto o arquivo não for aprovado, a capa provisória permanece em uso.
+1. Capa definitiva aprovada pelo autor e integrada no PR #94 (`figuras/capa.png`, arquivo original sem alteração). Falta confirmar a autoria e os créditos da ilustração e, para impressão, um arquivo em resolução maior.
 2. Confirmar autoria, afiliações, créditos, agradecimentos, expediente e citação. Decidir licenças do texto, código e materiais. Registrar direitos de publicação e redistribuição por produto.
 3. Autorizar separadamente as provas PDF e EPUB e a publicação. Definir ficha catalográfica, ISBN, DOI e canal de distribuição.
 

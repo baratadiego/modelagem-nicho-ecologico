@@ -2,7 +2,7 @@
 
 Se a estação seca se prolongar, um tucano poderá encontrar frutos em outros meses, em outros locais ou em quantidade insuficiente para sustentar a reprodução. Essas hipóteses ligam chuva a mecanismos ecológicos que podem ser observados no campo. Um mapa de adequabilidade climática responde a uma pergunta anterior: onde a combinação de condições ambientais se parece com as condições associadas aos registros, dada a função ajustada?
 
-Na Amazônia, reanálises climáticas indicam aumento da amplitude do ciclo sazonal da temperatura, coerente com sinais de secagem regional [@ritchie2022amazonia]. Uma resposta fisiológica ou demográfica do tucano exigiria dados próprios. As projeções deste livro representam a adequabilidade associada à precipitação.
+Na Amazônia, reanálises climáticas indicam aumento da amplitude do ciclo sazonal da temperatura, coerente com sinais de secagem regional [@ritchie2022amazonia]. Esse resultado descreve mudanças já observadas. Para o futuro, a avaliação regional do IPCC indica que as temperaturas médias continuarão a subir em todas as sub-regiões da América Central e do Sul, em ritmo superior à média global (alta confiança). Na região de monção sul-americana, que inclui parte do sul da Amazônia, a confiança nas mudanças projetadas da precipitação total é baixa [@ipcc2021fscsa]. O sinal térmico é, portanto, o mais consistente entre as projeções, e é justamente o que o modelo do livro não inclui. Uma resposta fisiológica ou demográfica do tucano exigiria dados próprios. As projeções deste livro representam a adequabilidade associada à precipitação.
 
 ## Da mudança climática à mudança biológica
 

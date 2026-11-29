@@ -61,3 +61,46 @@ main :not(pre) > code { white-space: normal; }
 .grade-limiar td[data-classe="acima"] { background: #cfe8dd; color: #172b36; }
 .grade-limiar td[data-classe="abaixo"] { background: #f3e3c8; color: #172b36; }
 .grade-limiar td[data-classe="nodata"] { background: #e4e6eb; color: #172b36; }
+
+/* Aberturas das partes: identidade discreta derivada da capa aprovada.
+   As curvas são um arquivo vetorial próprio e decorativo (fundo CSS). */
+main.content:has(.abertura-parte) {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+  margin-block-start: 1rem;
+  background-color: #F2EEDD;
+  background-image: url("figuras/identidade/curvas-abertura.svg");
+  background-repeat: no-repeat;
+  background-position: right -2rem bottom -1rem;
+  background-size: min(70%, 34rem) auto;
+  border-top: 3px solid #B08E37;
+}
+main.content:has(.abertura-parte) h1 {
+  color: #1F3B26;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.15;
+  padding-inline-start: .9rem;
+  border-inline-start: 4px solid #B08E37;
+}
+.abertura-parte {
+  max-width: 36rem;
+  margin-block: 1.5rem 9rem;
+  font-size: 1.1rem;
+  color: #1F2B24;
+}
+.abertura-parte .abertura-capitulos {
+  display: block;
+  margin-block-end: .6rem;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #5C4A16;
+}
+@media (max-width: 575.98px) {
+  main.content:has(.abertura-parte) { background-size: 95% auto; }
+  .abertura-parte { margin-block-end: 7rem; }
+}
+@media print {
+  main.content:has(.abertura-parte) { background-image: none; }
+}

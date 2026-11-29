@@ -1,6 +1,7 @@
 project:
   type: book
   resources:
+    - figuras/identidade/curvas-abertura.svg
     - scripts/automacao/laboratorios-conceituais.js
     - dados/metadados/futuro-v010.md
     - dados/metadados/atividades-v0101.csv
@@ -87,25 +88,25 @@ project:
 book:
   title: 'Modelagem de Nicho Ecológico e Distribuição de Espécies'
   subtitle: 'Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace'
-  cover-image: figuras/capa-revisao.svg
-  cover-image-alt: 'Capa verde-floresta com título, subtítulo e linhas de contorno.'
+  cover-image: figuras/capa.png
+  cover-image-alt: 'Capa em fundo creme com o título do livro em verde-floresta, curvas topográficas, mapa conceitual da América do Sul com a Amazônia destacada em gradiente de adequabilidade, três camadas espaciais sobrepostas, folhagem, silhueta de um passeriforme e floresta ao fundo. Rodapé: Primeira edição.'
   chapters:
     - index.qmd
     - expediente.qmd
     - reproducibilidade.qmd
-    - part: 'Primeiros passos'
+    - part: capitulos/parte-01-primeiros-passos.qmd
       chapters:
         - capitulos/01-introducao.qmd
         - capitulos/02-nicho.qmd
         - capitulos/03-planejamento.qmd
         - capitulos/04-primeiro-modelo.qmd
-    - part: 'Dados de ocorrência'
+    - part: capitulos/parte-02-dados-ocorrencia.qmd
       chapters:
         - capitulos/05-bases-biodiversidade.qmd
         - capitulos/06-obtencao-registros.qmd
         - capitulos/07-limpeza-registros.qmd
         - capitulos/08-vies-amostral.qmd
-    - part: 'Ambiente e calibração'
+    - part: capitulos/parte-03-ambiente-calibracao.qmd
       chapters:
         - capitulos/09-bases-ambientais.qmd
         - capitulos/10-variaveis-bioclimaticas.qmd
@@ -113,7 +114,7 @@ book:
         - capitulos/12-area-acessivel.qmd
         - capitulos/13-selecao-variaveis.qmd
         - capitulos/14-background-pseudoausencias.qmd
-    - part: 'Modelagem com MaxEnt'
+    - part: capitulos/parte-04-modelagem-maxent.qmd
       chapters:
         - capitulos/15-algoritmos.qmd
         - capitulos/16-entendendo-maxent.qmd
@@ -121,7 +122,7 @@ book:
         - capitulos/18-maxnet-r.qmd
         - capitulos/19-complexidade.qmd
         - capitulos/20-predicoes.qmd
-    - part: 'Avaliação e interpretação'
+    - part: capitulos/parte-05-avaliacao-interpretacao.qmd
       chapters:
         - capitulos/21-avaliacao.qmd
         - capitulos/22-metricas.qmd
@@ -129,7 +130,7 @@ book:
         - capitulos/24-enmeval.qmd
         - capitulos/25-limiares.qmd
         - capitulos/26-incerteza.qmd
-    - part: 'Modelagem paleoclimática'
+    - part: capitulos/parte-06-modelagem-paleoclimatica.qmd
       chapters:
         - capitulos/27-fundamentos-paleoclimaticos.qmd
         - capitulos/28-bases-paleoclimaticas.qmd
@@ -139,7 +140,7 @@ book:
         - capitulos/32-adequabilidade-no-passado.qmd
         - capitulos/33-estabilidade-e-refugios.qmd
         - capitulos/34-incerteza-paleoclimatica.qmd
-    - part: "Modelagem sob mudanças climáticas futuras"
+    - part: capitulos/parte-07-mudancas-futuras.qmd
       chapters:
         - capitulos/futuro-respostas.qmd
         - capitulos/futuro-cmip6.qmd
@@ -147,7 +148,7 @@ book:
         - capitulos/futuro-transferencia.qmd
         - capitulos/futuro-mudancas.qmd
         - capitulos/futuro-conservacao.qmd
-    - part: "Estudos de caso científicos"
+    - part: capitulos/parte-08-estudos-caso.qmd
       chapters:
         - capitulos/35-caso-ramphastos.qmd
         - capitulos/36-caso-rupicola.qmd

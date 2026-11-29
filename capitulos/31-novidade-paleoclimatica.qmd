@@ -21,12 +21,12 @@ source("scripts/R/paleoclima_v08.R", local = TRUE)
 source("scripts/R/funcoes_didaticas.R", local = TRUE)
 caso <- Sys.getenv("V08_CASO", ".trabalho-local/caso-ampliado-v071")
 fit <- readRDS(file.path(caso,"caso.rds"))
-x <- exemplo_mensal_v08("mr-lgm")
-novo <- bio_v08(delta_v08(x$paleo, x$legado, x$moderno), 11, 1)
+x <- ler_recorte_mensal("mr-lgm")
+novo <- calcular_bio12_bio15(harmonizar_precipitacao(x$paleo, x$legado, x$moderno))
 novo <- novo[complete.cases(novo), ]
 referencia <- rbind(fit$treino[fit$pred], fit$b[fit$pred])
 table(diagnosticar_novidade(referencia, novo)$novidade)
-delta <- prever_v07(fit$modelo, novo) -
+delta <- prever_adequabilidade(fit$modelo, novo) -
   predict(fit$modelo, novo, type = "cloglog", clamp = FALSE)
 range(delta)
 ```

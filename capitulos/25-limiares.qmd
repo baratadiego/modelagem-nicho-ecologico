@@ -20,7 +20,7 @@ v[validas] <- prever_adequabilidade(escolhido, valores[validas, , drop = FALSE])
 previsao <- terra::setValues(sim$grade[[1]], v)
 terra::writeRaster(previsao, file.path(saida, "cap25-previsao.tif"))
 area <- as.numeric(terra::values(terra::cellSize(previsao, unit = "km")))
-regioes <- regioes_v07(previsao, validas)
+regioes <- separar_regioes_simulacao(previsao, validas)
 binarios <- lapply(limiares, function(corte) terra::setValues(previsao, classificar_adequabilidade(v, corte)))
 resultado <- do.call(rbind, lapply(names(regioes), function(nome) {
   cels <- regioes[[nome]]
