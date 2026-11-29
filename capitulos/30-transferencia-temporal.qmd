@@ -2,6 +2,8 @@
 
 O tucano-de-papo-branco ocorre hoje em florestas atravessadas por grandes rios e gradientes de chuva. Se a chuva se redistribuiu entre o Último Máximo Glacial (LGM) e o Holoceno Médio, que partes da paisagem teriam permanecido climaticamente compatíveis com os registros atuais? A biogeografia histórica oferece outras evidências para essa pergunta, como mudanças de drenagem, vegetação e linhagens. A modelagem fornece uma comparação explícita entre épocas. Vamos construir essa comparação e separar o que foi calculado do que exigiria evidência independente [@silva2019umidade; @thuiller2024].
 
+Um teste espacial reservado investiga a generalização entre regiões. Projetar para outra época exige também que a relação estimada entre o ambiente e as ocorrências se mantenha sob condições que esse teste pode não representar [@wenger2012transfer].
+
 ## Uma relação contemporânea, outros ambientes
 
 Primeiro calibramos uma relação entre os registros atuais e o ambiente disponível. Na transferência, congelamos os coeficientes e aplicamos a função a valores ambientais reconstruídos. A operação depende de que as associações aprendidas no presente ainda sejam informativas para a pergunta histórica. A hipótese pode falhar por mudança de tolerâncias, interações, acesso a ambientes ou descompasso entre presença e clima. No caso do tucano, BIO12 e BIO15 representam a precipitação anual e sua sazonalidade. O contraste mede adequabilidade associada à precipitação. Temperatura, vegetação e interações ficam fora da função ajustada.

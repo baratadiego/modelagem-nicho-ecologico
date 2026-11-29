@@ -2,6 +2,8 @@
 
 Se a estação seca se prolongar, um tucano poderá encontrar frutos em outros meses, em outros locais ou em quantidade insuficiente para sustentar a reprodução. Essas hipóteses ligam chuva a mecanismos ecológicos que podem ser observados no campo. Um mapa de adequabilidade climática responde a uma pergunta anterior: onde a combinação de condições ambientais se parece com as condições associadas aos registros, dada a função ajustada?
 
+Na Amazônia, reanálises climáticas indicam aumento da amplitude do ciclo sazonal da temperatura, coerente com sinais de secagem regional [@ritchie2022amazonia]. Uma resposta fisiológica ou demográfica do tucano exigiria dados próprios. As projeções deste livro representam a adequabilidade associada à precipitação.
+
 ## Da mudança climática à mudança biológica
 
 Mudanças na temperatura, na chuva e nos extremos alteram o ambiente que as aves encontram. A resposta pode ocorrer na fenologia, no uso do habitat, no sucesso reprodutivo ou na distribuição. Nas montanhas do Peru, Forero-Medina e colaboradores encontraram deslocamento médio de 49 m para cima em 55 espécies entre dois levantamentos separados por 41 anos [@foreromedina2011]. A resposta média ficou aquém do deslocamento esperado a partir do aquecimento local. Esse resultado ilustra por que mapear uma isoterma e medir a resposta das aves são procedimentos distintos. O caso peruano informa uma pergunta geral sobre mecanismos e defasagens, sem fundamentar a extrapolação daquele deslocamento para o tucano amazônico.

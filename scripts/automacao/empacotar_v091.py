@@ -26,6 +26,9 @@ percurso = [
 percurso.extend(p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "capitulos").glob("*.qmd"))
                 if p.name[:2].isdigit() and 9 <= int(p.name[:2]) <= 26)
 
+if args.futuro:
+    percurso.extend(["scripts/R/paleoclima_v08.R", "capitulos/31-novidade-paleoclimatica.qmd"])
+
 destino.parent.mkdir(parents=True, exist_ok=True)
 with ZipFile(destino, "w", ZIP_DEFLATED) as pacote:
     for nome in materiais:

@@ -91,6 +91,7 @@ book:
   cover-image-alt: 'Capa verde-floresta com título, subtítulo e linhas de contorno.'
   chapters:
     - index.qmd
+    - expediente.qmd
     - reproducibilidade.qmd
     - part: 'Primeiros passos'
       chapters:

@@ -44,3 +44,17 @@ resumir_areas_transicao <- function(presente, futuro, limiar, km2,
                                    dominio = rep(TRUE, length(km2))) {
   areas_futuras(presente, futuro, limiar, km2, dominio)
 }
+
+# Escores e corte na mesma escala. Classes: 0 abaixo, 1 no corte ou acima, NA sem escore.
+classificar_adequabilidade <- function(escores, limiar) {
+  stopifnot(is.numeric(escores), is.numeric(limiar),
+            length(limiar) == 1L, is.finite(limiar))
+  ifelse(escores >= limiar, 1L, 0L)
+}
+
+# Tabelas finitas com bio12 e bio15. O treino deve definir uma envoltória
+# com área positiva. Requer paleoclima_v08.R. Retorna indicadores e classe por linha.
+diagnosticar_novidade <- function(treino, alvo) {
+  preditores <- c("bio12", "bio15")
+  novidade_v08(treino[preditores], alvo[preditores])
+}

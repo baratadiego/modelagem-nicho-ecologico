@@ -1,5 +1,11 @@
 # Histórico
 
+## v1.0-rc.1
+
+- Interfaces didáticas de classificação por limiar e diagnóstico de novidade, com exemplos R identificados.
+- Fundamentação pontual sobre transferência, extrapolação e sazonalidade térmica na Amazônia.
+- Expediente, prova HTML privada e checklist de publicação. A capa definitiva, os créditos e as licenças aguardam decisão do autor.
+
 ## 0.10.1 em revisão
 
 - Complementação do PR #89. Explicitados os limites térmicos e a seleção dos GCMs. Acrescentados protocolo exploratório, interfaces didáticas com testes por identificador e quadro de direitos.

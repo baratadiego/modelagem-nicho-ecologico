@@ -3,6 +3,6 @@ message: >-
   Este livro está em desenvolvimento. Antes de uma citação formal, confirme
   autoria, licença, versão e endereço de publicação com a equipe editorial.
 title: Modelagem de Nicho Ecológico e Distribuição de Espécies
-version: "0.10.1"
+version: "1.0-rc.1"
 # Autoria institucional ou pessoal ainda não foi aprovada pelo autor.
 # Preencher authors (campo obrigatório no CFF) e preferred-citation antes da publicação.
