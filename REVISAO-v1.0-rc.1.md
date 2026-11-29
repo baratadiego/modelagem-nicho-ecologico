@@ -14,7 +14,9 @@ A candidata parte da v0.10.1 consolidada em 9bae853896f28caf2c23a077ae2dadb7b892
 ## Checklist de publicação
 
 - [x] Autor aprova a capa definitiva (integrada no PR #94).
-- [ ] Autor confirma autoria e créditos da ilustração da capa e fornece arquivo em alta resolução para impressão.
+- [x] Arquivo de impressão A4 a 300 ppp aprovado pelo autor (`figuras/capa-impressao-a4-300ppp.png`).
+- [ ] Autor confirma autoria e créditos da ilustração da capa.
+- [ ] Integrar a capa de impressão à prova PDF quando ela for autorizada.
 - [ ] Autor aprova a ordem e a grafia da autoria, as afiliações, os créditos, os agradecimentos e a inclusão do prefácio.
 - [ ] Autor confirma editora ou responsabilidade editorial, ano, citação recomendada, ficha catalográfica, ISBN e DOI, quando atribuídos.
 - [ ] Autor escolhe CC BY 4.0 ou CC BY-NC 4.0 para conteúdo integralmente autoral e decide sobre MIT para código próprio. Confirmar atribuições e exceções por produto na [matriz de direitos](dados/metadados/direitos-v0101.md).
@@ -34,7 +36,7 @@ Responde à [revisão independente](https://github.com/baratadiego/modelagem-nic
 |:--|:--|
 | Arquivo | `figuras/capa.png`, cópia byte a byte do original fornecido pelo autor. SHA-256 `706244536a1387c75c9937bbbfbf4a368fd162eacabab236184ce4694c59336b`, 2.925.967 bytes. |
 | Dimensões | 1055 × 1491 px, RGB, sem metadado de DPI. Proporção 1:1,413, compatível com A4 (1:1,414). |
-| Resolução | Adequada à tela. Para impressão A4 a 300 ppp seriam necessários cerca de 2480 × 3508 px; o arquivo atual imprimiria com cerca de 127 ppp. Solicitar versão de maior resolução antes de PDF de impressão. |
+| Resolução | O original serve para tela. Para impressão foi aprovada a versão `figuras/capa-impressao-a4-300ppp.png`: 2480 × 3505 px, 300 ppp, 9.535.726 bytes, SHA-256 `20792b919fd8c7dbf19f14e2973b9ec7429400080b44a28fa38a18864ce427da`. É uma ampliação 4× por super-resolução (Real-ESRGAN x4plus, pesos com SHA-256 `4fa0d389…`), reduzida para A4 com Lanczos. A composição não muda; a textura de papel fica mais lisa. Não substitui um original de maior resolução. |
 | Quarto | `cover-image` e `cover-image-alt` atualizados. A capa provisória (`capa-revisao.svg`) saiu da configuração e permanece no histórico. Exibição conferida a 1280 e 390 px, sem rolagem lateral. |
 | Créditos | O expediente identifica a cartografia como ilustração conceitual, sem dados, limites oficiais, projeção ou resultados do livro. Autoria da ilustração pendente. |
 
