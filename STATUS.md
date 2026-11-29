@@ -128,7 +128,7 @@ Resultados históricos da v0.3:
 
 ## Decisões do autor e publicação
 
-1. Capa definitiva aprovada pelo autor e integrada no PR #94 (`figuras/capa.png`, arquivo original sem alteração). Falta confirmar a autoria e os créditos da ilustração e, para impressão, um arquivo em resolução maior.
+1. Capa definitiva aprovada pelo autor e integrada no PR #94 (`figuras/capa.png`, arquivo original sem alteração). Versão de impressão A4 a 300 ppp aprovada (`figuras/capa-impressao-a4-300ppp.png`, ampliação por super-resolução). Falta confirmar a autoria e os créditos da ilustração.
 2. Confirmar autoria, afiliações, créditos, agradecimentos, expediente e citação. Decidir licenças do texto, código e materiais. Registrar direitos de publicação e redistribuição por produto.
 3. Autorizar separadamente as provas PDF e EPUB e a publicação. Definir ficha catalográfica, ISBN, DOI e canal de distribuição.
 

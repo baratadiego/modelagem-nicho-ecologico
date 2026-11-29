@@ -9,6 +9,7 @@
 - Criadas aberturas para as oito partes, com fundo creme, título verde-floresta, filete dourado e curvas topográficas vetoriais próprias de baixo contraste. A numeração dos 46 capítulos foi preservada.
 - Capítulos 25 e 31 passam a usar apenas interfaces didáticas (`separar_regioes_simulacao`, `calcular_bio12_bio15`, `ler_recorte_mensal`, `harmonizar_precipitacao`, `prever_adequabilidade`). Teste de equivalência com as implementações históricas e tabela de dependências remanescentes em `CONTRIBUTING.md`.
 - Acrescentada a avaliação regional do IPCC AR6 sobre temperatura (alta confiança) e precipitação na região de monção sul-americana (baixa confiança). Denominação por extenso do LAMEN retirada até confirmação.
+- Acrescentada a capa de impressão A4 a 300 ppp (2480 × 3505 px), ampliada por super-resolução a partir do original aprovado. O HTML continua usando o original.
 
 ## 0.10.1 em revisão
 
