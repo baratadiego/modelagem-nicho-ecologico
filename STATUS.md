@@ -170,3 +170,5 @@ Confirmadas as 27 combinações e os hashes congelados. As máscaras foram compa
 ## Fechamento editorial v0.10.1
 
 O desenvolvimento científico dos 46 capítulos e apêndices está encerrado. A prova privada reorganiza a orientação ao leitor e os materiais, corrige as remissões afetadas pela Parte VII e mantém os resultados. Consulte o [relatório final](REVISAO-v0.10.1.md) e a [matriz de direitos](dados/metadados/direitos-v0101.md) para as decisões de liberação. A publicação e as exportações ainda dependem de autorização.
+
+A prova HTML local e os quatro roteiros do ZIP extraído passaram. A restauração do renv sem cache permanece pendente por falha de download no bootstrap. A verificação opcional do instantâneo v0.9 encontrou uma pasta histórica incompleta. Os testes das tabelas agregadas passaram sem essa pasta, e a edição não alterou os resultados.
