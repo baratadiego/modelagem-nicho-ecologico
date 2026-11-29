@@ -1,4 +1,4 @@
-# Pares de previsão na mesma grade: NA representa falta de suporte.
+# Pares de previsão na mesma grade: NA representa ausência de previsão comparável.
 transicao_futura <- function(atual, futuro, corte) {
   stopifnot(length(atual) == length(futuro), length(corte) == 1L, is.finite(corte))
   a <- atual >= corte

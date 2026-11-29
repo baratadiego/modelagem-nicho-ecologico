@@ -1,13 +1,13 @@
 # Apresentação {.unnumbered}
 
 **LAMEN — Universidade Federal do Amapá**  
-Versão 0.10 · Prova em revisão
+Versão 0.10.1 · Prova editorial privada
 
 Por que algumas aves ocorrem em praticamente toda a Amazônia, enquanto outras estão restritas a determinadas regiões? Como podemos investigar se mudanças climáticas do passado alteraram a distribuição potencial dessas espécies? E como transformar registros de observação e informações ambientais em hipóteses que possam ser examinadas cientificamente?
 
 Este livro reúne fundamentos da modelagem de nicho ecológico e da distribuição de espécies com práticas em Wallace, MaxEnt e R. O primeiro roteiro no Wallace dá uma visão do fluxo completo. Os capítulos seguintes mostram como examinar as decisões de calibração e avaliação com R e MaxEnt.
 
-Embora os conceitos sejam aplicáveis a diferentes organismos, todos os exemplos e exercícios serão voltados às aves, com destaque para a região Neotropical. A primeira edição abordará o clima contemporâneo e reconstruções paleoclimáticas. Não é necessário ter experiência prévia em programação; os conhecimentos necessários serão introduzidos ao longo do percurso.
+Embora os conceitos sejam aplicáveis a diferentes organismos, todos os exemplos e exercícios serão voltados às aves, com destaque para a região Neotropical. A primeira edição parte do clima contemporâneo e aplica o mesmo raciocínio à transferência para reconstruções do passado e cenários do futuro. Não é necessário ter experiência prévia em programação; os conhecimentos necessários serão introduzidos ao longo do percurso.
 
 ## Como estudar com este livro
 
@@ -23,9 +23,16 @@ Um mapa produzido por um modelo não é uma observação direta da distribuiçã
 - Formular perguntas ecológicas que possam ser investigadas por modelagem.
 - Obter, verificar e organizar registros de ocorrência e variáveis ambientais.
 - Calibrar e avaliar modelos, justificando as decisões metodológicas.
-- Transferir modelos para condições paleoclimáticas e reconhecer as incertezas envolvidas.
+- Transferir modelos para climas do passado e do futuro e reconhecer as incertezas de cada tipo de evidência.
 - Comunicar resultados com mapas, textos e códigos reproduzíveis.
 
 Os 46 capítulos seguem da pergunta ecológica ao planejamento, aos dados, à calibração, à avaliação e à transferência para climas do passado e do futuro. Os estudos de caso finais comparam investigações, diagnósticos exploratórios e propostas condicionadas à disponibilidade de dados. Os apêndices registram os dois desenhos contemporâneos com o tucano-de-papo-branco em mais detalhe.
 
 Antes de executar uma atividade, confira o tipo de insumo no [guia de reprodução](reproducibilidade.qmd). Use o [glossário](glossario.qmd) para comparar termos empregados em partes diferentes do livro.
+
+## Informações desta prova
+
+**Modelagem de Nicho Ecológico e Distribuição de Espécies**\
+*Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*
+
+A capa e esta folha de rosto são propostas para conferência. Esta prova identifica o projeto LAMEN/UNIFAP. A autoria, as afiliações individuais, os créditos, os agradecimentos, o expediente e a citação da edição serão completados após aprovação. Use o título e a versão para identificar esta prova em comentários editoriais.

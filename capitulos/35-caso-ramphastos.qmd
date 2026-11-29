@@ -26,3 +26,5 @@ transform(e, percentual_estavel = 100 * estaveis / km2_comuns)
 **Atividade.** Diferencie a pergunta respondida pelo setor reservado daquela respondida pela concordância entre GCMs. Formule uma hipótese biogeográfica testável a partir da figura e indique uma fonte de evidência independente.
 
 Compare o setor contemporâneo retido com o cenário paleoclimático. No primeiro, há observações para avaliar a ordenação. No segundo, confrontamos previsões condicionadas às reconstruções. Essa diferença permite escolher evidências adequadas para cada hipótese.
+
+O contraste futuro, que reutiliza o mesmo ajuste contemporâneo com campos de GCMs e cenários SSP, está na [Parte VII](futuro-transferencia.qmd). Aqui, o recorte do estudo de caso é a avaliação espacial contemporânea e a transferência paleoclimática.

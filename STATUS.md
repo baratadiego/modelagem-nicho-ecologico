@@ -1,10 +1,10 @@
 # Estado do projeto
 
-Atualizado em 28 de novembro de 2026. Este arquivo distingue trabalho executado de trabalho planejado.
+Atualizado em 29 de novembro de 2026. Este arquivo distingue trabalho executado de trabalho planejado.
 
 ## Versão atual
 
-0.10, em desenvolvimento na branch desenvolvimento/v0.10. A versão 0.9.1 foi aprovada e consolidada na main.
+0.10.1 em revisão na branch desenvolvimento/v0.10.1. A v0.10 foi aprovada e consolidada na main.
 
 
 ## Capítulos concluídos
@@ -166,3 +166,7 @@ A prova HTML de 52 páginas passou nos testes locais de navegação e legibilida
 ## Primeira revisão do PR #82
 
 Confirmadas as 27 combinações e os hashes congelados. As máscaras foram comparadas célula a célula e as 22 lacunas em M correspondem à ausência dos doze meses futuros. Acrescentados percentuais sobre a área contemporânea no P10 ou acima, contrastes de BIO12 e BIO15, painel de concordância e atividade em R padrão. O modelo e as previsões arquivadas foram preservados.
+
+## Fechamento editorial v0.10.1
+
+O desenvolvimento científico dos 46 capítulos e apêndices está encerrado. A prova privada reorganiza a orientação ao leitor e os materiais, corrige as remissões afetadas pela Parte VII e mantém os resultados. Consulte o [relatório final](REVISAO-v0.10.1.md) e a [matriz de direitos](dados/metadados/direitos-v0101.md) para as decisões de liberação. A publicação e as exportações ainda dependem de autorização.

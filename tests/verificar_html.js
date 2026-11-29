@@ -39,11 +39,15 @@ function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(
       await page.goto(pathToFileURL(file).href);
       const info = await page.evaluate(() => {
         const s = selector => { const el=document.querySelector(selector); return el ? getComputedStyle(el).color : null; };
-        return {title:document.title, body:getComputedStyle(document.body).color, background:getComputedStyle(document.body).backgroundColor, heading:s('h1'), link:s('main a[href]') || s('a[href]'), refs:document.querySelectorAll('.csl-entry').length,
+        return {title:document.title, body:getComputedStyle(document.body).color, background:getComputedStyle(document.body).backgroundColor, heading:s('h1'), link:s('main a[href]') || s('a[href]'), number:document.querySelector("main h1 .chapter-number")?.textContent.trim(), refs:document.querySelectorAll('.csl-entry').length,
           images:[...document.querySelectorAll('main img')].map(img=>({src:img.src, loaded:img.complete && img.naturalWidth>0, alt:img.alt.trim()})),
           badCrossrefs:[...document.querySelectorAll('a.quarto-xref[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1)))).map(a=>a.hash),
           links:[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>h.startsWith('file:'))};
       });
+      const position = chapters.indexOf(path.basename(relative, '.html'));
+      if (position >= 0 && info.number !== String(position + 1)) {
+        errors.push(`${relative}: número do capítulo ${info.number}, esperado ${position + 1}`);
+      }
       for (const [name, color] of [['texto',info.body],['título',info.heading],['link',info.link]]) {
         if (color && contrast(color,info.background) < 4.5) errors.push(`${relative}: contraste de ${name} ${contrast(color,info.background).toFixed(2)}:1`);
       }
