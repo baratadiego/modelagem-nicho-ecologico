@@ -28,12 +28,16 @@ O diagnóstico de novidade responde a duas perguntas. Algum preditor ficou fora 
 
 O bloco usa os produtos tabulares da aplicação real. Primeiro reproduz a transformação didática. Depois lê o P10 do treino e a tabela de concordância. A janela comum está em km². Dividir as áreas discordantes pelo domínio comum permite interpretar a escala da discordância sem recalibrar um modelo.
 
+<!-- exemplo-r: transferencia-cloglog -->
 ```r
+source("scripts/R/funcoes_didaticas.R", local = TRUE)
 areas <- read.csv("resultados/paleoclima-v08/areas.csv")
 p10 <- unique(areas$valor[areas$limiar == "P10"])
-stopifnot(length(p10) == 1)
+if (length(p10) != 1L || !is.finite(p10)) {
+  stop("A tabela precisa conter um único P10 de treino válido. Confira o CSV do estudo paleoclimático.")
+}
 eta_com_entropia <- c(presente = -1.2, cenario = -.5)
-escore <- -expm1(-exp(eta_com_entropia))
+escore <- transformar_cloglog(eta_com_entropia)
 print(data.frame(escore, acima = escore >= p10))
 
 d <- read.csv("resultados/paleoclima-v08/revisao-acordo.csv")

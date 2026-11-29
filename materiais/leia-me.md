@@ -1,28 +1,29 @@
-# Materiais complementares da v0.9.1
+# Materiais complementares da v0.10.1
 
-## Comece sem dados privados
+## Práticas autocontidas
 
-Instale o R 4.5.3. Abra o terminal na raiz desta pasta de materiais. Os dois roteiros novos usam exclusivamente funções incluídas na distribuição padrão do R. Execute com uma biblioteca vazia para confirmar que nenhum pacote adicional é necessário.
+Use R 4.5.3 ou versão compatível. Abra o terminal na raiz do ZIP extraído. No repositório completo, entre em `materiais/` para executar os mesmos comandos. Escolha pastas novas de saída.
 
 ```sh
+Rscript --vanilla capitulos-10-25/precipitacao.R perfis.svg
 Rscript --vanilla capitulos-29-34/transferencia.R saida-transferencia
+Rscript --vanilla capitulos-35-40/transicoes.R transicoes.png
 Rscript --vanilla capitulos-36-38/fundo.R saida-fundo
 ```
 
-**Capítulos 29–34.** A primeira prática gera precipitação mensal fictícia em uma grade de 20 × 20 células. Aplica uma razão de mudança, deriva chuva anual e sazonalidade, projeta um GLM fixo, diagnostica novidade univariada e compara áreas com P10 comum. Abra `areas.csv`, `comparacao.csv` e `comparacao.png`. A parte da grade com reconstrução ausente fica em branco. Explique por que removê-la do denominador difere de classificá-la abaixo do limiar. A prática compara campos sintéticos e não tem reconstrução de circulação geral, novidade multivariada ou paleolitoral.
+- **Capítulos 10 e 25.** Chuva fictícia e efeitos do limiar. O script verifica os totais e gera `perfis.svg`. Requer suporte a Cairo para SVG. [Roteiro](capitulos-10-25/atividade.md).
+- **Capítulos 29–34.** Clima fictício e transferência de um GLM. A prática gera `areas.csv`, `comparacao.csv` e `comparacao.png`. Células ausentes ficam fora das comparações.
+- **Capítulos 35–40.** Transições de cinco células fictícias e área comum. A prática imprime as classes, ganhos, perdas e saldo e gera `transicoes.png`. [Roteiro](capitulos-35-40/atividade.md).
+- **Capítulos 42 e 44.** Contraste fictício de fundo e preditor com teste comum. Abra `avaliacao.csv`. A pasta `capitulos-36-38/` preserva o endereço do roteiro anterior à inserção da Parte VII. A numeração editorial vigente é 42 e 44.
 
-**Capítulos 36 e 38.** A segunda prática cruza dois domínios de disponibilidade com duas fórmulas logísticas. Abra `avaliacao.csv`. Compare primeiro fórmulas dentro do mesmo domínio e depois domínios dentro da mesma fórmula. Repare no teste comum e no P10 recalculado no treino. A resposta é simulada e não caracteriza preferência, causalidade, ocupação ou o desempenho dos ajustes maxnet reais.
+Os exercícios são independentes e geram dados didáticos. O GLM simulado dos roteiros de fundo e transferência permite isolar decisões metodológicas. As investigações reais têm protocolos próprios.
 
-## Usar os percursos originais
+## Percursos com pacotes externos
 
-Nos dois exercícios independentes, o ajuste é um GLM binomial com dados simulados. No exercício de fundo, os zeros são rótulos simulados. O contraste usa um único sorteio pareado, então sua diferença de AUC não mede variação entre sementes. No temporal, BIO15 usa o desvio-padrão mensal amostral dividido pela média mensal acrescida de 1 mm, vezes 100. A comparação de áreas usa apenas células válidas nos três campos. A e B são campos sintéticos. O diagnóstico de novidade é univariado. Uma extensão possível seria comparar as combinações de BIO12 e BIO15 com a envoltória do treino.
+No ZIP, entre em `percurso-r/`. Essa pasta contém o lockfile, o bootstrap do renv e os blocos dos capítulos 9–26. Execute `Rscript -e "renv::restore(prompt = FALSE)"`. O repositório completo usa a mesma instrução na raiz. Bibliotecas de sistema e ferramentas de compilação variam por plataforma.
 
-O arquivo de materiais inclui o manifesto por capítulo. Para o percurso com pacotes externos, use uma cópia **autorizada** do repositório completo. Na raiz, execute `renv::restore()` e `renv::status()`. O `renv.lock` e o bootstrap constam no repositório. Para pacotes compilados, instale as ferramentas da plataforma e as bibliotecas GDAL, GEOS e PROJ quando solicitadas. O Capítulo 17 identifica a distribuição MaxEnt Java e o JDK usados. O Capítulo 4 identifica Wallace e descreve a obtenção autorizada. As consultas do GBIF são dinâmicas e uma nova consulta terá sua própria proveniência.
+Para executar os testes das sequências fictícias, use `Rscript tests/verificar_v05.R`, depois `Rscript tests/verificar_v06.R` e `Rscript tests/verificar_v07.R`. Para encadear v0.5 e v0.6, defina `V05_SAIDA=dados/processados/cap-v05-v06-ficticio` antes da primeira execução. Use pasta de saída nova. Wallace e MaxEnt Java têm requisitos próprios nos capítulos 4 e 17.
 
-No ZIP complementar, a pasta `percurso-r/` também inclui o lockfile, o bootstrap do renv, os blocos dos capítulos 9–26 e os scripts dos percursos fictícios. A partir dessa pasta, use `Rscript -e "renv::restore(prompt = FALSE)"`. Depois rode os blocos em ordem, ou os testes `tests/verificar_v05.R`, `tests/verificar_v06.R` e `tests/verificar_v07.R`. Para encadear v0.5 e v0.6, defina `V05_SAIDA=dados/processados/cap-v05-v06-ficticio` antes do primeiro teste e use o mesmo diretório de trabalho. Não use uma pasta de saída já existente.
+## Reprodução das investigações científicas
 
-Os protocolos do projeto descrevem os insumos históricos e seus hashes. Os arquivos de ocorrência, os rasters ambientais originais, os RDS históricos e o JAR do MaxEnt não integram este pacote. As duas práticas acima geram seus dados localmente e não reproduzem os estudos de caso reais.
-
-As práticas complementares de [precipitação e limiares](capitulos-10-25/atividade.md) incluem um gráfico reproduzível em R base e a alternativa estática do laboratório espacial.
-
-Para clima futuro, use a [atividade de transferência e áreas dos capítulos 35–40](capitulos-35-40/atividade.md). Ela distingue obtenção autorizada e exercício fictício offline.
+Use uma cópia autorizada do repositório completo e siga os protocolos e manifestos. A obtenção de novas ocorrências produz uma amostra com proveniência própria. Os objetos congelados, rasters ambientais, RDS históricos, coordenadas restritas e JAR do MaxEnt são insumos externos ao ZIP. Consulte as cadeias transitivas em [DEPENDENCIAS.md](DEPENDENCIAS.md).

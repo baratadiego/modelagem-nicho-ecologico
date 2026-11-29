@@ -42,4 +42,4 @@ O teste de etiquetas *cuvieri* aplica o P10 de referência a dois ajustes. O esc
 
 [Protocolo ODMAP e reprodução](../dados/metadados/paleoclima-v08.md)
 
-Se os dois GCMs concordarem sobre uma classe, verifique a diferença contínua e a área disponível nos dois mapas. A concordância pode coexistir com escores distintos. O estudo integrado a seguir usa esses diagnósticos para formular inferências limitadas sobre o tucano.
+Se os dois GCMs concordarem sobre uma classe, verifique a diferença contínua e a área disponível nos dois mapas. A concordância pode coexistir com escores distintos. A [parte sobre clima futuro](futuro-respostas.qmd) retoma a transferência com o mesmo ajuste. As reconstruções dão lugar a cenários, e o diagnóstico de cobertura continua necessário.

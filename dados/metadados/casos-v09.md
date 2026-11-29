@@ -1,6 +1,6 @@
 # Estudos de caso v0.9
 
-O [plano registrado antes da consulta](plano-casos-v09.md) define perguntas e condições para o ajuste. Consulte os capítulos 35 a 40 para a interpretação dos resultados. As decisões abaixo seguem os componentes de visão geral, dados, modelo, avaliação e previsão do ODMAP.
+O [plano registrado antes da consulta](plano-casos-v09.md) define perguntas e condições para o ajuste. Consulte os capítulos 41 a 46 da edição atual para a interpretação dos resultados. As decisões abaixo seguem os componentes de visão geral, dados, modelo, avaliação e previsão do ODMAP.
 
 ## Ocorrências e condições de uso
 

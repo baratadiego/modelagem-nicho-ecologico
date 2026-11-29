@@ -6,10 +6,11 @@ Uma floresta pode perder 120 km² de área classificada acima do corte em um set
 
 Classificamos a mesma célula com P10 em ambos os períodos. Estável acima indica escore no corte ou acima nos dois mapas. Ganho corresponde à passagem de abaixo para acima, e perda à transição inversa. Permanência abaixo completa a partição. A área comum é a soma das quatro classes. As áreas são calculadas em km² por célula, considerando sua geometria e latitude.
 
+<!-- exemplo-r: futuro-transicoes -->
 ```r
-source("scripts/R/futuro_v010.R")
+source("scripts/R/funcoes_didaticas.R", local = TRUE)
 # Células fictícias de áreas desiguais e uma célula sem previsão.
-a <- areas_futuras(c(.6,.2,.7,.4,.7), c(.2,.9,.7,.4,NA), .5,
+a <- resumir_areas_transicao(c(.6,.2,.7,.4,.7), c(.2,.9,.7,.4,NA), .5,
                    c(120,140,100,80,50))
 stopifnot(a$liquida == 20, a$comum == 440, a$excluida == 50)
 ```
@@ -22,7 +23,7 @@ O centroide de uma área binária pode deslocar-se porque houve perda em uma mar
 
 ## Interpretar as 27 combinações
 
-![Mudança líquida em M por horizonte, GCM e SSP, usando o P10 contemporâneo e clamping. A linha horizontal pontilhada marca mudança zero. As linhas ligam climatologias de vinte anos.](../figuras/graficos/futuro-areas.png){#fig-futuro-areas fig-alt="O MIROC6 e o IPSL têm mudança negativa nos três cenários. O MRI tem mudança positiva na maioria das combinações e negativa no SSP5-8.5 no fim do século."}
+![Mudança líquida em M por horizonte, GCM e SSP, usando BIO12 e BIO15, sem temperatura, com P10 contemporâneo e clamping. A linha horizontal pontilhada marca mudança zero. As linhas ligam climatologias de vinte anos.](../figuras/graficos/futuro-areas.png){#fig-futuro-areas fig-alt="O MIROC6 e o IPSL têm mudança negativa nos três cenários. O MRI tem mudança positiva na maioria das combinações e negativa no SSP5-8.5 no fim do século."}
 
 [Abrir o gráfico em resolução integral](../figuras/graficos/futuro-areas.png).
 
@@ -36,6 +37,8 @@ No MIROC6 desse período e SSP, em M houve ganho bruto de 52 mil km² e perda de
 
 A estabilidade acima do P10 mais a perda bruta reconstituem a área contemporânea classificada no corte ou acima. Em M, essa base é de 4.682.509 km² nos 27 pares. Para o MIROC6 no SSP2-4.5 ao fim do século, dividimos −260.729 km² pela base e multiplicamos por 100, obtendo −5,57%. Usar toda a área comum de M responderia a outra pergunta, a fração do território comparável representada pelo saldo.
 
+As porcentagens abaixo descrevem mudanças na área classificada pelo modelo de precipitação. Temperatura média, extremos térmicos e exposição ao calor ficaram fora da análise. Ganho de adequabilidade associada à chuva pode coincidir com aumento da exposição térmica. Os dois efeitos exigem dados e métodos distintos [@zurell2020; @freeman2018aves].
+
 | SSP em 2081–2100 | MIROC6 | MRI-ESM2-0 | IPSL-CM6A-LR |
 |:--|--:|--:|--:|
 | SSP1-2.6 | −3,39% | +0,60% | −2,76% |
@@ -48,8 +51,8 @@ No SSP2-4.5 de fim de século, a mudança média de BIO12 em M, ponderada pela �
 
 ### Onde os GCMs concordam
 
-![Contagem de GCMs no P10 ou acima, por SSP e horizonte, na janela ampla. Contorno ocre delimita M. Branco indica NoData para a comparação. Grade de 10′ e WGS 84.](../figuras/mapas/futuro-acordo.png){#fig-futuro-acordo fig-alt="Nove mapas em três linhas de SSP e três colunas de período. A escala comum vai de zero a três modelos. Cor ocre marca o contorno de M, e branco marca células sem comparação."}
+![Contagem de GCMs no P10 ou acima, por SSP e horizonte, na janela ampla, para o modelo de precipitação sem temperatura. Contorno ocre delimita M. Branco indica NoData para a comparação. Grade de 10′ e WGS 84.](../figuras/mapas/futuro-acordo.png){#fig-futuro-acordo fig-alt="Nove mapas em três linhas de SSP e três colunas de período. A escala comum vai de zero a três modelos. Cor ocre marca o contorno de M, e branco marca células sem comparação."}
 
 [Abrir o painel de concordância em resolução integral](../figuras/mapas/futuro-acordo.png).
 
-Na @fig-futuro-acordo, zero significa que todos os três escores ficaram abaixo do corte. Um ou dois indicam discordância de classificação. Três indicam que os modelos concordaram acima do corte. A contagem é calculada sobre as células previstas pelos três GCMs naquele SSP e horizonte. Compare com os mapas de transição para distinguir concordância futura de estabilidade entre presente e futuro. A contagem só descreve o conjunto de GCMs selecionado.
+Na @fig-futuro-acordo, zero significa que todos os três escores ficaram abaixo do corte. Um ou dois indicam discordância de classificação. Três indicam que os modelos concordaram acima do corte. A contagem é calculada sobre as células previstas pelos três GCMs naquele SSP e horizonte. Compare com os mapas de transição para distinguir concordância futura de estabilidade entre presente e futuro. A contagem só descreve o conjunto de GCMs selecionado. As 27 combinações cruzam apenas três GCMs com cenários e horizontes. Usamos a disponibilidade de dados e evidências de desempenho histórico para justificar a escolha. Não demonstramos que os três cobrem os extremos regionais do CMIP6 em precipitação ou temperatura. Para avaliar essa cobertura, seria necessário comparar as anomalias regionais com um conjunto mais amplo, sob a mesma referência e a mesma janela [@oneill2016; @monteverde2022].

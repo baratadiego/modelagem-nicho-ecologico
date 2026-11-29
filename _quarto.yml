@@ -3,6 +3,8 @@ project:
   resources:
     - scripts/automacao/laboratorios-conceituais.js
     - dados/metadados/futuro-v010.md
+    - dados/metadados/atividades-v0101.csv
+    - dados/metadados/figuras-v0101.csv
     - dados/metadados/atividades-v010.csv
     - dados/metadados/figuras-v010.csv
     - scripts/R/futuro_v010.R

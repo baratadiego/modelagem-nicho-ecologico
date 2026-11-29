@@ -20,7 +20,7 @@ if args.futuro:
 percurso = [
     ".Rprofile", "renv.lock", "renv/activate.R",
     "scripts/R/ambiente_v05.R", "scripts/R/modelagem_v06.R", "scripts/R/avaliacao_v07.R",
-    "scripts/R/funcoes_didaticas.R",
+    "scripts/R/funcoes_didaticas.R", "scripts/R/futuro_v010.R",
     "tests/verificar_v05.R", "tests/verificar_v06.R", "tests/verificar_v07.R",
 ]
 percurso.extend(p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "capitulos").glob("*.qmd"))

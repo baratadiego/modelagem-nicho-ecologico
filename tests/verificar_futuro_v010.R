@@ -10,14 +10,20 @@ stopifnot(a$liquida == 20, a$comum == 440, a$excluida == 50)
 d <- areas_futuras(atual, futuro, .5, rep(1, 5), c(TRUE, FALSE, TRUE, TRUE, FALSE))
 stopifnot(d$comum == 3, d$ganho == 0, d$perda == 1)
 
-for (nome in c("insumos", "mudancas")) {
-  arq <- paste0("capitulos/futuro-", nome, ".qmd")
-  linhas <- readLines(arq, encoding = "UTF-8")
-  inicio <- which(linhas == "```r")[1]
-  fim <- which(linhas == "```" & seq_along(linhas) > inicio)[1]
-  stopifnot(!anyNA(c(inicio, fim)))
-  eval(parse(text = linhas[seq.int(inicio + 1L, fim - 1L)]))
-}
+source("tests/ler_exemplo_r.R")
+exemplo <- new.env()
+eval(ler_exemplo_r("capitulos/futuro-insumos.qmd", "futuro-bioclim"), exemplo)
+eval(ler_exemplo_r("capitulos/futuro-mudancas.qmd", "futuro-transicoes"), exemplo)
+stopifnot(identical(exemplo$classificar_transicoes(atual, futuro, .5),
+                    transicao_futura(atual, futuro, .5)),
+          identical(exemplo$a, areas_futuras(atual, futuro, .5, c(120, 140, 100, 80, 50))),
+          identical(exemplo$resumir_areas_transicao(atual, futuro, .5, rep(1,5),
+                     c(TRUE, FALSE, TRUE, TRUE, FALSE)), d))
+
+# O roteiro de obtenção autorizada é conferido sem disparar a projeção real.
+guia <- ler_exemplo_r("capitulos/futuro-transferencia.qmd", "futuro-execucao")
+stopifnot(identical(guia[[1]], quote(source("scripts/R/futuro_v010.R"))),
+          identical(guia[[2]], quote(executar_futuro())), length(guia) == 2L)
 
 raiz <- "resultados/futuro-v010"
 ler <- function(n) read.csv(file.path(raiz, paste0(n, ".csv")))

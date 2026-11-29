@@ -1,26 +1,13 @@
 # Estado do projeto
 
-Atualizado em 28 de novembro de 2026. Este arquivo distingue trabalho executado de trabalho planejado.
+Atualizado em 29 de novembro de 2026. Este arquivo distingue trabalho executado de trabalho planejado.
 
-## Versão atual
+## Situação verificada
 
-0.10, em desenvolvimento na branch desenvolvimento/v0.10. A versão 0.9.1 foi aprovada e consolidada na main.
-
-
-## Capítulos concluídos
-
-A versão 0.6 consolidou os capítulos 1 a 20. O fluxo didático do Capítulo 4 foi executado e seu ajuste foi reproduzido com os arquivos exportados.
-
-## Capítulos aprovados pelo autor
-
-O autor aprovou a v0.9, com 40 capítulos, dois apêndices e resultados contemporâneos e paleoclimáticos. Essa versão está integrada à main.
-
-## Capítulos em desenvolvimento
-
-- O autor aprovou os capítulos-piloto 22 e 30 como referência. A aplicação às sete partes está documentada na matriz do PR #74 e segue em revisão.
-
-- Revisão científica, textual e gráfica dos capítulos existentes e preparação de materiais de reprodução externa no PR #74.
-
+- **v0.9.1 consolidada.** A revisão editorial do PR #74 foi aprovada e integrada. Os pilotos 22 e 30 foram adotados como referência.
+- **v0.10 consolidada.** Os 46 capítulos e dois apêndices foram aprovados. O PR #82 foi integrado em 7e2c6e16c262c3c20879075f9dcb244be0898ca5.
+- **v0.10.1 em revisão.** O PR #89 reúne a prova privada e o fechamento editorial. Os insumos e resultados científicos aprovados permanecem arquivados.
+- **Publicação 1.0 pendente.** A versão segue condicionada ao aceite editorial e às decisões de publicação abaixo.
 
 ## Orientação editorial e próximos marcos
 
@@ -34,7 +21,7 @@ O autor aprovou três níveis para uma referência acadêmica voltada à gradua�
 
 O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) orienta a comunicação visual das figuras autorais.
 
-## Pendências científicas
+## Limitações científicas
 
 - Para a aplicação paleo, validar paleolitorais com reconstrução independente e avaliar a compatibilidade do Último Interglacial. A cobertura exclusiva de uma fonte climática não resolve a condição terrestre ou a ocupação histórica.
 
@@ -53,7 +40,7 @@ O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) o
 - A base v0.3 está no repositório privado. A validação HTML é executada para Pull Requests em `.github/workflows/validar.yml`. GitHub Pages tem acionamento manual e exige configuração separada.
 - Completar `CITATION.cff` quando autoria for aprovada; o arquivo atual é provisório e não contém autor.
 
-## Modelagens executadas
+## Histórico de modelagens executadas
 
 - Fechamento do PR #66. Sensibilidade do cigano ao fundo equatoriano com 30 presenças, mesmas partições e sementes e controle regional com tamanhos pareados. AUC média de 0,482 e 0,465 para clima e clima mais rio no Equador, ante 0,634 e 0,623 no controle regional. O desenho informa sensibilidade ao domínio e não controla esforço.
 
@@ -71,7 +58,7 @@ Quatro modelos exploratórios maxnet para *Ramphastos tucanus* com 119 localidad
 
 - v0.7: quatro configurações maxnet no cenário fictício, com ENMeval 2.0.6 e setor leste reservado. Escolha exploratória L com regularização 1. As amostras CC0 e histórica ficaram fora do ajuste.
 
-## Testes realizados
+## Histórico de testes realizados
 
 - Consolidação do livro-texto no PR #74. O teste executou literalmente o bloco de métricas do capítulo 22, com AUC 0,625 e omissão 0,5. A interface de harmonização reproduziu 88 mm no exemplo de razão mensal. A revisão dos capítulos prioritários está registrada na matriz. A revisão integral continua aberta.
 
@@ -137,11 +124,13 @@ Resultados históricos da v0.3:
 - A avaliação utilizou clamping, mas o módulo Map Prediction aplica `clamp = FALSE` ao gerar o mapa maxnet. O script de verificação e o relatório registram a diferença.
 - Preservar dados originais e capturas originais; não publicar rasters grandes no GitHub.
 
-## Próximas tarefas
+## Decisões do autor e publicação
 
-1. Submeter a prova HTML privada e os materiais complementares à revisão independente do PR #74.
-2. Conferir as práticas com dependências externas, a pertinência das fontes e as condições dos produtos derivados. A obtenção de um novo DWCA com DOI só é necessária para uma nova análise que o utilize.
-3. Definir autoria, licença e termos de disponibilização do livro e dos dados. Submeter a versão consolidada à aprovação do autor antes do merge.
+1. Aprovar a prova e os materiais do PR #89 e encaminhar a capa definitiva. A direção visual registrada prevê fundo creme, curvas topográficas, camadas cartográficas e uma única silhueta de passeriforme. Enquanto o arquivo não for aprovado, a capa provisória permanece em uso.
+2. Confirmar autoria, afiliações, créditos, agradecimentos, expediente e citação. Decidir licenças do texto, código e materiais. Registrar direitos de publicação e redistribuição por produto.
+3. Autorizar separadamente as provas PDF e EPUB e a publicação. Definir ficha catalográfica, ISBN, DOI e canal de distribuição.
+
+A execução de uma análise térmica exploratória é separada da edição. O protocolo aguarda avaliação e não condiciona o fechamento editorial.
 
 ## Política de compilação vigente
 
@@ -166,3 +155,13 @@ A prova HTML de 52 páginas passou nos testes locais de navegação e legibilida
 ## Primeira revisão do PR #82
 
 Confirmadas as 27 combinações e os hashes congelados. As máscaras foram comparadas célula a célula e as 22 lacunas em M correspondem à ausência dos doze meses futuros. Acrescentados percentuais sobre a área contemporânea no P10 ou acima, contrastes de BIO12 e BIO15, painel de concordância e atividade em R padrão. O modelo e as previsões arquivadas foram preservados.
+
+## Fechamento editorial v0.10.1
+
+O desenvolvimento científico dos 46 capítulos e apêndices está encerrado. A prova privada reorganiza a orientação ao leitor e os materiais, corrige as remissões afetadas pela Parte VII e mantém os resultados. Consulte o [relatório final](REVISAO-v0.10.1.md) e a [matriz de direitos](dados/metadados/direitos-v0101.md) para as decisões de liberação. A publicação e as exportações ainda dependem de autorização.
+
+A prova HTML local e os quatro roteiros do ZIP extraído passaram. A restauração do renv sem cache permanece pendente por falha de download no bootstrap. A verificação opcional do instantâneo v0.9 encontrou uma pasta histórica incompleta. Os testes das tabelas agregadas passaram sem essa pasta, e a edição não alterou os resultados.
+
+### Complementação do PR #89
+
+Os capítulos 38 e 39 explicitam que BIO12 e BIO15 descrevem adequabilidade associada à precipitação e que temperatura ficou fora do ajuste. A cobertura dos extremos do CMIP6 por três GCMs não foi demonstrada. O protocolo térmico propõe teste separado, autorizado e com P10 próprio. Os exemplos didáticos foram executados por marcadores únicos, inclusive testes por ausência e duplicação. A restauração sem cache e a auditoria opcional do instantâneo histórico v0.9 mantêm os bloqueios documentados.

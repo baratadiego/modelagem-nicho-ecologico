@@ -27,3 +27,20 @@ calcular_omissao <- function(presencas, limiar) {
             length(limiar) == 1L, is.finite(limiar))
   mean(presencas < limiar)
 }
+
+# Preditor linear mais a entropia, na escala usada para projeção.
+# Retorna o escore na escala cloglog, preservando posições e nomes.
+transformar_cloglog <- function(eta_com_entropia) -expm1(-exp(eta_com_entropia))
+
+source("scripts/R/futuro_v010.R", local = TRUE)
+# Vetores alinhados de escores e corte comum. Classes: 0 abaixo, 1 ganho,
+# 2 perda, 3 acima em ambos; NA indica ausência de comparação.
+classificar_transicoes <- function(presente, futuro, limiar) {
+  transicao_futura(presente, futuro, limiar)
+}
+# km2 contém a área de cada célula. dominio é um vetor lógico opcional.
+# Retorna uma linha em km² com cobertura, classes e saldo.
+resumir_areas_transicao <- function(presente, futuro, limiar, km2,
+                                   dominio = rep(TRUE, length(km2))) {
+  areas_futuras(presente, futuro, limiar, km2, dominio)
+}

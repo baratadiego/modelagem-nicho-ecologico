@@ -54,6 +54,7 @@ em que $\ell$ é a log-verossimilhança, $k$ é o número de parâmetros usado p
 
 A primeira parte reproduz a área sob a curva e a omissão com os escores fictícios. A segunda usa os rótulos observados do exemplo probabilístico. Mantemos as duas entradas separadas para que fique explícito o que cada denominador representa.
 
+<!-- exemplo-r: metricas-roc -->
 ```r
 source("scripts/R/funcoes_didaticas.R", local = TRUE)
 escores_p <- c(.3, .8)

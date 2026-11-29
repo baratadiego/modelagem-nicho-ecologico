@@ -1,5 +1,8 @@
 # Planejamento e critérios de viabilidade dos estudos v0.9
 
+
+**Nota de numeração.** Nesta revisão histórica, os estudos de caso são citados como capítulos 35–40. Após a inserção da Parte VII na v0.10, correspondem aos capítulos 41–46, na mesma ordem e com os caminhos preservados. A correspondência está em CONTRIBUTING.md.
+
 O objetivo é aprender com desenhos distintos. Contagens do GBIF indicam disponibilidade de registros no índice. Duplicação, concentração e condições de uso são verificadas separadamente. Não há tamanho mínimo universal. Ajustes dependem de compatibilidade entre a pergunta, a escala e as unidades espaciais ou temporais disponíveis para treinamento e teste.
 
 | Candidato | Pergunta e hipótese | Insumos e desenho | Critério de viabilidade |

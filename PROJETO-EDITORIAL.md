@@ -33,6 +33,7 @@ O guia adotado desde a v0.7.1 especifica painéis identificados por A/B/C, tipog
 | v0.9 | Estudos de caso com perguntas, desenho e resultados rastreáveis. Cada caso ensina um problema distinto. A triagem anterior ao ajuste estabelece se a amostra, a resolução dos preditores e o esforço permitem responder à pergunta. Quando o desenho for inviável, apresentar evidência da triagem e condições para retomada, com proteção das localidades sensíveis. |
 | v0.9.1 | Revisão científica e gráfica integral com o guia v0.7.1. Conferir referências, limitações, licenças, autoria, acessibilidade e HTML, PDF e EPUB na revisão final autorizada. Preparar a lista de publicação. Issue #47. |
 | v0.10 | Transferência para climas futuros com CMIP6, avaliação de suporte, transições espaciais e interpretação para conservação. Seis capítulos novos antes dos estudos de caso. Issues #75–81. |
+| v0.10.1 | Fechamento dos 46 capítulos e apêndices, prova privada, materiais, créditos, revisão e checklist de publicação. Issues #83–88. |
 | v1.0 | Publicação após aprovação científica, gráfica e editorial do autor. |
 
 O [relatório editorial da v0.9.1](REVISAO-v0.9.1.md) concentra a matriz dos capítulos, a situação da reprodutibilidade e os bloqueios de publicação. A preparação editorial usa o HTML como prova inicial. A geração de provas em PDF e EPUB depende de autorização explícita.
@@ -70,3 +71,5 @@ A prévia de desenvolvimento e a validação normal de pull requests usam HTML. 
 ## Diretriz de comunicação visual da v0.9.1
 
 A revisão gráfica parte do [inventário prioritário](figuras/INVENTARIO-PRIORITARIO-v091.md). Figuras existentes, tabelas e exercícios sustentam a decisão de preservar, complementar ou criar uma representação. Laboratórios conceituais curtos podem complementar o HTML quando variar os parâmetros ajuda a interpretar o método. As contas resolvidas ficam no corpo do capítulo para leitura offline, sem JavaScript e nas edições de fluxo estático.
+
+A prova v0.10.1 mantém a capa e a folha de rosto como propostas. O [relatório de fechamento](REVISAO-v0.10.1.md) separa aceite editorial, decisões autorais, direitos e a exportação final. A versão de publicação será definida somente após a aprovação da obra e das permissões por produto.

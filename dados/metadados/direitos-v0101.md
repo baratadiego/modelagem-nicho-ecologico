@@ -1,0 +1,45 @@
+# Direitos de publicação por produto
+
+Matriz de liberação da v0.10.1. Cada linha indica a destinação editorial proposta. A prova privada e o repositório privado têm um regime de acesso distinto da edição pública.
+
+| Produto | Licença, uso comercial e atribuição | Redistribuição e decisão pendente |
+|:--|:--|:--|
+| Ocorrências GBIF CC0 do exercício | CC0 permite uso comercial e redistribuição, com citação do conjunto, provedor e consulta como prática científica. [Condições GBIF](https://www.gbif.org/terms/data-user) | Confirmar seleção por registro, citar os provedores e conferir tratamento de localidades. |
+| Respostas GBIF paginadas dos casos, ocorrências históricas e identificadores associados | CC0, CC BY ou CC BY-NC conforme provedor. CC BY exige atribuição. CC BY-NC limita o uso comercial. [Orientação GBIF](https://training.gbif.org/en/data-use/gbif-mediated-data-principles) | Dados brutos e identificadores retirados da entrega. Conferir agregações, atribuições e licenças na proveniência de cada caso antes de publicar. Coordenadas sensíveis permanecem protegidas. |
+| EBD e outras saídas eBird | Acesso condicionado ao produto e ao pedido. Produtos EBD, API e Status and Trends têm condições próprias. [Cornell Lab](https://science.ebird.org/en/use-ebird-data/download-ebird-data-products) | O texto descreve a obtenção. A presença de registros redistribuídos pelo GBIF deve seguir a licença do respectivo conjunto. Evitar redistribuição do EBD sem permissão aplicável. |
+| GeoTIFF WorldClim 2.1 contemporâneo, mensal e bioclimático | Uso acadêmico e não comercial. Redistribuição e uso comercial exigem permissão. Citar WorldClim/Fick e Hijmans. [Condições WorldClim](https://worldclim.org/about.html) | Oferecer receita de obtenção. Confirmar autorização para a edição do livro e o depósito de derivados junto a info@worldclim.org. |
+| GeoTIFF paleoclimático WorldClim 1.4, ponte mensal e máscaras derivadas | Termos WorldClim e condições da reconstrução específica, com crédito aos GCMs, épocas e fontes. [Catálogo paleo](https://worldclim.org/data/v1.4/paleo1.4.html) | Rasters e ponte harmonizada fora dos pacotes. PaleoClim e CHELSA-TraCE21k são discutidos como fontes e não fornecem rasters nesta edição. |
+| GeoTIFF futuro WorldClim 2.1 CMIP6 | Termos WorldClim aplicam-se ao produto reduzido de escala. O arquivo CMIP6 original tem termos e regras de citação próprios. Creditar WorldClim, WCRP e centros dos GCMs. [CMIP6](https://pcmdi.llnl.gov/CMIP6/TermsOfUse/) | Usar manifesto com URLs e hashes. Confirmar a permissão de redistribuição por produto com os provedores. |
+| Limites e rios Natural Earth | Dados em domínio público, inclusive para uso comercial. Manter crédito Made with Natural Earth por rastreabilidade. [Termos Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) | Conferir versão no protocolo. A atribuição cartográfica não libera outras camadas no mesmo mapa. |
+| Limites do pacote R maps | Pacote GPL-2. Conservar licença se distribuir o pacote e verificar dados da base world separadamente. [CRAN maps](https://cran.r-project.org/package=maps) | Acompanham a prova apenas os mapas compostos. Registrar pacote, versão e base. |
+| RESOLVE Ecoregions 2017, geometria de M | CC BY 4.0 no catálogo, incluindo uso comercial com atribuição. Citar Dinerstein et al. e indicar transformação. [Catálogo RESOLVE](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017) | Verificar arquivo efetivamente usado e distinguir limite derivado de máscara climática suprida por outra fonte. |
+| HydroRIVERS, distância à rede e mapa do cigano | Uso científico, educacional e comercial sujeito à licença HydroSHEDS. Citar Lehner e Grill e incluir o aviso de atribuição obrigatório do Exhibit B na documentação ou nos metadados do derivado. [HydroRIVERS e licença](https://www.hydrosheds.org/products/hydrorivers) | Distribuição da camada e de derivados geográficos depende da conferência da licença e da atribuição final. |
+| Capturas Wallace e MaxEnt Java | Capturas autênticas produzidas no projeto. Creditar os softwares, a versão e as camadas visíveis, incluindo o provedor do mapa-base. | Conferir os direitos da interface, a atribuição do mapa-base e a exposição de coordenadas em cada captura. |
+| Capa, diagramas, figuras didáticas e fotografias | Capa e diagramas autorais. Uma eventual fotografia exige autorização e crédito próprios. | Aprovar autoria visual e licença. Qualquer inclusão futura de fotografia depende de comprovação de direitos por arquivo. |
+| Figuras de resultados, tabelas e produtos derivados | A composição é autoral. Termos dos insumos e do produto derivado precisam ser examinados separadamente. Crédito ao estudo, dados, software e bases. | Mapas em PNG e tabelas agregadas constam da prova privada. Conferir direitos da edição pública, especialmente para WorldClim e tabelas que possam expor ocorrências. |
+| RDS, máscaras, rasters previstos e instantâneos | Objetos científicos congelados ligados às fontes, insumos e condições de acesso. | Mantidos em pasta privada. Qualquer depósito externo exige autorização por produto e revisão de sensibilidade. |
+| Texto, scripts, pacote de práticas e dependências | Autoria e licenças da obra, código e materiais a confirmar. Pacotes e Java conservam suas licenças. | Distribuir as práticas somente após aprovação das licenças do texto e código. JAR e arquivos de pacotes não acompanham a prova. |
+
+O checklist autoral deve registrar responsável, evidência escrita e alcance da permissão, incluindo formatos, distribuição online e eventual uso comercial. Uma decisão sobre a licença do texto precisa indicar as exceções de terceiros.
+
+A [lista por arquivo](produtos-v0101.csv) liga as figuras renderizadas, as tabelas versionadas dos estudos e os scripts à condição editorial de liberação. Para mapas compostos, veja também a proveniência específica em cada capítulo. A lista não é uma autorização de publicação.
+
+## Opções a decidir pelo autor
+
+| Produto sob titularidade confirmada | Opção | Efeito editorial |
+|:--|:--|:--|
+| Texto e figuras integralmente autorais | CC BY 4.0 | Permite reuso e adaptação, inclusive comercial, com atribuição, indicação de alterações e link à licença. [Texto legal](https://creativecommons.org/licenses/by/4.0/legalcode.en) |
+| Texto e figuras integralmente autorais | CC BY-NC 4.0 | Permite reuso e adaptação não comerciais com atribuição, indicação de alterações e link à licença. Uso comercial requer autorização separada. [Texto legal](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en) |
+| Código de autoria confirmada | MIT | Permite uso, modificação e distribuição, inclusive comercial, preservando o aviso de copyright e a licença. Pacotes e código de terceiros mantêm seus termos. [Texto da licença](https://opensource.org/license/mit) |
+
+O autor deverá decidir também como tratar traduções, derivados e arquivos com direitos mistos. Registre no expediente as exclusões da licença da obra, incluindo mapas, capturas, fontes de dados e outros materiais cujos termos sejam específicos. As opções acima aguardam decisão.
+
+## Principais entregáveis científicos e atribuições
+
+| Produto na prova privada | Proveniência e crédito | Condição para a edição pública |
+|:--|:--|:--|
+| Mapas e tabelas do tucano contemporâneo, incluindo os dois apêndices | Registros de provedores GBIF documentados nos protocolos, WorldClim 2.1 (Fick e Hijmans) e Natural Earth quando usado. Citar a consulta ou DOI existente e cada provedor aplicável. | Confirmar condições do agregado antes de publicar. Conservar RDS, máscaras executáveis e instantâneos em acesso controlado. [Caso ampliado](caso-ampliado-v071.md) |
+| Mapas de transferência paleoclimática e tabelas de estabilidade | WorldClim 1.4/2.1, CCSM4 e MIROC-ESM, cartografia Natural Earth. Identificar o clima atual usado para harmonização. | Confirmar escopo de publicação dos derivados e as condições de cada reconstrução. [Protocolo paleoclimático](paleoclima-v08.md) |
+| Painéis futuro-tucano e futuro-acordo e tabelas futuras de áreas e concordância | WorldClim 2.1 CMIP6, WCRP, centros de MIROC6, MRI-ESM2-0 e IPSL-CM6A-LR, Natural Earth e pacote maps. As figuras são composições do projeto. | Confirmar permissão para a edição e atribuição dos modelos. O compromisso de transparência é oferecer URLs e hashes sem redistribuir rasters. [Protocolo futuro](futuro-v010.md) |
+| Mapas de contraste do galo-da-serra e do cigano | Provedores GBIF, WorldClim, Natural Earth e RESOLVE conforme o estudo. No cigano, HydroRIVERS v1 e Lehner–Grill, com aviso HydroSHEDS/WWF para derivados. | Conferir licenças por conjunto, condições do derivado e aplicação do aviso no produto final. [Auditoria dos estudos](revisao-v09.md) |
+| Diagnóstico da harpia e calendário da tesourinha | Registros mediados pelo GBIF, apresentados como agregados. As figuras não contêm arquivo de localidades. | Conferir atribuição e risco de identificação pela agregação. Preservar a proteção das localidades da harpia. [Protocolo dos estudos](casos-v09.md) |

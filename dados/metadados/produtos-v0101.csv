@@ -1,0 +1,228 @@
+arquivo,produto,condicao_de_liberacao
+figuras/capa-revisao.svg,capa proposta,autoria visual e licença a confirmar
+figuras/diagramas/cap01-fluxo.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/cap02-bam.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/cap02-espacos.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/cap02-nichos.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/cap04-filtros.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/cap11-recorte-mascara.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/cap15-fluxo.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/cap21-avaliacao.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/cap28-reducao-escala.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/cap30-transferencia.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/cap31-suporte.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/futuro-desenho.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/diagramas/futuro-linha-temporal.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/graficos/cap04-modelos.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/cap08-grades-cc0.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/cap10-perfis.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/graficos/cap13-correlacao.png,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/graficos/cap14-background.png,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/graficos/cap16-massas.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/graficos/cap19-comparacao.png,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/graficos/cap19-formas.png,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/graficos/cap19-generalizacao.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/graficos/cap20-curvas.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/cap22-roc.svg,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/graficos/cap30-discordancia.svg,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/caso-ampliado-v071-fig1.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/caso-ampliado-v071-fig2.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/caso-ampliado-v071-fig3.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/caso-v071-fig1.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/caso-v071-fig2.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/caso-v071-fig3.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/futuro-areas.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/revisao-v09-harpia.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/revisao-v09-hoazin.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/revisao-v09-rupicola.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/graficos/revisao-v09-tyrannus.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/cap04-adequabilidade.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/cap07-limpeza-cc0.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/cap07-limpeza.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/cap11-grade.png,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/mapas/cap12-m.png,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/mapas/cap14-distribuicao.png,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/mapas/cap20-clamping.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/cap20-mapa.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/cap23-particoes.png,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/mapas/cap25-limiares.png,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/mapas/cap26-incerteza.png,imagem da prova,"figuras autorais; conferir atribuição, composição e licença"
+figuras/mapas/futuro-acordo.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/futuro-tucano.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/paleoclima-v08-fig1.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/paleoclima-v08-fig2.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/paleoclima-v08-fig3.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/paleoclima-v08-fig4.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/paleoclima-v08-fig5.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+figuras/mapas/paleoclima-v08-fig6.png,imagem da prova,composição autoral e camadas de origem; conferir termos por estudo
+resultados/caso-ampliado-v071/alertas-sobrepostos.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/auditoria-ecorregioes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/auditoria-fluxo.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/auditoria-taxonomia.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/calibracao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/checagem-atipicos.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/checagem-clamping.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/cobertura.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/colinearidade.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/comparacao-reservada-java.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/comparacao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/flags-estabelecimento.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/fontes-retidas.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/integridade-blocos.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/limiares.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/manifesto-contemporaneo.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/mascara-refit.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/maxent-java.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/metricas-blocos.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/novidade.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/parametros.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/particoes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/reservado.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/sensibilidade-atipicos.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/sensibilidade-blocos-latitude.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/sensibilidade.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/teste-contemporaneo.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/variacao-fundo.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-ampliado-v071/zonas.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/auditoria-configuracoes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/auditoria-refit.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/avaliacao-mascara-unificada.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/avaliacao-por-bloco.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/calibracao-mascara-unificada.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/calibracao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/cobertura.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/contagens.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/correlacoes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/desenho.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/diagnostico-espacial.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/dominio-alternativo.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/dominio-ecorregioes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/gbif-atribuicoes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/gbif-celulas-pais-ano.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/gbif-clima-conjunto.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/gbif-comparacao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/gbif-ecorregioes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/gbif-fontes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/gbif-indicadores.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/gbif-licencas.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/gbif-paginas.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/gbif-pais-ano.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/gbif-taxonomia.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/licencas.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/maxent-java.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/novidade.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/presencas-por-bloco.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/sensibilidade-fundo-controlado.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/sensibilidade.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/caso-v071/supressao-figura.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/casos-v09/hoazin-paises.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/casos-v09/manifesto-gbif.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/casos-v09/rupicola-avaliacao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/casos-v09/rupicola-cobertura.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/casos-v09/rupicola-filtros.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/casos-v09/rupicola-fontes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/casos-v09/rupicola-sensibilidade.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/casos-v09/tyrannus-meses.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/casos-v09/viabilidade.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/futuro-v010/acordo.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/futuro-v010/areas.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/futuro-v010/auditoria-cobertura.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/futuro-v010/diagnosticos.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/futuro-v010/fontes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/futuro-v010/mudanca-percentual.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/futuro-v010/reproducao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/acordo.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/areas.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/auditoria-bioclim.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/diagnosticos.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/fontes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/formulas-bio15.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/manifesto-produtos.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/reproducao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/revisao-acordo.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/revisao-amortecimento.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/revisao-causas-harmonizacao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/revisao-estabilidade.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/revisao-razoes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/revisao-transicoes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/paleoclima-v08/sensibilidade-rotulo.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/hoazin-declarada-avaliacao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/hoazin-declarada-blocos.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/hoazin-equador-avaliacao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/hoazin-equador-faixas.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/hoazin-fontes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/hoazin-precisao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/hoazin-regional-pareado-avaliacao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/hoazin-status.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/manifesto.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/publicadores.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/rupicola-ampliada-avaliacao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/rupicola-ampliada-blocos.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/rupicola-declarada-avaliacao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/rupicola-declarada-blocos.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/rupicola-fontes.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/rupicola-precisao.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+resultados/revisao-v09/rupicola-status.csv,tabela ou manifesto,"conferir agregação, atribuição e condições de dados dos protocolos"
+screenshots/anotadas/cap17/01-relatorio.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/cap17/02-parametros.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/cap17/03-interface.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/wallace-01.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/wallace-02.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/wallace-03.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/wallace-04.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/wallace-05.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/wallace-06.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/wallace-07.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/wallace-08.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/wallace-09.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+screenshots/anotadas/wallace-10.png,imagem da prova,captura de interface; revisar fonte cartográfica e conteúdo visível
+scripts/MaxEnt/caso-ampliado-v071.ps1,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/MaxEnt/caso-v071.ps1,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/ambiente_v05.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/auditar_ampliacao_v071.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/auditar_futuro_v010.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/auditar_gbif.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/avaliacao_v07.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/caso_ampliado_v071.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/caso_v071.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/casos_v09.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/conferir_ampliado_v071.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/consultar_cap06.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/dados_cap04.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/encerrar_ampliado_v071.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/fechamento_v09.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/figuras_ampliado_v071.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/figuras_cap04.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/figuras_casos_v09.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/figuras_futuro_v010.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/figuras_paleoclima_v08.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/figuras_revisao_v09.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/figuras_v071.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/funcoes_didaticas.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/futuro_v010.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/limpar_cap07.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/modelagem_v06.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/paleoclima_v08.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/praticar_cap08.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/preparar_cap04.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/revisao_v09.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/revisar_cap04.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/revisar_paleoclima_v08.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/R/verificar_cap04.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/Wallace/iniciar_wallace.R,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/anotar_cap04.js,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/atribuir_gbif_v071.js,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/cartografia_v071.ps1,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/conferir_figuras_v091.js,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/diagramas_v031.js,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/empacotar_v091.py,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/executar_cap04.js,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/gbif_v071.js,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/inventario_v091.py,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/laboratorios-conceituais.js,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/obter_futuro_v010.ps1,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/obter_paleoclima_v08.ps1,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/obter_revisao_v09.ps1,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/obter_rupicola_v09.ps1,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/verificar_wallace.js,código,licença e autoria do código pendentes; dependências têm licenças próprias
+scripts/automacao/viabilidade_v09.ps1,código,licença e autoria do código pendentes; dependências têm licenças próprias

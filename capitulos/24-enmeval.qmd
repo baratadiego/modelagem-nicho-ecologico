@@ -61,7 +61,7 @@ write.csv(escolha, file.path(saida, "cap24-selecao.csv"), row.names = FALSE)
 saveRDS(escolhido, file.path(saida, "cap24-modelo.rds"))
 ```
 
-As métricas por bloco mostram heterogeneidade que a média esconde. O AICc aqui compara ajustes completos do domínio interno, com a mesma grade e presenças. Falhas ou valores indefinidos permanecem na tabela exportada. Se uma configuração falhar sistematicamente, investigue a estrutura do treino antes de interpretar sua exclusão. O resultado escolhido foi refitado pelo ENMeval nos dados internos. O teste reservado ainda não foi usado para decidir hiperparâmetros. No Wallace histórico, os critérios do Capítulo 4 responderam a outro desenho.
+As métricas por bloco mostram heterogeneidade que a média esconde. O AICc aqui compara ajustes completos do domínio interno, com a mesma grade e presenças. Falhas ou valores indefinidos permanecem na tabela exportada. Se uma configuração falhar sistematicamente, investigue a estrutura do treino antes de interpretar sua exclusão. O resultado escolhido foi ajustado novamente pelo ENMeval nos dados internos. O teste reservado ainda não foi usado para decidir hiperparâmetros. No Wallace histórico, os critérios do Capítulo 4 responderam a outro desenho.
 
 Na execução registrada, as quatro combinações tiveram métricas válidas nos quatro blocos, omissão média P10 de 0,125, dois termos ativos e AICc dentro da faixa de duas unidades. O desempate documentado selecionou `fc.L_rm.1`, com AUC interna média de 0,725. A maior AUC interna foi de `fc.LQ_rm.2`, cerca de 0,726. As classes permitidas não se traduziram em mais termos ativos.
 

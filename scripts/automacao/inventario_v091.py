@@ -79,5 +79,5 @@ def inventariar(versao):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--versao", default="v091", choices=["v091", "v010"])
+    parser.add_argument("--versao", default="v091", choices=["v091", "v010", "v0101"])
     inventariar(parser.parse_args().versao)

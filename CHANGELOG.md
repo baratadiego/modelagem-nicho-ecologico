@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.10.1 em revisão
+
+- Complementação do PR #89. Explicitados os limites térmicos e a seleção dos GCMs. Acrescentados protocolo exploratório, interfaces didáticas com testes por identificador e quadro de direitos.
+- Preparada a prova privada integrada dos 46 capítulos e apêndices, com remissões atualizadas, guia de práticas, inventários e matriz de direitos.
+- Ajustadas a continuidade entre paleoclima, clima futuro e o caso do tucano. Os resultados científicos foram preservados.
+
 ## 0.10 em revisão
 
 - Revisão do PR #82. Aquisição convencional com manifesto congelado, auditoria espacial das máscaras, mudanças percentuais, painel de concordância 3 × 3 e atividade autocontida.
