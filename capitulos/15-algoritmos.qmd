@@ -26,6 +26,29 @@ Na @fig-cap15-fluxo, a seta para dados de avaliação e a seta para a grade repr
 
 Na sessão do [Wallace](04-primeiro-modelo.qmd), esse encadeamento aparece na passagem das partições para o ajuste e a avaliação. A interface organiza as operações. O leitor ainda precisa decidir que observações entram em cada etapa e que contraste justifica a interpretação.
 
+## Por que este livro usa um único algoritmo
+
+As comparações mais amplas entre métodos não apontam um vencedor universal. Elith e colaboradores compararam 16 métodos em 226 espécies de seis regiões, ajustando com presenças e avaliando com dados independentes de presença-ausência. Os métodos então novos superaram os tradicionais de forma consistente [@elith2006]. A reanálise dos mesmos dados, com práticas atualizadas, mostrou que **o modo de ajustar importa** tanto quanto o algoritmo. MaxEnt e árvores de regressão impulsionadas (BRT) continuaram entre os melhores, assim como uma Random Forest configurada para muitas células de fundo [@valavi2022].
+
+Um **modelo de consenso** (*ensemble*) combina as previsões de vários algoritmos para que a incerteza entre eles apareça na projeção [@araujo2007ensemble]. Na mesma reanálise, o melhor resultado foi um consenso de modelos individuais bem ajustados, mas consensos montados com parâmetros padrão não superaram modelos isolados de desempenho mediano [@valavi2022]. Uma revisão de 224 estudos que usaram o BIOMOD não pôde tirar conclusões quantitativas fortes sobre o desempenho dos consensos, porque os artigos raramente relatavam o necessário [@hao2019ensembles].
+
+Este livro acompanha um único algoritmo por três razões didáticas. O MaxEnt trabalha com presença e fundo, que é o tipo de dado mais comum para aves neotropicais. Sua regularização permite discutir complexidade com um parâmetro interpretável. E, com uma única função, cada diferença entre épocas pode ser atribuída ao clima, e não à troca de método. Isso não torna os outros algoritmos piores. Num estudo próprio, compare alternativas ajustadas com o mesmo cuidado e relate a divergência entre elas como mais um componente da incerteza (veja o [capítulo de incerteza](26-incerteza.qmd)). O [apêndice de pacotes](apendice-pacotes-r.qmd) indica ferramentas para isso.
+
+O exemplo fictício abaixo mostra o que a média de um consenso esconde. Três modelos concordam na primeira célula e divergem na terceira, mas a média dessa célula é intermediária e parece tão confiável quanto as outras.
+
+<!-- exemplo-r: consenso-divergencia -->
+```r
+# Escores fictícios de três modelos para quatro células.
+escores <- rbind(glm    = c(.80, .55, .20, .60),
+                 maxent = c(.82, .60, .75, .58),
+                 rf     = c(.78, .50, .45, .62))
+consenso <- colMeans(escores)
+amplitude <- apply(escores, 2, function(x) diff(range(x)))
+print(round(rbind(consenso, amplitude), 2))
+```
+
+Relate a média e a amplitude juntas. Uma célula com consenso de 0,47 e amplitude de 0,55 pede cautela muito maior que outra com média semelhante e amplitude pequena.
+
 ## Ajustar uma relação em dados fictícios
 
 ```r

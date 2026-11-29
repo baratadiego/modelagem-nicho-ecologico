@@ -30,6 +30,24 @@ O caso do cigano mostra outra forma de dependência do domínio. A distância ao
 
 A harpia e a tesourinha mostram como o objetivo redefine a unidade amostral. Uma pergunta sobre reprodução da harpia requer evidência de reprodução, datas compatíveis com a cobertura florestal e formas de relatar resultados que protejam os ninhos. Na tesourinha, misturar fases sazonais e coortes produz uma combinação de padrões populacionais. Uma pergunta sobre sazonalidade pode ser examinada com coortes comparáveis por fase. Inferir deslocamentos de indivíduos requer séries identificadas por indivíduo. Em ambos os casos, o diagnóstico de viabilidade ajuda a formular quais observações adicionais tornariam a inferência possível.
 
+## O que é geral e o que é do tucano
+
+O tucano acompanhou o livro inteiro para que cada etapa nova fosse comparada com as anteriores. Ao planejar o seu estudo, separe o raciocínio, que vale para qualquer modelo, das escolhas feitas para esta espécie e esta pergunta.
+
+| Etapa | Vale para qualquer modelo | Escolha do estudo do tucano |
+|:--|:--|:--|
+| Pergunta | Definir fenômeno, região e período antes de reunir dados. | Adequabilidade climática de *R. tucanus* em sentido amplo nas florestas úmidas. |
+| Registros | Auditar táxon, coordenadas, incerteza e esforço; documentar filtros. | Registros mediados pelo GBIF de 2001–2025, incerteza informada de 1–5 km, uma presença por célula de 10′. |
+| Área acessível (M) | Declarar M como hipótese de acessibilidade e testar sua influência. | Ecorregiões amazônicas e guianenses, com bordas de transição. |
+| Preditores | Ligar cada variável a uma hipótese, controlar redundância e manter a definição estável. | Apenas BIO12 e BIO15, pela pergunta sobre chuva e pelo menor risco de extrapolação. |
+| Algoritmo e complexidade | Comparar configurações com dados retidos e justificar o critério. | maxnet linear com regularização 2, escolhido pela menor omissão no pior bloco. |
+| Avaliação | Reter dados com a separação espacial da pergunta. | Blocos de oeste a leste e um setor reservado. |
+| Limiar | Escolher pelo custo de cada erro e relatar a sensibilidade. | P10 congelado antes de abrir o setor reservado. |
+| Transferência | Manter as definições das variáveis e diagnosticar a novidade ambiental. | Chuva harmonizada entre WorldClim 1.4 e 2.1, dois GCMs no passado e três GCMs × três SSPs no futuro. |
+| Relato | Documentar as decisões com o ODMAP e tornar os insumos rastreáveis. | Protocolos, manifestos e hashes no repositório. |
+
+Os demais estudos mostram o que acontece quando a escolha da segunda coluna muda: outra M no galo-da-serra, outro preditor no cigano e outra unidade amostral na harpia e na tesourinha.
+
 ## Planeje uma investigação
 
 Compare dois dos estudos apresentados e identifique uma decisão de desenho que mudaria de significado entre eles. Use esse contraste como ponto de partida para o seu plano. Escolha uma ave neotropical e escreva uma pergunta que indique o fenômeno, a região e o período. Especifique que registro representa o fenômeno e quais processos podem determinar onde ele foi coletado. Descreva uma hipótese de M e explique como o background representará a disponibilidade relevante. Escolha um teste compatível com a distância ou a mudança ambiental em que pretende aplicar o modelo. Antes de ajustar, registre em ODMAP que resultado o levaria a restringir a previsão ou a rever a pergunta [@zurell2020].

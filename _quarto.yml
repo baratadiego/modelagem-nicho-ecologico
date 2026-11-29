@@ -2,6 +2,8 @@ project:
   type: book
   resources:
     - figuras/identidade/curvas-abertura.svg
+    - dados/metadados/pacote-reproducao.md
+    - dados/metadados/pacote-reproducao.csv
     - scripts/automacao/laboratorios-conceituais.js
     - dados/metadados/futuro-v010.md
     - dados/metadados/atividades-v0101.csv
@@ -161,6 +163,7 @@ book:
   appendices:
     - capitulos/caso-ampliado-ramphastos.qmd
     - capitulos/caso-ramphastos.qmd
+    - capitulos/apendice-pacotes-r.qmd
 lang: pt-BR
 bibliography: referencias.bib
 csl: apa.csl

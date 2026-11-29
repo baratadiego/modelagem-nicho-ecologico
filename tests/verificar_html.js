@@ -24,7 +24,7 @@ const parts = ['parte-01-primeiros-passos', 'parte-02-dados-ocorrencia', 'parte-
   'parte-07-mudancas-futuras', 'parte-08-estudos-caso'];
 const pages = ['index.html', 'expediente.html', 'reproducibilidade.html', 'glossario.html',
   ...parts.map(name => `capitulos/${name}.html`), ...chapters.map(name => `capitulos/${name}.html`),
-  'capitulos/caso-ramphastos.html', 'capitulos/caso-ampliado-ramphastos.html', 'referencias.html'];
+  'capitulos/caso-ramphastos.html', 'capitulos/caso-ampliado-ramphastos.html', 'capitulos/apendice-pacotes-r.html', 'referencias.html'];
 function rgb(s) { return (s.match(/[\d.]+/g) || []).slice(0,3).map(Number); }
 function luminance(color) {
   const [r,g,b] = rgb(color).map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });

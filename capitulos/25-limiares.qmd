@@ -85,6 +85,10 @@ A tabela separa a área projetada com dados válidos da parcela classificada no 
 
 No setor reservado, nenhum dos dois cortes omitiu as 20 presenças, mas a AUC foi de 0,374. O background frequentemente recebeu escores tão altos quanto, ou maiores que, os das presenças. A AUC baixa indica discriminação fraca nesse contraste e não implica ausência de adequabilidade. O P10 reduziu a área classificada no limiar ou acima de 2,53 para 1,85 milhão de km² no domínio total. A redução ocorreu no domínio interno, de 2,09 para 1,41 milhão de km². O setor reservado permaneceu todo classificado no limiar ou acima, cerca de 0,44 milhão de km², nos dois cortes. Isso não informa quantos falsos positivos existem.
 
+::: {.callout-note title="E se fosse outra ave?"}
+O P10 aceita omitir 10% das presenças de treino. Com 283 células, como no tucano, isso deixa abaixo do limiar cerca de 28 células de presença, possivelmente marginais. Para uma espécie rara com 15 registros, 10% são um ou dois pontos, e cada um pode ser uma localidade real de borda. O desempenho dos modelos também tende a piorar com amostras pequenas [@wisz2008]. Nesses casos, compare mais de um critério de limiar e relate quanto o mapa binário muda com a escolha [@liu2013]. Para uma espécie ameaçada, pese também o custo de classificar como inadequada uma área que a ave ocupa.
+:::
+
 **Exercício.** Antes de calcular novos resultados, proponha outro custo de erro e descreva qual limiar de treino examinaria. Em um estudo, de onde viria a informação para quantificar comissão?
 
 **Exercício regional.** Compare as frações de células acima do mínimo de treino e do P10. Relacione essa diferença ao objetivo do mapa. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-avaliacao). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-avaliacao).

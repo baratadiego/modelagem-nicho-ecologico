@@ -118,3 +118,15 @@ if (all(vapply(c("terra", "sf", "maxnet"), requireNamespace, logical(1), quietly
 } else {
   message("Equivalência das interfaces requer terra, sf e maxnet.")
 }
+
+# Exemplos novos dos capítulos 15 e 27.
+cons <- new.env()
+eval(ler_exemplo_r("capitulos/15-algoritmos.qmd", "consenso-divergencia"), cons)
+stopifnot(isTRUE(all.equal(unname(round(cons$consenso, 2)), c(.80, .55, .47, .60))),
+          which.max(cons$amplitude) == 3L, isTRUE(all.equal(cons$amplitude[[3]], .55)))
+ge <- new.env()
+eval(ler_exemplo_r("capitulos/27-fundamentos-paleoclimaticos.qmd", "espacos-g-e"), ge)
+stopifnot(identical(ge$celulas$interpolada, c(TRUE, TRUE, FALSE, FALSE, FALSE)),
+          all(ge$celulas$bio12_lgm[3:5] < min(ge$celulas$bio12_hoje)),
+          identical(which(ge$celulas$bio15_lgm > max(ge$celulas$bio15_hoje)), 4L))
+cat("Exemplos de consenso e de espaços G e E conferidos.\n")

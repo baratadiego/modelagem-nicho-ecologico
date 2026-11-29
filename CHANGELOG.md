@@ -1,5 +1,11 @@
 # Histórico
 
+## v1.0-rc.2 em revisão
+
+- Quadros "E se fosse outra ave?" nos caps. 12, 13, 25 e 30; tabela geral × específico do tucano no cap. 46; nova abertura da Parte VIII.
+- Seções sobre algoritmos e consensos (cap. 15) e espaços G e E (cap. 27), com exemplos fictícios testados. Novo Apêndice C com pacotes de R.
+- Manifesto, documentação, script e teste do pacote de reprodução, sem montagem nem depósito. Plano de fusão de capítulos curtos, aguardando aprovação.
+
 ## v1.0-rc.1
 
 - Interfaces didáticas de classificação por limiar e diagnóstico de novidade, com exemplos R identificados.

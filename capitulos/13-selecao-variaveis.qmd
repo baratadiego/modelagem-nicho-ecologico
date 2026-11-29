@@ -71,6 +71,10 @@ Registre uma hipótese antes de ajustar modelos. Por exemplo, para temperatura m
 
 No recorte de 25 km, BIO12 e BIO15 tiveram associação negativa de cerca de −0,70 por Pearson e −0,73 por Spearman. Nesta amostra, células com maior total de chuva tenderam a apresentar menor variação relativa entre meses. Essa tendência não implica um efeito causal nem vale necessariamente em outra região. BIO12 teve o maior VIF nesse diagnóstico, 2,82. Para estudar sazonalidade, BIO15 pode permanecer como hipótese inicial, com BIO12 avaliada em um conjunto alternativo.
 
+::: {.callout-note title="E se fosse outra ave?"}
+No estudo do tucano, o modelo usa apenas BIO12 e BIO15. A pergunta trata da chuva e de sua sazonalidade, e dois preditores reduzem o risco de extrapolação quando a função é transferida para o passado e o futuro. Essa é uma **decisão do caso**, não uma regra para qualquer ave. Uma espécie de encosta andina tenderia a responder mais à temperatura: aves tropicais de montanha deslocaram seus limites altitudinais à medida que a região aqueceu [@foreromedina2011; @freeman2018aves]. Nesse caso, omitir uma variável térmica deixaria de fora o eixo principal da pergunta. Para uma ave de áreas abertas, a cobertura do solo pode ser tão importante quanto o clima. Antes de copiar a escolha do tucano, escreva qual hipótese ecológica cada preditor representa para a sua espécie.
+:::
+
 **Exercício.** Identifique o par que mais mudou entre recortes na sua execução. Rode outra semente e veja se o padrão se mantém. Explique por que uma correlação entre chuva e temperatura não demonstra efeito de uma sobre a outra nem sobre a ave.
 
 **Exercício regional.** Leia a correlação de Spearman à luz de uma hipótese sobre precipitação e sazonalidade. A interpretação das curvas depende da combinação entre os preditores. [Estudo de *Ramphastos tucanus*](caso-ramphastos.qmd#sec-caso-ajuste). [Aplicação principal com a base ampliada](caso-ampliado-ramphastos.qmd#sec-ampliado-desenho).

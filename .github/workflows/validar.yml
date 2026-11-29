@@ -34,6 +34,10 @@ jobs:
           Rscript --vanilla tests/verificar_funcoes_didaticas.R
           Rscript --vanilla materiais/capitulos-29-34/transferencia.R "$RUNNER_TEMP/transferencia"
           Rscript --vanilla materiais/capitulos-36-38/fundo.R "$RUNNER_TEMP/fundo"
+      - name: Conferir regras do pacote de reprodução
+        run: |
+          Rscript -e 'install.packages(c("digest", "zip"), repos = "https://cloud.r-project.org")'
+          Rscript --vanilla tests/verificar_pacote_reproducao.R
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Compilar e conferir avisos de citações e figuras
