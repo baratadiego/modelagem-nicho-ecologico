@@ -1,0 +1,7 @@
+# Estudos de caso científicos
+
+::: {.abertura-parte}
+[Capítulos 41 a 46]{.abertura-capitulos}
+
+Os estudos finais aplicam o percurso do livro a aves amazônicas e neotropicais. Cada caso ensina um problema distinto, de investigações completas a diagnósticos de viabilidade, e a síntese compara as decisões tomadas.
+:::

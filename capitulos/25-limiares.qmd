@@ -4,6 +4,7 @@ Um mapa contínuo permite ordenar condições. Uma decisão de triagem para proc
 
 Compare dois limiares usando **somente presenças internas** no modelo escolhido. O mínimo protege a menor previsão de treino e pode ser sensível a um único registro. O percentil 10 tolera escores baixos de parte das presenças internas. Omissão no teste pode exceder 10% porque a distribuição de escores muda entre regiões, e empates e interpolação também afetam a contagem [@liu2013].
 
+<!-- exemplo-r: limiares-projecao -->
 ```r
 source("scripts/R/funcoes_didaticas.R", local = TRUE)
 limiares <- calcular_limiares(prever_adequabilidade(escolhido, treino_p[colunas]))
@@ -15,16 +16,16 @@ print(auc_pb(p_reservado, b_reservado))
 valores <- as.data.frame(terra::values(sim$grade))
 validas <- which(complete.cases(valores))
 v <- rep(NA_real_, nrow(valores))
-v[validas] <- prever_v07(escolhido, valores[validas, , drop = FALSE])
+v[validas] <- prever_adequabilidade(escolhido, valores[validas, , drop = FALSE])
 previsao <- terra::setValues(sim$grade[[1]], v)
 terra::writeRaster(previsao, file.path(saida, "cap25-previsao.tif"))
 area <- as.numeric(terra::values(terra::cellSize(previsao, unit = "km")))
-regioes <- regioes_v07(previsao, validas)
-binarios <- lapply(limiares, function(corte) terra::ifel(previsao >= corte, 1, 0))
+regioes <- separar_regioes_simulacao(previsao, validas)
+binarios <- lapply(limiares, function(corte) terra::setValues(previsao, classificar_adequabilidade(v, corte)))
 resultado <- do.call(rbind, lapply(names(regioes), function(nome) {
   cels <- regioes[[nome]]
   data.frame(regiao = nome, limiar = names(limiares), valor = unname(limiares),
-             omissao = if (nome == "Reservado") vapply(limiares, function(c) mean(p_reservado < c),
+             omissao = if (nome == "Reservado") vapply(limiares, function(c) calcular_omissao(p_reservado, c),
                                                        numeric(1)) else NA_real_,
              area_projetada_km2 = sum(area[cels]),
              area_km2 = vapply(binarios, function(x) {
@@ -61,6 +62,15 @@ Compare a grade fictícia de adequabilidade de uma ave neotropical com a classif
 | Sul | NoData | Abaixo | No corte ou acima |
 
 No corte 0,50, três das cinco células com escore são classificadas no corte ou acima. No corte 0,75, são duas. A célula sem previsão permanece NoData e fica fora do denominador nos dois casos. Os escores da primeira grade são os mesmos qualquer que seja o corte. Em aplicações com células de áreas diferentes, use a soma em km² para comparar extensão geográfica.
+
+<!-- exemplo-r: limiares-grade -->
+```r
+source("scripts/R/funcoes_didaticas.R", local = TRUE)
+escores <- c(.20, .50, .75, NA_real_, .40, .90)
+classe_050 <- classificar_adequabilidade(escores, .50)
+classe_075 <- classificar_adequabilidade(escores, .75)
+print(c(mean(classe_050, na.rm = TRUE), mean(classe_075, na.rm = TRUE)))
+```
 
 ::: {.content-visible when-format="html"}
 <div data-laboratorio="limiar"></div>

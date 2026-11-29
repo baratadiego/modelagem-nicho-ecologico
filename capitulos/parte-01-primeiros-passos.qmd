@@ -1,0 +1,7 @@
+# Primeiros passos
+
+::: {.abertura-parte}
+[Capítulos 1 a 4]{.abertura-capitulos}
+
+Esta parte apresenta a pergunta que orienta todo o livro: o que um modelo de nicho pode dizer sobre onde uma ave encontra condições favoráveis. Os capítulos introduzem nicho e o diagrama BAM, organizam o planejamento com o protocolo ODMAP e percorrem um primeiro modelo completo no Wallace.
+:::

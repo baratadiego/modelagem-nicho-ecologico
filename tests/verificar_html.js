@@ -19,7 +19,11 @@ const chapters = [
   '35-caso-ramphastos', '36-caso-rupicola', '37-caso-harpia',
   '38-caso-hoazin', '39-caso-tyrannus', '40-sintese-casos'
 ];
-const pages = ['index.html', 'reproducibilidade.html', 'glossario.html', ...chapters.map(name => `capitulos/${name}.html`),
+const parts = ['parte-01-primeiros-passos', 'parte-02-dados-ocorrencia', 'parte-03-ambiente-calibracao',
+  'parte-04-modelagem-maxent', 'parte-05-avaliacao-interpretacao', 'parte-06-modelagem-paleoclimatica',
+  'parte-07-mudancas-futuras', 'parte-08-estudos-caso'];
+const pages = ['index.html', 'expediente.html', 'reproducibilidade.html', 'glossario.html',
+  ...parts.map(name => `capitulos/${name}.html`), ...chapters.map(name => `capitulos/${name}.html`),
   'capitulos/caso-ramphastos.html', 'capitulos/caso-ampliado-ramphastos.html', 'referencias.html'];
 function rgb(s) { return (s.match(/[\d.]+/g) || []).slice(0,3).map(Number); }
 function luminance(color) {

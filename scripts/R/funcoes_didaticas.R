@@ -44,3 +44,37 @@ resumir_areas_transicao <- function(presente, futuro, limiar, km2,
                                    dominio = rep(TRUE, length(km2))) {
   areas_futuras(presente, futuro, limiar, km2, dominio)
 }
+
+# Escores e corte na mesma escala. Classes: 0 abaixo, 1 no corte ou acima, NA sem escore.
+classificar_adequabilidade <- function(escores, limiar) {
+  stopifnot(is.numeric(escores), is.numeric(limiar),
+            length(limiar) == 1L, is.finite(limiar))
+  ifelse(escores >= limiar, 1L, 0L)
+}
+
+# Tabelas finitas com bio12 e bio15. O treino deve definir uma envoltória
+# com área positiva. Requer paleoclima_v08.R. Retorna indicadores e classe por linha.
+diagnosticar_novidade <- function(treino, alvo) {
+  preditores <- c("bio12", "bio15")
+  novidade_v08(treino[preditores], alvo[preditores])
+}
+
+# Grade da simulação do capítulo 21 e índices das células com todos os preditores.
+# Retorna uma lista com Total, Interno (até 54° O) e Reservado (a partir de 53° O).
+# Os limites são os do desenho pré-fixado; a faixa intermediária fica fora das regiões.
+separar_regioes_simulacao <- function(grade, validas) regioes_v07(grade, validas)
+
+# Matriz de chuva mensal em mm, com 12 colunas na ordem dos meses.
+# Retorna bio12 (soma anual) e bio15 (coeficiente de variação em %).
+# divisor = 11 usa o desvio padrão amostral; acrescimo = 1 soma 1 mm à média
+# mensal no denominador, convenção auditada no capítulo de harmonização.
+calcular_bio12_bio15 <- function(mensal, divisor = 11, acrescimo = 1) {
+  bio_v08(mensal, divisor, acrescimo)
+}
+
+# Recorte de demonstração com campos mensais locais. Requer paleoclima_v08.R e
+# os produtos indicados por V08_LOCAL e V08_CACHE. Retorna grade, paleo,
+# legado e moderno, com células e meses na mesma ordem.
+ler_recorte_mensal <- function(cenario = "cc-lgm", limites = terra::ext(-62, -60, -4, -2)) {
+  exemplo_mensal_v08(cenario, limites)
+}

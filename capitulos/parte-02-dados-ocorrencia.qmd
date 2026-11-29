@@ -1,0 +1,7 @@
+# Dados de ocorrência
+
+::: {.abertura-parte}
+[Capítulos 5 a 8]{.abertura-capitulos}
+
+Todo modelo começa pelos registros. Aqui você aprende a escolher bases de biodiversidade, obter ocorrências de forma rastreável, revisar coordenadas e nomes e reconhecer o viés de amostragem antes de qualquer ajuste.
+:::

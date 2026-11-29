@@ -1,0 +1,7 @@
+# Ambiente e calibração
+
+::: {.abertura-parte}
+[Capítulos 9 a 14]{.abertura-capitulos}
+
+Os preditores ambientais e a área de calibração definem o que o modelo pode aprender. A parte trata das bases ambientais, das variáveis bioclimáticas, do processamento de rasters, da área acessível M, da seleção de variáveis e da amostra de fundo.
+:::

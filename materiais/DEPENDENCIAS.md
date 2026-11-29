@@ -7,6 +7,7 @@
 | 9–16 | `ambiente_v05.R`, terra e sf → dados de exemplo fictício ou CSV autorizado e rasters WorldClim → `execucao.rds` e grade. | 9–14 executados em cópia sem dados privados na primeira rodada. |
 | 17–20 | `modelagem_v06.R` → `execucao.rds`, grade e tabelas da etapa anterior → maxnet, ou JAR/JDK para a interface Java. | R executado na primeira rodada em cópia sem dados privados. |
 | 21–26 | `avaliacao_v07.R` → terra, ENMeval 2.0.6 e maxnet → simulação, ajuste e reserva. | Executado na primeira rodada em cópia sem dados privados. |
+| 31, triângulo fictício | `percurso-r/capitulos/31-novidade-paleoclimatica.qmd` → `paleoclima_v08.R`, `funcoes_didaticas.R`, terra, sf e maxnet. Execute o bloco do triângulo a partir de `percurso-r/`. | Retorna as classes 0, 1 e 2. Os dados estão no próprio bloco. |
 | 29–34 | `paleoclima_v08.R` → `avaliacao_v07.R`, terra e digest → ZIPs mensais, manifestos, máscara, `caso.rds`, `modelo-treino-283.rds` e rasters previstos. Consulte o protocolo v0.8 para versões e recortes. | Alternativa independente em R padrão. Fluxo histórico condicionado aos insumos originais. |
 | 35–40 | Exercício com cinco células em R padrão. A reprodução científica lê também o pacote contemporâneo, 27 campos WorldClim CMIP6 e o manifesto congelado. | Exercício autocontido. A transferência real depende de insumos autorizados. |
 | 41, 43, 45 e apêndices | Tabelas de resultados versionadas para as leituras. Repetir os ajustes históricos tem outras dependências, descritas nos protocolos. | Leitura executada na primeira rodada sem RDS privado. |

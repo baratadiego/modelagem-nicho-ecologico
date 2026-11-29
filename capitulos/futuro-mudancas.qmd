@@ -37,7 +37,7 @@ No MIROC6 desse período e SSP, em M houve ganho bruto de 52 mil km² e perda de
 
 A estabilidade acima do P10 mais a perda bruta reconstituem a área contemporânea classificada no corte ou acima. Em M, essa base é de 4.682.509 km² nos 27 pares. Para o MIROC6 no SSP2-4.5 ao fim do século, dividimos −260.729 km² pela base e multiplicamos por 100, obtendo −5,57%. Usar toda a área comum de M responderia a outra pergunta, a fração do território comparável representada pelo saldo.
 
-As porcentagens abaixo descrevem mudanças na área classificada pelo modelo de precipitação. Temperatura média, extremos térmicos e exposição ao calor ficaram fora da análise. Ganho de adequabilidade associada à chuva pode coincidir com aumento da exposição térmica. Os dois efeitos exigem dados e métodos distintos [@zurell2020; @freeman2018aves].
+As porcentagens abaixo descrevem mudanças na área classificada pelo modelo de precipitação. Temperatura média, extremos térmicos e exposição ao calor ficaram fora da análise. Ganho de adequabilidade associada à chuva pode coincidir com aumento da exposição térmica. Os dois efeitos exigem dados e métodos distintos [@zurell2020; @freeman2018aves]. A avaliação regional do IPCC atribui alta confiança ao aumento futuro da temperatura média na América do Sul e baixa confiança às mudanças projetadas da precipitação na região de monção sul-americana [@ipcc2021fscsa]. Leia, portanto, os percentuais como sensibilidade a um componente incerto do clima futuro.
 
 | SSP em 2081–2100 | MIROC6 | MRI-ESM2-0 | IPSL-CM6A-LR |
 |:--|--:|--:|--:|
