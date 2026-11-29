@@ -8,6 +8,7 @@ O WorldClim distribui precipitação mensal em mm sobre grade de 10′. Os campo
 
 Para cada célula, somamos os doze meses para BIO12. Para BIO15, calculamos o desvio padrão amostral dos totais mensais e dividimos pela média mensal acrescida de 1 mm, multiplicando por 100. A auditoria contemporânea do [capítulo de harmonização](29-harmonizacao-paleoclimatica.qmd) sustenta essa convenção. Reconstruir ambas as variáveis das bandas mensais controla a definição e evita baixar também os produtos bioclimáticos. A grade é recortada na origem nativa. CRS, extensão após recorte, origem, resolução e cobertura são verificados antes da previsão.
 
+<!-- exemplo-r: futuro-bioclim -->
 ```r
 # Dois locais fictícios. Uma estação seca se intensifica no segundo.
 mensal <- rbind(rep(100, 12), rep(c(50, 150), each = 6))

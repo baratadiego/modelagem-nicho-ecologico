@@ -87,3 +87,11 @@ Os quatro roteiros do ZIP extraído produziram o SVG de chuva, as tabelas e o PN
 A instalação independente foi tentada em biblioteca nova, com cache separado e desativado. Uma primeira tentativa iniciou a restauração, mas a sessão foi interrompida antes da conclusão. A repetição devolveu erro de download no bootstrap do renv 1.3.1. Uma tentativa direta do binário oficial recebeu HTTP 200 na consulta de cabeçalhos, mas a transferência expirou após 45 s. A instalação sem cache permanece sem validação. Os resultados com cache documentados na v0.9.1 e a execução dos quatro roteiros em R padrão têm evidência separada.
 
 O verificador HTML conferiu os 46 números de capítulo, o carregamento de imagens com texto alternativo, links locais, âncoras, largura de 390 px e os quatro laboratórios com equivalentes estáticos e requisições externas bloqueadas nos testes. Foram verificados os dois ZIPs e a prova extraída continha 48 páginas no diretório de capítulos, incluindo os apêndices. Rasters, RDS, JAR e formatos finais de publicação ficaram fora dos pacotes.
+
+## Complementação após a revisão independente do PR #89
+
+As legendas e os parágrafos junto às tabelas dos capítulos 38 e 39 indicam a ausência de temperatura. A fonte primária de Freeman et al. foi conferida quanto ao desenho, autoria, título, ano e DOI. O exemplo peruano dá contexto empírico para respostas ao aquecimento, sem extrapolar seus resultados para o tucano. Os três GCMs foram usados como subconjunto intencional, sem demonstração de representatividade dos extremos CMIP6. O protocolo térmico separa a análise futura do resultado aprovado e prevê P10 próprio após autorização.
+
+As interfaces de transformação cloglog e de transições reutilizam a fórmula ou as implementações históricas. As contas publicadas de MaxEnt, ROC, transferência, BIO12/BIO15 e áreas foram executadas por identificadores explícitos. Os testes verificam seleção fora da primeira cerca, ausência e duplicação. O bloco de transferência oficial é inspecionado sem disparar novas projeções. A matriz de direitos ganhou opções para decisão e atribuições dos produtos prioritários.
+
+A capa e a apresentação da prova foram preservadas. A identidade definitiva aguarda o arquivo aprovado pelo autor.

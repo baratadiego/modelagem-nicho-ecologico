@@ -31,7 +31,7 @@ Na análise ampliada com 84 células, a quarta faixa reteve 11 presenças. Sua A
 source("scripts/R/revisao_v09.R")
 pasta <- Sys.getenv("V09_REVISAO_LOCAL", ".trabalho-local/casos-v09-revisao")
 arquivo <- file.path(pasta, "rupicola.ampliada.rds")
-if (!file.exists(arquivo)) stop("Prepare os insumos indicados no protocolo da revisão v0.9.")
+if (!file.exists(arquivo)) stop("Falta o RDS do galo-da-serra. Confira o protocolo do estudo e o caminho V09_REVISAO_LOCAL. Para interpretar sem arquivos privados, use as tabelas vinculadas neste capítulo.")
 o <- readRDS(arquivo)
 vars <- list(M1 = c("bio12", "bio15"), M2 = c("bio12", "bio15"))
 # Varie somente o domínio do fundo em dois sorteios pareados.

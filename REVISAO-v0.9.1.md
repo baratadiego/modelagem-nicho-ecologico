@@ -1,5 +1,8 @@
 # Relatório de revisão editorial da v0.9.1
 
+
+**Nota de numeração.** Nesta revisão histórica, os estudos de caso são citados como capítulos 35–40. Após a inserção da Parte VII na v0.10, correspondem aos capítulos 41–46, na mesma ordem e com os caminhos preservados. A correspondência está em CONTRIBUTING.md.
+
 ## Capítulos-piloto para aprovação do autor
 
 | Decisão editorial | Capítulo 22 · métricas | Capítulo 30 · transferência |

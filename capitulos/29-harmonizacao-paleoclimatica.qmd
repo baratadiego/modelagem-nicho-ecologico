@@ -1,6 +1,6 @@
 # Preparação e harmonização de variáveis paleoclimáticas
 
-Uma mudança de grade pode deslocar costa, vales e montanhas por uma fração de célula. Uma diferença de baseline pode deslocar o regime climático em todo o domínio. A primeira é geométrica. A segunda altera o valor ambiental recebido pelo modelo. Precisamos verificar ambas.
+Uma mudança de grade pode deslocar costa, vales e montanhas por uma fração de célula. Uma diferença de climatologia de referência pode deslocar o regime climático em todo o domínio. A primeira é geométrica. A segunda altera o valor ambiental recebido pelo modelo. Precisamos verificar ambas.
 
 ## Precipitação mensal e reconstrução dos preditores
 

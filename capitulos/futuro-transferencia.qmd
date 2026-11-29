@@ -1,11 +1,14 @@
 # Transferência de modelos para cenários futuros
 
-Para separar a mudança no clima de uma mudança de método, avaliamos a função contemporânea sobre as novas combinações de chuva. O ajuste linear maxnet L, regularização 2, usa 283 células de presença de treino e 4.000 de fundo. Seu preditor linear combina BIO12 e BIO15. A transformação cloglog emprega a entropia do ajuste, e o P10 já obtido no presente permanece fixo.
+Para separar a mudança no clima de uma mudança de método, avaliamos a função contemporânea sobre as novas combinações de chuva. O ajuste linear maxnet L, regularização 2, usa 283 células de presença de treino e 4.000 de fundo. Seu preditor linear combina BIO12 e BIO15. Temperatura média e extremos térmicos não entram na função. O modelo descreve adequabilidade associada à precipitação dentro do desenho de calibração.
+
+A transformação cloglog emprega a entropia do ajuste, e o P10 já obtido no presente permanece fixo.
 
 ## Conferir a referência antes de transferir
 
 O protocolo compara a previsão reproduzida com o GeoTIFF contemporâneo e verifica os hashes dos objetos. A região acessível M é uma hipótese de disponibilidade para calibrar. A janela de transferência é uma extensão em que a função será avaliada. Uma célula fora de M pode estar dentro das condições ambientais do treino, e uma célula dentro de M pode vir a apresentar combinações novas.
 
+<!-- exemplo-r: futuro-execucao -->
 ```r
 # A partir da raiz, depois de obter os insumos autorizados.
 source("scripts/R/futuro_v010.R")
@@ -20,11 +23,13 @@ O código confere o alinhamento e as máscaras, prevê com e sem clamping e mede
 
 A reprodução em M conferiu 16.423 células, com diferença máxima zero em relação ao GeoTIFF contemporâneo. O P10 foi 0,412061. Foram processadas 27 combinações, usando a mesma função.
 
-![Adequabilidade de precipitação, transição pelo P10, novidade e concordância no fim do século. O cenário MIROC6 SSP2-4.5 ilustra a transferência na janela ampla. Coordenadas em graus, WGS 84, grade 10′. Branco indica ausência de previsão.](../figuras/mapas/futuro-tucano.png){#fig-futuro-tucano fig-alt="Dois mapas de escore contínuo com escala comum, um mapa de ganhos e perdas, um de novidade marginal e conjunta e um de zero a três GCMs acima do corte."}
+![Adequabilidade associada à precipitação, sem temperatura, transição pelo P10, novidade e concordância no fim do século. O cenário MIROC6 SSP2-4.5 ilustra a transferência na janela ampla. Coordenadas em graus, WGS 84, grade 10′. Branco indica ausência de previsão.](../figuras/mapas/futuro-tucano.png){#fig-futuro-tucano fig-alt="Dois mapas de escore contínuo com escala comum, um mapa de ganhos e perdas, um de novidade marginal e conjunta e um de zero a três GCMs acima do corte."}
 
 [Abrir o painel cartográfico em resolução integral](../figuras/mapas/futuro-tucano.png).
 
 Compare primeiro A e B da @fig-futuro-tucano. Pequenas mudanças de escore perto do P10 podem gerar mudanças de classe em C. O painel D mostra se a previsão depende de extrapolação e o painel E mostra onde a classificação varia entre GCMs. No contraste mostrado, novidade marginal e conjunta somaram aproximadamente 361 mil km² na janela ampla e 4,4 mil km² dentro de M. A diferença máxima entre escores com e sem clamping foi aproximadamente 0,206 na janela, com efeito muito menor em M. Esses diagnósticos medem sensibilidade da projeção e suporte ambiental do treino.
+
+Os diagnósticos e tabelas abaixo se referem apenas aos preditores de chuva. Um levantamento repetido de aves em um gradiente do sudeste do Peru encontrou redistribuições altitudinais e desaparecimentos locais associados ao aquecimento. Esse resultado de campo mostra por que a avaliação de respostas térmicas precisa de evidência própria e não pode ser lida neste mapa do tucano [@freeman2018aves]. O [protocolo](../dados/metadados/futuro-v010.md) descreve uma análise térmica exploratória que poderá ser avaliada separadamente.
 
 [Tabelas de diagnóstico](../resultados/futuro-v010/diagnosticos.csv) · [Verificação contemporânea](../resultados/futuro-v010/reproducao.csv)
 

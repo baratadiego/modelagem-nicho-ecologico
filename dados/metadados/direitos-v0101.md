@@ -23,3 +23,23 @@ Matriz de liberação da v0.10.1. Cada linha indica a destinação editorial pro
 O checklist autoral deve registrar responsável, evidência escrita e alcance da permissão, incluindo formatos, distribuição online e eventual uso comercial. Uma decisão sobre a licença do texto precisa indicar as exceções de terceiros.
 
 A [lista por arquivo](produtos-v0101.csv) liga as figuras renderizadas, as tabelas versionadas dos estudos e os scripts à condição editorial de liberação. Para mapas compostos, veja também a proveniência específica em cada capítulo. A lista não é uma autorização de publicação.
+
+## Opções a decidir pelo autor
+
+| Produto sob titularidade confirmada | Opção | Efeito editorial |
+|:--|:--|:--|
+| Texto e figuras integralmente autorais | CC BY 4.0 | Permite reuso e adaptação, inclusive comercial, com atribuição, indicação de alterações e link à licença. [Texto legal](https://creativecommons.org/licenses/by/4.0/legalcode.en) |
+| Texto e figuras integralmente autorais | CC BY-NC 4.0 | Permite reuso e adaptação não comerciais com atribuição, indicação de alterações e link à licença. Uso comercial requer autorização separada. [Texto legal](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en) |
+| Código de autoria confirmada | MIT | Permite uso, modificação e distribuição, inclusive comercial, preservando o aviso de copyright e a licença. Pacotes e código de terceiros mantêm seus termos. [Texto da licença](https://opensource.org/license/mit) |
+
+O autor deverá decidir também como tratar traduções, derivados e arquivos com direitos mistos. Registre no expediente as exclusões da licença da obra, incluindo mapas, capturas, fontes de dados e outros materiais cujos termos sejam específicos. As opções acima aguardam decisão.
+
+## Principais entregáveis científicos e atribuições
+
+| Produto na prova privada | Proveniência e crédito | Condição para a edição pública |
+|:--|:--|:--|
+| Mapas e tabelas do tucano contemporâneo, incluindo os dois apêndices | Registros de provedores GBIF documentados nos protocolos, WorldClim 2.1 (Fick e Hijmans) e Natural Earth quando usado. Citar a consulta ou DOI existente e cada provedor aplicável. | Confirmar condições do agregado antes de publicar. Conservar RDS, máscaras executáveis e instantâneos em acesso controlado. [Caso ampliado](caso-ampliado-v071.md) |
+| Mapas de transferência paleoclimática e tabelas de estabilidade | WorldClim 1.4/2.1, CCSM4 e MIROC-ESM, cartografia Natural Earth. Identificar o clima atual usado para harmonização. | Confirmar escopo de publicação dos derivados e as condições de cada reconstrução. [Protocolo paleoclimático](paleoclima-v08.md) |
+| Painéis futuro-tucano e futuro-acordo e tabelas futuras de áreas e concordância | WorldClim 2.1 CMIP6, WCRP, centros de MIROC6, MRI-ESM2-0 e IPSL-CM6A-LR, Natural Earth e pacote maps. As figuras são composições do projeto. | Confirmar permissão para a edição e atribuição dos modelos. O compromisso de transparência é oferecer URLs e hashes sem redistribuir rasters. [Protocolo futuro](futuro-v010.md) |
+| Mapas de contraste do galo-da-serra e do cigano | Provedores GBIF, WorldClim, Natural Earth e RESOLVE conforme o estudo. No cigano, HydroRIVERS v1 e Lehner–Grill, com aviso HydroSHEDS/WWF para derivados. | Conferir licenças por conjunto, condições do derivado e aplicação do aviso no produto final. [Auditoria dos estudos](revisao-v09.md) |
+| Diagnóstico da harpia e calendário da tesourinha | Registros mediados pelo GBIF, apresentados como agregados. As figuras não contêm arquivo de localidades. | Conferir atribuição e risco de identificação pela agregação. Preservar a proteção das localidades da harpia. [Protocolo dos estudos](casos-v09.md) |

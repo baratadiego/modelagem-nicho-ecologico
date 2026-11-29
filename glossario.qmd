@@ -7,7 +7,8 @@
 | Área de projeção | Região ou período para os quais se calculam escores com um modelo ajustado. |
 | AUC | Quanto as presenças recebem escores superiores aos dos pontos de referência. O significado muda com o fundo, a área e a partição usados. |
 | Background (fundo) | Amostra da disponibilidade ambiental usada como referência. Pode conter locais ocupados. |
-| Calibração | Estimação dos parâmetros do modelo a partir dos dados de treino. |
+| Calibração do ajuste | Estimação de parâmetros com dados de treino. A calibração do desenho também pode incluir a seleção de configurações com validação interna. Consulte os [capítulos 21](capitulos/21-avaliacao.qmd) e [24](capitulos/24-enmeval.qmd). |
+| Calibração probabilística | Correspondência entre probabilidades previstas e frequências observadas em dados apropriados. Por exemplo, entre locais com previsão de 0,7, espera-se frequência próxima de 70% sob protocolo comparável e com amostra suficiente. Consulte o [capítulo 22](capitulos/22-metricas.qmd). |
 | Avaliação | Medição do desempenho para uma tarefa definida, usando dados separados do ajuste segundo um desenho explícito. |
 | Clamping | Restrição de valores de preditores aos limites definidos no treino antes da previsão, quando o algoritmo oferece essa opção. |
 | Extrapolação | Projeção diante de valores ou combinações ambientais com suporte insuficiente nos dados de calibração. |

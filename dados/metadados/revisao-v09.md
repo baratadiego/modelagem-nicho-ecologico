@@ -1,5 +1,8 @@
 # Revisão científica dos estudos de caso
 
+
+**Nota de numeração.** Nesta revisão histórica, os estudos de caso são citados como capítulos 35–40. Após a inserção da Parte VII na v0.10, correspondem aos capítulos 41–46, na mesma ordem e com os caminhos preservados. A correspondência está em CONTRIBUTING.md.
+
 ## Aquisição, filtros e custódia
 
 O [script de aquisição](../../scripts/automacao/obter_revisao_v09.ps1) pagina consultas públicas com os predicados completos. Para o galo-da-serra, a janela é 2000–2025. Para o cigano, restringimos ao Equador e a 2000–2021, de modo a permitir um estudo futuro comum com a série histórica do JRC. Cada entrada tem SHA-256. O instantâneo não tem DOI de download. As páginas não são redistribuídas. O [script R](../../scripts/R/revisao_v09.R) verifica os hashes do instantâneo anterior antes de processar os novos arquivos. O manifesto novo é comparado em execuções posteriores.

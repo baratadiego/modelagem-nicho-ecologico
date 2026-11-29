@@ -39,6 +39,7 @@ O bloco implementa a conta sem ajustar um novo modelo. Compare as somas e confir
 
 
 
+<!-- exemplo-r: maxent-normalizacao -->
 ```r
 # 20% das células disponíveis são quentes; 60% das presenças são quentes.
 referencia <- c(fria = .8, quente = .2)
