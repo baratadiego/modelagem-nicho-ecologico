@@ -32,7 +32,8 @@ Os redirecionamentos levam ao topo do capítulo fundido, e não diretamente à s
 ## Decisões do autor registradas
 
 - **Capa:** a ilustração foi gerada com ferramenta de inteligência artificial. O expediente passou a dizer isso.
-- **Pacote de reprodução:** não haverá pedido de permissão ao WorldClim. O leitor baixa as climatologias do provedor e regenera os produtos. Veja `dados/metadados/pacote-reproducao.md`.
+- **Pacote de reprodução:** o foco do livro é o aprendizado, não a reprodução exata. O pacote completo saiu do caminho da 1.0, e não haverá pedido de permissão ao WorldClim. Fica para o fechamento apenas a atribuição dos registros GBIF por *derived dataset*. Veja `dados/metadados/pacote-reproducao.md`.
+- **Cap. 4:** o texto agora avisa que os números do leitor vão diferir dos do livro e que o objetivo é comparar decisões, não valores.
 - **Autoria:** ainda não informada.
 - **PDF e EPUB:** não gerar por enquanto.
 
