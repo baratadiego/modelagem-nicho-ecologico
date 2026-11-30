@@ -26,6 +26,10 @@ Para que a substituição seja interpretável, BIO12 e BIO15 precisam conservar 
 
 O diagnóstico de novidade responde a duas perguntas. Algum preditor ficou fora dos valores conhecidos? A combinação de valores é nova mesmo dentro das faixas de cada variável? O [capítulo 31](31-novidade-paleoclimatica.qmd) desenvolve essa distinção. Um escore alto em célula nova pode refletir a forma da função em região pouco sustentada. Já uma célula sem dados carece de escore. Nenhuma dessas situações permite classificar retrospectivamente a ocupação.
 
+::: {.callout-note title="E se fosse outra ave?"}
+A transferência do tucano usa só precipitação e uma ave de terras baixas com muitos registros. Para uma ave de montanha, a temperatura seria o eixo principal da transferência: o resfriamento glacial ou o aquecimento futuro deslocariam as condições ao longo da encosta, e uma grade de 10 minutos de arco pode não representar esse gradiente. Para uma ave migratória, seria preciso transferir um modelo para cada fase do ciclo anual [@nakazawa2004]. Para uma espécie de nicho estreito, a calibração cobre um intervalo ambiental pequeno, e uma parcela maior da projeção pode cair fora dele. Por isso, o diagnóstico de extrapolação ganha peso [@owens2013mop].
+:::
+
 ## Aplicação em R com o limiar e as áreas arquivados
 
 O bloco usa os produtos tabulares da aplicação real. Primeiro reproduz a transformação didática. Depois lê o P10 do treino e a tabela de concordância. A janela comum está em km². Dividir as áreas discordantes pelo domínio comum permite interpretar a escala da discordância sem recalibrar um modelo.

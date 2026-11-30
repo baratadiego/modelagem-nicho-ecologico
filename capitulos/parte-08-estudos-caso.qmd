@@ -3,5 +3,5 @@
 ::: {.abertura-parte}
 [Capítulos 41 a 46]{.abertura-capitulos}
 
-Os estudos finais aplicam o percurso do livro a aves amazônicas e neotropicais. Cada caso ensina um problema distinto, de investigações completas a diagnósticos de viabilidade, e a síntese compara as decisões tomadas.
+Os estudos finais aplicam o percurso do livro a aves amazônicas e neotropicais. O tucano serviu de laboratório comum até aqui, mas ele é **um** exemplo, não o modelo para todas as aves. Os demais casos mostram onde as escolhas do tucano deixam de servir: uma M em disputa, uma variável fluvial confundida com o esforço, uma espécie ameaçada sem dados adequados e uma migrante com fases distintas. A síntese separa o que é geral do que foi decisão de cada estudo.
 :::

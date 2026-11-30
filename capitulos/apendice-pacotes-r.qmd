@@ -1,0 +1,28 @@
+# Pacotes de R para modelagem de nicho {#sec-pacotes-r}
+
+Os pacotes de R para modelagem de distribuição se multiplicaram, e cada um adota sua própria forma de organizar dados e resultados. Uma avaliação recente recomenda combinar ferramentas complementares, em vez de depender de uma só, e relatar com clareza o que cada uma fez [@kass2025software]. Este apêndice situa as ferramentas usadas no livro entre as alternativas mais comuns.
+
+As versões abaixo foram consultadas no índice do CRAN em 29 de novembro de 2026. A coluna "Neste livro" indica a versão registrada no `renv.lock` quando o pacote faz parte do ambiente do livro.
+
+| Pacote | Para que serve | CRAN (29/11/2026) | Neste livro |
+|:--|:--|:--|:--|
+| `wallace` | Aplicativo *shiny* modular para modelagem reproduzível, que guia uma análise completa, da obtenção de ocorrências e dados ambientais ao mapa interativo. | 2.2.1 | 2.2.1 |
+| `ENMeval` | Ajusta modelos em todas as combinações de configurações, avalia por validação cruzada, inclusive espacial, e organiza tabelas para escolher a complexidade. | 2.0.6 | 2.0.6 |
+| `maxnet` | Ajusta o MaxEnt com `glmnet`, com as mesmas classes de atributos e opções de regularização do MaxEnt Java 3.4.0. | 0.1.4 | 0.1.4 |
+| `predicts` | Ferramentas de predição espacial baseadas no `terra`, com ligação ao MaxEnt Java e funções de avaliação; é o pacote usado no tutorial do rspatial. | 0.2-2 | 0.2-2 |
+| `kuenm2` | Calibração detalhada de modelos de nicho com vários algoritmos, transferências e avaliação do risco de extrapolação. | 0.1.4 | — |
+| `biomod2` | Plataforma de modelos de consenso: calibra, avalia e projeta com vários algoritmos e diferentes tipos de dados. | 4.3-4-8 | 4.3-4-8 |
+| `sdm` | Estrutura extensível para modelos individuais, de comunidade e de consenso, com avaliação e projeção no espaço e no tempo. | 1.2-59 | — |
+| `flexsdm` | Fluxo completo e modular: filtragem de ocorrências, área de calibração, fundo, partição, colinearidade, ajuste, consenso e pós-processamento. | 1.4.2 | — |
+| `tidysdm` | Modelos de distribuição na estrutura `tidymodels`, com funções para ocorrências contemporâneas e paleoclimáticas. | 1.0.4 | — |
+| `blockCV` | Partições espaciais e ambientais para validação cruzada, com diagnóstico de separação entre treino e teste e de novidade ambiental. | 4.0-1 | — |
+
+: Pacotes de R para modelagem de nicho e de distribuição. {#tbl-pacotes-r tbl-colwidths="[14,58,14,14]"}
+
+## Como escolher
+
+**Para aprender o percurso**, o Wallace mostra as etapas na ordem, como no [primeiro modelo](04-primeiro-modelo.qmd). **Para controlar cada decisão em código**, `maxnet` e `ENMeval` são o par usado nos capítulos de MaxEnt e de avaliação. **Para comparar algoritmos ou montar consensos**, `biomod2`, `sdm` e `flexsdm` oferecem fluxos prontos, mas os consensos só ajudam quando cada modelo é bem ajustado, e não com os parâmetros padrão [@valavi2022]. **Para transferências com diagnóstico de extrapolação**, o `kuenm2` reúne calibração e avaliação de risco. **Para partições espaciais**, o `blockCV` pode substituir as faixas manuais usadas aqui.
+
+Qualquer que seja a ferramenta, relate o pacote, a versão e os argumentos usados. As configurações padrão mudam entre versões, e o mesmo nome de método pode esconder implementações diferentes. O protocolo ODMAP pede essa informação na seção de modelo [@zurell2020].
+
+**Exercício.** Escolha dois pacotes da tabela que permitam ajustar o MaxEnt. Leia a documentação de cada um e liste três argumentos com valor padrão diferente. Explique como cada diferença poderia alterar a comparação com o modelo do tucano.

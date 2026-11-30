@@ -21,6 +21,31 @@ flowchart LR
 
 Em aves amazônicas de terra firme, @silva2019umidade combinaram evidências filogenéticas e ambientais para investigar gradientes de umidade e barreiras fluviais. Esse desenho inspira a separação entre a projeção climática e evidências sobre a história de populações. Para *Ramphastos tucanus* em sentido amplo, nosso teste mede sensibilidade climática de um modelo contemporâneo e indica hipóteses espaciais para investigação posterior.
 
+## Espaço geográfico e espaço ambiental
+
+Toda transferência passa por dois espaços. O **espaço geográfico (G)** é o mapa: cada célula tem longitude e latitude. O **espaço ambiental (E)** é formado pelos eixos dos preditores: no tucano, BIO12 e BIO15. Cada célula de G corresponde a um ponto em E, mas o caminho inverso não é único, porque células distantes podem ter o mesmo clima [@soberon2007; @peterson2011nichos]. O modelo aprende uma função em E. O mapa é apenas a aplicação dessa função às células de G.
+
+Na transferência, a geografia fica parada e o ambiente se move. A mesma célula de G ocupa outro ponto em E no Último Máximo Glacial. Se esse ponto cair dentro da região de E amostrada na calibração, a função está sendo **interpolada**. Se cair fora, ela está sendo **extrapolada**, e o valor previsto depende de como o algoritmo se comporta além dos dados [@owens2013mop]. O exemplo fictício abaixo acompanha cinco células nos dois espaços.
+
+<!-- exemplo-r: espacos-g-e -->
+```r
+# Cinco células fictícias: posição em G e clima em E no presente e no passado.
+celulas <- data.frame(lon = c(-70, -65, -60, -55, -50), lat = -3,
+                      bio12_hoje = c(2800, 2400, 2100, 1900, 1700),
+                      bio15_hoje = c(20, 30, 40, 50, 60),
+                      bio12_lgm = c(2500, 2000, 1500, 1400, 1600),
+                      bio15_lgm = c(25, 40, 55, 70, 58))
+# A calibração conhece apenas o intervalo de cada preditor no presente.
+faixa12 <- range(celulas$bio12_hoje)
+faixa15 <- range(celulas$bio15_hoje)
+dentro <- function(x, faixa) x >= faixa[1] & x <= faixa[2]
+celulas$interpolada <- dentro(celulas$bio12_lgm, faixa12) &
+  dentro(celulas$bio15_lgm, faixa15)
+print(celulas[, c("lon", "bio12_lgm", "bio15_lgm", "interpolada")])
+```
+
+A posição das células em G é a mesma nas duas épocas, mas três delas saem do intervalo calibrado em E. As três têm chuva menor que qualquer valor do presente, e a célula de −55° também tem sazonalidade maior. O teste por intervalos separados é o mais simples. Combinações de valores que nunca ocorreram juntas também são novas, mesmo quando cada valor isolado está dentro da faixa. O [capítulo de novidade](31-novidade-paleoclimatica.qmd) trata desse caso.
+
 **Exercício.** Se o mapa previr adequabilidade nas duas margens do rio Negro, proponha um teste de conectividade histórica e descreva qual evidência poderia refutar a hipótese de dispersão entre margens.
 
 Para avaliar uma hipótese de conectividade entre margens, a compatibilidade com a chuva é uma primeira linha de evidência. Paleocanais, vegetação e história das linhagens oferecem testes distintos. A próxima etapa é identificar quais épocas e reconstruções podem ser comparadas com o ajuste disponível.
