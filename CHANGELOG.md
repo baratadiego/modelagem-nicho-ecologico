@@ -7,6 +7,7 @@
 - Glossário ampliado de 16 para 27 termos.
 - Nova tarefa da verificação automática executa as práticas fictícias dos caps. 9–24 e os testes de equivalência das interfaces.
 - `.gitattributes` fixa fim de linha LF; `_freeze/` ignorado.
+- Autoria e afiliações: Francisco Diego Barros Barata e Eliane Furtado da Silva, Laboratório Multidisciplinar de Ensino (LAMEN), UNIFAP, com ORCID e Lattes no expediente, na apresentação, no `_quarto.yml` e no `CITATION.cff`.
 
 ## v1.0-rc.3 em revisão
 

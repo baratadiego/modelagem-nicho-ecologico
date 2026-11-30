@@ -90,6 +90,11 @@ project:
 book:
   title: 'Modelagem de Nicho Ecológico e Distribuição de Espécies'
   subtitle: 'Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace'
+  author:
+    - name: Francisco Diego Barros Barata
+      affiliation: Laboratório Multidisciplinar de Ensino (LAMEN), Universidade Federal do Amapá (UNIFAP)
+    - name: Eliane Furtado da Silva
+      affiliation: Laboratório Multidisciplinar de Ensino (LAMEN), Universidade Federal do Amapá (UNIFAP)
   cover-image: figuras/capa.png
   cover-image-alt: 'Capa em fundo creme com o título do livro em verde-floresta, curvas topográficas, mapa conceitual da América do Sul com a Amazônia destacada em gradiente de adequabilidade, três camadas espaciais sobrepostas, folhagem, silhueta de um passeriforme e floresta ao fundo. Rodapé: Primeira edição.'
   chapters:
@@ -169,7 +174,7 @@ format:
     code-copy: true
     number-sections: true
   typst:
-    author: 'Autoria em definição'
+    author: 'Francisco Diego Barros Barata e Eliane Furtado da Silva'
     citeproc: true
     number-sections: true
     toc: true
