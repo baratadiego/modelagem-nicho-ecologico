@@ -1,8 +1,8 @@
 # Modelagem de Nicho Ecológico e Distribuição de Espécies
 
-Livro científico-didático de acesso aberto vinculado ao LAMEN/UNIFAP. Subtítulo: *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*. A v0.9 reúne estudos de caso nos capítulos 35 a 40, com síntese da transferência paleoclimática, contraste de área acessível e diagnósticos de viabilidade.
+Livro científico-didático de acesso aberto vinculado ao LAMEN/UNIFAP. Subtítulo: *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*. São 40 capítulos em oito partes, da pergunta ecológica à transferência para climas do passado e do futuro, com três apêndices.
 
-A v0.10 acrescenta seis capítulos sobre projeções futuras com CMIP6. Os estudos de caso ocupam os capítulos 41 a 46 e preservam os caminhos anteriores.
+As projeções futuras com CMIP6 ocupam os capítulos 32 a 35, e os estudos de caso, os capítulos 36 a 40. Os nomes de arquivo antigos foram preservados; a correspondência com a numeração atual está em `CONTRIBUTING.md`.
 
 ## Comece aqui
 

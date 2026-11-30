@@ -19,4 +19,4 @@ O script imprime BIO12 igual a 1.200 mm nos dois regimes e BIO15 igual a 0% e 51
 | Norte | 0,20 | 0,50 | 0,75 |
 | Sul | NoData | 0,40 | 0,90 |
 
-Marque as células no corte ou acima para 0,50 e 0,75. Em seguida calcule a fração sobre as cinco células com previsão. As respostas são 3/5 e 2/5. A célula NoData fica fora das duas classificações e dos denominadores. A prova HTML tem a versão interativa no capítulo 25.
+Marque as células no corte ou acima para 0,50 e 0,75. Em seguida calcule a fração sobre as cinco células com previsão. As respostas são 3/5 e 2/5. A célula NoData fica fora das duas classificações e dos denominadores. A prova HTML tem a versão interativa no capítulo 23.

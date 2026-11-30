@@ -1,6 +1,6 @@
 # Rode com insumos já produzidos pelo Capítulo 14; nenhum download ocorre aqui.
 capitulos <- list.files("capitulos", "^(1[5-9]|20)-.*[.]qmd$", full.names = TRUE)
-stopifnot(length(capitulos) == 6L)
+stopifnot(length(capitulos) == 5L)  # o antigo cap. 18 foi fundido ao 17
 if (!nzchar(Sys.getenv("V06_SAIDA"))) Sys.setenv(V06_SAIDA = tempfile("modelagem-v06-"))
 sessao <- new.env(parent = globalenv())
 for (arquivo in capitulos) {
