@@ -69,7 +69,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libgdal-dev libgeos-dev libproj-dev libudunits2-dev
       - name: Instalar pacotes das práticas fora do renv
         run: |
-          Rscript --vanilla -e 'lib <- Sys.getenv("R_LIBS_USER"); dir.create(lib, recursive = TRUE, showWarnings = FALSE); install.packages(c("terra", "sf", "maxnet", "ENMeval", "digest", "jsonlite", "ggplot2", "patchwork", "scales"), lib = lib)'
+          Rscript --no-init-file -e 'lib <- Sys.getenv("R_LIBS_USER"); dir.create(lib, recursive = TRUE, showWarnings = FALSE); install.packages(c("terra", "sf", "maxnet", "ENMeval", "digest", "jsonlite", "ggplot2", "patchwork", "scales"), lib = lib)'
       - name: Executar as práticas fictícias dos capítulos 9 a 24
         run: |
           Rscript --vanilla tests/verificar_v05.R
