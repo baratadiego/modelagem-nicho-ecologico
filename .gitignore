@@ -27,3 +27,4 @@ resultados/cap04-local/
 *.pem
 *.pfx
 *.key
+/_freeze/

@@ -38,6 +38,28 @@ Na consulta CC0 arquivada, as 31 posições ocuparam 11 células de referência.
 
 ![Retenção de posições e cobertura em células de referência na consulta CC0.](../figuras/graficos/cap08-grades-cc0.png){#fig-cap08-grades fig-alt="A entrada tem 31 posições em 11 células de referência. A grade de 1 grau retém 11 posições em 11 células e a de 2 graus retém oito posições em oito células."}
 
+### Prática sem internet
+
+Sem a triagem do Capítulo 7, use nove posições fictícias para ver como o tamanho da célula muda a rarefação.
+
+<!-- exemplo-r: rarefacao-ficticia -->
+```r
+# Nove posições fictícias já triadas, com a incerteza informada em metros.
+pos <- data.frame(lon = c(-60.02, -60.70, -61.50, -61.30, -62.30, -59.95, -60.25, -61.10, -61.45),
+                  lat = c(-3.10, -2.20, -2.80, -2.30, -3.90, -3.05, -3.60, -3.30, -2.85),
+                  incerteza_m = c(30, 25, 500, 200, 100, 20, 40, 80, 15))
+rarefazer <- function(p, tamanho) {
+  p <- p[order(p$incerteza_m), ]                       # prioriza a menor incerteza
+  celula <- paste(floor(p$lon / tamanho), floor(p$lat / tamanho))
+  p[!duplicated(celula), ]                             # uma posição por célula
+}
+retidas <- sapply(c(0.5, 1, 2), function(g) nrow(rarefazer(pos, g)))
+names(retidas) <- c("meio_grau", "um_grau", "dois_graus")
+print(retidas)
+```
+
+A grade de meio grau mantém oito das nove posições; a de dois graus, apenas três. Uma célula grande reduz a repetição, mas também descarta posições que representavam ambientes diferentes. Escolha o tamanho pela escala da pergunta e pela resolução dos preditores, e não pelo número de posições que sobra.
+
 ### Ler o I de Moran
 
 O script também calcula o I de Moran para um **índice ambiental fictício** de uma ave florestal. A grade contém nove células, distribuídas em três colunas com valores 1, 2 e 3, repetidos da primeira à última linha. Duas células são vizinhas quando compartilham um lado. Cada par vizinho recebe peso 1, os demais recebem 0. A estatística pondera o produto dos desvios de cada par em relação à média.

@@ -130,3 +130,14 @@ stopifnot(identical(ge$celulas$interpolada, c(TRUE, TRUE, FALSE, FALSE, FALSE)),
           all(ge$celulas$bio12_lgm[3:5] < min(ge$celulas$bio12_hoje)),
           identical(which(ge$celulas$bio15_lgm > max(ge$celulas$bio15_hoje)), 4L))
 cat("Exemplos de consenso e de espaços G e E conferidos.\n")
+
+# Práticas sem internet dos capítulos 7 e 8.
+tri <- new.env()
+eval(ler_exemplo_r("capitulos/07-limpeza-registros.qmd", "triagem-ficticia"), tri)
+stopifnot(identical(tri$retidos$id, c(1L, 4L, 8L, 9L, 11L, 12L)),
+          identical(tri$reg$motivo[c(2, 3, 5, 6, 7, 10)],
+                    c("duplicata", "par_zero", "ano", "na_regiao", "incerteza", "centroide")))
+rar <- new.env()
+eval(ler_exemplo_r("capitulos/08-vies-amostral.qmd", "rarefacao-ficticia"), rar)
+stopifnot(identical(unname(rar$retidas), c(8L, 6L, 3L)))
+cat("Práticas sem internet dos capítulos 7 e 8 conferidas.\n")

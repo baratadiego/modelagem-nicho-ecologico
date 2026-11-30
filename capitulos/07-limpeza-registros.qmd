@@ -28,6 +28,37 @@ As verificações automáticas abrangem limites numéricos, par 0,0, chave taxon
 
 `sf` representa os pontos em WGS 84 após a verificação numérica. `CoordinateCleaner` marca proximidade a capitais, centros de referência e instituições. Leia os testes separadamente quando for consultar a evidência: um alerta é uma pista, e nesta etapa não excluímos registros com base apenas nele. `terra` reúne os registros por células de dois graus, com a mesma extensão e escala de cores antes e depois. Uma célula branca no mapa significa ausência de registros representados na amostra.
 
+## Prática sem internet
+
+Se ainda não fez a consulta do Capítulo 6, pratique a lógica da triagem com doze registros fictícios. Cada um traz um problema comum: duplicata, par (0, 0), latitude e longitude trocadas, ano ausente, incerteza grande e coordenada no centroide de um município.
+
+<!-- exemplo-r: triagem-ficticia -->
+```r
+# Doze registros fictícios de uma ave amazônica, com problemas comuns.
+reg <- data.frame(
+  id = 1:12,
+  lon = c(-60.02, -60.02, 0, -61.50, -59.80, -3.10, -60.70, -62.30, -59.95, -60.40, -61.10, -60.25),
+  lat = c(-3.10, -3.10, 0, -2.80, -3.40, -60.00, -2.20, -3.90, -3.05, -2.95, -3.30, -3.15),
+  ano = c(2015, 2015, 2018, 2009, NA, 2020, 2019, 2021, 2017, 2016, 2022, 2018),
+  incerteza_m = c(30, 30, 10, 500, 200, 50, 25000, 100, 20, 1000, 80, 40))
+# Centroide fictício de um município, usado quando só se conhece o município.
+centroides <- data.frame(lon = -60.40, lat = -2.95)
+regras <- list(
+  par_zero   = with(reg, !(lon == 0 & lat == 0)),
+  na_regiao  = with(reg, lon >= -63 & lon <= -58 & lat >= -5 & lat <= -1),
+  ano        = !is.na(reg$ano) & reg$ano >= 2001,
+  incerteza  = reg$incerteza_m <= 5000,
+  centroide  = !paste(reg$lon, reg$lat) %in% paste(centroides$lon, centroides$lat),
+  duplicata  = !duplicated(reg[c("lon", "lat")]))
+# Registre o primeiro filtro que exclui cada registro, como na auditoria do script.
+passa <- do.call(cbind, regras)
+reg$motivo <- apply(passa, 1, function(x) if (all(x)) "retido" else names(x)[!x][1])
+print(table(reg$motivo))
+retidos <- reg[reg$motivo == "retido", ]
+```
+
+Seis registros passam por todos os filtros. Altere o limite de incerteza para 1.000 m e veja quem sai. Depois, pergunte se o registro do centroide deveria mesmo ser excluído: para uma pergunta em escala de 10 km, a localização do município pode ser suficiente.
+
 ## Resultado da consulta CC0
 
 | Etapa | Antes | Depois |

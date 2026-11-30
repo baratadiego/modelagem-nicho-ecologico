@@ -11,6 +11,7 @@ Atualizado em 29 de novembro de 2026. Este arquivo distingue trabalho executado 
 - **Fechamento do PR #94.** Capa aprovada integrada, oito aberturas de parte com a identidade da capa, interfaces dos capítulos 25 e 31 com teste de equivalência, fundamentação regional do IPCC e perguntas do expediente ao autor. Testes R e Playwright aprovados; somente HTML compilado.
 - **v1.0-rc.2 em revisão.** Blocos didáticos A e B, Apêndice C e preparação do pacote de reprodução. Consulte [REVISAO-v1.0-rc.2.md](REVISAO-v1.0-rc.2.md).
 - **v1.0-rc.3 em revisão.** Fusão de capítulos (46 → 40) e decisões do autor sobre capa e pacote. O pacote completo de reprodução saiu do caminho da 1.0; resta registrar a atribuição dos dados GBIF por *derived dataset*. Consulte [REVISAO-v1.0-rc.3.md](REVISAO-v1.0-rc.3.md).
+- **v1.0-rc.4 em revisão.** Práticas sem internet nos caps. 7 e 8, indicações de prática nos caps. 29–31, glossário com 27 termos, verificação automática das práticas dos caps. 9–24 e autoria no expediente, na apresentação e no `CITATION.cff`.
 - **Publicação 1.0 pendente.** A versão segue condicionada ao aceite editorial e às decisões de publicação abaixo.
 
 ## Orientação editorial e próximos marcos
@@ -131,7 +132,7 @@ Resultados históricos da v0.3:
 ## Decisões do autor e publicação
 
 1. Capa definitiva aprovada pelo autor e integrada no PR #94 (`figuras/capa.png`, arquivo original sem alteração). Versão de impressão A4 a 300 ppp aprovada (`figuras/capa-impressao-a4-300ppp.png`, ampliação por super-resolução). Falta confirmar a autoria e os créditos da ilustração.
-2. Confirmar autoria, afiliações, créditos, agradecimentos, expediente e citação. Decidir licenças do texto, código e materiais. Registrar direitos de publicação e redistribuição por produto.
+2. Autoria e afiliações confirmadas em 29/11/2026: Francisco Diego Barros Barata e Eliane Furtado da Silva, Laboratório Multidisciplinar de Ensino (LAMEN), UNIFAP. Faltam créditos de produção, agradecimentos e citação da edição. Decidir licenças do texto, código e materiais. Registrar direitos de publicação e redistribuição por produto.
 3. Autorizar separadamente as provas PDF e EPUB e a publicação. Definir ficha catalográfica, ISBN, DOI e canal de distribuição.
 
 A execução de uma análise térmica exploratória é separada da edição. O protocolo aguarda avaliação e não condiciona o fechamento editorial.

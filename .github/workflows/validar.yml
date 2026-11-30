@@ -50,3 +50,30 @@ jobs:
       - run: npm run verificar:livro
         env:
           PLAYWRIGHT_CHROMIUM: '1'
+  praticas-r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      V05_SAIDA: dados/processados/cap-v05-v06-ficticio
+      V06_SAIDA: dados/processados/cap-v06-ficticio
+      V07_SAIDA: dados/processados/cap-v07-entrega
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.3'
+          use-public-rspm: true
+      - name: Instalar bibliotecas de sistema
+        run: sudo apt-get update && sudo apt-get install -y libgdal-dev libgeos-dev libproj-dev libudunits2-dev
+      - name: Instalar pacotes das práticas fora do renv
+        run: |
+          export P3M="https://packagemanager.posit.co/cran/__linux__/$(lsb_release -cs)/latest"
+          Rscript --no-init-file -e 'options(HTTPUserAgent = sprintf("R/%s R (%s)", getRversion(), paste(getRversion(), R.version$platform, R.version$arch, R.version$os))); lib <- Sys.getenv("R_LIBS_USER"); dir.create(lib, recursive = TRUE, showWarnings = FALSE); install.packages(c("terra", "sf", "maxnet", "ENMeval", "digest", "jsonlite", "ggplot2", "patchwork", "scales"), lib = lib, repos = c(P3M = Sys.getenv("P3M"), CRAN = "https://cloud.r-project.org")); stopifnot(all(c("terra", "sf", "maxnet", "ENMeval") %in% rownames(installed.packages(lib.loc = lib))))'
+      - name: Executar as práticas fictícias dos capítulos 9 a 24
+        run: |
+          Rscript --vanilla tests/verificar_v05.R
+          Rscript --vanilla tests/verificar_v06.R
+          Rscript --vanilla tests/verificar_v07.R
+          Rscript --vanilla tests/verificar_funcoes_didaticas.R

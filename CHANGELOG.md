@@ -1,5 +1,14 @@
 # Histórico
 
+## v1.0-rc.4 em revisão
+
+- Práticas sem internet nos caps. 7 (triagem de doze registros fictícios) e 8 (rarefação em três grades), com testes.
+- Caps. 29–31 indicam a prática de transferência com clima fictício para quem não tem os arquivos locais.
+- Glossário ampliado de 16 para 27 termos.
+- Nova tarefa da verificação automática executa as práticas fictícias dos caps. 9–24 e os testes de equivalência das interfaces.
+- `.gitattributes` fixa fim de linha LF; `_freeze/` ignorado.
+- Autoria e afiliações: Francisco Diego Barros Barata e Eliane Furtado da Silva, Laboratório Multidisciplinar de Ensino (LAMEN), UNIFAP, com ORCID e Lattes no expediente, na apresentação, no `_quarto.yml` e no `CITATION.cff`.
+
 ## v1.0-rc.3 em revisão
 
 - Fusão de seis pares de capítulos curtos: o livro passa de 46 para 40 capítulos, com redirecionamentos dos endereços antigos e remissões renumeradas.
