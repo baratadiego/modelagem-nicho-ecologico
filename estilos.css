@@ -18,10 +18,17 @@ figcaption { color: #34463E; }
 main.content { min-width: 0; overflow-wrap: anywhere; }
 main pre { max-width: 100%; overflow-x: auto; }
 main :not(pre) > code { white-space: normal; }
+/* Tabelas: o overflow-wrap:anywhere do texto corrido reduz a largura mínima
+   das colunas a uma letra e o navegador quebra palavras no meio. Nas tabelas,
+   só quebra palavra que de fato não cabe e a primeira coluna tem largura mínima. */
+main table th, main table td { overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+main table th:first-child, main table td:first-child { min-width: 8.5rem; }
 @media (max-width: 575.98px) {
   html, body { max-width: 100%; overflow-x: clip; }
   main.content { overflow-x: clip; }
-  main table { width: 100%; table-layout: fixed; }
+  main table { display: block; max-width: 100%; overflow-x: auto; table-layout: auto; }
+  main table th:first-child, main table td:first-child { min-width: 6.5rem; }
+  main table code { overflow-wrap: anywhere; }
   main.content > section, main .quarto-figure, main figure { min-width: 0; max-width: 100%; }
   main figure img { max-width: 100%; height: auto; }
   main div.sourceCode { min-width: 0; max-width: 100%; overflow-x: auto; }
