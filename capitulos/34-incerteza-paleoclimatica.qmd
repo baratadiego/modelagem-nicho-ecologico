@@ -34,6 +34,8 @@ ok <- complete.cases(a, b) & !is.na(values(m)[,1])
 sum(km2[ok & xor(a >= limiar, b >= limiar)]) / sum(km2[ok])
 ```
 
+**Sem os arquivos locais?** Use a [prática de transferência com clima fictício](../materiais/leia-me.md), que gera áreas, comparações e um mapa com um GLM didático.
+
 No LGM, os GCMs discordam em 1,58 milhão de km² dentro de M e 2,51 milhões na janela ampla. Quando removemos células sem suporte conjunto nos dois GCMs, excluímos cerca de 76 mil km² dentro de M e 314 mil km² na janela. A área discordante passa a 1,58 e 2,51 milhões de km², respectivamente, com diferenças pequenas visíveis na tabela. Esse resultado sugere que grande parte do desacordo entre esses GCMs ocorre em combinações climáticas contidas na envoltória de treino. [Acordo por domínio e suporte](../resultados/paleoclima-v08/revisao-acordo.csv)
 
 O teste de etiquetas *cuvieri* aplica o P10 de referência a dois ajustes. O escore cloglog depende da função estimada e do fundo. O contraste mede a sensibilidade a manter a mesma regra de classificação quando a amostra do ajuste muda. Um limiar próprio do ajuste alternativo responderia também à mudança do critério de classificação. Nenhuma dessas opções identifica diferenças entre espécies validadas.

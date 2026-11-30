@@ -36,6 +36,8 @@ delta <- prever_adequabilidade(fit$modelo, novo) -
 range(delta)
 ```
 
+**Sem os arquivos locais?** Use a [prática de transferência com clima fictício](../materiais/leia-me.md), que gera áreas, comparações e um mapa com um GLM didático.
+
 **Exercício.** Imagine três localidades fictícias para uma ave amazônica: duas amostradas em climas seco-sazonal e úmido-pouco sazonal, e uma terceira em clima úmido e muito sazonal. Desenhe o espaço de dois eixos e explique como uma combinação nova pode passar na checagem univariada.
 
 <!-- exemplo-r: novidade-triangulo -->

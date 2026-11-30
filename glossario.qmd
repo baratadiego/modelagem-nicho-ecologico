@@ -6,17 +6,28 @@
 | Área acessível (M) | Hipótese sobre as regiões acessíveis ao táxon ao longo de um período e dadas as barreiras e possibilidades de dispersão. |
 | Área de projeção | Região ou período para os quais se calculam escores com um modelo ajustado. |
 | AUC | Quanto as presenças recebem escores superiores aos dos pontos de referência. O significado muda com o fundo, a área e a partição usados. |
+| Avaliação | Medição do desempenho para uma tarefa definida, usando dados separados do ajuste segundo um desenho explícito. |
 | Background (fundo) | Amostra da disponibilidade ambiental usada como referência. Pode conter locais ocupados. |
 | Calibração do ajuste | Estimação de parâmetros com dados de treino. A calibração do desenho também pode incluir a seleção de configurações com validação interna. Consulte os [capítulos 20](capitulos/21-avaliacao.qmd) e [22](capitulos/24-enmeval.qmd). |
 | Calibração probabilística | Correspondência entre probabilidades previstas e frequências observadas em dados apropriados. Por exemplo, entre locais com previsão de 0,7, espera-se frequência próxima de 70% sob protocolo comparável e com amostra suficiente. Consulte o [capítulo 21](capitulos/22-metricas.qmd). |
-| Avaliação | Medição do desempenho para uma tarefa definida, usando dados separados do ajuste segundo um desenho explícito. |
 | Clamping | Restrição de valores de preditores aos limites definidos no treino antes da previsão, quando o algoritmo oferece essa opção. |
+| Cloglog | Transformação da saída do MaxEnt em um escore entre 0 e 1. É lida como adequabilidade relativa ao desenho, e não como probabilidade de presença, salvo hipóteses adicionais sobre esforço e detecção. Consulte o [capítulo 16](capitulos/16-entendendo-maxent.qmd). |
+| Diagrama BAM | Representação de três condições para a ocorrência: ambiente abiótico favorável (A), interações bióticas compatíveis (B) e acessibilidade (M). Consulte o [capítulo 2](capitulos/02-nicho.qmd). |
+| Espaço geográfico (G) e espaço ambiental (E) | G é o mapa; E é formado pelos eixos dos preditores. Cada célula de G corresponde a um ponto em E, mas células distantes podem ter o mesmo clima. Consulte o [capítulo 25](capitulos/27-fundamentos-paleoclimaticos.qmd). |
 | Extrapolação | Projeção diante de valores ou combinações ambientais com suporte insuficiente nos dados de calibração. |
+| GCM | Modelo de circulação geral: simulação física do clima global. GCMs diferentes produzem projeções diferentes para o mesmo cenário. Consulte o [capítulo 33](capitulos/futuro-cmip6.qmd). |
+| Interpolação | Aplicação do modelo a condições que estão dentro da região do espaço ambiental amostrada na calibração. É o oposto da extrapolação. |
 | Limiar | Regra que transforma um escore contínuo em classes. P10 designa o décimo percentil dos escores das presenças de treino, conforme o procedimento especificado. |
+| Modelo de consenso (*ensemble*) | Combinação das previsões de vários algoritmos ou configurações. A média deve ser relatada junto com a divergência entre os membros. Consulte o [capítulo 15](capitulos/15-algoritmos.qmd). |
 | NoData | Falta de valor em uma célula, por máscara ou ausência de insumo. Deve ser distinguida de zero. |
+| Novidade ambiental | Condição ausente na calibração, seja um valor isolado fora da faixa, seja uma combinação de valores que nunca ocorreu junta. Consulte o [capítulo 29](capitulos/31-novidade-paleoclimatica.qmd). |
 | Omissão | Fração das presenças avaliadas com escore abaixo do limiar aplicado. |
+| P10 | Limiar igual ao escore que deixa 10% das presenças de treino abaixo do corte. Aceita omitir registros possivelmente marginais. Consulte o [capítulo 23](capitulos/25-limiares.qmd). |
 | Reconstrução paleoclimática | Estimativa de condições climáticas passadas. O modelo de circulação, o método de espacialização e as máscaras afetam as inferências. |
+| Regularização | Penalização que reduz a complexidade da função ajustada para evitar que ela siga detalhes da amostra. No MaxEnt, é controlada por um multiplicador. Consulte o [capítulo 18](capitulos/19-complexidade.qmd). |
+| SSP | Trajetória socioeconômica compartilhada: cenário de emissões e uso da terra usado nas projeções do CMIP6. Consulte o [capítulo 33](capitulos/futuro-cmip6.qmd). |
 | Transferência | Aplicação do modelo ajustado a outra região ou período, com preditores compatíveis e indicação do suporte ambiental. |
+| Viés amostral | Concentração de registros onde há mais esforço de observação ou acesso, que não coincide necessariamente com onde a espécie é mais frequente. Consulte o [capítulo 8](capitulos/08-vies-amostral.qmd). |
 
 **CMIP6.** Sexta fase do projeto de intercomparação de modelos climáticos acoplados.
 

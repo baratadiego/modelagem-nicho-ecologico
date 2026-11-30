@@ -20,6 +20,8 @@ km2 <- values(cellSize(p, unit = "km", rcx = max(nrow(p), ncol(p))))[,1]
 tapply(km2, classe, sum)
 ```
 
+**Sem os arquivos locais?** Use a [prática de transferência com clima fictício](../materiais/leia-me.md), que gera áreas, comparações e um mapa com um GLM didático.
+
 Dentro de M, o CCSM4 no LGM indica 4,04 milhões de km² de estabilidade adequada a P10. Quando exigimos suporte conjunto nas duas épocas, ficamos com 5,51 milhões de km² comparáveis em M, após retirar cerca de 63 mil km², e 3,98 milhões de km² estáveis. Na janela completa, retirar cerca de 298 mil km² de novidade reduz a área comparável a 10,68 milhões de km² e a área estável a 6,40 milhões. O denominador muda junto com o numerador. [Transições por domínio, suporte e limiar](../resultados/paleoclima-v08/revisao-transicoes.csv)
 
 ![Cada GCM indica de zero a três cortes acima do P10. O painel C indica quantos GCMs mantêm adequabilidade nos três cortes. Bege marca células sem previsão comum. O tracejado delimita M. Linhas geográficas atuais.](../figuras/mapas/paleoclima-v08-fig6.png){#fig-v08-estabilidade fig-alt="Dois mapas do número de cortes adequados por reconstrução, seguidos de um mapa de concordância dos dois modelos nesses três cortes."}
