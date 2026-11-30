@@ -1,7 +1,7 @@
 # Execute somente os blocos novos. V07_SAIDA pode apontar para pasta nova.
 if (!nzchar(Sys.getenv("V07_SAIDA"))) Sys.setenv(V07_SAIDA = tempfile("avaliacao-v07-"))
 capitulos <- list.files("capitulos", "^2[1-6]-.*[.]qmd$", full.names = TRUE)
-stopifnot(length(capitulos) == 6L)
+stopifnot(length(capitulos) == 5L)  # o antigo cap. 23 foi fundido ao 21
 e <- new.env()
 for (arq in capitulos) {
   texto <- readLines(arq, encoding = "UTF-8", warn = FALSE)

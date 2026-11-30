@@ -11,16 +11,16 @@ Rscript --vanilla capitulos-35-40/transicoes.R transicoes.png
 Rscript --vanilla capitulos-36-38/fundo.R saida-fundo
 ```
 
-- **Capítulos 10 e 25.** Chuva fictícia e efeitos do limiar. O script verifica os totais e gera `perfis.svg`. Requer suporte a Cairo para SVG. [Roteiro](capitulos-10-25/atividade.md).
-- **Capítulos 29–34.** Clima fictício e transferência de um GLM. A prática gera `areas.csv`, `comparacao.csv` e `comparacao.png`. Células ausentes ficam fora das comparações.
-- **Capítulos 35–40.** Transições de cinco células fictícias e área comum. A prática imprime as classes, ganhos, perdas e saldo e gera `transicoes.png`. [Roteiro](capitulos-35-40/atividade.md).
-- **Capítulos 42 e 44.** Contraste fictício de fundo e preditor com teste comum. Abra `avaliacao.csv`. A pasta `capitulos-36-38/` preserva o endereço do roteiro anterior à inserção da Parte VII. A numeração editorial vigente é 42 e 44.
+- **Capítulos 10 e 23.** Chuva fictícia e efeitos do limiar. O script verifica os totais e gera `perfis.svg`. Requer suporte a Cairo para SVG. [Roteiro](capitulos-10-25/atividade.md).
+- **Capítulos 27–31.** Clima fictício e transferência de um GLM. A prática gera `areas.csv`, `comparacao.csv` e `comparacao.png`. Células ausentes ficam fora das comparações.
+- **Capítulos 32–35.** Transições de cinco células fictícias e área comum. A prática imprime as classes, ganhos, perdas e saldo e gera `transicoes.png`. [Roteiro](capitulos-35-40/atividade.md).
+- **Capítulos 37 e 39.** Contraste fictício de fundo e preditor com teste comum. Abra `avaliacao.csv`. A pasta `capitulos-36-38/` preserva o endereço do roteiro anterior à inserção da Parte VII. A numeração editorial vigente é 37 e 39.
 
 Os exercícios são independentes e geram dados didáticos. O GLM simulado dos roteiros de fundo e transferência permite isolar decisões metodológicas. As investigações reais têm protocolos próprios.
 
 ## Percursos com pacotes externos
 
-No ZIP, entre em `percurso-r/`. Essa pasta contém o lockfile, o bootstrap do renv e os blocos dos capítulos 9–26. Execute `Rscript -e "renv::restore(prompt = FALSE)"`. O repositório completo usa a mesma instrução na raiz. Bibliotecas de sistema e ferramentas de compilação variam por plataforma.
+No ZIP, entre em `percurso-r/`. Essa pasta contém o lockfile, o bootstrap do renv e os blocos dos capítulos 9–24. Execute `Rscript -e "renv::restore(prompt = FALSE)"`. O repositório completo usa a mesma instrução na raiz. Bibliotecas de sistema e ferramentas de compilação variam por plataforma.
 
 Para executar os testes das sequências fictícias, use `Rscript tests/verificar_v05.R`, depois `Rscript tests/verificar_v06.R` e `Rscript tests/verificar_v07.R`. Para encadear v0.5 e v0.6, defina `V05_SAIDA=dados/processados/cap-v05-v06-ficticio` antes da primeira execução. Use pasta de saída nova. Wallace e MaxEnt Java têm requisitos próprios nos capítulos 4 e 17.
 
