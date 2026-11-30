@@ -1,7 +1,7 @@
 # Modelagem com MaxEnt
 
 ::: {.abertura-parte}
-[Capítulos 15 a 20]{.abertura-capitulos}
+[Capítulos 15 a 19]{.abertura-capitulos}
 
 Com dados e ambiente preparados, os capítulos comparam algoritmos, explicam o princípio da máxima entropia e executam o MaxEnt em Java e o maxnet em R. A parte termina com a complexidade dos modelos e a leitura das predições.
 :::

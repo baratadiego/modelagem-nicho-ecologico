@@ -1,8 +1,17 @@
-# Harpia: por que a floresta precisa entrar no desenho
+---
+aliases:
+  - 39-caso-tyrannus.html
+---
+
+# Diagnósticos de viabilidade: harpia e tesourinha
+
+Nem toda pergunta pode ser respondida com os registros disponíveis. Este capítulo reúne dois diagnósticos de viabilidade: na harpia, o problema é a variável que falta e a proteção dos ninhos; na tesourinha, é misturar fases do ciclo anual. Em ambos, o resultado é um plano de estudo, não um mapa.
+
+## Harpia: por que a floresta precisa entrar no desenho
 
 A harpia depende de recursos florestais que precipitação e temperatura não descrevem por si. Em uma paisagem amazônica modificada, @miranda2021harpia relacionaram perda de cobertura à ecologia alimentar e à viabilidade reprodutiva observada. O desenho de conservação deste caso pergunta se cobertura e continuidade florestal acrescentam discriminação espacial ao clima depois de controlar a época, o tipo de ocorrência e o esforço. A expectativa é que o ganho de informação seja maior em paisagens com climas semelhantes e configurações florestais distintas.
 
-## Planejamento científico e diagnóstico de viabilidade
+### Planejamento científico e diagnóstico de viabilidade
 
 A consulta da espécie aceita *Harpia harpyja* no GBIF, para 2000–2025, devolveu 5.707 registros georreferenciados. Oitenta e um satisfizeram a faixa declarada de **1 a 5.000 metros**. Os outros 5.626 incluem registros com incerteza ausente ou fora da faixa. Essa diferença não desqualifica o conjunto restante. Mantivemos somente contagens agregadas, sem solicitar coordenadas ou dados de ninhos. Em um estudo de uso regional, a revisão de localidades e a agregação de cobertura em raios com escala compatível podem recuperar registros imprecisos. Para borda de floresta e reprodução, a validação precisaria ser mais fina e feita em ambiente com acesso controlado.
 
@@ -22,3 +31,27 @@ h <- subset(inventario, id == "harpia")
 **Atividade.** Proponha uma regra de divulgação espacial para um produto autorizado e explique como a escala de incerteza limita a escolha de métricas de borda.
 
 Na proposta da harpia, escolha primeiro a resposta. Uma ocorrência pode sustentar uma pergunta sobre uso da paisagem. Uma pergunta sobre reprodução requer evidências e autorizações próprias. Essa distinção determina a janela de cobertura da floresta e o nível seguro de divulgação.
+
+## Tesourinha: calendário de registro e ciclo anual {#sec-caso-tyrannus}
+
+### Pergunta de partida
+
+Pode-se comparar a associação com clima entre fases anuais da tesourinha, *Tyrannus savana*, com origem populacional conhecida? @jahn2013tesourinha rastrearam indivíduos de áreas de reprodução argentinas por geolocalização. Os dados de ocorrência do GBIF não vinculam registros ao mesmo indivíduo. Também podem agregar populações residentes, migratórias e formas tratadas de maneira diferente por publicadores. Consideramos a espécie aceita em nível de índice e mantivemos a identificação populacional como requisito de modelagem sazonal.
+
+### Planejamento científico e diagnóstico de viabilidade
+
+Entre 247.202 ocorrências indexadas na consulta georreferenciada, 8.013 tinham incerteza declarada na faixa de 1 a 5.000 m. Para a pergunta alternativa — como varia o calendário de registros nos dois países? — o filtro não foi aplicado. País e mês são a escala da descrição. Brasil e Argentina foram escolhidos como contraste descritivo. O Brasil teve 61.938 registros com mês e cinco sem mês. A Argentina teve 66.567 com mês. Outubro concentrou 26,0% no Brasil e 23,7% na Argentina. Os perfis podem refletir sazonalidade de ocorrência, visitas, identificação e publicação.
+
+![Proporção dos registros de tesourinha em cada mês do calendário, por país, 2000–2025. Os denominadores são os registros indexados com mês disponível em cada país.](../figuras/graficos/revisao-v09-tyrannus.png){fig-alt="Curvas mensais para Brasil e Argentina, ambas com maior concentração no último trimestre e menores valores no inverno austral."}
+
+Para perguntar quando a espécie é mais frequentemente detectada em listas completas, defina protocolo e esforço comparáveis, incluindo listas sem relato de tesourinha. Separe meses, anos e regiões e retenha anos inteiros para teste. Essa pergunta é populacionalmente agregada e pode ser formulada sem identificar a procedência das aves. Para comparar coortes conhecidas ou inferir rotas individuais, acrescente evidência de origem ou rastreamento e escolha preditores sazonais compatíveis. As facetas arquivadas não fornecem o esforço e nenhum modelo sazonal foi ajustado.
+
+```r
+# Encontre o mês mais frequente sem misturar os denominadores nacionais.
+x <- read.csv("resultados/casos-v09/tyrannus-meses.csv")
+do.call(rbind, lapply(split(x, x$pais), function(z) z[which.max(z$fracao), ]))
+```
+
+**Atividade.** Proponha uma combinação de listas completas e informação de origem para distinguir coortes. Explique por que reter anos inteiros seria útil e que tipo de hipótese poderia ser avaliado.
+
+Compare os meses do calendário da tesourinha com a frequência de visitas, se essa informação estiver disponível. Uma concentração sazonal de registros sugere uma pergunta para outro desenho. Trajetórias exigem dados que vinculem um indivíduo ou uma coorte ao movimento.

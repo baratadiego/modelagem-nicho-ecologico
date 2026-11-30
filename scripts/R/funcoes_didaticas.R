@@ -59,7 +59,7 @@ diagnosticar_novidade <- function(treino, alvo) {
   novidade_v08(treino[preditores], alvo[preditores])
 }
 
-# Grade da simulação do capítulo 21 e índices das células com todos os preditores.
+# Grade da simulação do capítulo 20 e índices das células com todos os preditores.
 # Retorna uma lista com Total, Interno (até 54° O) e Reservado (a partir de 53° O).
 # Os limites são os do desenho pré-fixado; a faixa intermediária fica fora das regiões.
 separar_regioes_simulacao <- function(grade, validas) regioes_v07(grade, validas)

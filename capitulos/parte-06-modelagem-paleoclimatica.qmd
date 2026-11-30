@@ -1,7 +1,7 @@
 # Modelagem paleoclimática
 
 ::: {.abertura-parte}
-[Capítulos 27 a 34]{.abertura-capitulos}
+[Capítulos 25 a 31]{.abertura-capitulos}
 
 O mesmo modelo contemporâneo é transferido para o Holoceno Médio e o Último Máximo Glacial. Os capítulos tratam das bases paleoclimáticas, da harmonização das variáveis, da novidade ambiental, da estabilidade e da incerteza entre reconstruções.
 :::

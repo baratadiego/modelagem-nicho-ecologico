@@ -1,7 +1,7 @@
 # Avaliação e interpretação
 
 ::: {.abertura-parte}
-[Capítulos 21 a 26]{.abertura-capitulos}
+[Capítulos 20 a 24]{.abertura-capitulos}
 
 Um mapa só é útil quando sabemos avaliá-lo. A parte discute desenhos de avaliação, métricas e seus denominadores, validação espacial, seleção com ENMeval, limiares e incerteza.
 :::

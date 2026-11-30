@@ -1,6 +1,12 @@
 # Pacote de reprodução
 
-Os capítulos 31 a 34, 42 e 44 leem produtos que hoje existem apenas na pasta local `.trabalho-local/`. Este documento descreve como reuni-los num pacote com DOI, para que esses capítulos rodem fora do computador do autor. Nenhum arquivo foi publicado: a montagem e o depósito dependem das decisões listadas abaixo.
+Os capítulos 29 a 31, 37 e 39 leem produtos que hoje existem apenas na pasta local `.trabalho-local/`. Este documento descreve como reuni-los num pacote com DOI, para que esses capítulos rodem fora do computador do autor. Nenhum arquivo foi publicado: a montagem e o depósito dependem das decisões listadas abaixo.
+
+## Decisão do autor (29/11/2026)
+
+O foco do livro é o aprendizado, não a reprodução exata. O pacote completo saiu do caminho da versão 1.0: os capítulos que dependem de arquivos locais podem ser lidos pelas tabelas publicadas, e a prática usa exemplos fictícios ou consultas novas do próprio leitor. Permanece para o fechamento da 1.0 apenas a **atribuição dos registros GBIF**, por meio de um *derived dataset*, porque as consultas feitas pelo Wallace e pelos scripts usam a API e não geram DOI.
+
+O pacote não redistribuirá produtos derivados do WorldClim. O leitor baixa as climatologias diretamente do provedor, confere os hashes e regenera os produtos com os scripts do repositório. O pacote conterá os arquivos autorais e, depois do registro de um *derived dataset* no GBIF, a tabela de registros usada em cada estudo, que pode ser redistribuída com a atribuição de cada conjunto de origem. Falta adaptar os scripts de aquisição para lerem essa tabela publicada em vez das respostas paginadas locais.
 
 ## O que o pacote contém
 

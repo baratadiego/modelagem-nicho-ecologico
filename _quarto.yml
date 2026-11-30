@@ -121,14 +121,12 @@ book:
         - capitulos/15-algoritmos.qmd
         - capitulos/16-entendendo-maxent.qmd
         - capitulos/17-maxent-java.qmd
-        - capitulos/18-maxnet-r.qmd
         - capitulos/19-complexidade.qmd
         - capitulos/20-predicoes.qmd
     - part: capitulos/parte-05-avaliacao-interpretacao.qmd
       chapters:
         - capitulos/21-avaliacao.qmd
         - capitulos/22-metricas.qmd
-        - capitulos/23-validacao-espacial.qmd
         - capitulos/24-enmeval.qmd
         - capitulos/25-limiares.qmd
         - capitulos/26-incerteza.qmd
@@ -139,24 +137,20 @@ book:
         - capitulos/29-harmonizacao-paleoclimatica.qmd
         - capitulos/30-transferencia-temporal.qmd
         - capitulos/31-novidade-paleoclimatica.qmd
-        - capitulos/32-adequabilidade-no-passado.qmd
         - capitulos/33-estabilidade-e-refugios.qmd
         - capitulos/34-incerteza-paleoclimatica.qmd
     - part: capitulos/parte-07-mudancas-futuras.qmd
       chapters:
         - capitulos/futuro-respostas.qmd
         - capitulos/futuro-cmip6.qmd
-        - capitulos/futuro-insumos.qmd
         - capitulos/futuro-transferencia.qmd
         - capitulos/futuro-mudancas.qmd
-        - capitulos/futuro-conservacao.qmd
     - part: capitulos/parte-08-estudos-caso.qmd
       chapters:
         - capitulos/35-caso-ramphastos.qmd
         - capitulos/36-caso-rupicola.qmd
         - capitulos/37-caso-harpia.qmd
         - capitulos/38-caso-hoazin.qmd
-        - capitulos/39-caso-tyrannus.qmd
         - capitulos/40-sintese-casos.qmd
     - glossario.qmd
     - referencias.qmd
