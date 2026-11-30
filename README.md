@@ -18,7 +18,7 @@ quarto render --to html
 
 Se o Windows impedir a remoção de `_book/` em uma recompilação, acrescente `--no-clean`.
 
-O resultado fica em `_book/`. A compilação rotineira e os PRs usam HTML. No GitHub Actions, use **Exportar PDF e EPUB** apenas na revisão editorial final, na publicação 1.0 ou a pedido explícito do autor. Cada merge na `main` publica o HTML no GitHub Pages: <https://baratadiego.github.io/modelagem-nicho-ecologico/>.
+O resultado fica em `_book/`. A compilação rotineira e os PRs usam HTML. No GitHub Actions, use **Exportar PDF e EPUB** apenas na revisão editorial final, na publicação 1.0 ou a pedido explícito do autor. Cada merge na `main` publica o HTML no GitHub Pages: <https://lamen-unifap.github.io/modelagem-nicho-ecologico/>.
 
 ## Ambiente R
 
