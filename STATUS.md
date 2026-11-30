@@ -42,7 +42,7 @@ O [projeto editorial](PROJETO-EDITORIAL.md) registra o escopo. Thuiller (2024) o
 
 - Wallace 2.2.1 restaurou os grupos no RDS e falhou ao recalcular o mapa a partir do RDS reaberto. A repetição via CSV, rasters e scripts passou. A exportação vetorial do polígono exige conferência do CRS.
 - Definir autoria e conferir a diagramação de publicação; o PDF de revisão foi gerado por Typst com metadado provisório. Verificar QGIS e a execução pelo botão Run do MaxEnt. A janela gráfica e as opções visíveis foram conferidas com os insumos fictícios. O ajuste Java em lote e o relatório estão validados.
-- A base v0.3 está no repositório privado. A validação HTML é executada para Pull Requests em `.github/workflows/validar.yml`. GitHub Pages tem acionamento manual e exige configuração separada.
+- O repositório é público. A validação HTML é executada para Pull Requests em `.github/workflows/validar.yml`. Cada merge na `main` publica o HTML no GitHub Pages (`.github/workflows/publish.yml`): https://baratadiego.github.io/modelagem-nicho-ecologico/
 - Completar `CITATION.cff` quando autoria for aprovada; o arquivo atual é provisório e não contém autor.
 
 ## Histórico de modelagens executadas
