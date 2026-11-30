@@ -19,13 +19,13 @@ capitulo,linha,linguagem,classe,dependencia
 16-entendendo-maxent.qmd,43,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 17-maxent-java.qmd,9,r,condicionada a insumos,Sequência fictícia 9–14 e distribuição MaxEnt para Java.
 17-maxent-java.qmd,53,powershell,condicionada a insumos,Sequência fictícia 9–14 e distribuição MaxEnt para Java.
-18-maxnet-r.qmd,9,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+17-maxent-java.qmd,9,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 19-complexidade.qmd,29,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 20-predicoes.qmd,7,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 20-predicoes.qmd,72,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 21-avaliacao.qmd,17,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 22-metricas.qmd,58,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-23-validacao-espacial.qmd,9,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+21-avaliacao.qmd,9,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 24-enmeval.qmd,19,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 24-enmeval.qmd,45,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 25-limiares.qmd,7,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
@@ -36,16 +36,16 @@ capitulo,linha,linguagem,classe,dependencia
 30-transferencia-temporal.qmd,32,r,condicionada a insumos,RDS contemporâneo e clima paleoclimático.
 31-novidade-paleoclimatica.qmd,17,r,condicionada a insumos,RDS do caso contemporâneo e reconstrução harmonizada.
 31-novidade-paleoclimatica.qmd,34,r,condicionada a insumos,Continua a prática anterior do capítulo.
-32-adequabilidade-no-passado.qmd,11,r,condicionada a insumos,Rasters previstos e áreas por célula.
+31-novidade-paleoclimatica.qmd,11,r,condicionada a insumos,Rasters previstos e áreas por célula.
 33-estabilidade-e-refugios.qmd,9,r,condicionada a insumos,"Rasters previstos, máscaras e limiares de treino."
 34-incerteza-paleoclimatica.qmd,21,r,condicionada a insumos,"Rasters, máscaras e limiares do protocolo paleoclimático."
 35-caso-ramphastos.qmd,19,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 36-caso-rupicola.qmd,29,r,reprodução histórica parcial,RDS local da consulta paginada de galo-da-serra.
 37-caso-harpia.qmd,15,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 38-caso-hoazin.qmd,35,r,reprodução histórica parcial,"RDS local de cigano, HydroRIVERS, cartografia e consulta paginada."
-39-caso-tyrannus.qmd,15,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+37-caso-harpia.qmd,15,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 caso-ampliado-ramphastos.qmd,67,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 caso-ramphastos.qmd,68,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
-futuro-insumos.qmd,12,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
+futuro-cmip6.qmd,12,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 futuro-mudancas.qmd,10,r,autocontida,Arquivos versionados ou produtos didáticos da sequência.
 futuro-transferencia.qmd,12,r,condicionada a insumos,Pacote contemporâneo autorizado e rasters mensais WorldClim CMIP6.

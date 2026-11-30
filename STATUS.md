@@ -10,6 +10,7 @@ Atualizado em 29 de novembro de 2026. Este arquivo distingue trabalho executado 
 - **v1.0-rc.1 em revisão.** A prova privada mantém os 46 capítulos, dois apêndices e quatro laboratórios. Consulte o [checklist da candidata](REVISAO-v1.0-rc.1.md).
 - **Fechamento do PR #94.** Capa aprovada integrada, oito aberturas de parte com a identidade da capa, interfaces dos capítulos 25 e 31 com teste de equivalência, fundamentação regional do IPCC e perguntas do expediente ao autor. Testes R e Playwright aprovados; somente HTML compilado.
 - **v1.0-rc.2 em revisão.** Blocos didáticos A e B, Apêndice C e preparação do pacote de reprodução. Consulte [REVISAO-v1.0-rc.2.md](REVISAO-v1.0-rc.2.md).
+- **v1.0-rc.3 em revisão.** Fusão de capítulos (46 → 40) e decisões do autor sobre capa e pacote. Consulte [REVISAO-v1.0-rc.3.md](REVISAO-v1.0-rc.3.md).
 - **Publicação 1.0 pendente.** A versão segue condicionada ao aceite editorial e às decisões de publicação abaixo.
 
 ## Orientação editorial e próximos marcos

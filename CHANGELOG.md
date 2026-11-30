@@ -1,5 +1,10 @@
 # Histórico
 
+## v1.0-rc.3 em revisão
+
+- Fusão de seis pares de capítulos curtos: o livro passa de 46 para 40 capítulos, com redirecionamentos dos endereços antigos e remissões renumeradas.
+- Expediente informa que a ilustração da capa foi gerada com inteligência artificial. Pacote de reprodução segue a rota em que o leitor baixa as climatologias do provedor.
+
 ## v1.0-rc.2 em revisão
 
 - Quadros "E se fosse outra ave?" nos caps. 12, 13, 25 e 30; tabela geral × específico do tucano no cap. 46; nova abertura da Parte VIII.

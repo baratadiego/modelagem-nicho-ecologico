@@ -26,7 +26,7 @@ Um mapa produzido por um modelo não é uma observação direta da distribuiçã
 - Transferir modelos para climas do passado e do futuro e reconhecer as incertezas de cada tipo de evidência.
 - Comunicar resultados com mapas, textos e códigos reproduzíveis.
 
-Os 46 capítulos seguem da pergunta ecológica ao planejamento, aos dados, à calibração, à avaliação e à transferência para climas do passado e do futuro. Os estudos de caso finais comparam investigações, diagnósticos exploratórios e propostas condicionadas à disponibilidade de dados. Os apêndices registram os dois desenhos contemporâneos com o tucano-de-papo-branco em mais detalhe.
+Os 40 capítulos seguem da pergunta ecológica ao planejamento, aos dados, à calibração, à avaliação e à transferência para climas do passado e do futuro. Os estudos de caso finais comparam investigações, diagnósticos exploratórios e propostas condicionadas à disponibilidade de dados. Os apêndices registram os dois desenhos contemporâneos com o tucano-de-papo-branco em mais detalhe.
 
 Antes de executar uma atividade, confira o tipo de insumo no [guia de reprodução](reproducibilidade.qmd). Use o [glossário](glossario.qmd) para comparar termos empregados em partes diferentes do livro.
 

@@ -12,7 +12,7 @@ stopifnot(d$comum == 3, d$ganho == 0, d$perda == 1)
 
 source("tests/ler_exemplo_r.R")
 exemplo <- new.env()
-eval(ler_exemplo_r("capitulos/futuro-insumos.qmd", "futuro-bioclim"), exemplo)
+eval(ler_exemplo_r("capitulos/futuro-cmip6.qmd", "futuro-bioclim"), exemplo)
 eval(ler_exemplo_r("capitulos/futuro-mudancas.qmd", "futuro-transicoes"), exemplo)
 stopifnot(identical(exemplo$classificar_transicoes(atual, futuro, .5),
                     transicao_futura(atual, futuro, .5)),

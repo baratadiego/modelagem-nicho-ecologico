@@ -1,7 +1,7 @@
 # Modelagem sob mudanças climáticas futuras
 
 ::: {.abertura-parte}
-[Capítulos 35 a 40]{.abertura-capitulos}
+[Capítulos 32 a 35]{.abertura-capitulos}
 
 Aqui a transferência se volta para cenários CMIP6 de meados e fim do século. A parte separa modelo climático, trajetória e horizonte, compara ganhos e perdas de área e discute o que essas projeções podem e não podem informar à conservação.
 :::

@@ -9,15 +9,15 @@ const chapters = [
   '09-bases-ambientais', '10-variaveis-bioclimaticas', '11-processamento-rasters',
   '12-area-acessivel', '13-selecao-variaveis', '14-background-pseudoausencias',
   '15-algoritmos', '16-entendendo-maxent', '17-maxent-java',
-  '18-maxnet-r', '19-complexidade', '20-predicoes',
-  '21-avaliacao', '22-metricas', '23-validacao-espacial',
+  '19-complexidade', '20-predicoes',
+  '21-avaliacao', '22-metricas',
   '24-enmeval', '25-limiares', '26-incerteza',
   '27-fundamentos-paleoclimaticos', '28-bases-paleoclimaticas', '29-harmonizacao-paleoclimatica',
-  '30-transferencia-temporal', '31-novidade-paleoclimatica', '32-adequabilidade-no-passado',
+  '30-transferencia-temporal', '31-novidade-paleoclimatica',
   '33-estabilidade-e-refugios', '34-incerteza-paleoclimatica',
-  'futuro-respostas', 'futuro-cmip6', 'futuro-insumos', 'futuro-transferencia', 'futuro-mudancas', 'futuro-conservacao',
+  'futuro-respostas', 'futuro-cmip6', 'futuro-transferencia', 'futuro-mudancas',
   '35-caso-ramphastos', '36-caso-rupicola', '37-caso-harpia',
-  '38-caso-hoazin', '39-caso-tyrannus', '40-sintese-casos'
+  '38-caso-hoazin', '40-sintese-casos'
 ];
 const parts = ['parte-01-primeiros-passos', 'parte-02-dados-ocorrencia', 'parte-03-ambiente-calibracao',
   'parte-04-modelagem-maxent', 'parte-05-avaliacao-interpretacao', 'parte-06-modelagem-paleoclimatica',

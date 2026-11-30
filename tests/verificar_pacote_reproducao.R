@@ -3,7 +3,7 @@ source("scripts/automacao/montar_pacote_reproducao.R")
 m <- read.csv("dados/metadados/pacote-reproducao.csv", colClasses = "character")
 stopifnot(nrow(m) >= 8, !anyDuplicated(m$arquivo), all(m$autorizado %in% c("sim", "nao")))
 capitulos <- unlist(strsplit(gsub(" ", "", m$capitulos), ","))
-stopifnot(all(as.integer(capitulos) %in% 1:46))
+stopifnot(all(as.integer(capitulos) %in% 1:40))
 
 base <- tempfile("pacote-")
 origem <- file.path(base, "origem")
