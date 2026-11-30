@@ -16,5 +16,6 @@ authors:
     orcid: "https://orcid.org/0000-0001-5851-1928"
     affiliation: "Laboratório Multidisciplinar de Ensino (LAMEN), Universidade Federal do Amapá (UNIFAP)"
 version: "1.0-rc.4"
-repository-code: "https://github.com/baratadiego/modelagem-nicho-ecologico"
+repository-code: "https://github.com/lamen-unifap/modelagem-nicho-ecologico"
+url: "https://lamen-unifap.github.io/modelagem-nicho-ecologico/"
 # Licença ainda não definida pelo autor. Acrescentar o campo license antes da publicação.
