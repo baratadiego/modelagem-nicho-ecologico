@@ -88,6 +88,9 @@ project:
     - figuras/GUIA-GRAFICO.md
     - resultados/caso-v071/*.csv
 book:
+  site-url: https://lamen-unifap.github.io/modelagem-nicho-ecologico/
+  repo-url: https://github.com/lamen-unifap/modelagem-nicho-ecologico
+  repo-actions: [issue]
   title: 'Modelagem de Nicho Ecológico e Distribuição de Espécies'
   subtitle: 'Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace'
   author:

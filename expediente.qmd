@@ -7,7 +7,7 @@ number-sections: false
 
 *Fundamentos, métodos e aplicações práticas em R, MaxEnt e Wallace*
 
-Prova privada da primeira edição, v1.0-rc.4. Projeto do Laboratório Multidisciplinar de Ensino (LAMEN), [Universidade Federal do Amapá (UNIFAP)](https://www.unifap.br/).
+Versão em revisão pública da primeira edição, v1.0-rc.4. Leitura online em <https://lamen-unifap.github.io/modelagem-nicho-ecologico/>; código-fonte em <https://github.com/lamen-unifap/modelagem-nicho-ecologico>. Projeto do Laboratório Multidisciplinar de Ensino (LAMEN), [Universidade Federal do Amapá (UNIFAP)](https://www.unifap.br/).
 
 ## Expediente da primeira edição
 
